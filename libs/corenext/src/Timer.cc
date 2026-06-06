@@ -25,14 +25,10 @@
 
 #include "Timer.hh"
 
-#include <memory>
-
 #include "debug.hh"
 #include "utils/TimeSource.hh"
 
 #include <sstream>
-#include <cstdio>
-#include <cmath>
 #include <ctime>
 #include <utility>
 
@@ -253,6 +249,10 @@ Timer::reset_timer()
 
       if (is_auto_reset_enabled())
         {
+          if (last_stop_time != 0)
+            {
+              elapsed_idle_timespan += (TimeSource::get_monotonic_time_sec_sync() - last_stop_time);
+            }
           elapsed_idle_timespan = std::max(elapsed_idle_timespan, auto_reset_interval.get());
           last_stop_time = TimeSource::get_monotonic_time_sec_sync();
         }
