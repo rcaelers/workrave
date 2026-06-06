@@ -41,16 +41,46 @@
 #include <spdlog/sinks/stdout_color_sinks.h>
 #include <spdlog/sinks/basic_file_sink.h>
 #include <spdlog/sinks/rotating_file_sink.h>
-#if SPDLOG_VERSION >= 10600
-#  include <spdlog/pattern_formatter.h>
-#endif
-#if SPDLOG_VERSION >= 10801
-#  include <spdlog/cfg/env.h>
-#endif
+#include <spdlog/pattern_formatter.h>
+#include <spdlog/cfg/env.h>
 
 extern "C" int run(int argc, char **argv);
 
 using namespace workrave::utils;
+
+namespace
+{
+  auto create_rotating_file_sink(const std::filesystem::path &file,
+                                 std::size_t max_size,
+                                 std::size_t max_files,
+                                 bool rotate_on_open) -> spdlog::sink_ptr
+  {
+#if defined(PLATFORM_OS_WINDOWS)
+    spdlog::file_event_handlers event_handlers;
+    event_handlers.after_open = [](const spdlog::filename_t &, std::FILE *stream) {
+      const auto file_descriptor = _fileno(stream);
+      if (file_descriptor == -1)
+        {
+          return;
+        }
+
+      const auto handle = reinterpret_cast<HANDLE>(_get_osfhandle(file_descriptor));
+      if (handle != INVALID_HANDLE_VALUE)
+        {
+          SetHandleInformation(handle, HANDLE_FLAG_INHERIT, 0);
+        }
+    };
+
+    return std::make_shared<spdlog::sinks::rotating_file_sink_mt>(file.string(),
+                                                                  max_size,
+                                                                  max_files,
+                                                                  rotate_on_open,
+                                                                  event_handlers);
+#else
+    return std::make_shared<spdlog::sinks::rotating_file_sink_mt>(file.string(), max_size, max_files, rotate_on_open);
+#endif
+  }
+} // namespace
 
 static void
 init_logging()
@@ -71,10 +101,7 @@ init_logging()
   spdlog::set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%n] [%^%-5l%$] %v");
   spdlog::info("Workrave started");
   spdlog::info("Log file: {}", log_file.string());
-
-#if SPDLOG_VERSION >= 10801
   spdlog::cfg::load_env_levels();
-#endif
 #if defined(HAVE_TRACING)
   const auto trace_file = log_dir / "workrave-trace.log";
   auto trace_sink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(trace_file.string(), 1024 * 1024, 10, true);
