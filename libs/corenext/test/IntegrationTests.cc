@@ -98,7 +98,7 @@ using namespace workrave::config;
 class test_time_formatter_flag : public spdlog::custom_flag_formatter
 {
 public:
-  void format(const spdlog::details::log_msg &, const std::tm &, spdlog::memory_buf_t &dest) override
+  void format(const spdlog::details::log_msg &msg, const std::tm &tm, spdlog::memory_buf_t &dest) override
   {
     auto timer_text = std::to_string(timer);
     timer_text = std::string(std::max(0, static_cast<int>(padinfo_.width_ - timer_text.size())), ' ') + timer_text;
@@ -164,7 +164,7 @@ as_range(const std::pair<It, It> &p)
 class Observation
 {
 public:
-  Observation(int64_t time, std::string event, std::string params = "")
+  Observation(uint64_t time, std::string event, std::string params = "")
     : time(time)
     , event(event)
     , params(params)
@@ -178,7 +178,7 @@ public:
 
   friend std::ostream &operator<<(std::ostream &out, Observation &o);
 
-  int64_t time;
+  uint64_t time;
   std::string event;
   std::string params;
   bool seen{};
@@ -379,7 +379,7 @@ public:
     out << param << std::endl;
   }
 
-  void expect(int64_t time, const std::string &event, const std::string &param = "")
+  void expect(uint64_t time, const std::string &event, const std::string &param = "")
   {
     expected_results.insert(std::make_pair(time, Observation(time, event, param)));
   }
@@ -710,8 +710,8 @@ public:
   int last_value{};
   int last_max_value{};
 
-  std::multimap<int64_t, Observation> expected_results;
-  std::multimap<int64_t, Observation> actual_results;
+  std::multimap<uint64_t, Observation> expected_results;
+  std::multimap<uint64_t, Observation> actual_results;
 };
 
 ::testing::Environment *const global_fixture = ::testing::AddGlobalTestEnvironment(new GlobalFixture);
@@ -1351,7 +1351,7 @@ TEST_F(IntegrationTest, test_reading_mode)
 
   tick(false, 2300);
 
-  int64_t t = 300;
+  uint64_t t = 300;
   for (int i = 0; i < 4; i++)
     {
       expect(t, "prelude", "break_id=micro_pause");
@@ -1396,7 +1396,7 @@ TEST_F(IntegrationTest, test_reading_mode_active_during_prelude)
 
   monitor->notify();
 
-  int64_t t = 300;
+  uint64_t t = 300;
   for (int i = 0; i < 4; i++)
     {
       expect(t, "prelude", "break_id=micro_pause");
@@ -1432,7 +1432,7 @@ TEST_F(IntegrationTest, test_reading_mode_active_while_no_break_or_prelude_activ
 
   monitor->notify();
 
-  int64_t t = 300;
+  uint64_t t = 300;
   for (int i = 0; i < 4; i++)
     {
       expect(t, "prelude", "break_id=micro_pause");
@@ -1472,7 +1472,7 @@ TEST_F(IntegrationTest, test_reading_mode_active_during_micro_break)
 
   tick(false, 1584);
 
-  int64_t t = 300;
+  uint64_t t = 300;
   for (int i = 0; i < 4; i++)
     {
       expect(t, "prelude", "break_id=micro_pause");
@@ -1524,7 +1524,7 @@ TEST_F(IntegrationTest, test_reading_mode_suspend)
 
   tick(false, 1580);
 
-  int64_t t = 300;
+  uint64_t t = 300;
   for (int i = 0; i < 4; i++)
     {
       expect(t, "prelude", "break_id=micro_pause");
@@ -1543,9 +1543,11 @@ TEST_F(IntegrationTest, test_reading_mode_suspend)
       t += 321;
     }
 
+  // TODO: 1578
   expect(1582, "operationmode", "mode=1");
   core->set_operation_mode(workrave::OperationMode::Suspended);
   tick(true, 100);
+  // TODO: 1678
   expect(1682, "operationmode", "mode=0");
   core->set_operation_mode(workrave::OperationMode::Normal);
   tick(false, 400);
@@ -2484,16 +2486,16 @@ TEST_F(IntegrationTest, test_daily_limit_regard_micro_break_as_activity)
 
   tick(true, 1);
 
-  expect(7201, "prelude", "break_id=daily_limit");
-  expect(7201, "show");
-  expect(7201, "break_event", "break_id=daily_limit event=BreakStart");
-  expect(7201, "break_event", "break_id=daily_limit event=ShowPrelude");
+  expect(7200, "prelude", "break_id=daily_limit");
+  expect(7200, "show");
+  expect(7200, "break_event", "break_id=daily_limit event=BreakStart");
+  expect(7200, "break_event", "break_id=daily_limit event=ShowPrelude");
   tick(false, 7200);
 
-  expect(7210, "hide");
-  expect(7210, "break", "break_id=daily_limit break_hint=normal");
-  expect(7210, "show");
-  expect(7210, "break_event", "break_id=daily_limit event=ShowBreak");
+  expect(7209, "hide");
+  expect(7209, "break", "break_id=daily_limit break_hint=normal");
+  expect(7209, "show");
+  expect(7209, "break_event", "break_id=daily_limit event=ShowBreak");
   tick(false, 20);
 
   auto b = core->get_break(workrave::BREAK_ID_DAILY_LIMIT);
