@@ -2235,3 +2235,70 @@ TEST_F(TimerTest, test_timer_serialize)
   s2 = s2.substr(s2.find_first_of(" ") + 1);
   ASSERT_EQ(s1, s2);
 }
+
+TEST_F(TimerTest, test_timer_noop_controls)
+{
+  init();
+
+  timer->start_timer();
+  timer->start_timer();
+
+  timer->disable();
+  timer->snooze_timer();
+
+  ASSERT_TRUE(!timer->is_enabled());
+}
+
+TEST_F(TimerTest, test_timer_zero_limit_and_reset_without_auto_reset)
+{
+  init();
+
+  timer->set_limit(0);
+  ASSERT_EQ(timer->get_limit(), 0);
+
+  timer->set_auto_reset_enabled(false);
+  timer->reset_timer();
+
+  ASSERT_EQ(timer->get_elapsed_time(), 0);
+}
+
+TEST_F(TimerTest, test_timer_deserialize_version_two_with_future_reset)
+{
+  init();
+
+  const auto now = sim->get_real_time_usec() / 1000000;
+  timer->set_auto_reset_enabled(false);
+
+  std::ostringstream state;
+  state << now << " 10 " << now + 1 << " 3 0 0 0";
+
+  ASSERT_TRUE(timer->deserialize_state(state.str(), 2));
+  ASSERT_EQ(timer->get_elapsed_time(), 10);
+  ASSERT_EQ(timer->get_total_overdue_time(), 3);
+}
+
+TEST_F(TimerTest, test_timer_deserialize_too_old_state)
+{
+  init();
+
+  const auto now = sim->get_real_time_usec() / 1000000;
+  std::ostringstream state;
+  state << now - 100 << " 10 " << now - 100 << " 0 0 0 0 0";
+
+  ASSERT_TRUE(timer->deserialize_state(state.str(), 3));
+  ASSERT_EQ(timer->get_elapsed_time(), 0);
+}
+
+TEST_F(TimerTest, test_timer_deserialize_overdue_state)
+{
+  init();
+
+  const auto now = sim->get_real_time_usec() / 1000000;
+  std::ostringstream state;
+  state << now << " 150 " << now << " 0 0 0 120 0";
+
+  ASSERT_TRUE(timer->deserialize_state(state.str(), 3));
+  ASSERT_EQ(timer->get_elapsed_time(), 150);
+  ASSERT_EQ(timer->get_total_overdue_time(), 50);
+}
+
