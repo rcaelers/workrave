@@ -19,12 +19,10 @@
 #  include "config.h"
 #endif
 
-#define BOOST_TEST_MODULE workrave_integration
-#include <boost/test/unit_test.hpp>
+#include <gtest/gtest.h>
 
 #include <boost/signals2.hpp>
 #include <boost/format.hpp>
-#include <boost/lexical_cast.hpp>
 #include <boost/tokenizer.hpp>
 #include <filesystem>
 
@@ -124,13 +122,10 @@ public:
 int test_time_formatter_flag::timer = 0;
 #endif
 
-class GlobalFixture
+class GlobalFixture : public ::testing::Environment
 {
 public:
-  GlobalFixture() = default;
-  ~GlobalFixture() = default;
-
-  void setup()
+  void SetUp() override
   {
     const auto *log_file = "workrave-core-integration-test.log";
 
@@ -152,7 +147,7 @@ public:
 #endif
   }
 
-  void teardown()
+  void TearDown() override
   {
   }
 };
@@ -244,7 +239,7 @@ public:
 
   void init_log_file()
   {
-    string test_name = boost::unit_test::framework::current_test_case().p_name;
+    string test_name = ::testing::UnitTest::GetInstance()->current_test_info()->name();
     std::filesystem::path result_file_name;
     result_file_name /= "results";
     std::filesystem::create_directory(result_file_name);
@@ -306,12 +301,12 @@ public:
 
         if (i != BREAK_ID_DAILY_LIMIT)
           {
-            BOOST_CHECK(b->is_auto_reset_enabled());
+            EXPECT_TRUE(b->is_auto_reset_enabled());
           }
-        BOOST_CHECK(b->is_limit_enabled());
+        EXPECT_TRUE(b->is_limit_enabled());
       }
-    BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
-    BOOST_CHECK_EQUAL(core->get_usage_mode(), UsageMode::Reading);
+    EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Quiet);
+    EXPECT_EQ(core->get_usage_mode(), UsageMode::Reading);
   }
 
   void tick()
@@ -348,13 +343,13 @@ public:
                 spdlog::debug("{}: elapsed={} idle={}", j, b->get_elapsed_time(), b->get_elapsed_idle_time());
               }
 
-            BOOST_TEST_CONTEXT("Timer")
             {
-              BOOST_TEST_INFO_SCOPE("Count:" << i);
+              SCOPED_TRACE("Timer");
+              SCOPED_TRACE(::testing::Message() << "Count:" << i);
 
               if (active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE)
                 {
-                  BOOST_CHECK(!need_refresh || did_refresh);
+                  EXPECT_TRUE(!need_refresh || did_refresh);
                 }
 
               if (active_break != BREAK_ID_NONE)
@@ -365,7 +360,7 @@ public:
               for (int j = 0; j < BREAK_ID_SIZEOF; j++)
                 {
                   auto b = core->get_break(BreakId(j));
-                  BOOST_CHECK(j == active_break ? b->is_taking() : !b->is_taking());
+                  EXPECT_TRUE(j == active_break ? b->is_taking() : !b->is_taking());
                 }
 
               if (active_prelude != BREAK_ID_NONE)
@@ -383,14 +378,12 @@ public:
           }
         catch (std::exception &e)
           {
-            BOOST_TEST_MESSAGE(string("error at:") + boost::lexical_cast<string>(i));
             std::cout << "error at : " << ((sim->current_time - start_time) / 1000000) << " " << i << "\n";
             std::cout << e.what() << "\n";
             throw;
           }
         catch (...)
           {
-            BOOST_TEST_MESSAGE(string("error at:") + boost::lexical_cast<string>(i));
             std::cout << "error at : " << ((sim->current_time - start_time) / 1000000) << " " << i << "\n";
             throw;
           }
@@ -453,11 +446,11 @@ public:
       {
         if (what == 0)
           {
-            BOOST_CHECK_MESSAGE(observation.seen, boost::format("Observation %1% missing.") % observation);
+            EXPECT_TRUE(observation.seen) << boost::format("Observation %1% missing.") % observation;
           }
         if (what == 1)
           {
-            BOOST_CHECK_MESSAGE(observation.seen, boost::format("Observation %1% extra.") % observation);
+            EXPECT_TRUE(observation.seen) << boost::format("Observation %1% extra.") % observation;
           }
       }
   }
@@ -467,36 +460,36 @@ public:
     auto b = core->get_break(active_break);
     if (fake_break)
       {
-        BOOST_CHECK_EQUAL(last_max_value, b->get_auto_reset());
-        BOOST_CHECK_EQUAL(last_value, timer + fake_break_delta);
+        EXPECT_EQ(last_max_value, b->get_auto_reset());
+        EXPECT_EQ(last_value, timer + fake_break_delta);
       }
     else
       {
-        BOOST_CHECK_EQUAL(last_max_value, b->get_auto_reset());
+        EXPECT_EQ(last_max_value, b->get_auto_reset());
 
         if (active_break != BREAK_ID_DAILY_LIMIT)
           {
             // FIXME: check why this fails for daly limit.
-            BOOST_CHECK_EQUAL(last_value, b->get_elapsed_idle_time());
+            EXPECT_EQ(last_value, b->get_elapsed_idle_time());
           }
       }
   }
 
   void check_prelude_progress()
   {
-    BOOST_CHECK_EQUAL(last_max_value, 29);
+    EXPECT_EQ(last_max_value, 29);
     if (timer == 0)
       {
         // FIXME: this is weird behaviour.
-        BOOST_CHECK(last_value == 0 || last_value == 1);
+        EXPECT_TRUE(last_value == 0 || last_value == 1);
       }
     else if (timer < 30)
       {
-        BOOST_CHECK_EQUAL(last_value, timer + 1);
+        EXPECT_EQ(last_value, timer + 1);
       }
     else
       {
-        BOOST_CHECK_EQUAL(last_value, 30);
+        EXPECT_EQ(last_value, 30);
       }
   }
 
@@ -505,7 +498,7 @@ public:
     log_actual("prelude", boost::str(boost::format("break_id=%1%") % CoreConfig::get_break_name(break_id)));
 
     auto b = core->get_break(break_id);
-    BOOST_CHECK_EQUAL(b->get_name(), CoreConfig::get_break_name(break_id));
+    EXPECT_EQ(b->get_name(), CoreConfig::get_break_name(break_id));
 
     bool rest_break_advanced = false;
     if (break_id == BREAK_ID_REST_BREAK)
@@ -518,9 +511,9 @@ public:
           }
       }
 
-    BOOST_CHECK(rest_break_advanced || b->get_elapsed_time() >= b->get_limit());
-    BOOST_CHECK_EQUAL(active_break, BREAK_ID_NONE);
-    BOOST_CHECK_EQUAL(active_prelude, BREAK_ID_NONE);
+    EXPECT_TRUE(rest_break_advanced || b->get_elapsed_time() >= b->get_limit());
+    EXPECT_EQ(active_break, BREAK_ID_NONE);
+    EXPECT_EQ(active_prelude, BREAK_ID_NONE);
 
     active_prelude = break_id;
     prelude_count[break_id]++;
@@ -552,10 +545,10 @@ public:
 
     if (!fake_break && !forced_break)
       {
-        BOOST_CHECK(rest_break_advanced || b->get_elapsed_time() >= b->get_limit());
+        EXPECT_TRUE(rest_break_advanced || b->get_elapsed_time() >= b->get_limit());
       }
-    BOOST_CHECK_EQUAL(active_break, BREAK_ID_NONE);
-    BOOST_CHECK_EQUAL(active_prelude, BREAK_ID_NONE);
+    EXPECT_EQ(active_break, BREAK_ID_NONE);
+    EXPECT_EQ(active_prelude, BREAK_ID_NONE);
 
     active_break = break_id;
     timer = 0;
@@ -580,7 +573,7 @@ public:
   void show_break_window() override
   {
     log_actual("show");
-    BOOST_CHECK(active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
+    EXPECT_TRUE(active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
     did_refresh = true; // Implicit refresh... not in next
   }
 
@@ -589,18 +582,18 @@ public:
     log("refresh");
 
     // TODO: remove forced_break from check after fixing code.
-    BOOST_CHECK(forced_break || active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
+    EXPECT_TRUE(forced_break || active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
 
     if (active_prelude != BREAK_ID_NONE)
       {
-        BOOST_CHECK(prelude_progress_set);
-        BOOST_CHECK(prelude_stage_set);
-        BOOST_CHECK(prelude_text_set);
+        EXPECT_TRUE(prelude_progress_set);
+        EXPECT_TRUE(prelude_stage_set);
+        EXPECT_TRUE(prelude_text_set);
       }
 
     if (active_break != BREAK_ID_NONE)
       {
-        BOOST_CHECK(break_progress_set);
+        EXPECT_TRUE(break_progress_set);
       }
 
     did_refresh = true;
@@ -611,7 +604,7 @@ public:
     log("progress", boost::str(boost::format("value=%1% max_value=%2%") % value % max_value));
 
     // TODO: remove forced_break from check after fixing code.
-    BOOST_CHECK(forced_break || active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
+    EXPECT_TRUE(forced_break || active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
 
     last_value = value;
     last_max_value = max_value;
@@ -633,7 +626,7 @@ public:
   {
     log("stage", boost::str(boost::format("stage=%1%") % stage));
 
-    BOOST_CHECK(active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
+    EXPECT_TRUE(active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
 
     need_refresh = true;
     prelude_stage_set = true;
@@ -643,15 +636,15 @@ public:
   {
     log("text", boost::str(boost::format("text=%1%") % text));
 
-    BOOST_CHECK(active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
+    EXPECT_TRUE(active_break != BREAK_ID_NONE || active_prelude != BREAK_ID_NONE);
 
     if (prelude_count[active_prelude] < max_preludes)
       {
-        BOOST_CHECK_EQUAL(text, IApp::PreludeProgressText::DisappearsIn);
+        EXPECT_EQ(text, IApp::PreludeProgressText::DisappearsIn);
       }
     else
       {
-        BOOST_CHECK_EQUAL(text, IApp::PreludeProgressText::BreakIn);
+        EXPECT_EQ(text, IApp::PreludeProgressText::BreakIn);
       }
 
     need_refresh = true;
@@ -757,89 +750,90 @@ public:
   multimap<int64_t, Observation> actual_results;
 };
 
-BOOST_TEST_GLOBAL_FIXTURE(GlobalFixture);
+::testing::Environment *const global_fixture = ::testing::AddGlobalTestEnvironment(new GlobalFixture);
 
-BOOST_FIXTURE_TEST_SUITE(integration, Backend)
+class IntegrationTest : public ::testing::Test, public Backend
+{};
 
-BOOST_AUTO_TEST_CASE(test_diagnostics_mode_overrides_and_reset)
+TEST_F(IntegrationTest, test_diagnostics_mode_overrides_and_reset)
 {
   using namespace std::chrono_literals;
   init();
   DiagnosticsCapture capture;
-  BOOST_CHECK(capture.contains("core.operation_mode_overrides -> none"));
-  BOOST_CHECK(capture.contains("micro_pause.break.enabled -> 1"));
-  BOOST_CHECK(capture.contains("micro_pause.break.max_preludes -> 3"));
+  EXPECT_TRUE(capture.contains("core.operation_mode_overrides -> none"));
+  EXPECT_TRUE(capture.contains("micro_pause.break.enabled -> 1"));
+  EXPECT_TRUE(capture.contains("micro_pause.break.max_preludes -> 3"));
   core->set_operation_mode_override(OperationMode::Suspended, "powersave");
   capture.lines.clear();
   core->set_operation_mode_override(OperationMode::Quiet, "screensaver");
-  BOOST_CHECK(capture.contains("core.operation_mode_overrides -> powersave=suspended screensaver=quiet"));
-  BOOST_CHECK(!capture.contains("core.operation_mode_active ->"));
+  EXPECT_TRUE(capture.contains("core.operation_mode_overrides -> powersave=suspended screensaver=quiet"));
+  EXPECT_TRUE(!capture.contains("core.operation_mode_active ->"));
   capture.lines.clear();
   core->set_operation_mode_override(OperationMode::Quiet, "screensaver");
-  BOOST_CHECK(capture.lines.empty());
+  EXPECT_TRUE(capture.lines.empty());
   core->remove_operation_mode_override("screensaver");
-  BOOST_CHECK(capture.contains("core.operation_mode_overrides -> powersave=suspended"));
+  EXPECT_TRUE(capture.contains("core.operation_mode_overrides -> powersave=suspended"));
   core->remove_operation_mode_override("powersave");
-  BOOST_CHECK(capture.contains("core.operation_mode_overrides -> none"));
+  EXPECT_TRUE(capture.contains("core.operation_mode_overrides -> none"));
 
   core->set_operation_mode_for(OperationMode::Quiet, 2min);
-  BOOST_CHECK(capture.contains("core.operation_mode_reset_duration_minutes -> 2"));
+  EXPECT_TRUE(capture.contains("core.operation_mode_reset_duration_minutes -> 2"));
   auto deadline = std::chrono::duration_cast<std::chrono::seconds>(
                     CoreConfig::operation_mode_auto_reset_time()().time_since_epoch())
                     .count();
-  BOOST_CHECK(capture.contains("core.operation_mode_reset_wall_seconds -> " + std::to_string(deadline)));
+  EXPECT_TRUE(capture.contains("core.operation_mode_reset_wall_seconds -> " + std::to_string(deadline)));
   tick(false, 121);
-  BOOST_CHECK(capture.contains("core.operation_mode.event -> auto-reset-deadline"));
-  BOOST_CHECK(capture.contains("core.operation_mode_reset_duration_minutes -> 0"));
+  EXPECT_TRUE(capture.contains("core.operation_mode.event -> auto-reset-deadline"));
+  EXPECT_TRUE(capture.contains("core.operation_mode_reset_duration_minutes -> 0"));
 }
 
-BOOST_AUTO_TEST_CASE(test_diagnostics_break_decisions)
+TEST_F(IntegrationTest, test_diagnostics_break_decisions)
 {
   init();
   DiagnosticsCapture capture;
   core->set_operation_mode(OperationMode::Quiet);
   tick(true, 301);
-  BOOST_CHECK(capture.contains("micro_pause.timer.event -> limit-reached"));
-  BOOST_CHECK(capture.contains("micro_pause.break.decision -> suppressed:quiet-mode"));
+  EXPECT_TRUE(capture.contains("micro_pause.timer.event -> limit-reached"));
+  EXPECT_TRUE(capture.contains("micro_pause.break.decision -> suppressed:quiet-mode"));
   core->set_operation_mode(OperationMode::Normal);
   tick(true, 150);
-  BOOST_CHECK(capture.contains("micro_pause.break.decision -> start:timer-limit"));
-  BOOST_CHECK(capture.contains("micro_pause.break.event -> event=ShowPrelude"));
+  EXPECT_TRUE(capture.contains("micro_pause.break.decision -> start:timer-limit"));
+  EXPECT_TRUE(capture.contains("micro_pause.break.event -> event=ShowPrelude"));
 }
 
-BOOST_AUTO_TEST_CASE(test_diagnostics_advance_rest_break)
+TEST_F(IntegrationTest, test_diagnostics_advance_rest_break)
 {
   init();
   Core::get_instance()->get_timer(BREAK_ID_MICRO_BREAK)->set_limit(5);
   Core::get_instance()->get_timer(BREAK_ID_REST_BREAK)->set_limit(30);
   DiagnosticsCapture capture;
   tick(true, 7);
-  BOOST_CHECK(capture.contains("micro_pause.break.decision -> advanced:rest_break-within-30-seconds-after-microbreak"));
-  BOOST_CHECK(capture.contains("rest_break.break.decision -> start:timer-limit"));
+  EXPECT_TRUE(capture.contains("micro_pause.break.decision -> advanced:rest_break-within-30-seconds-after-microbreak"));
+  EXPECT_TRUE(capture.contains("rest_break.break.decision -> start:timer-limit"));
 }
 
-BOOST_AUTO_TEST_CASE(test_diagnostics_timer_activity_source)
+TEST_F(IntegrationTest, test_diagnostics_timer_activity_source)
 {
   init();
   DiagnosticsCapture capture;
   config->set_value("timers/daily_limit/monitor", "micro_pause");
-  BOOST_CHECK(capture.contains("daily_limit.timer.activity_source -> timer:micro_pause"));
+  EXPECT_TRUE(capture.contains("daily_limit.timer.activity_source -> timer:micro_pause"));
   tick(true, 3);
-  BOOST_CHECK(capture.contains("daily_limit.timer.effective_activity -> active"));
+  EXPECT_TRUE(capture.contains("daily_limit.timer.effective_activity -> active"));
   auto *am = Core::get_instance()->get_timer(BREAK_ID_DAILY_LIMIT)->get_activity_monitor();
   am->suspend();
   am->force_idle();
-  BOOST_CHECK(capture.contains("daily_limit.timer.monitor.suspended -> 1"));
-  BOOST_CHECK(capture.contains("daily_limit.timer.monitor.forced_idle -> 1"));
+  EXPECT_TRUE(capture.contains("daily_limit.timer.monitor.suspended -> 1"));
+  EXPECT_TRUE(capture.contains("daily_limit.timer.monitor.forced_idle -> 1"));
   config->set_value("timers/daily_limit/monitor", "");
-  BOOST_CHECK(capture.contains("daily_limit.timer.activity_source -> core"));
+  EXPECT_TRUE(capture.contains("daily_limit.timer.activity_source -> core"));
   capture.lines.clear();
   Diagnostics::instance().disable();
   Diagnostics::instance().enable(&capture);
-  BOOST_CHECK(!capture.contains("daily_limit.timer.monitor."));
+  EXPECT_TRUE(!capture.contains("daily_limit.timer.monitor."));
 }
 
-BOOST_AUTO_TEST_CASE(test_diagnostics_local_activity_and_listener)
+TEST_F(IntegrationTest, test_diagnostics_local_activity_and_listener)
 {
   class Listener : public IActivityMonitorListener
   {
@@ -859,21 +853,21 @@ BOOST_AUTO_TEST_CASE(test_diagnostics_local_activity_and_listener)
   LocalActivityMonitor local;
   local.set_parameters(0, 0, 5000, 3);
   DiagnosticsCapture capture;
-  BOOST_CHECK(capture.contains("monitor.listener -> none"));
-  BOOST_CHECK(capture.contains("first_action_monotonic_usec="));
+  EXPECT_TRUE(capture.contains("monitor.listener -> none"));
+  EXPECT_TRUE(capture.contains("first_action_monotonic_usec="));
   local.set_listener(&listener);
-  BOOST_CHECK(capture.contains("monitor.listener -> test-break"));
+  EXPECT_TRUE(capture.contains("monitor.listener -> test-break"));
   local.action_notify();
-  BOOST_CHECK_EQUAL(capture.count("monitor.listener -> none"), 2);
-  BOOST_CHECK_EQUAL(local.get_current_state(), ACTIVITY_ACTIVE);
-  BOOST_CHECK(capture.contains("monitor.timing -> monotonic_usec="));
+  EXPECT_EQ(capture.count("monitor.listener -> none"), 2);
+  EXPECT_EQ(local.get_current_state(), ACTIVITY_ACTIVE);
+  EXPECT_TRUE(capture.contains("monitor.timing -> monotonic_usec="));
   capture.lines.clear();
   local.get_current_state();
   local.get_current_state();
-  BOOST_CHECK(capture.lines.empty());
+  EXPECT_TRUE(capture.lines.empty());
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode)
+TEST_F(IntegrationTest, test_operation_mode)
 {
   init();
 
@@ -882,40 +876,40 @@ BOOST_AUTO_TEST_CASE(test_operation_mode)
   core->set_operation_mode(OperationMode::Quiet);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Quiet);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Quiet);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   expect(1, "operationmode", "mode=0");
   core->set_operation_mode(OperationMode::Normal);
   core->set_operation_mode(OperationMode::Normal);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   expect(2, "operationmode", "mode=1");
   core->set_operation_mode(OperationMode::Suspended);
   core->set_operation_mode(OperationMode::Suspended);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Suspended);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   expect(3, "operationmode", "mode=0");
   core->set_operation_mode(OperationMode::Normal);
   core->set_operation_mode(OperationMode::Normal);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode_via_settings)
+TEST_F(IntegrationTest, test_operation_mode_via_settings)
 {
   init();
 
@@ -923,37 +917,37 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_via_settings)
   config->set_value("general/operation-mode", 2);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Quiet);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Quiet);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   expect(1, "operationmode", "mode=0");
   config->set_value("general/operation-mode", 0);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   expect(2, "operationmode", "mode=1");
   config->set_value("general/operation-mode", 1);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Suspended);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   expect(3, "operationmode", "mode=0");
   config->set_value("general/operation-mode", 0);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode_quiet)
+TEST_F(IntegrationTest, test_operation_mode_quiet)
 {
   init();
 
@@ -972,7 +966,7 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_quiet)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode_quiet_break_snoozed)
+TEST_F(IntegrationTest, test_operation_mode_quiet_break_snoozed)
 {
   init();
 
@@ -991,7 +985,7 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_quiet_break_snoozed)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode_suspended)
+TEST_F(IntegrationTest, test_operation_mode_suspended)
 {
   init();
 
@@ -1006,99 +1000,99 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_suspended)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode_override)
+TEST_F(IntegrationTest, test_operation_mode_override)
 {
   init();
 
   core->set_operation_mode_override(OperationMode::Suspended, "ov1");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   core->set_operation_mode_override(OperationMode::Quiet, "ov2");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   core->remove_operation_mode_override("ov2");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   core->set_operation_mode_override(OperationMode::Quiet, "ov2");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   core->remove_operation_mode_override("ov1");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Quiet);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   core->remove_operation_mode_override("ov2");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   core->set_operation_mode_override(OperationMode::Normal, "ov3");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode_override_change_to_normal_while_overridden)
+TEST_F(IntegrationTest, test_operation_mode_override_change_to_normal_while_overridden)
 {
   init();
 
   expect(0, "operationmode", "mode=2");
   core->set_operation_mode(OperationMode::Quiet);
-  BOOST_CHECK_EQUAL(CoreConfig::operation_mode()(), OperationMode::Quiet);
+  EXPECT_EQ(CoreConfig::operation_mode()(), OperationMode::Quiet);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
-  BOOST_CHECK_EQUAL(CoreConfig::operation_mode()(), OperationMode::Quiet);
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Quiet);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Quiet);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
+  EXPECT_EQ(CoreConfig::operation_mode()(), OperationMode::Quiet);
 
   core->set_operation_mode_override(OperationMode::Suspended, "ov1");
-  BOOST_CHECK_EQUAL(CoreConfig::operation_mode()(), OperationMode::Quiet);
+  EXPECT_EQ(CoreConfig::operation_mode()(), OperationMode::Quiet);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Quiet);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   expect(2, "operationmode", "mode=0");
   core->set_operation_mode(OperationMode::Normal);
-  BOOST_CHECK_EQUAL(CoreConfig::operation_mode()(), OperationMode::Normal);
+  EXPECT_EQ(CoreConfig::operation_mode()(), OperationMode::Normal);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   core->remove_operation_mode_override("ov1");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   core->remove_operation_mode_override("ov2");
   tick(false, 1);
@@ -1106,41 +1100,41 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_override_change_to_normal_while_overrid
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode_override_revert_while_overridden)
+TEST_F(IntegrationTest, test_operation_mode_override_revert_while_overridden)
 {
   init();
 
   expect(0, "operationmode", "mode=2");
   core->set_operation_mode(OperationMode::Quiet);
-  BOOST_CHECK_EQUAL(CoreConfig::operation_mode()(), OperationMode::Quiet);
+  EXPECT_EQ(CoreConfig::operation_mode()(), OperationMode::Quiet);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Quiet);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Quiet);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   core->set_operation_mode_override(OperationMode::Suspended, "ov1");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Quiet);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Quiet);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   expect(2, "operationmode", "mode=1");
   core->set_operation_mode(OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(CoreConfig::operation_mode()(), OperationMode::Suspended);
+  EXPECT_EQ(CoreConfig::operation_mode()(), OperationMode::Suspended);
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK(core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Suspended);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
 
   core->remove_operation_mode_override("ov1");
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK_EQUAL(core->get_regular_operation_mode(), OperationMode::Suspended);
-  BOOST_CHECK(!core->is_operation_mode_an_override());
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), OperationMode::Suspended);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
 
   core->remove_operation_mode_override("ov2");
   tick(false, 1);
@@ -1148,7 +1142,7 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_override_revert_while_overridden)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset)
+TEST_F(IntegrationTest, test_operation_mode_autoreset)
 {
   using namespace std::chrono_literals;
 
@@ -1157,24 +1151,24 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset)
   expect(0, "operationmode", "mode=1");
   core->set_operation_mode(OperationMode::Suspended);
   tick(false, 10);
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
 
-  BOOST_CHECK_THROW(Core::get_instance()->set_operation_mode_for_dbus(OperationMode::Quiet, "-1"),
-                    workrave::dbus::DBusRemoteException);
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_THROW(Core::get_instance()->set_operation_mode_for_dbus(OperationMode::Quiet, "-1"),
+               workrave::dbus::DBusRemoteException);
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
 
   // Revert to normal after 2 minutes
   expect(10, "operationmode", "mode=2");
   Core::get_instance()->set_operation_mode_for_dbus(OperationMode::Quiet, "2m");
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
 
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Quiet);
   expect(130, "operationmode", "mode=0");
   tick(false, 190);
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
 
   // Option is not persistent
   expect(200, "operationmode", "mode=1");
@@ -1186,76 +1180,76 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset)
   expect(420, "operationmode", "mode=1");
   expect(540, "operationmode", "mode=0");
   core->set_operation_mode_for(OperationMode::Quiet, std::chrono::minutes(2));
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
   tick(false, 20);
   core->set_operation_mode_for(OperationMode::Suspended, std::chrono::minutes(2));
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
   tick(false, 180);
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
 
   // Reduce time
   expect(600, "operationmode", "mode=2");
   expect(680, "operationmode", "mode=0");
   core->set_operation_mode_for(OperationMode::Quiet, std::chrono::minutes(2));
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
   tick(false, 20);
   core->set_operation_mode_for(OperationMode::Quiet, std::chrono::minutes(1));
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 1min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 1min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 1min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 1min);
   tick(false, 180);
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
 
   // Turn off
   expect(800, "operationmode", "mode=2");
   core->set_operation_mode_for(OperationMode::Quiet, std::chrono::minutes(2));
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
   tick(false, 20);
   core->set_operation_mode(OperationMode::Quiet);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
   tick(false, 170);
   expect(990, "operationmode", "mode=0");
   core->set_operation_mode(OperationMode::Normal);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
   tick(false, 10);
 
   // Change to non-timed
   expect(1000, "operationmode", "mode=2");
   expect(1020, "operationmode", "mode=1");
   core->set_operation_mode_for(OperationMode::Quiet, std::chrono::minutes(2));
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
   tick(false, 20);
   core->set_operation_mode(OperationMode::Suspended);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
   tick(false, 180);
 
   // Change to non-timed
   expect(1200, "operationmode", "mode=2");
   expect(1220, "operationmode", "mode=0");
   core->set_operation_mode_for(OperationMode::Quiet, std::chrono::minutes(2));
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
   tick(false, 20);
   core->set_operation_mode(OperationMode::Normal);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
   tick(false, 180);
 
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset_daily_reset)
+TEST_F(IntegrationTest, test_operation_mode_autoreset_daily_reset)
 {
   init();
 
@@ -1270,45 +1264,45 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset_daily_reset)
 
   expect(0, "operationmode", "mode=1");
   core->set_operation_mode(OperationMode::Suspended);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
   tick(true, 10);
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Suspended);
 
   expect(10, "operationmode", "mode=2");
   Core::get_instance()->set_operation_mode_until_next_day(OperationMode::Quiet);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == -1min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == -1min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Quiet);
   expect(3600, "operationmode", "mode=0");
 
   tick(true, 90);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == -1min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == -1min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
 
-  BOOST_CHECK_EQUAL(b->get_elapsed_time(), 89);
+  EXPECT_EQ(b->get_elapsed_time(), 89);
 
   tick(false, 3500);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == -1min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == -1min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
 
-  BOOST_CHECK_EQUAL(b->get_elapsed_time(), 90);
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
+  EXPECT_EQ(b->get_elapsed_time(), 90);
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Quiet);
 
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(b->get_elapsed_time(), 0);
-  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Normal);
+  EXPECT_EQ(b->get_elapsed_time(), 0);
+  EXPECT_EQ(core->get_active_operation_mode(), OperationMode::Normal);
 
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
-  BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == 0min);
+  EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
 
   verify();
 
   // Revert to normal after 2 minutes
 }
 
-BOOST_AUTO_TEST_CASE(test_usage_mode)
+TEST_F(IntegrationTest, test_usage_mode)
 {
   init();
 
@@ -1316,46 +1310,46 @@ BOOST_AUTO_TEST_CASE(test_usage_mode)
   core->set_usage_mode(UsageMode::Reading);
   core->set_usage_mode(UsageMode::Reading);
 
-  BOOST_CHECK_EQUAL(core->get_usage_mode(), UsageMode::Reading);
+  EXPECT_EQ(core->get_usage_mode(), UsageMode::Reading);
 
   expect(0, "usagemode", "mode=0");
   core->set_usage_mode(UsageMode::Normal);
   core->set_usage_mode(UsageMode::Normal);
 
-  BOOST_CHECK_EQUAL(core->get_usage_mode(), UsageMode::Normal);
+  EXPECT_EQ(core->get_usage_mode(), UsageMode::Normal);
 
   expect(0, "usagemode", "mode=1");
   core->set_usage_mode(UsageMode::Reading);
   core->set_usage_mode(UsageMode::Reading);
 
-  BOOST_CHECK_EQUAL(core->get_usage_mode(), UsageMode::Reading);
+  EXPECT_EQ(core->get_usage_mode(), UsageMode::Reading);
 
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_usage_mode_via_settings)
+TEST_F(IntegrationTest, test_usage_mode_via_settings)
 {
   init();
 
   expect(0, "usagemode", "mode=1");
   config->set_value("general/usage-mode", 1);
 
-  BOOST_CHECK_EQUAL(core->get_usage_mode(), UsageMode::Reading);
+  EXPECT_EQ(core->get_usage_mode(), UsageMode::Reading);
 
   expect(0, "usagemode", "mode=0");
   config->set_value("general/usage-mode", 0);
 
-  BOOST_CHECK_EQUAL(core->get_usage_mode(), UsageMode::Normal);
+  EXPECT_EQ(core->get_usage_mode(), UsageMode::Normal);
 
   expect(0, "usagemode", "mode=1");
   config->set_value("general/usage-mode", 1);
 
-  BOOST_CHECK_EQUAL(core->get_usage_mode(), UsageMode::Reading);
+  EXPECT_EQ(core->get_usage_mode(), UsageMode::Reading);
 
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_reading_mode)
+TEST_F(IntegrationTest, test_reading_mode)
 {
   init();
 
@@ -1403,7 +1397,7 @@ BOOST_AUTO_TEST_CASE(test_reading_mode)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_reading_mode_active_during_prelude)
+TEST_F(IntegrationTest, test_reading_mode_active_during_prelude)
 {
   init();
 
@@ -1440,7 +1434,7 @@ BOOST_AUTO_TEST_CASE(test_reading_mode_active_during_prelude)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_reading_mode_active_while_no_break_or_prelude_active)
+TEST_F(IntegrationTest, test_reading_mode_active_while_no_break_or_prelude_active)
 {
   init();
 
@@ -1478,7 +1472,7 @@ BOOST_AUTO_TEST_CASE(test_reading_mode_active_while_no_break_or_prelude_active)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_reading_mode_active_during_micro_break)
+TEST_F(IntegrationTest, test_reading_mode_active_during_micro_break)
 {
   init();
 
@@ -1530,7 +1524,7 @@ BOOST_AUTO_TEST_CASE(test_reading_mode_active_during_micro_break)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_reading_mode_suspend)
+TEST_F(IntegrationTest, test_reading_mode_suspend)
 {
   init();
 
@@ -1586,7 +1580,7 @@ BOOST_AUTO_TEST_CASE(test_reading_mode_suspend)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_idle)
+TEST_F(IntegrationTest, test_user_idle)
 {
   init();
 
@@ -1594,14 +1588,14 @@ BOOST_AUTO_TEST_CASE(test_user_idle)
     for (int i = 0; i < BREAK_ID_SIZEOF; i++)
       {
         auto b = core->get_break(BreakId(i));
-        BOOST_CHECK(!b->is_running());
+        EXPECT_TRUE(!b->is_running());
       }
   });
 
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_idle_just_before_first_prelude)
+TEST_F(IntegrationTest, test_user_idle_just_before_first_prelude)
 {
   init();
 
@@ -1610,7 +1604,7 @@ BOOST_AUTO_TEST_CASE(test_user_idle_just_before_first_prelude)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_active)
+TEST_F(IntegrationTest, test_user_active)
 {
   init();
 
@@ -1618,14 +1612,14 @@ BOOST_AUTO_TEST_CASE(test_user_active)
     for (int i = 0; i < BREAK_ID_SIZEOF; i++)
       {
         auto b = core->get_break(BreakId(i));
-        BOOST_CHECK(b->is_running());
+        EXPECT_TRUE(b->is_running());
       }
   });
 
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_ignores_first_prelude)
+TEST_F(IntegrationTest, test_user_ignores_first_prelude)
 {
   init();
 
@@ -1641,7 +1635,7 @@ BOOST_AUTO_TEST_CASE(test_user_ignores_first_prelude)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_takes_break_immediately_after_start_of_first_prelude)
+TEST_F(IntegrationTest, test_user_takes_break_immediately_after_start_of_first_prelude)
 {
   init();
 
@@ -1665,7 +1659,7 @@ BOOST_AUTO_TEST_CASE(test_user_takes_break_immediately_after_start_of_first_prel
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_takes_break_halfway_first_prelude)
+TEST_F(IntegrationTest, test_user_takes_break_halfway_first_prelude)
 {
   init();
 
@@ -1690,7 +1684,7 @@ BOOST_AUTO_TEST_CASE(test_user_takes_break_halfway_first_prelude)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_takes_break_at_end_of_first_prelude)
+TEST_F(IntegrationTest, test_user_takes_break_at_end_of_first_prelude)
 {
   init();
 
@@ -1713,7 +1707,7 @@ BOOST_AUTO_TEST_CASE(test_user_takes_break_at_end_of_first_prelude)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_takes_break_at_end_of_first_prelude__idle_detect_delayed)
+TEST_F(IntegrationTest, test_user_takes_break_at_end_of_first_prelude__idle_detect_delayed)
 {
   init();
 
@@ -1737,7 +1731,7 @@ BOOST_AUTO_TEST_CASE(test_user_takes_break_at_end_of_first_prelude__idle_detect_
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_ignores_first_prelude__idle_detect_delayed)
+TEST_F(IntegrationTest, test_user_ignores_first_prelude__idle_detect_delayed)
 {
   init();
 
@@ -1757,7 +1751,7 @@ BOOST_AUTO_TEST_CASE(test_user_ignores_first_prelude__idle_detect_delayed)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_takes_break_after_first_prelude_active_during_break)
+TEST_F(IntegrationTest, test_user_takes_break_after_first_prelude_active_during_break)
 {
   init();
 
@@ -1784,7 +1778,7 @@ BOOST_AUTO_TEST_CASE(test_user_takes_break_after_first_prelude_active_during_bre
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_active_during_prelude)
+TEST_F(IntegrationTest, test_user_active_during_prelude)
 {
   init();
 
@@ -1810,7 +1804,7 @@ BOOST_AUTO_TEST_CASE(test_user_active_during_prelude)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_forced_break)
+TEST_F(IntegrationTest, test_forced_break)
 {
   init();
 
@@ -1841,7 +1835,7 @@ BOOST_AUTO_TEST_CASE(test_forced_break)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_overdue_time)
+TEST_F(IntegrationTest, test_overdue_time)
 {
   init();
 
@@ -1861,7 +1855,7 @@ BOOST_AUTO_TEST_CASE(test_overdue_time)
   tick(false, 40);
 
   auto b = core->get_break(BREAK_ID_MICRO_BREAK);
-  BOOST_CHECK_EQUAL(b->get_total_overdue_time(), 14);
+  EXPECT_EQ(b->get_total_overdue_time(), 14);
 
   expect(655, "prelude", "break_id=micro_pause");
   expect(655, "show");
@@ -1878,12 +1872,12 @@ BOOST_AUTO_TEST_CASE(test_overdue_time)
   tick(true, 315);
   tick(false, 40);
 
-  BOOST_CHECK_EQUAL(b->get_total_overdue_time(), 28);
+  EXPECT_EQ(b->get_total_overdue_time(), 28);
 
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_insist_policy_halt)
+TEST_F(IntegrationTest, test_insist_policy_halt)
 {
   init();
 
@@ -1907,7 +1901,7 @@ BOOST_AUTO_TEST_CASE(test_insist_policy_halt)
   core->set_insist_policy(InsistPolicy::Halt);
 
   int elapsed = rb->get_elapsed_idle_time();
-  tick(true, 100, [=](int) { BOOST_CHECK_EQUAL(rb->get_elapsed_idle_time(), elapsed + 1); });
+  tick(true, 100, [=](int) { EXPECT_EQ(rb->get_elapsed_idle_time(), elapsed + 1); });
   tick(false, 400);
 
   expect(1900, "hide");
@@ -1918,7 +1912,7 @@ BOOST_AUTO_TEST_CASE(test_insist_policy_halt)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_insist_policy_reset)
+TEST_F(IntegrationTest, test_insist_policy_reset)
 {
   init();
 
@@ -1941,7 +1935,7 @@ BOOST_AUTO_TEST_CASE(test_insist_policy_reset)
 
   core->set_insist_policy(InsistPolicy::Reset);
 
-  tick(true, 100, [=](int) { BOOST_CHECK_EQUAL(rb->get_elapsed_idle_time(), 0); });
+  tick(true, 100, [=](int) { EXPECT_EQ(rb->get_elapsed_idle_time(), 0); });
   tick(false, 400);
 
   expect(1951, "hide");
@@ -1952,7 +1946,7 @@ BOOST_AUTO_TEST_CASE(test_insist_policy_reset)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_insist_policy_ignore)
+TEST_F(IntegrationTest, test_insist_policy_ignore)
 {
   init();
 
@@ -1984,7 +1978,7 @@ BOOST_AUTO_TEST_CASE(test_insist_policy_ignore)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_postpones_rest_break)
+TEST_F(IntegrationTest, test_user_postpones_rest_break)
 {
   init();
 
@@ -2019,7 +2013,7 @@ BOOST_AUTO_TEST_CASE(test_user_postpones_rest_break)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_user_skips_rest_break)
+TEST_F(IntegrationTest, test_user_skips_rest_break)
 {
   init();
 
@@ -2054,7 +2048,7 @@ BOOST_AUTO_TEST_CASE(test_user_skips_rest_break)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_quiet_during_prelude)
+TEST_F(IntegrationTest, test_quiet_during_prelude)
 {
   init();
 
@@ -2076,7 +2070,7 @@ BOOST_AUTO_TEST_CASE(test_quiet_during_prelude)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_suspended_during_prelude)
+TEST_F(IntegrationTest, test_suspended_during_prelude)
 {
   init();
 
@@ -2098,7 +2092,7 @@ BOOST_AUTO_TEST_CASE(test_suspended_during_prelude)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_suspended_during_break)
+TEST_F(IntegrationTest, test_suspended_during_break)
 {
   init();
 
@@ -2125,7 +2119,7 @@ BOOST_AUTO_TEST_CASE(test_suspended_during_break)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_quiet_during_break)
+TEST_F(IntegrationTest, test_quiet_during_break)
 {
   init();
 
@@ -2152,7 +2146,7 @@ BOOST_AUTO_TEST_CASE(test_quiet_during_break)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_rest_break_now)
+TEST_F(IntegrationTest, test_rest_break_now)
 {
   init();
 
@@ -2178,7 +2172,7 @@ BOOST_AUTO_TEST_CASE(test_rest_break_now)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_rest_break_now_active_during_break)
+TEST_F(IntegrationTest, test_rest_break_now_active_during_break)
 {
   init();
 
@@ -2205,7 +2199,7 @@ BOOST_AUTO_TEST_CASE(test_rest_break_now_active_during_break)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_rest_break_now_during_microbreak_prelude)
+TEST_F(IntegrationTest, test_rest_break_now_during_microbreak_prelude)
 {
   init();
 
@@ -2238,7 +2232,7 @@ BOOST_AUTO_TEST_CASE(test_rest_break_now_during_microbreak_prelude)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_rest_break_now_during_microbreak)
+TEST_F(IntegrationTest, test_rest_break_now_during_microbreak)
 {
   init();
 
@@ -2278,7 +2272,7 @@ BOOST_AUTO_TEST_CASE(test_rest_break_now_during_microbreak)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_rest_break_now_when_timer_is_disabled)
+TEST_F(IntegrationTest, test_rest_break_now_when_timer_is_disabled)
 {
   init();
 
@@ -2308,7 +2302,7 @@ BOOST_AUTO_TEST_CASE(test_rest_break_now_when_timer_is_disabled)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_rest_break_now_when_break_is_idle)
+TEST_F(IntegrationTest, test_rest_break_now_when_break_is_idle)
 {
   init();
 
@@ -2335,7 +2329,7 @@ BOOST_AUTO_TEST_CASE(test_rest_break_now_when_break_is_idle)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_advance_imminent_rest_break)
+TEST_F(IntegrationTest, test_advance_imminent_rest_break)
 {
   init();
 
@@ -2360,7 +2354,7 @@ BOOST_AUTO_TEST_CASE(test_advance_imminent_rest_break)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_advance_imminent_rest_break_max_prelude_count_taken_from_micro_break)
+TEST_F(IntegrationTest, test_advance_imminent_rest_break_max_prelude_count_taken_from_micro_break)
 {
   init();
 
@@ -2387,7 +2381,7 @@ BOOST_AUTO_TEST_CASE(test_advance_imminent_rest_break_max_prelude_count_taken_fr
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_two_breaks_at_the_same_time)
+TEST_F(IntegrationTest, test_two_breaks_at_the_same_time)
 {
   init();
 
@@ -2409,7 +2403,7 @@ BOOST_AUTO_TEST_CASE(test_two_breaks_at_the_same_time)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_daily_limit_postpone)
+TEST_F(IntegrationTest, test_daily_limit_postpone)
 {
   init();
 
@@ -2449,7 +2443,7 @@ BOOST_AUTO_TEST_CASE(test_daily_limit_postpone)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_daily_limit_skip)
+TEST_F(IntegrationTest, test_daily_limit_skip)
 {
   init();
 
@@ -2484,7 +2478,7 @@ BOOST_AUTO_TEST_CASE(test_daily_limit_skip)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_daily_limit_regard_micro_break_as_activity)
+TEST_F(IntegrationTest, test_daily_limit_regard_micro_break_as_activity)
 {
   init();
 
@@ -2532,7 +2526,7 @@ BOOST_AUTO_TEST_CASE(test_daily_limit_regard_micro_break_as_activity)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_daily_limit_regard_micro_break_as_activity_off)
+TEST_F(IntegrationTest, test_daily_limit_regard_micro_break_as_activity_off)
 {
   init();
 
@@ -2555,7 +2549,7 @@ BOOST_AUTO_TEST_CASE(test_daily_limit_regard_micro_break_as_activity_off)
   verify();
 }
 
-BOOST_AUTO_TEST_CASE(test_daily_limit_reset)
+TEST_F(IntegrationTest, test_daily_limit_reset)
 {
   init();
 
@@ -2570,15 +2564,15 @@ BOOST_AUTO_TEST_CASE(test_daily_limit_reset)
 
   tick(true, 100);
 
-  BOOST_CHECK_EQUAL(b->get_elapsed_time(), 99);
+  EXPECT_EQ(b->get_elapsed_time(), 99);
 
   tick(false, 3500);
 
-  BOOST_CHECK_EQUAL(b->get_elapsed_time(), 100);
+  EXPECT_EQ(b->get_elapsed_time(), 100);
 
   tick(false, 1);
 
-  BOOST_CHECK_EQUAL(b->get_elapsed_time(), 0);
+  EXPECT_EQ(b->get_elapsed_time(), 0);
 
   verify();
 }
@@ -2586,5 +2580,3 @@ BOOST_AUTO_TEST_CASE(test_daily_limit_reset)
 // TODO: daily limit + change limit
 // TODO: daily limit + statistics reset
 // TODO: forced restbreak in reading mode (active state)
-
-BOOST_AUTO_TEST_SUITE_END()

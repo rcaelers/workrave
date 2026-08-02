@@ -26,8 +26,7 @@
 #define WORKRAVE_TEST_INTERFACE "org.workrave.TestInterface"
 #define WORKRAVE_TEST_SERVICE "org.workrave.Test"
 
-#define BOOST_TEST_MODULE workravedbus
-#include <boost/test/unit_test.hpp>
+#include <gtest/gtest.h>
 
 #include <thread>
 #include <boost/signals2.hpp>
@@ -41,15 +40,11 @@
 using namespace std;
 using namespace workrave::utils;
 
-struct Fixture
+class DBusTest : public ::testing::Test
 {
-  Fixture()
+protected:
+  void SetUp() override
   {
-    int argc = 1;
-    char argv1[] = "test";
-    char *argv[] = {argv1, nullptr};
-    app = new QCoreApplication(argc, argv);
-
     qDBusRegisterMetaType<DBusTestData::StructWithAllBasicTypes>();
     qDBusRegisterMetaType<DBusTestData::StructWithAllBasicTypesReorder>();
     qDBusRegisterMetaType<DBusTestData::Data>();
@@ -57,19 +52,12 @@ struct Fixture
     qDBusRegisterMetaType<QMap<QString, DBusTestData::Data>>();
   }
 
-  ~Fixture()
-  {
-    BOOST_TEST_MESSAGE("destructing cores");
-    BOOST_TEST_MESSAGE("destructing cores...done");
-
-    delete app;
-  }
-
 private:
-  QCoreApplication *app;
+  int argc = 1;
+  char name[5] = "test";
+  char *argv[2] = {name, nullptr};
+  QCoreApplication app{argc, argv};
 };
-
-BOOST_FIXTURE_TEST_SUITE(s, Fixture)
 
 static void
 test_dbus_basic(const char *method)
@@ -107,10 +95,10 @@ test_dbus_basic(const char *method)
   message << QVariant::fromValue(QString::fromStdString(DBusTestData::enum_to_str(inpar.m_enum)));
 
   QDBusMessage reply = connection.call(message);
-  BOOST_REQUIRE_EQUAL(reply.type(), QDBusMessage::ReplyMessage);
+  ASSERT_EQ(reply.type(), QDBusMessage::ReplyMessage);
 
   QList<QVariant> arguments = reply.arguments();
-  BOOST_REQUIRE_EQUAL(arguments.count(), 12);
+  ASSERT_EQ(arguments.count(), 12);
 
   int r_int = arguments.at(0).value<int>();
   uint8_t r_uint8 = arguments.at(1).value<uint8_t>();
@@ -125,26 +113,27 @@ test_dbus_basic(const char *method)
   double r_double = arguments.at(10).value<double>();
   DBusTestData::Enum r_enum = DBusTestData::str_to_enum(arguments.at(11).value<QString>().toStdString());
 
-  BOOST_CHECK_EQUAL(r_int, inpar.m_int + 1);
-  BOOST_CHECK_EQUAL(r_uint8, inpar.m_uint8 + 2);
-  BOOST_CHECK_EQUAL(r_int16, inpar.m_int16 + 3);
-  BOOST_CHECK_EQUAL(r_uint16, inpar.m_uint16 + 4);
-  BOOST_CHECK_EQUAL(r_int32, inpar.m_int32 + 5);
-  BOOST_CHECK_EQUAL(r_uint32, inpar.m_uint32 + 6);
-  BOOST_CHECK_EQUAL(r_int64, inpar.m_int64 + 7);
-  BOOST_CHECK_EQUAL(r_uint64, inpar.m_uint64 + 8);
-  BOOST_CHECK_EQUAL(r_string, inpar.m_string + " World");
-  BOOST_CHECK_EQUAL(r_bool, !inpar.m_bool);
-  BOOST_CHECK_CLOSE(r_double, inpar.m_double + 1.1, 0.001);
-  BOOST_CHECK_EQUAL(r_enum, inpar.m_enum);
+  EXPECT_EQ(r_int, inpar.m_int + 1);
+  EXPECT_EQ(r_uint8, inpar.m_uint8 + 2);
+  EXPECT_EQ(r_int16, inpar.m_int16 + 3);
+  EXPECT_EQ(r_uint16, inpar.m_uint16 + 4);
+  EXPECT_EQ(r_int32, inpar.m_int32 + 5);
+  EXPECT_EQ(r_uint32, inpar.m_uint32 + 6);
+  EXPECT_EQ(r_int64, inpar.m_int64 + 7);
+  EXPECT_EQ(r_uint64, inpar.m_uint64 + 8);
+  EXPECT_EQ(r_string, inpar.m_string + " World");
+  EXPECT_EQ(r_bool, !inpar.m_bool);
+  const double expected = inpar.m_double + 1.1;
+  EXPECT_NEAR(r_double, expected, expected * 0.00001);
+  EXPECT_EQ(r_enum, inpar.m_enum);
 }
 
-BOOST_AUTO_TEST_CASE(test_dbus_basic_out_ref)
+TEST_F(DBusTest, test_dbus_basic_out_ref)
 {
   test_dbus_basic("BasicOutRef");
 }
 
-BOOST_AUTO_TEST_CASE(test_dbus_basic_out_ptr)
+TEST_F(DBusTest, test_dbus_basic_out_ptr)
 {
   test_dbus_basic("BasicOutPtr");
 }
@@ -171,40 +160,41 @@ test_dbus_struct(const char *method)
   msg.setArguments(QVariantList() << QVariant::fromValue(inpar));
 
   QDBusMessage reply = con.call(msg);
-  BOOST_CHECK_EQUAL(reply.type(), QDBusMessage::ReplyMessage);
+  EXPECT_EQ(reply.type(), QDBusMessage::ReplyMessage);
 
   QList<QVariant> arguments = reply.arguments();
-  BOOST_REQUIRE_EQUAL(arguments.count(), 1);
+  ASSERT_EQ(arguments.count(), 1);
 
   QDBusArgument r_arg = arguments.at(0).value<QDBusArgument>();
   DBusTestData::StructWithAllBasicTypes r_struct;
   r_arg >> r_struct;
 
-  BOOST_CHECK_EQUAL(r_struct.m_int, inpar.m_int + 1);
-  BOOST_CHECK_EQUAL(r_struct.m_uint8, inpar.m_uint8 + 2);
-  BOOST_CHECK_EQUAL(r_struct.m_int16, inpar.m_int16 + 3);
-  BOOST_CHECK_EQUAL(r_struct.m_uint16, inpar.m_uint16 + 4);
-  BOOST_CHECK_EQUAL(r_struct.m_int32, inpar.m_int32 + 5);
-  BOOST_CHECK_EQUAL(r_struct.m_uint32, inpar.m_uint32 + 6);
-  BOOST_CHECK_EQUAL(r_struct.m_int64, inpar.m_int64 + 7);
-  BOOST_CHECK_EQUAL(r_struct.m_uint64, inpar.m_uint64 + 8);
-  BOOST_CHECK_EQUAL(r_struct.m_string, inpar.m_string + " World");
-  BOOST_CHECK_EQUAL(r_struct.m_bool, !inpar.m_bool);
-  BOOST_CHECK_CLOSE(r_struct.m_double, inpar.m_double + 1.1, 0.001);
-  BOOST_CHECK_EQUAL(r_struct.m_enum, inpar.m_enum);
+  EXPECT_EQ(r_struct.m_int, inpar.m_int + 1);
+  EXPECT_EQ(r_struct.m_uint8, inpar.m_uint8 + 2);
+  EXPECT_EQ(r_struct.m_int16, inpar.m_int16 + 3);
+  EXPECT_EQ(r_struct.m_uint16, inpar.m_uint16 + 4);
+  EXPECT_EQ(r_struct.m_int32, inpar.m_int32 + 5);
+  EXPECT_EQ(r_struct.m_uint32, inpar.m_uint32 + 6);
+  EXPECT_EQ(r_struct.m_int64, inpar.m_int64 + 7);
+  EXPECT_EQ(r_struct.m_uint64, inpar.m_uint64 + 8);
+  EXPECT_EQ(r_struct.m_string, inpar.m_string + " World");
+  EXPECT_EQ(r_struct.m_bool, !inpar.m_bool);
+  const double expected = inpar.m_double + 1.1;
+  EXPECT_NEAR(r_struct.m_double, expected, expected * 0.00001);
+  EXPECT_EQ(r_struct.m_enum, inpar.m_enum);
 }
 
-BOOST_AUTO_TEST_CASE(test_dbus_struct_out_refo)
+TEST_F(DBusTest, test_dbus_struct_out_refo)
 {
   test_dbus_struct("StructOutPtr");
 }
 
-BOOST_AUTO_TEST_CASE(test_dbus_struct_out_ptr)
+TEST_F(DBusTest, test_dbus_struct_out_ptr)
 {
   test_dbus_struct("StructOutPtr");
 }
 
-BOOST_AUTO_TEST_CASE(test_dbus_list_of_struct)
+TEST_F(DBusTest, test_dbus_list_of_struct)
 {
   QList<DBusTestData::Data> inpar;
   inpar.append(DBusTestData::Data(1, 2));
@@ -217,24 +207,24 @@ BOOST_AUTO_TEST_CASE(test_dbus_list_of_struct)
   msg.setArguments(QVariantList() << QVariant::fromValue(inpar));
 
   QDBusMessage reply = con.call(msg);
-  BOOST_CHECK_EQUAL(reply.type(), QDBusMessage::ReplyMessage);
+  EXPECT_EQ(reply.type(), QDBusMessage::ReplyMessage);
 
   QList<QVariant> arguments = reply.arguments();
-  BOOST_REQUIRE_EQUAL(arguments.count(), 1);
+  ASSERT_EQ(arguments.count(), 1);
 
   QDBusArgument r_arg = arguments.at(0).value<QDBusArgument>();
   QList<DBusTestData::Data> r_data;
   r_arg >> r_data;
 
-  BOOST_CHECK_EQUAL(r_data.count(), inpar.count());
+  EXPECT_EQ(r_data.count(), inpar.count());
   for (int i = 0; i < inpar.count(); i++)
     {
-      BOOST_CHECK_EQUAL(r_data.at(i).m_key, inpar.at(i).m_key);
-      BOOST_CHECK_EQUAL(r_data.at(i).m_data, inpar.at(i).m_data + 76);
+      EXPECT_EQ(r_data.at(i).m_key, inpar.at(i).m_key);
+      EXPECT_EQ(r_data.at(i).m_data, inpar.at(i).m_data + 76);
     }
 }
 
-BOOST_AUTO_TEST_CASE(test_dbus_map_of_struct)
+TEST_F(DBusTest, test_dbus_map_of_struct)
 {
   QMap<QString, DBusTestData::Data> inpar;
   inpar[QString("1")] = DBusTestData::Data(1, 2);
@@ -247,23 +237,23 @@ BOOST_AUTO_TEST_CASE(test_dbus_map_of_struct)
   msg.setArguments(QVariantList() << QVariant::fromValue(inpar));
 
   QDBusMessage reply = con.call(msg);
-  BOOST_CHECK_EQUAL(reply.type(), QDBusMessage::ReplyMessage);
+  EXPECT_EQ(reply.type(), QDBusMessage::ReplyMessage);
 
   QList<QVariant> arguments = reply.arguments();
-  BOOST_REQUIRE_EQUAL(arguments.count(), 1);
+  ASSERT_EQ(arguments.count(), 1);
 
   QDBusArgument r_arg = arguments.at(0).value<QDBusArgument>();
   QMap<QString, DBusTestData::Data> r_data;
   r_arg >> r_data;
 
-  BOOST_REQUIRE_EQUAL(r_data.count(), inpar.count());
+  ASSERT_EQ(r_data.count(), inpar.count());
   for (QString &k: inpar.keys())
     {
-      BOOST_CHECK_EQUAL(r_data[k].m_data, inpar[k].m_data + 65);
+      EXPECT_EQ(r_data[k].m_data, inpar[k].m_data + 65);
     }
 }
 
-BOOST_AUTO_TEST_CASE(test_return_string)
+TEST_F(DBusTest, test_return_string)
 {
   QDBusConnection connection = QDBusConnection::sessionBus();
   QDBusMessage message = QDBusMessage::createMethodCall(WORKRAVE_TEST_SERVICE,
@@ -273,16 +263,16 @@ BOOST_AUTO_TEST_CASE(test_return_string)
   message << QVariant::fromValue(static_cast<int>(42));
 
   QDBusMessage reply = connection.call(message);
-  BOOST_REQUIRE_EQUAL(reply.type(), QDBusMessage::ReplyMessage);
+  ASSERT_EQ(reply.type(), QDBusMessage::ReplyMessage);
 
   QList<QVariant> arguments = reply.arguments();
-  BOOST_REQUIRE_EQUAL(arguments.count(), 1);
+  ASSERT_EQ(arguments.count(), 1);
 
   std::string r_string = arguments.at(0).value<QString>().toStdString();
-  BOOST_CHECK_EQUAL(r_string, "Hello World");
+  EXPECT_EQ(r_string, "Hello World");
 }
 
-BOOST_AUTO_TEST_CASE(test_return_int)
+TEST_F(DBusTest, test_return_int)
 {
   QDBusConnection connection = QDBusConnection::sessionBus();
   QDBusMessage message = QDBusMessage::createMethodCall(WORKRAVE_TEST_SERVICE,
@@ -292,16 +282,16 @@ BOOST_AUTO_TEST_CASE(test_return_int)
   message << QVariant::fromValue(static_cast<int>(42));
 
   QDBusMessage reply = connection.call(message);
-  BOOST_REQUIRE_EQUAL(reply.type(), QDBusMessage::ReplyMessage);
+  ASSERT_EQ(reply.type(), QDBusMessage::ReplyMessage);
 
   QList<QVariant> arguments = reply.arguments();
-  BOOST_REQUIRE_EQUAL(arguments.count(), 1);
+  ASSERT_EQ(arguments.count(), 1);
 
   int r_int = arguments.at(0).value<int>();
-  BOOST_CHECK_EQUAL(r_int, 84);
+  EXPECT_EQ(r_int, 84);
 }
 
-BOOST_AUTO_TEST_CASE(test_return_list)
+TEST_F(DBusTest, test_return_list)
 {
   QDBusConnection connection = QDBusConnection::sessionBus();
   QDBusMessage message = QDBusMessage::createMethodCall(WORKRAVE_TEST_SERVICE,
@@ -310,10 +300,10 @@ BOOST_AUTO_TEST_CASE(test_return_list)
                                                         "ReturnList");
 
   QDBusMessage reply = connection.call(message);
-  BOOST_REQUIRE_EQUAL(reply.type(), QDBusMessage::ReplyMessage);
+  ASSERT_EQ(reply.type(), QDBusMessage::ReplyMessage);
 
   QList<QVariant> arguments = reply.arguments();
-  BOOST_REQUIRE_EQUAL(arguments.count(), 1);
+  ASSERT_EQ(arguments.count(), 1);
 
   QDBusArgument r_arg = arguments.at(0).value<QDBusArgument>();
   QList<DBusTestData::Data> r_data;
@@ -325,15 +315,15 @@ BOOST_AUTO_TEST_CASE(test_return_list)
   expected.append(DBusTestData::Data(3, 5));
   expected.append(DBusTestData::Data(8, 13));
 
-  BOOST_CHECK_EQUAL(r_data.count(), expected.count());
+  EXPECT_EQ(r_data.count(), expected.count());
   for (int i = 0; i < expected.count(); i++)
     {
-      BOOST_CHECK_EQUAL(r_data.at(i).m_key, expected.at(i).m_key);
-      BOOST_CHECK_EQUAL(r_data.at(i).m_data, expected.at(i).m_data);
+      EXPECT_EQ(r_data.at(i).m_key, expected.at(i).m_key);
+      EXPECT_EQ(r_data.at(i).m_data, expected.at(i).m_data);
     }
 }
 
-BOOST_AUTO_TEST_CASE(test_test_signal_without_args)
+TEST_F(DBusTest, test_test_signal_without_args)
 {
   SignalReceiver r;
   QDBusConnection connection = QDBusConnection::sessionBus();
@@ -350,10 +340,10 @@ BOOST_AUTO_TEST_CASE(test_test_signal_without_args)
                                                         WORKRAVE_TEST_INTERFACE,
                                                         "FireSignalWithoutArgs");
   QDBusMessage reply = connection.call(message);
-  BOOST_REQUIRE_EQUAL(reply.type(), QDBusMessage::ReplyMessage);
+  ASSERT_EQ(reply.type(), QDBusMessage::ReplyMessage);
 }
 
-BOOST_AUTO_TEST_CASE(test_test_signal)
+TEST_F(DBusTest, test_test_signal)
 {
   SignalReceiver r;
   QDBusConnection connection = QDBusConnection::sessionBus();
@@ -365,10 +355,10 @@ BOOST_AUTO_TEST_CASE(test_test_signal)
                                                         WORKRAVE_TEST_INTERFACE,
                                                         "FireSignal");
   QDBusMessage reply = connection.call(message);
-  BOOST_REQUIRE_EQUAL(reply.type(), QDBusMessage::ReplyMessage);
+  ASSERT_EQ(reply.type(), QDBusMessage::ReplyMessage);
 }
 
-BOOST_AUTO_TEST_CASE(test_test_error_basic)
+TEST_F(DBusTest, test_test_error_basic)
 {
   DBusTestData::StructWithAllBasicTypes inpar;
   inpar.m_int = -7;
@@ -403,10 +393,10 @@ BOOST_AUTO_TEST_CASE(test_test_error_basic)
   message << QVariant::fromValue(QString::fromStdString(DBusTestData::enum_to_str(inpar.m_enum)));
 
   QDBusMessage reply = connection.call(message);
-  BOOST_REQUIRE_EQUAL(reply.type(), QDBusMessage::ErrorMessage);
+  ASSERT_EQ(reply.type(), QDBusMessage::ErrorMessage);
 }
 
-BOOST_AUTO_TEST_CASE(test_test_error_struct)
+TEST_F(DBusTest, test_test_error_struct)
 {
   DBusTestData::StructWithAllBasicTypesReorder inpar;
   inpar.m_int = -7;
@@ -430,7 +420,5 @@ BOOST_AUTO_TEST_CASE(test_test_error_struct)
   msg.setArguments(QVariantList() << QVariant::fromValue(inpar));
 
   QDBusMessage reply = con.call(msg);
-  BOOST_CHECK_EQUAL(reply.type(), QDBusMessage::ErrorMessage);
+  EXPECT_EQ(reply.type(), QDBusMessage::ErrorMessage);
 }
-
-BOOST_AUTO_TEST_SUITE_END()

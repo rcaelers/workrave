@@ -94,8 +94,7 @@
       "platform": "x64"
     },
     {
-      "name": "boost-test",
-      "version>=": "1.86.0",
+      "name": "gtest",
       "platform": "x64"
     },
     {
