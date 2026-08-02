@@ -39,6 +39,10 @@
 #include "utils/AssetPath.hh"
 #include "utils/Platform.hh"
 
+#if defined(PLATFORM_OS_WINDOWS)
+#  include "utils/Platform.hh"
+#endif
+
 using namespace workrave;
 using namespace workrave::config;
 using namespace workrave::audio;
