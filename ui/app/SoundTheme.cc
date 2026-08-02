@@ -47,6 +47,10 @@
 #  include "utils/Platform.hh"
 #endif
 
+#if defined(PLATFORM_OS_WINDOWS)
+#  include "utils/Platform.hh"
+#endif
+
 using namespace workrave;
 using namespace workrave::config;
 using namespace workrave::audio;
