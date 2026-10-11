@@ -53,8 +53,8 @@ BreaksControl::BreaksControl(IApp *app,
   , statistics(statistics)
   , dbus(dbus)
   , hooks(hooks)
-  , insist_policy(InsistPolicy::Halt)
-  , active_insist_policy(InsistPolicy::Invalid)
+  , insist_policy{"core.insist_policy", InsistPolicy::Halt}
+  , active_insist_policy{"core.active_insist_policy", InsistPolicy::Invalid}
 {
 }
 

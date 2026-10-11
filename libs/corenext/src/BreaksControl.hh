@@ -20,6 +20,7 @@
 
 #include "config/Config.hh"
 #include "dbus/IDBus.hh"
+#include "utils/Diagnostics.hh"
 
 #include "Break.hh"
 #include "Timer.hh"
@@ -84,8 +85,8 @@ private:
   Break::Ptr breaks[workrave::BREAK_ID_SIZEOF];
   Timer::Ptr timers[workrave::BREAK_ID_SIZEOF];
 
-  workrave::InsistPolicy insist_policy;
-  workrave::InsistPolicy active_insist_policy;
+  TracedField<workrave::InsistPolicy> insist_policy;
+  TracedField<workrave::InsistPolicy> active_insist_policy;
 };
 
 #endif // BREAKSCONTROL_HH

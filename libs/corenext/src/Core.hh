@@ -22,6 +22,7 @@
 
 #include "dbus/IDBus.hh"
 #include "config/IConfigurator.hh"
+#include "utils/Diagnostics.hh"
 
 #include "core/ICore.hh"
 #include "LocalActivityMonitor.hh"
@@ -102,7 +103,7 @@ private:
   Statistics::Ptr statistics;
 
   //! Did the OS announce a powersave?
-  bool powersave{false};
+  TracedField<bool> powersave{"core.powersave", false};
 
   //! DBUS bridge
   workrave::dbus::IDBus::Ptr dbus;
