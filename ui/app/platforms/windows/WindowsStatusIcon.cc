@@ -24,8 +24,10 @@
 #include <algorithm>
 #include <string>
 #include <cstring>
-#include <shellapi.h>
+#include <string>
+
 #include <commctrl.h>
+#include <shellapi.h>
 
 #include "WindowsPopupMenu.hh"
 #include "core/CoreTypes.hh"
@@ -175,6 +177,12 @@ WindowsStatusIcon::get_visible() const
   return visible;
 }
 
+HWND
+WindowsStatusIcon::get_window_handle() const
+{
+  return nid.hWnd;
+}
+
 bool
 WindowsStatusIcon::is_embedded() const
 {
@@ -254,17 +262,32 @@ WindowsStatusIcon::show_menu()
   POINT pt = {0};
   GetCursorPos(&pt);
 
-  UINT command;
-  {
-    workrave::windows::PopupMenu menu(nid.hWnd);
-    if (menu.get() == nullptr)
-      {
-        return;
-      }
-    init_menu(menu.get(), 0, menu_model->get_root(), menu);
-    command = menu.show(pt);
-  }
-  if (command != 0)
+  show_menu(pt.x, pt.y);
+}
+
+void
+WindowsStatusIcon::show_menu(int x, int y, const std::string &submenu)
+{
+  auto root = menu_model->find_submenu(submenu);
+  if (!root)
+    {
+      root = menu_model->get_root();
+    }
+  HMENU menu = CreatePopupMenu();
+  std::vector<HBITMAP> bitmaps;
+  init_menu(menu, 0, root, bitmaps);
+
+  MENUINFO menu_info{};
+  menu_info.cbSize = sizeof(menu_info);
+  menu_info.fMask = MIM_STYLE;
+  menu_info.dwStyle = MNS_CHECKORBMP;
+  SetMenuInfo(menu, &menu_info);
+
+  SetForegroundWindow(nid.hWnd);
+  UINT command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, x, y, 0, nid.hWnd, nullptr);
+  DestroyMenu(menu);
+  // DestroyMenu does not release the bitmaps, which must stay alive until it closes.
+  for (auto bitmap: bitmaps)
     {
       auto node = menu_helper.find_node(command - 1);
       if (node)
