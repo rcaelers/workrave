@@ -36,6 +36,15 @@ if (WITH_TESTS)
   add_executable(taskbar-placement-test tests/TaskbarPlacementTest.cc)
   target_include_directories(taskbar-placement-test PRIVATE include platforms/windows)
   add_test(NAME taskbar-placement COMMAND taskbar-placement-test)
+
+  add_executable(preferences-registry-test tests/PreferencesRegistryTest.cc PreferencesRegistry.cc)
+  target_include_directories(preferences-registry-test
+                            PRIVATE
+                            ${CMAKE_CURRENT_SOURCE_DIR}
+                            ${CMAKE_CURRENT_SOURCE_DIR}/include
+                            ${CMAKE_BINARY_DIR})
+  target_link_libraries(preferences-registry-test PRIVATE workrave-libs-ui-prefwidgets)
+  add_test(NAME preferences-registry COMMAND preferences-registry-test)
 endif()
 
 target_sources(workrave-app PRIVATE
@@ -44,6 +53,7 @@ target_sources(workrave-app PRIVATE
   ApplicationFactory.cc
   GUIConfig.cc
   Menus.cc
+  Prelude.cc
   PreferencesRegistry.cc
   SoundTheme.cc
   TimerBoxControl.cc
@@ -65,6 +75,64 @@ if (PLATFORM_OS_UNIX)
 
   install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.workrave.Workrave.desktop DESTINATION ${DATADIR}/applications)
   target_include_directories(workrave-app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/platforms/unix)
+
+  # Toolkit neutral unix support, shared by the gtkmm and Qt toolkits.
+  if (HAVE_DBUSMENU)
+    target_sources(workrave-app PRIVATE platforms/unix/DbusMenu.cc)
+    target_include_directories(workrave-app PUBLIC
+      ${DBUSMENU_INCLUDE_DIRS}
+      ${CMAKE_SOURCE_DIR}/ui/applets/indicator/include)
+    target_link_directories(workrave-app PUBLIC ${DBUSMENU_LIBRARY_DIRS})
+    target_link_libraries(workrave-app PUBLIC ${DBUSMENU_LIBRARIES})
+  endif()
+
+  if (HAVE_APPINDICATOR AND WITH_UI_GTK)
+    target_sources(workrave-app PRIVATE
+      platforms/unix/AppIndicatorMenu.cc
+      platforms/unix/GioMenu.cc)
+    target_include_directories(workrave-app PUBLIC ${APPINDICATOR_INCLUDE_DIRS})
+    target_link_directories(workrave-app PUBLIC ${APPINDICATOR_LIBRARY_DIRS})
+    target_link_libraries(workrave-app PUBLIC ${APPINDICATOR_LIBRARIES})
+  endif()
+
+  if (HAVE_WAYLAND)
+    # zwlr_layer_surface_v1::get_popup's argument is typed as the xdg-shell
+    # protocol's xdg_popup interface, so the generated layer-shell code
+    # references xdg_popup_interface without defining it. Generate the
+    # xdg-shell bindings too and compile them in so that symbol resolves.
+    # WAYLAND_PROTOCOLS_DATADIR is set by the top-level Wayland detection.
+
+    # Generated once here; both toolkit adapters use the same client bindings.
+    add_custom_command(
+      OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1.c
+              ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1-client.h
+      COMMAND ${WAYLAND_SCANNER} private-code ${CMAKE_CURRENT_SOURCE_DIR}/platforms/unix/protocols/wlr-layer-shell-unstable-v1.xml ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1.c
+      COMMAND ${WAYLAND_SCANNER} client-header ${CMAKE_CURRENT_SOURCE_DIR}/platforms/unix/protocols/wlr-layer-shell-unstable-v1.xml ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1-client.h
+      DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/platforms/unix/protocols/wlr-layer-shell-unstable-v1.xml
+      VERBATIM
+    )
+
+    add_custom_command(
+      OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell.c
+              ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client.h
+      COMMAND ${WAYLAND_SCANNER} private-code ${WAYLAND_PROTOCOLS_DATADIR}/stable/xdg-shell/xdg-shell.xml ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell.c
+      COMMAND ${WAYLAND_SCANNER} client-header ${WAYLAND_PROTOCOLS_DATADIR}/stable/xdg-shell/xdg-shell.xml ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client.h
+      DEPENDS ${WAYLAND_PROTOCOLS_DATADIR}/stable/xdg-shell/xdg-shell.xml
+      VERBATIM
+    )
+
+    target_sources(workrave-app PRIVATE
+      platforms/unix/WaylandLayerShell.cc
+      ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1.c
+      ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell.c)
+
+    # PUBLIC: the toolkit adapters include WaylandLayerShell.hh, which pulls in
+    # the generated client header.
+    target_include_directories(workrave-app PUBLIC
+      ${CMAKE_CURRENT_SOURCE_DIR}/platforms/unix
+      ${CMAKE_CURRENT_BINARY_DIR})
+    target_link_libraries(workrave-app PUBLIC Wayland::Client)
+  endif()
 
   # Desktop Application Autostart
   # This enables application autostart and indicates autostart parameters across
@@ -128,6 +196,11 @@ if (PLATFORM_OS_MACOS)
                               platforms/macos/MacOSDock.mm
                               platforms/macos/MacOSSleepMonitor.mm
                               PROPERTIES COMPILE_FLAGS "-x objective-c++ -fobjc-arc")
+  set_source_files_properties(Locale.cc
+                              platforms/macos/MacOSLocker.cc
+                              platforms/macos/MacOSDock.mm
+                              platforms/macos/MacOSSleepMonitor.mm
+                              PROPERTIES SKIP_LINTING ON)
 
   target_include_directories(workrave-app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/platforms/macos)
 endif()
@@ -245,25 +318,29 @@ If (PLATFORM_OS_WINDOWS)
 endif()
 
 if (MINGW)
-  add_custom_command(TARGET workrave POST_BUILD
-      # COMMAND ${CMAKE_NM} -nosC --line-numbers $<TARGET_FILE:workrave> > ${CMAKE_CURRENT_BINARY_DIR}/workrave.debug
-      COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:workrave>" workrave-debug.exe
-      COMMAND ${CMAKE_OBJCOPY} --only-keep-debug
-          $<TARGET_FILE:workrave> ${CMAKE_CURRENT_BINARY_DIR}/workrave.debug
-      COMMAND ${CMAKE_OBJCOPY} --strip-debug --strip-unneeded
-          $<TARGET_FILE:workrave>
-      COMMAND ${CMAKE_OBJCOPY} --add-gnu-debuglink=workrave.debug
-          $<TARGET_FILE:workrave>
-  )
+  if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    add_custom_command(TARGET workrave POST_BUILD
+        # COMMAND ${CMAKE_NM} -nosC --line-numbers $<TARGET_FILE:workrave> > ${CMAKE_CURRENT_BINARY_DIR}/workrave.debug
+        COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:workrave>" workrave-debug.exe
+        COMMAND ${CMAKE_OBJCOPY} --only-keep-debug
+            $<TARGET_FILE:workrave> ${CMAKE_CURRENT_BINARY_DIR}/workrave.debug
+        COMMAND ${CMAKE_OBJCOPY} --strip-debug --strip-unneeded
+            $<TARGET_FILE:workrave>
+        COMMAND ${CMAKE_OBJCOPY} --add-gnu-debuglink=workrave.debug
+            $<TARGET_FILE:workrave>
+    )
+  endif()
 
   if (DUMP_SYMS)
     add_custom_command(TARGET workrave POST_BUILD
                        COMMAND "${DUMP_SYMS}" "$<TARGET_FILE:workrave>" -o "${CMAKE_BINARY_DIR}/workrave.sym"
                        VERBATIM)
-    add_dependencies(workrave dump_syms)
+    if(TARGET dump_syms)
+      add_dependencies(workrave dump_syms)
+    endif()
   endif()
 
-  if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
+  if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug" AND NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/workrave.debug DESTINATION ${BINDIR})
   endif()
 endif()

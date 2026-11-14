@@ -34,7 +34,7 @@
 using namespace workrave;
 using namespace workrave::config;
 
-ToolkitWindows::ToolkitWindows(int argc, char **argv)
+ToolkitWindows::ToolkitWindows(int &argc, char **argv)
   : Toolkit(argc, argv)
 {
 #if defined(HAVE_HARPOON)

@@ -31,7 +31,7 @@
 
 #include "BreakWindow.hh"
 
-ToolkitUnix::ToolkitUnix(int argc, char **argv)
+ToolkitUnix::ToolkitUnix(int &argc, char **argv)
   : Toolkit(argc, argv)
 {
   locker = std::make_shared<UnixLocker>();

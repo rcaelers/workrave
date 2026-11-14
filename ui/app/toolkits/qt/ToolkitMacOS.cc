@@ -29,7 +29,7 @@
 // #  include "MacOSAppletWindow.hh"
 // #endif
 
-ToolkitMacOS::ToolkitMacOS(int argc, char **argv)
+ToolkitMacOS::ToolkitMacOS(int &argc, char **argv)
   : Toolkit(argc, argv)
 {
   locker = std::make_shared<MacOSLocker>();

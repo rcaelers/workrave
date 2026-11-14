@@ -37,15 +37,6 @@
 #include "config/IConfigurator.hh"
 #include "config/SettingCache.hh"
 #include "utils/AssetPath.hh"
-#include "utils/Platform.hh"
-
-#if defined(PLATFORM_OS_WINDOWS)
-#  include "utils/Platform.hh"
-#endif
-
-#if defined(PLATFORM_OS_WINDOWS)
-#  include "utils/Platform.hh"
-#endif
 
 #if defined(PLATFORM_OS_WINDOWS)
 #  include "utils/Platform.hh"

@@ -78,7 +78,10 @@ if(MINGW OR VCPKG_TOOLCHAIN)
   install (DIRECTORY ${SYS_ROOT}/etc/gtk-3.0 DESTINATION etc)
   install (DIRECTORY ${SYS_ROOT}/lib/gdk-pixbuf-2.0/2.10.0 DESTINATION lib/gdk-pixbuf-2.0/ FILES_MATCHING PATTERN "*.dll" PATTERN "*.cache")
 
-  install (DIRECTORY ${SYS_ROOT}/lib/pango/1.8.0/modules DESTINATION lib/pango/1.8.0/modules FILES_MATCHING PATTERN "*.dll")
+  # Current Pango builds no longer ship the old dynamically loaded modules.
+  if (EXISTS "${SYS_ROOT}/lib/pango/1.8.0/modules")
+    install (DIRECTORY ${SYS_ROOT}/lib/pango/1.8.0/modules DESTINATION lib/pango/1.8.0/modules FILES_MATCHING PATTERN "*.dll")
+  endif()
   install (DIRECTORY ${SYS_ROOT}/etc/fonts DESTINATION etc)
   install (DIRECTORY ${SYS_ROOT}/share/glib-2.0/schemas/ DESTINATION share/glib-2.0/schemas/ FILES_MATCHING PATTERN "org.gtk*.xml")
   install (FILES ${SYS_ROOT}/share/glib-2.0/schemas/gschema.dtd DESTINATION share/glib-2.0/schemas/)

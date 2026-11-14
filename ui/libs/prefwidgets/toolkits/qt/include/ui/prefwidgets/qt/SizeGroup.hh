@@ -18,10 +18,12 @@
 #ifndef WORKRAVE_UI_PREFWIDGETS_QT_SIZEGROUP_HH
 #define WORKRAVE_UI_PREFWIDGETS_QT_SIZEGROUP_HH
 
+#ifndef Q_MOC_RUN
 #include <QtGui>
 #include <QtWidgets>
 
 #include "ui/prefwidgets/SizeGroup.hh"
+#endif
 
 namespace ui::prefwidgets::qt
 {
@@ -30,6 +32,7 @@ namespace ui::prefwidgets::qt
     Q_OBJECT
 
   public:
+    explicit SizeGroup(ui::prefwidgets::Orientation);
     explicit SizeGroup(std::shared_ptr<ui::prefwidgets::SizeGroup> def);
     ~SizeGroup() override = default;
 
@@ -40,7 +43,6 @@ namespace ui::prefwidgets::qt
     void update();
 
   private:
-    std::shared_ptr<ui::prefwidgets::SizeGroup> def;
     ui::prefwidgets::Orientation orientation;
     QTimer *timer{nullptr};
     QList<QWidget *> widgets;

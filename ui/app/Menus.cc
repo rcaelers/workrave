@@ -22,6 +22,10 @@
 #include "Menus.hh"
 
 #include <chrono>
+#include <ctime>
+#include <iomanip>
+#include <sstream>
+
 #include <boost/algorithm/string.hpp>
 #include <boost/format.hpp>
 #include <spdlog/spdlog.h>
@@ -225,6 +229,7 @@ Menus::on_menu_about()
 void
 Menus::on_menu_quit()
 {
+  spdlog::info("Quitting Workrave");
   app->get_toolkit()->terminate();
 }
 

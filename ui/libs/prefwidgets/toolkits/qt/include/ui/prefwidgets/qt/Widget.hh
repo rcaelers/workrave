@@ -18,9 +18,11 @@
 #ifndef WORKRAVE_UI_PREFWIDGETS_QT_WIDGET_HH
 #define WORKRAVE_UI_PREFWIDGETS_QT_WIDGET_HH
 
+#ifndef Q_MOC_RUN
 #include "BuilderRegistry.hh"
 
 #include <QWidget>
+#endif
 
 namespace ui::prefwidgets::qt
 {
@@ -31,7 +33,7 @@ namespace ui::prefwidgets::qt
   public:
     Widget() = default;
     explicit Widget(BuilderRegistry *registry);
-    virtual ~Widget() = default;
+    ~Widget() override = default;
 
     void add_to_size_groups(std::shared_ptr<ui::prefwidgets::Widget> def, QWidget *widget);
 

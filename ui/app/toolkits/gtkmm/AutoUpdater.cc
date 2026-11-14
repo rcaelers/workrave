@@ -205,7 +205,7 @@ AutoUpdater::init_channels()
       allowed_channels.emplace_back("alpha");
       [[fallthrough]];
 
-      case workrave::updater::Channel::Beta:
+    case workrave::updater::Channel::Beta:
       allowed_channels.emplace_back("beta");
       [[fallthrough]];
 

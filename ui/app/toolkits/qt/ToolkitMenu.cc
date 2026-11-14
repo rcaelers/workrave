@@ -16,21 +16,27 @@
 //
 
 #ifdef HAVE_CONFIG_H
-#  include <utility>
-
 #  include "config.h"
 #endif
 
 #include "ToolkitMenu.hh"
+
+#include <utility>
+
 #include "commonui/MenuModel.hh"
 
 using namespace detail;
 
-ToolkitMenu::ToolkitMenu(MenuModel::Ptr menu_model, MenuNodeFilter filter)
+ToolkitMenu::ToolkitMenu(MenuModel::Ptr menu_model, MenuNodeFilter filter, QWidget *parent_widget, const std::string &submenu)
 {
   context = std::make_shared<detail::ToolkitMenuContext>(filter);
-  entry = std::make_shared<ToolkitSubMenuEntry>(context, nullptr, menu_model->get_root());
-  workrave::utils::connect(menu_model->signal_update(), this, [=, this]() { entry->init(); });
+  auto root = menu_model->find_submenu(submenu);
+  if (!root)
+    {
+      root = menu_model->get_root();
+    }
+  entry = std::make_shared<ToolkitSubMenuEntry>(context, nullptr, root, parent_widget);
+  workrave::utils::connect(menu_model->signal_update(), this, [this]() { entry->init(); });
 }
 
 auto
@@ -105,12 +111,17 @@ ToolkitMenuEntry::get_context() const -> ToolkitMenuContext::Ptr
 
 ToolkitSubMenuEntry::ToolkitSubMenuEntry(ToolkitMenuContext::Ptr context,
                                          ToolkitSubMenuEntry *parent,
-                                         menus::SubMenuNode::Ptr node)
+                                         menus::SubMenuNode::Ptr node,
+                                         QWidget *parent_widget)
   : ToolkitMenuEntry(context)
   , parent(parent)
   , node(node)
 {
-  menu = new QMenu(tr(node->get_dynamic_text_no_accel().c_str()));
+  // A QMenu must have a widget parent: Wayland only creates a grabbing popup
+  // (one that closes when clicking outside it) for a surface with a transient
+  // parent, and Qt derives that transient parent from the widget parent. A
+  // parentless menu silently becomes an ordinary toplevel window instead.
+  menu = new QMenu(tr(node->get_dynamic_text_no_accel().c_str()), parent != nullptr ? parent->get_menu() : parent_widget);
   init();
 }
 
@@ -118,6 +129,7 @@ void
 ToolkitSubMenuEntry::init()
 {
   menu->clear();
+  children.clear();
 
   for (const auto &child_node: node->get_children())
     {
@@ -129,6 +141,42 @@ ToolkitSubMenuEntry::init()
           menu->insertAction(nullptr, action);
         }
     }
+
+  // Remove leading, trailing, and consecutive separators that result from
+  // filtered-out items (e.g. the Open action is excluded from the context menu
+  // but the separator after it remains and would appear as a stray first item).
+  auto cleanup_separators = [](QMenu *m) {
+    bool changed = true;
+    while (changed)
+      {
+        changed = false;
+        const auto actions = m->actions();
+        if (!actions.isEmpty() && actions.first()->isSeparator())
+          {
+            m->removeAction(actions.first());
+            changed = true;
+            continue;
+          }
+        if (!actions.isEmpty() && actions.last()->isSeparator())
+          {
+            m->removeAction(actions.last());
+            changed = true;
+            continue;
+          }
+        QAction *prev = nullptr;
+        for (auto *a: actions)
+          {
+            if (prev != nullptr && prev->isSeparator() && a->isSeparator())
+              {
+                m->removeAction(a);
+                changed = true;
+                break;
+              }
+            prev = a;
+          }
+      }
+  };
+  cleanup_separators(menu);
 }
 
 auto
@@ -155,7 +203,11 @@ ToolkitRadioGroupMenuEntry::ToolkitRadioGroupMenuEntry(ToolkitMenuContext::Ptr c
     {
       ToolkitMenuEntry::Ptr child = ToolkitMenuEntryFactory::create(get_context(), parent, child_node);
       children.push_back(child);
-      menu->insertAction(nullptr, child->get_action());
+      auto *action = child->get_action();
+      if (action != nullptr)
+        {
+          menu->insertAction(nullptr, action);
+        }
     }
 }
 
@@ -274,7 +326,11 @@ ToolkitSectionMenuEntry::ToolkitSectionMenuEntry(ToolkitMenuContext::Ptr context
     {
       auto child = ToolkitMenuEntryFactory::create(get_context(), parent, child_node);
       children.push_back(child);
-      menu->insertAction(nullptr, child->get_action());
+      auto *action = child->get_action();
+      if (action != nullptr)
+        {
+          menu->insertAction(nullptr, action);
+        }
     }
 }
 

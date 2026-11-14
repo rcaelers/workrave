@@ -18,12 +18,14 @@
 #ifndef WORKRAVE_UI_PREFWIDGETS_QT_FRAMEWIDGET_HH
 #define WORKRAVE_UI_PREFWIDGETS_QT_FRAMEWIDGET_HH
 
+#ifndef Q_MOC_RUN
 #include <memory>
 
 #include "ui/prefwidgets/Widgets.hh"
 
 #include "Widget.hh"
 #include "ContainerWidget.hh"
+#endif
 
 namespace ui::prefwidgets::qt
 {
@@ -46,6 +48,7 @@ namespace ui::prefwidgets::qt
     QGroupBox *panel{};
     QVBoxLayout *layout{};
     std::list<std::shared_ptr<Widget>> children;
+    std::shared_ptr<ui::prefwidgets::qt::SizeGroup> size_group;
   };
 } // namespace ui::prefwidgets::qt
 

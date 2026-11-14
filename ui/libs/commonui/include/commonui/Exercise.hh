@@ -59,12 +59,14 @@ public:
   void set_exercises(const std::list<Exercise> &items);
   bool has_exercises();
   void load();
+  void set_language(const std::string &locale);
 
 private:
   void parse_exercises(const std::string &file_name);
 
 private:
   std::list<Exercise> exercises;
+  std::string language_code_;
   std::shared_ptr<spdlog::logger> logger{workrave::utils::Logging::create("ui:exercise")};
 };
 
