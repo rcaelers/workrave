@@ -1,5 +1,19 @@
 ---
 releases:
+  - version: 1.11.6
+    date: 2026-11-29T12:29:42+01:00
+    short: |-
+      Workrave 1.11.6 adds a Windows taskbar timer applet and fixes duplicate
+      commands from GNOME Shell menu switches.
+    changes:
+      - |-
+        New features and improvements:
+        - Added a timer applet for the Windows 10/11 taskbar
+      - |-
+        Bug fixes:
+        - Fixed GNOME Shell menu switches sending duplicate commands when their state was updated
+        - Crash reports are now uploaded over HTTPS
+
   - version: 1.11.5
     date: 2026-10-14T18:14:54+02:00
     short: |-
