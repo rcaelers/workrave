@@ -20,8 +20,8 @@
 #endif
 
 #if defined(PLATFORM_OS_WINDOWS)
-#  include <io.h>
-#  include <fcntl.h>
+#  include <cstdio>
+#  include <windows.h>
 #  include "utils/W32ActiveSetup.hh"
 #  include "platforms/windows/Remote.hh"
 #endif
@@ -91,6 +91,24 @@ init_logging()
 int
 run(int argc, char **argv)
 {
+#if defined(PLATFORM_OS_WINDOWS)
+  // Keep the installer-compatible mutex open until process exit, including log teardown.
+  HANDLE mutex = CreateMutexW(nullptr, FALSE, L"WorkraveMutex");
+  const DWORD error = GetLastError();
+  if (mutex == nullptr)
+    {
+      std::fprintf(stderr, "Workrave could not check for another instance (Windows error %lu).\n", error);
+      return 1;
+    }
+  if (error == ERROR_ALREADY_EXISTS)
+    {
+      CloseHandle(mutex);
+      std::fputs("Workrave is already running.\n", stderr);
+      Remote().open();
+      return 0;
+    }
+#endif
+
   init_logging();
   TRACE_ENTRY();
 
@@ -131,8 +149,6 @@ main(int argc, char **argv)
 
 #else
 
-#  include <windows.h>
-
 int WINAPI
 WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int iCmdShow)
 {
@@ -141,23 +157,7 @@ WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int iCmdSh
   (void)iCmdShow;
 
   char *argv[] = {szCmdLine};
-
-  // InnoSetup: [...] requires that you add code to your application
-  // which creates a mutex with the name you specify in this
-  // directive.
-  HANDLE mtx = CreateMutexA(nullptr, FALSE, "WorkraveMutex");
-  if (mtx != nullptr && GetLastError() != ERROR_ALREADY_EXISTS)
-    {
-      run(sizeof(argv) / sizeof(argv[0]), argv);
-    }
-#  if defined(PLATFORM_OS_WINDOWS)
-  else
-    {
-      Remote remote;
-      remote.open();
-    }
-#  endif
-  return (0);
+  return run(sizeof(argv) / sizeof(argv[0]), argv);
 }
 
 #endif
