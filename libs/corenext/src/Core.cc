@@ -277,7 +277,10 @@ Core::heartbeat()
       }
     if (heartbeat_count % 300 == 0)
       {
-        spdlog::info("Heartbeat #{} alive at {}", heartbeat_count, now);
+        spdlog::info("Heartbeat #{} alive; monitor={}; timers=[{}]",
+                     heartbeat_count,
+                     monitor->state_name(),
+                     breaks_control->dump_timers());
         spdlog::default_logger()->flush();
       }
     last_heartbeat_wall_time = now;

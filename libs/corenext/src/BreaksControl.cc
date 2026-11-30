@@ -154,6 +154,30 @@ BreaksControl::force_break(BreakId break_id, workrave::utils::Flags<BreakHint> b
   breaks[break_id]->force_start_break(break_hint);
 }
 
+std::string
+BreaksControl::dump_timers() const
+{
+  static const char *break_names[workrave::BREAK_ID_SIZEOF] = {
+    "micro-break", "rest-break", "daily-limit"
+  };
+  std::ostringstream ss;
+  for (int i = 0; i < workrave::BREAK_ID_SIZEOF; i++)
+    {
+      const Timer::Ptr &timer = timers[i];
+      if (!timer)
+        {
+          continue;
+        }
+      ss << (i ? " | " : "") << break_names[i]
+         << ":" << (timer->is_running() ? "run" : "stop")
+         << (timer->is_frozen() ? "+frozen" : "")
+         << (timer->is_enabled() ? "" : "+disabled")
+         << " e=" << timer->get_elapsed_time()
+         << " idle=" << timer->get_elapsed_idle_time();
+    }
+  return ss.str();
+}
+
 //! Periodic heartbeat.
 void
 BreaksControl::heartbeat()
