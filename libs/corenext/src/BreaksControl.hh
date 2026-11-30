@@ -57,6 +57,9 @@ public:
 
   void set_insist_policy(workrave::InsistPolicy p);
 
+  //! Compact one-line state of all timers, for diagnostics.
+  std::string dump_timers() const;
+
 private:
   void set_freeze_all_breaks(bool freeze);
   void process_timers(bool user_is_active, const char *&stage, int &break_id);

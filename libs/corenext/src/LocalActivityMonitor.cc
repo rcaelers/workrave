@@ -129,6 +129,26 @@ LocalActivityMonitor::is_active()
   return state == ACTIVITY_MONITOR_ACTIVE;
 }
 
+std::string
+LocalActivityMonitor::state_name() const
+{
+  switch (state)
+    {
+    case ACTIVITY_MONITOR_SUSPENDED:
+      return "suspended";
+    case ACTIVITY_MONITOR_IDLE:
+      return "idle";
+    case ACTIVITY_MONITOR_FORCED_IDLE:
+      return "forced-idle";
+    case ACTIVITY_MONITOR_NOISE:
+      return "noise";
+    case ACTIVITY_MONITOR_ACTIVE:
+      return "active";
+    default:
+      return "unknown";
+    }
+}
+
 void
 LocalActivityMonitor::process_state()
 {

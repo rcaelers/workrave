@@ -48,6 +48,9 @@ public:
   bool is_active() override;
   void set_listener(IActivityMonitorListener::Ptr l) override;
 
+  //! Name of the current monitor state, for diagnostics.
+  std::string state_name() const override;
+
   // IInputMonitorListener
   void action_notify() override;
   void mouse_notify(int x, int y, int wheel = 0) override;

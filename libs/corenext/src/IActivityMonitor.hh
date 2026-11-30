@@ -50,6 +50,12 @@ public:
   virtual void force_idle() = 0;
   virtual bool is_active() = 0;
   virtual void set_listener(IActivityMonitorListener::Ptr l) = 0;
+
+  //! Name of the current monitor state, for diagnostics.
+  virtual std::string state_name() const
+  {
+    return "?";
+  }
 };
 
 #endif // IACTIVITYMONITOR_HH
