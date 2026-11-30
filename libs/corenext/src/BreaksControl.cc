@@ -197,6 +197,29 @@ BreaksControl::heartbeat()
           user_is_active = activity_monitor->is_active();
         }
 
+      // A freeze (insist policy) is only valid while a break is being taken.
+      // If the matching break end was missed (policy change outside an active
+      // break, a lost break event, or a sleep that swallowed BreakIdle),
+      // defrost here so timers can never stay frozen forever.
+      if (active_insist_policy.get() != InsistPolicy::Invalid)
+        {
+          bool taking = false;
+          for (int i = BREAK_ID_MICRO_BREAK; i < BREAK_ID_SIZEOF; i++)
+            {
+              if (breaks[i]->is_taking())
+                {
+                  taking = true;
+                }
+            }
+          if (!taking)
+            {
+              spdlog::info("BreaksControl: auto-defrost, no break being taken but insist policy={} active",
+                           static_cast<int>(active_insist_policy.get()));
+              spdlog::default_logger()->flush();
+              defrost();
+            }
+        }
+
       // Perform timer processing.
       process_timers(user_is_active, stage, break_id);
 
