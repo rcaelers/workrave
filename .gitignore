@@ -20,6 +20,7 @@
 /build*
 /dist*
 .DS_Store
+*.pyc
 
 # Private builder access and VM lifecycle commands.
 /tools/local/ship.runners.yaml
