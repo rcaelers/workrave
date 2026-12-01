@@ -154,6 +154,30 @@ BreaksControl::force_break(BreakId break_id, workrave::utils::Flags<BreakHint> b
   breaks[break_id]->force_start_break(break_hint);
 }
 
+std::string
+BreaksControl::dump_timers() const
+{
+  static const char *break_names[workrave::BREAK_ID_SIZEOF] = {
+    "micro-break", "rest-break", "daily-limit"
+  };
+  std::ostringstream ss;
+  for (int i = 0; i < workrave::BREAK_ID_SIZEOF; i++)
+    {
+      const Timer::Ptr &timer = timers[i];
+      if (!timer)
+        {
+          continue;
+        }
+      ss << (i ? " | " : "") << break_names[i]
+         << ":" << (timer->is_running() ? "run" : "stop")
+         << (timer->is_frozen() ? "+frozen" : "")
+         << (timer->is_enabled() ? "" : "+disabled")
+         << " e=" << timer->get_elapsed_time()
+         << " idle=" << timer->get_elapsed_idle_time();
+    }
+  return ss.str();
+}
+
 //! Periodic heartbeat.
 void
 BreaksControl::heartbeat()
@@ -171,6 +195,29 @@ BreaksControl::heartbeat()
       else
         {
           user_is_active = activity_monitor->is_active();
+        }
+
+      // A freeze (insist policy) is only valid while a break is being taken.
+      // If the matching break end was missed (policy change outside an active
+      // break, a lost break event, or a sleep that swallowed BreakIdle),
+      // defrost here so timers can never stay frozen forever.
+      if (active_insist_policy.get() != InsistPolicy::Invalid)
+        {
+          bool taking = false;
+          for (int i = BREAK_ID_MICRO_BREAK; i < BREAK_ID_SIZEOF; i++)
+            {
+              if (breaks[i]->is_taking())
+                {
+                  taking = true;
+                }
+            }
+          if (!taking)
+            {
+              spdlog::info("BreaksControl: auto-defrost, no break being taken but insist policy={} active",
+                           static_cast<int>(active_insist_policy.get()));
+              spdlog::default_logger()->flush();
+              defrost();
+            }
         }
 
       // Perform timer processing.
@@ -423,12 +470,19 @@ BreaksControl::freeze()
     }
 
   active_insist_policy = policy;
+  spdlog::info("BreaksControl::freeze policy={} -> {}", static_cast<int>(policy), dump_timers());
+  spdlog::default_logger()->flush();
 }
 
 //! Undo the insist policy.
 void
 BreaksControl::defrost()
 {
+  spdlog::info("BreaksControl::defrost active_policy={} mode={}",
+               static_cast<int>(active_insist_policy.get()),
+               static_cast<int>(modes->get_active_operation_mode()));
+  spdlog::default_logger()->flush();
+
   switch (active_insist_policy)
     {
     case InsistPolicy::Ignore:
@@ -458,6 +512,8 @@ BreaksControl::defrost()
 void
 BreaksControl::set_freeze_all_breaks(bool freeze)
 {
+  spdlog::info("set_freeze_all_breaks({})", freeze);
+  spdlog::default_logger()->flush();
   for (BreakId break_id = BREAK_ID_MICRO_BREAK; break_id <= BREAK_ID_DAILY_LIMIT; break_id++)
     {
       if (!breaks[break_id]->is_microbreak_used_for_activity())
@@ -488,6 +544,11 @@ void
 BreaksControl::on_break_event(BreakId break_id, BreakEvent event)
 {
   TRACE_ENTRY_PAR(break_id, static_cast<std::underlying_type<BreakEvent>::type>(event));
+  spdlog::info("on_break_event: id={} event={} policy={}",
+               static_cast<int>(break_id),
+               static_cast<int>(event),
+               static_cast<int>(active_insist_policy.get()));
+  spdlog::default_logger()->flush();
   switch (event)
     {
     case BreakEvent::BreakIdle:

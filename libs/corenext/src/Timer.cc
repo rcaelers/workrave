@@ -427,6 +427,12 @@ Timer::is_enabled() const
   return timer_enabled;
 }
 
+bool
+Timer::is_frozen() const
+{
+  return timer_frozen;
+}
+
 void
 Timer::set_auto_reset(int reset_time)
 {

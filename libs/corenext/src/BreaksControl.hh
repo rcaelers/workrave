@@ -59,6 +59,9 @@ public:
 
   void set_insist_policy(workrave::InsistPolicy p);
 
+  //! Compact one-line state of all timers, for diagnostics.
+  std::string dump_timers() const;
+
 #if defined(HAVE_GRPC) && defined(HAVE_CORE_NEXT)
   // The per-object Break service registry: whoever wires up the actual
   // RpcServer resolves BreakService calls against this

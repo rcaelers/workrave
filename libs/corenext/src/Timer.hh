@@ -103,6 +103,7 @@ public:
   int64_t get_elapsed_idle_time() const;
   bool is_running() const;
   bool is_enabled() const;
+  bool is_frozen() const;
 
   // Auto-resetting.
   void set_auto_reset(int reset_time);
