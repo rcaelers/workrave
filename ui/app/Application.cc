@@ -787,7 +787,12 @@ Application::get_timers_tooltip()
 void
 Application::on_status_icon_activate()
 {
-  toolkit->show_window(IToolkit::WindowType::Main);
+  // Respect the "Show status window" preference: when it is off, clicking
+  // the tray icon (e.g. to open its menu) must not bring the window back.
+  if (GUIConfig::timerbox_enabled("main_window")())
+    {
+      toolkit->show_window(IToolkit::WindowType::Main);
+    }
 }
 
 void

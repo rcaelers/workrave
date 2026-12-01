@@ -24,6 +24,7 @@
 #include "ToolkitMacOS.hh"
 #include "commonui/MenuDefs.hh"
 #include "MacOSDesktopWindow.hh"
+#include "ui/GUIConfig.hh"
 #include "ui/macos/MacOSLocker.hh" // TODO: check if we need both
 
 #include <QEvent>
@@ -136,7 +137,13 @@ ToolkitMacOS::event(QEvent *e)
 {
   if (e->type() == QEvent::ApplicationActivate)
     {
-      show_window(IToolkit::WindowType::Main);
+      // Opening a tray menu item (Preferences, Statistics, ...) activates the
+      // app; only auto-show the main window if the user has "Show status
+      // window" enabled, otherwise the window pops up against that setting.
+      if (GUIConfig::timerbox_enabled("main_window")())
+        {
+          show_window(IToolkit::WindowType::Main);
+        }
     }
   return Toolkit::event(e);
 }
