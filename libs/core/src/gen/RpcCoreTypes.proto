@@ -193,6 +193,17 @@ message SetOperationModeForResponse {
 }
 
 
+message SetOperationModeUntilNextDayRequest {
+
+  OperationMode mode = 1;
+
+}
+
+message SetOperationModeUntilNextDayResponse {
+
+}
+
+
 message GetUsageModeRequest {
 
 }

@@ -31,8 +31,11 @@ if (HAVE_TESTS)
     # in Core.o and therefore Core::init_rpc()'s reference to RpcCoreServer —
     # see libs/corenext/src/RpcCoreServer.hh for why that symbol lives in a
     # separate library that must be linked explicitly.
-    target_link_libraries(workrave-core-next-integration-test PRIVATE workrave-libs-core-next-rpc)
-    target_include_directories(workrave-core-next-integration-test PRIVATE ${CMAKE_SOURCE_DIR}/libs/rpc/include)
+    target_link_libraries(workrave-core-next-integration-test PRIVATE workrave-libs-core-next-rpc gRPC::grpc++ protobuf::libprotobuf)
+    target_include_directories(workrave-core-next-integration-test PRIVATE
+      ${CMAKE_BINARY_DIR}/libs/corenext/src
+      ${CMAKE_SOURCE_DIR}/libs/rpc/include)
+    add_dependencies(workrave-core-next-integration-test RpcCore_rpc_source_target)
   endif()
   target_link_libraries(workrave-core-next-integration-test PRIVATE workrave-libs-config)
   target_link_libraries(workrave-core-next-integration-test PRIVATE workrave-libs-utils)

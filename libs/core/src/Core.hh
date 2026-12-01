@@ -110,6 +110,8 @@ public:
   void set_operation_mode(OperationMode mode) override;
   // @rpc(name="SetOperationModeFor")
   void set_operation_mode_for(OperationMode mode, std::chrono::minutes duration) override;
+  // @rpc(name="SetOperationModeUntilNextDay")
+  void set_operation_mode_until_next_day(OperationMode mode);
   void set_operation_mode_override(OperationMode mode, const std::string &id) override;
   void remove_operation_mode_override(const std::string &id) override;
 

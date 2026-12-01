@@ -49,6 +49,8 @@ private:
 
   void dispatch_SetOperationModeFor(const QDBusMessage &message, const QDBusConnection &connection);
 
+  void dispatch_SetOperationModeUntilNextDay(const QDBusMessage &message, const QDBusConnection &connection);
+
   void dispatch_GetUsageMode(const QDBusMessage &message, const QDBusConnection &connection);
 
   void dispatch_SetUsageMode(const QDBusMessage &message, const QDBusConnection &connection);

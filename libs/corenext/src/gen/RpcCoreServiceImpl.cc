@@ -218,6 +218,28 @@ CoreService::CoreService(Core &impl)
 }
 
 
+::grpc::Status CoreService::SetOperationModeUntilNextDay(::grpc::ServerContext * /*context*/,
+                                                            const ::workrave::core::SetOperationModeUntilNextDayRequest *request,
+                                                            ::workrave::core::SetOperationModeUntilNextDayResponse *response)
+{
+  try
+    {
+
+
+
+      impl_.set_operation_mode_until_next_day(static_cast<workrave::OperationMode>(request->mode()));
+
+
+      ::rpc::intercept_request({"workrave.CoreService", "SetOperationModeUntilNextDay", *request});
+    }
+  catch (const std::exception &e)
+    {
+      return ::grpc::Status(::grpc::StatusCode::INVALID_ARGUMENT, e.what());
+    }
+  return ::grpc::Status::OK;
+}
+
+
 ::grpc::Status CoreService::GetUsageMode(::grpc::ServerContext * /*context*/,
                                                             const ::workrave::core::GetUsageModeRequest *request,
                                                             ::workrave::core::GetUsageModeResponse *response)

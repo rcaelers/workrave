@@ -131,6 +131,10 @@ namespace workrave::core_shadow
               return command_line(
                 {"set_operation_mode_for", std::to_string(rpc_enum(message, "mode")), std::to_string(duration.count())});
             }
+          if (request.method == "SetOperationModeUntilNextDay")
+            {
+              return command_line({"set_operation_mode_for", std::to_string(rpc_enum(message, "mode")), "-1"});
+            }
           if (request.method == "SetUsageMode")
             {
               return command_line({"set_usage_mode", std::to_string(rpc_enum(message, "mode"))});

@@ -561,6 +561,13 @@ Core::set_operation_mode_for(OperationMode mode, std::chrono::minutes duration)
     }
 }
 
+void
+Core::set_operation_mode_until_next_day(OperationMode mode)
+{
+  using namespace std::chrono_literals;
+  set_operation_mode_for(mode, -1min);
+}
+
 //! Temporarily overrides the operation mode.
 void
 Core::set_operation_mode_override(OperationMode mode, const std::string &id)

@@ -51,6 +51,8 @@ private:
 
   void dispatch_SetOperationModeFor(GVariant *parameters, GDBusMethodInvocation *invocation);
 
+  void dispatch_SetOperationModeUntilNextDay(GVariant *parameters, GDBusMethodInvocation *invocation);
+
   void dispatch_GetUsageMode(GVariant *parameters, GDBusMethodInvocation *invocation);
 
   void dispatch_SetUsageMode(GVariant *parameters, GDBusMethodInvocation *invocation);

@@ -33,7 +33,7 @@ namespace rpc
   // Parses text made of "<number><unit>" tokens (h/m/s, case-insensitive),
   // optionally separated by whitespace, e.g. "1h30m", "1h 30m", "90m", "45s".
   // A bare number with no unit is treated as minutes. Throws RpcException on
-  // malformed input.
+  // malformed or out-of-range input.
   std::chrono::seconds parse_duration(std::string_view text);
 } // namespace rpc
 

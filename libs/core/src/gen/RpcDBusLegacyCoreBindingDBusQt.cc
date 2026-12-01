@@ -518,6 +518,18 @@ org_workrave_CoreInterface::introspection() const noexcept
 
   "\n"
 
+  "    <method name=\"SetOperationModeUntilNextDay\">\n"
+
+  "\n"
+
+  "      <arg type=\"s\" name=\"mode\" direction=\"in\" />\n"
+
+  "\n"
+
+  "    </method>\n"
+
+  "\n"
+
   "    <method name=\"GetUsageMode\">\n"
 
   "\n"
@@ -597,7 +609,7 @@ org_workrave_CoreInterface::dispatch(const QDBusMessage &message, const QDBusCon
     std::string_view name;
     Method method;
   };
-  static constexpr std::array<Entry, 11> methods =
+  static constexpr std::array<Entry, 12> methods =
   { {
 
       {.name = "IsActive", .method = &org_workrave_CoreInterface::dispatch_IsActive},
@@ -615,6 +627,8 @@ org_workrave_CoreInterface::dispatch(const QDBusMessage &message, const QDBusCon
       {.name = "SetOperationMode", .method = &org_workrave_CoreInterface::dispatch_SetOperationMode},
 
       {.name = "SetOperationModeFor", .method = &org_workrave_CoreInterface::dispatch_SetOperationModeFor},
+
+      {.name = "SetOperationModeUntilNextDay", .method = &org_workrave_CoreInterface::dispatch_SetOperationModeUntilNextDay},
 
       {.name = "GetUsageMode", .method = &org_workrave_CoreInterface::dispatch_GetUsageMode},
 
@@ -957,6 +971,47 @@ org_workrave_CoreInterface::dispatch_SetOperationModeFor(const QDBusMessage &mes
       throw ::workrave::rpc::dbus::Error(
         std::string(::workrave::rpc::dbus::error_names::failed),
         "Failed to send reply for org.workrave.CoreInterface.SetOperationModeFor");
+    }
+}
+
+
+void
+org_workrave_CoreInterface::dispatch_SetOperationModeUntilNextDay(const QDBusMessage &message, const QDBusConnection &connection)
+{
+
+  workrave::OperationMode p_mode{};
+
+
+
+  const auto num_in_args = message.arguments().size();
+  if (num_in_args != 1)
+    {
+      throw ::workrave::rpc::dbus::Error(
+        std::string(::workrave::rpc::dbus::error_names::invalid_args),
+        "Incorrect number of input parameters for org.workrave.CoreInterface.SetOperationModeUntilNextDay");
+    }
+
+
+
+  p_mode = ::workrave::rpc::dbus::QtCodec<workrave::OperationMode>::decode(message.arguments().at(0));
+
+
+
+
+  implementation_.set_operation_mode_until_next_day(p_mode);
+
+
+  QDBusMessage reply = message.createReply();
+
+
+
+
+
+  if (!connection.send(reply))
+    {
+      throw ::workrave::rpc::dbus::Error(
+        std::string(::workrave::rpc::dbus::error_names::failed),
+        "Failed to send reply for org.workrave.CoreInterface.SetOperationModeUntilNextDay");
     }
 }
 

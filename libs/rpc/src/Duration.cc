@@ -61,6 +61,8 @@ namespace rpc
           }
         any_token = true;
 
+        // A bare number with no unit is treated as minutes.
+        auto unit_seconds = 60;
         if (i < text.size() && std::isspace(static_cast<unsigned char>(text[i])) == 0)
           {
             char unit = static_cast<char>(std::tolower(static_cast<unsigned char>(text[i])));
@@ -68,23 +70,23 @@ namespace rpc
             switch (unit)
               {
               case 'h':
-                total += std::chrono::hours(value);
+                unit_seconds = 3600;
                 break;
               case 'm':
-                total += std::chrono::minutes(value);
                 break;
               case 's':
-                total += std::chrono::seconds(value);
+                unit_seconds = 1;
                 break;
               default:
                 throw RpcException("invalid duration '" + std::string(text) + "': unknown unit '" + unit + "'");
               }
           }
-        else
+
+        if (value > (std::chrono::seconds::max() - total).count() / unit_seconds)
           {
-            // A bare number with no unit is treated as minutes.
-            total += std::chrono::minutes(value);
+            throw RpcException("invalid duration '" + std::string(text) + "': duration out of range");
           }
+        total += std::chrono::seconds(value * unit_seconds);
       }
 
     if (!any_token)

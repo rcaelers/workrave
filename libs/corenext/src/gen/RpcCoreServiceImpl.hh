@@ -53,6 +53,10 @@ public:
                                  const ::workrave::core::SetOperationModeForRequest *request,
                                  ::workrave::core::SetOperationModeForResponse *response) override;
 
+  ::grpc::Status SetOperationModeUntilNextDay(::grpc::ServerContext *context,
+                                 const ::workrave::core::SetOperationModeUntilNextDayRequest *request,
+                                 ::workrave::core::SetOperationModeUntilNextDayResponse *response) override;
+
   ::grpc::Status GetUsageMode(::grpc::ServerContext *context,
                                  const ::workrave::core::GetUsageModeRequest *request,
                                  ::workrave::core::GetUsageModeResponse *response) override;

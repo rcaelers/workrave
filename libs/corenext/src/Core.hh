@@ -78,6 +78,8 @@ public:
   void set_operation_mode(workrave::OperationMode mode) override;
   // @rpc(name="SetOperationModeFor")
   void set_operation_mode_for(workrave::OperationMode mode, std::chrono::minutes duration) override;
+  // @rpc(name="SetOperationModeUntilNextDay")
+  void set_operation_mode_until_next_day(workrave::OperationMode mode);
   void set_operation_mode_override(workrave::OperationMode mode, const std::string &id) override;
   void remove_operation_mode_override(const std::string &id) override;
   // @rpc(name="GetUsageMode")

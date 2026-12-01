@@ -53,6 +53,23 @@ Python/Jinja generator have been removed:
 Qt builds select QtDBus and GTK builds select GDBus automatically. Both native
 outputs are checked in so `RPC_CODEGEN=AUTO` also works without Rust/libclang.
 
+This D-Bus call switches to quiet mode for 30 minutes.
+
+```bash
+gdbus call --session --dest org.workrave.Workrave \
+  --object-path /org/workrave/Workrave/Core \
+  --method org.workrave.CoreInterface.SetOperationModeFor quiet 30m
+```
+
+`SetOperationModeUntilNextDay` takes only the mode and returns to normal when
+Workrave resets its daily limit.
+
+```bash
+gdbus call --session --dest org.workrave.Workrave \
+  --object-path /org/workrave/Workrave/Core \
+  --method org.workrave.CoreInterface.SetOperationModeUntilNextDay suspended
+```
+
 ## Transport
 
 The server listens on a named local domain socket in the per-user state
@@ -170,12 +187,14 @@ grpcurl -plaintext -d '{}' unix:$SOCKET workrave.CoreService/GetActiveOperationM
 grpcurl -plaintext -d '{"mode":"OPERATION_MODE_SUSPENDED"}' \
   unix:$SOCKET workrave.CoreService/SetOperationMode
 
-# Suspend for a while, then automatically revert. `duration` accepts
-# human-friendly text — "1h30m", "1h 30m", "90m", "45s", or a bare number
-# (treated as minutes) — parsed server-side, not a raw integer whose unit
-# you'd have to guess.
+# Suspend for a while, then automatically return to normal. Durations
+# like "1h30m", "1h 30m", "90m", and "90" all mean 90 minutes.
 grpcurl -plaintext -d '{"mode":"OPERATION_MODE_SUSPENDED","duration":"1h30m"}' \
   unix:$SOCKET workrave.CoreService/SetOperationModeFor
+
+# Switch to quiet mode until Workrave resets the daily limit.
+grpcurl -plaintext -d '{"mode":"OPERATION_MODE_QUIET"}' \
+  unix:$SOCKET workrave.CoreService/SetOperationModeUntilNextDay
 
 # ForceBreak's request shape — `break_hint` is a repeated enum (a bitmask on
 # the C++ side, workrave::utils::Flags<BreakHint>) — pass zero or more

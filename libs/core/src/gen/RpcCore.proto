@@ -25,6 +25,8 @@ service CoreService {
 
   rpc SetOperationModeFor(.workrave.core.SetOperationModeForRequest) returns (.workrave.core.SetOperationModeForResponse);
 
+  rpc SetOperationModeUntilNextDay(.workrave.core.SetOperationModeUntilNextDayRequest) returns (.workrave.core.SetOperationModeUntilNextDayResponse);
+
   rpc GetUsageMode(.workrave.core.GetUsageModeRequest) returns (.workrave.core.GetUsageModeResponse);
 
   rpc SetUsageMode(.workrave.core.SetUsageModeRequest) returns (.workrave.core.SetUsageModeResponse);

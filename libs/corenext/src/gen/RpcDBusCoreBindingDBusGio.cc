@@ -337,6 +337,12 @@ org_workrave_CoreInterface::introspection() const noexcept
 
   "    </method>\n"
 
+  "    <method name=\"SetOperationModeUntilNextDay\">\n"
+
+  "      <arg type=\"s\" name=\"mode\" direction=\"in\" />\n"
+
+  "    </method>\n"
+
   "    <method name=\"GetUsageMode\">\n"
 
   "      <arg type=\"s\" name=\"result\" direction=\"out\" />\n"
@@ -379,7 +385,7 @@ org_workrave_CoreInterface::dispatch(std::string_view method, GVariant *paramete
 {
   using Method = void (org_workrave_CoreInterface::*)(GVariant *, GDBusMethodInvocation *);
   struct Entry { std::string_view name; Method method; };
-  static constexpr std::array<Entry, 11> methods = { {
+  static constexpr std::array<Entry, 12> methods = { {
 
     {.name = "ForceBreak", .method = &org_workrave_CoreInterface::dispatch_ForceBreak},
 
@@ -396,6 +402,8 @@ org_workrave_CoreInterface::dispatch(std::string_view method, GVariant *paramete
     {.name = "SetOperationMode", .method = &org_workrave_CoreInterface::dispatch_SetOperationMode},
 
     {.name = "SetOperationModeFor", .method = &org_workrave_CoreInterface::dispatch_SetOperationModeFor},
+
+    {.name = "SetOperationModeUntilNextDay", .method = &org_workrave_CoreInterface::dispatch_SetOperationModeUntilNextDay},
 
     {.name = "GetUsageMode", .method = &org_workrave_CoreInterface::dispatch_GetUsageMode},
 
@@ -658,6 +666,38 @@ org_workrave_CoreInterface::dispatch_SetOperationModeFor(GVariant *parameters, G
   ::workrave::rpc::dbus::GioUnixFdList reply_fd_list;
 
 
+
+
+
+
+  GVariant *reply = g_variant_new_tuple(
+    reply_values.empty() ? nullptr : reply_values.data(), reply_values.size());
+  ::workrave::rpc::dbus::gio_return_method_value(invocation, reply, reply_fd_list.get());
+}
+
+
+void
+org_workrave_CoreInterface::dispatch_SetOperationModeUntilNextDay(GVariant *parameters, GDBusMethodInvocation *invocation)
+{
+  if (parameters == nullptr || !g_variant_is_of_type(parameters, G_VARIANT_TYPE_TUPLE)
+      || g_variant_n_children(parameters) != 1)
+    {
+      throw ::workrave::rpc::dbus::Error(
+        std::string(::workrave::rpc::dbus::error_names::invalid_args),
+        "Incorrect number of input parameters for org.workrave.CoreInterface.SetOperationModeUntilNextDay");
+    }
+
+  workrave::OperationMode p_mode{};
+
+  p_mode = ::workrave::rpc::dbus::gio_decode_child<workrave::OperationMode>(parameters, 0);
+
+
+
+  implementation_.set_operation_mode_until_next_day(p_mode);
+
+
+  std::vector<GVariant *> reply_values;
+  ::workrave::rpc::dbus::GioUnixFdList reply_fd_list;
 
 
 

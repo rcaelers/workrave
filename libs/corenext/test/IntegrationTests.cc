@@ -64,6 +64,11 @@ using namespace std::chrono_literals;
 #include "ActivityMonitorStub.hh"
 #include "LocalActivityMonitor.hh"
 #include "DiagnosticsCapture.hh"
+#include "Core.hh"
+
+#if defined(HAVE_GRPC) && defined(HAVE_CORE_NEXT)
+#  include "RpcCoreServiceImpl.hh"
+#endif
 
 using namespace workrave::config;
 
@@ -1631,7 +1636,23 @@ TEST_F(IntegrationTest, test_operation_mode_autoreset_daily_reset)
   EXPECT_EQ(core->get_active_operation_mode(), workrave::OperationMode::Suspended);
 
   expect(10, "operationmode", "mode=2");
-  core->set_operation_mode_for(workrave::OperationMode::Quiet, std::chrono::minutes(-1));
+#if defined(HAVE_GRPC) && defined(HAVE_CORE_NEXT)
+  workrave::core::rpc::CoreService service(static_cast<Core &>(*core));
+  workrave::core::SetOperationModeForRequest timed_request;
+  workrave::core::SetOperationModeForResponse timed_response;
+  timed_request.set_mode(workrave::core::OPERATION_MODE_QUIET);
+  timed_request.set_duration("-1");
+  EXPECT_EQ(service.SetOperationModeFor(nullptr, &timed_request, &timed_response).error_code(),
+            grpc::StatusCode::INVALID_ARGUMENT);
+  EXPECT_EQ(core->get_active_operation_mode(), workrave::OperationMode::Suspended);
+
+  workrave::core::SetOperationModeUntilNextDayRequest request;
+  workrave::core::SetOperationModeUntilNextDayResponse response;
+  request.set_mode(workrave::core::OPERATION_MODE_QUIET);
+  ASSERT_TRUE(service.SetOperationModeUntilNextDay(nullptr, &request, &response).ok());
+#else
+  static_cast<Core &>(*core).set_operation_mode_until_next_day(workrave::OperationMode::Quiet);
+#endif
   EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_duration()() == -1min);
   EXPECT_TRUE(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
   EXPECT_EQ(core->get_active_operation_mode(), workrave::OperationMode::Quiet);
