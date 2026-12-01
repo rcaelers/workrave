@@ -156,6 +156,10 @@ ToolkitMacOS::eventFilter(QObject *obj, QEvent *event)
       bool floating = main_window->windowFlags().testFlag(Qt::FramelessWindowHint) || main_window->windowType() == Qt::Tool;
       configure_native_window(main_window->windowHandle(), main_window->testAttribute(Qt::WA_TranslucentBackground), floating);
     }
+  else if (obj == debug_dialog && (event->type() == QEvent::Show || event->type() == QEvent::Hide))
+    {
+      update_dock_visibility();
+    }
   return Toolkit::eventFilter(obj, event);
 }
 
@@ -182,6 +186,39 @@ ToolkitMacOS::show_preferences()
 }
 
 void
+ToolkitMacOS::show_statistics()
+{
+  Toolkit::show_statistics();
+  if (statistics_dialog)
+    {
+      connect(statistics_dialog.get(), &QmlStatisticsDialog::signal_visibility_changed, this, &ToolkitMacOS::on_dock_dialog_visibility_changed, Qt::UniqueConnection);
+    }
+  update_dock_visibility();
+}
+
+void
+ToolkitMacOS::show_exercises()
+{
+  Toolkit::show_exercises();
+  if (exercises_dialog)
+    {
+      connect(exercises_dialog.get(), &QmlExercisesDialog::signal_visibility_changed, this, &ToolkitMacOS::on_dock_dialog_visibility_changed, Qt::UniqueConnection);
+    }
+  update_dock_visibility();
+}
+
+void
+ToolkitMacOS::show_debug()
+{
+  Toolkit::show_debug();
+  if (debug_dialog)
+    {
+      debug_dialog->installEventFilter(this);
+    }
+  update_dock_visibility();
+}
+
+void
 ToolkitMacOS::on_dock_dialog_visibility_changed(bool)
 {
   update_dock_visibility();
@@ -190,9 +227,15 @@ ToolkitMacOS::on_dock_dialog_visibility_changed(bool)
 void
 ToolkitMacOS::update_dock_visibility()
 {
-  // While the Preferences or About dialog is open, run as a regular app so
+  // While any Workrave window other than the status window (Preferences,
+  // About, Statistics, Exercises, Debug) is open, run as a regular app so
   // Workrave shows in the Dock and Cmd-Tab; otherwise stay an agent app.
-  bool show_in_dock = (about_dialog != nullptr && about_dialog->is_visible()) || (preferences_dialog != nullptr && preferences_dialog->is_visible());
+  // The main status window is deliberately ignored.
+  bool show_in_dock = (about_dialog != nullptr && about_dialog->is_visible())
+                      || (preferences_dialog != nullptr && preferences_dialog->is_visible())
+                      || (statistics_dialog != nullptr && statistics_dialog->is_visible())
+                      || (exercises_dialog != nullptr && exercises_dialog->is_visible())
+                      || (debug_dialog != nullptr && debug_dialog->isVisible());
   NSApplicationActivationPolicy policy = show_in_dock ? NSApplicationActivationPolicyRegular : NSApplicationActivationPolicyAccessory;
   if ([NSApp activationPolicy] != policy)
     {

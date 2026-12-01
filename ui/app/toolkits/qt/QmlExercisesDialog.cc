@@ -311,6 +311,8 @@ QmlExercisesDialog::QmlExercisesDialog(std::shared_ptr<IApplicationContext> app,
   });
 
   view->setSource(QUrl("qrc:/sanctuary/ExercisesShell.qml"));
+
+  QObject::connect(view, &QWindow::visibleChanged, this, &QmlExercisesDialog::signal_visibility_changed);
 }
 
 QmlExercisesDialog::~QmlExercisesDialog()
@@ -330,6 +332,12 @@ void
 QmlExercisesDialog::onCloseRequested()
 {
   view->hide();
+}
+
+bool
+QmlExercisesDialog::is_visible() const
+{
+  return view != nullptr && view->isVisible();
 }
 
 void
