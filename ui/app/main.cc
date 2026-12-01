@@ -22,8 +22,9 @@
 #include <spdlog/common.h>
 
 #if defined(PLATFORM_OS_WINDOWS)
+#  include <cstdio>
 #  include <io.h>
-#  include <fcntl.h>
+#  include <windows.h>
 #  include "utils/W32ActiveSetup.hh"
 #  include "platforms/windows/Remote.hh"
 #endif
@@ -117,29 +118,6 @@ init_logging()
 #endif
 }
 
-#if defined(PLATFORM_OS_WINDOWS)
-static bool
-acquire_single_instance()
-{
-  static HANDLE mtx = nullptr;
-
-  mtx = CreateMutexA(nullptr, FALSE, "WorkraveMutex");
-  if (mtx == nullptr)
-    {
-      // Never run a second state writer when the shared instance lock fails.
-      return false;
-    }
-  if (mtx != nullptr && GetLastError() == ERROR_ALREADY_EXISTS)
-    {
-      Remote remote;
-      remote.open();
-      return false;
-    }
-
-  return true;
-}
-#endif
-
 #ifdef PLATFORM_OS_WINDOWS
 static void
 update_keymap()
@@ -184,8 +162,19 @@ int
 run(int argc, char **argv)
 {
 #if defined(PLATFORM_OS_WINDOWS)
-  if (!acquire_single_instance())
+  // Keep the installer-compatible mutex open until process exit, including log teardown.
+  HANDLE mutex = CreateMutexW(nullptr, FALSE, L"WorkraveMutex");
+  const DWORD error = GetLastError();
+  if (mutex == nullptr)
     {
+      std::fprintf(stderr, "Workrave could not check for another instance (Windows error %lu).\n", error);
+      return 1;
+    }
+  if (error == ERROR_ALREADY_EXISTS)
+    {
+      CloseHandle(mutex);
+      std::fputs("Workrave is already running.\n", stderr);
+      Remote().open();
       return 0;
     }
 #endif
@@ -234,8 +223,6 @@ main(int argc, char **argv)
 
 #else
 
-#  include <windows.h>
-
 int WINAPI
 WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int iCmdShow)
 {
@@ -244,9 +231,7 @@ WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, PSTR szCmdLine, int iCmdSh
   (void)iCmdShow;
 
   char *argv[] = {szCmdLine};
-
-  run(sizeof(argv) / sizeof(argv[0]), argv);
-  return (0);
+  return run(sizeof(argv) / sizeof(argv[0]), argv);
 }
 
 #endif

@@ -1429,7 +1429,24 @@ add_custom_target(dist
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 
 #----------------------------------------------------------------------------------------------------
-#
+# GCC static analyzer
+
+option(WITH_GCC_ANALYZER "Enable GCC static analysis (-fanalyzer)" OFF)
+if (WITH_GCC_ANALYZER)
+  include(CheckCompilerFlag)
+  foreach (language IN ITEMS C CXX)
+    if (CMAKE_${language}_COMPILER_ID STREQUAL "GNU")
+      check_compiler_flag(${language} "-fanalyzer" ${language}_COMPILER_SUPPORTS_FANALYZER)
+      if (NOT ${language}_COMPILER_SUPPORTS_FANALYZER)
+        message(FATAL_ERROR "WITH_GCC_ANALYZER requires a GCC ${language} compiler that supports -fanalyzer")
+      endif()
+      add_compile_options("$<$<COMPILE_LANG_AND_ID:${language},GNU>:-fanalyzer>")
+    endif()
+  endforeach()
+endif()
+
+#----------------------------------------------------------------------------------------------------
+# Workrave targets
 
 add_subdirectory(po)
 add_subdirectory(libs)
