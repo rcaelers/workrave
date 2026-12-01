@@ -23,6 +23,7 @@
 
 #include "ui/GUIConfig.hh"
 
+#include "commonui/MenuDefs.hh"
 #include "ToolkitMenu.hh"
 #include "UiUtil.hh"
 
@@ -53,7 +54,15 @@ StatusIcon::StatusIcon(std::shared_ptr<IApplicationContext> app)
 
   tray_icon = std::make_shared<QSystemTrayIcon>();
 
+#if defined(PLATFORM_OS_MACOS)
+  // macOS: hide "Open" from the status-bar icon menu — there is no separate
+  // applet/main-window toggle there; the status window visibility is
+  // controlled from Preferences, and clicking the icon just opens this menu.
+  menu = std::make_shared<ToolkitMenu>(app->get_menu_model(),
+                                        [](menus::Node::Ptr node) { return node->get_id() != MenuId::OPEN; });
+#else
   menu = std::make_shared<ToolkitMenu>(app->get_menu_model());
+#endif
 
   tray_icon->setContextMenu(menu->get_menu());
 
