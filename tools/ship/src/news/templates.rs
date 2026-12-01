@@ -15,7 +15,12 @@ const GITHUB_TMPL: &str = include_str!("../../templates/github.tmpl");
 const NEWS_TMPL: &str = include_str!("../../templates/news.tmpl");
 
 pub fn load_templates(env: &mut Environment<'static>) -> Result<(), Error> {
-    env.set_keep_trailing_newline(true);
+    let syntax = env
+        .syntax()
+        .to_builder()
+        .keep_trailing_newline(true)
+        .build()?;
+    env.set_syntax(syntax);
     env.set_undefined_behavior(UndefinedBehavior::Chainable);
     env.add_template("appcast.tmpl", APPCAST_TMPL)?;
     env.add_template("blog.tmpl", BLOG_TMPL)?;

@@ -1,5 +1,5 @@
 use anyhow::{Context, Result};
-use minijinja::value::Value as JValue;
+use minijinja::value::Serde;
 use minijinja::{context, Environment};
 use serde_json::Value;
 use std::path::Path;
@@ -38,15 +38,12 @@ impl NewsGenerator {
         // Snapshot the previous version before filter_releases mutates the array.
         let previous_version = self.compute_previous_version();
         self.filter_releases();
-        let releases_value = serde_json::to_string(&self.news)?;
-        let releases_jvalue: JValue = serde_json::from_str(&releases_value)?;
-
         let tmpl = env.get_template(&format!("{}.tmpl", self.params.template))?;
         let ctx = context! {
             previous_version => previous_version,
-            series => self.params.series,
+            series => self.params.series.as_str(),
             increment => self.params.increment,
-            releases => releases_jvalue,
+            releases => Serde(&self.news),
         };
         let out = tmpl.render(ctx)?;
         Ok(out)

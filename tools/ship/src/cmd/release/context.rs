@@ -10,7 +10,8 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use anyhow::{anyhow, bail, Context, Result};
-use minijinja::value::Value;
+use minijinja::syntax::SyntaxConfig;
+use minijinja::value::Serde;
 use minijinja::{Environment, Error, ErrorKind, UndefinedBehavior};
 use serde::Serialize;
 
@@ -140,7 +141,12 @@ impl Renderer {
         // Undefined variables render empty, but attribute access on an
         // undefined value is an error, so a typo like `verison.tag` fails.
         env.set_undefined_behavior(UndefinedBehavior::Lenient);
-        env.set_keep_trailing_newline(true);
+        env.set_syntax(
+            SyntaxConfig::builder()
+                .keep_trailing_newline(true)
+                .build()
+                .expect("default template delimiters are valid"),
+        );
 
         let preview = matches!(secrets, Secrets::Placeholder);
         let cache: Arc<Mutex<HashMap<String, String>>> = Arc::new(Mutex::new(HashMap::new()));
@@ -244,7 +250,7 @@ impl Renderer {
             }
         }
         self.env
-            .render_str(template, Value::from_serialize(value))
+            .render_str(template, Serde(value))
             .with_context(|| format!("rendering `{template}`"))
     }
 
@@ -279,7 +285,7 @@ impl Renderer {
             };
             let expression = self.env.compile_expression(&call)?;
             Ok(serde_json::to_value(
-                expression.eval(minijinja::context! { args => args })?,
+                expression.eval(minijinja::context! { args => Serde(args) })?,
             )?)
         })
     }

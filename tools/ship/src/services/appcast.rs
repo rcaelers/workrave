@@ -1,5 +1,5 @@
 use anyhow::{Context, Result};
-use minijinja::value::Value as JValue;
+use minijinja::value::{Serde, Value as JValue};
 use minijinja::{context, Environment};
 use regex::Regex;
 use serde_json::Value;
@@ -150,12 +150,11 @@ impl AppcastGenerator {
             }
         });
 
-        let builds_jvalue: JValue = serde_json::from_str(&serde_json::to_string(
-            self.catalog.get("builds").unwrap_or(&Value::Array(vec![])),
-        )?)?;
+        let empty_builds = Value::Array(Vec::new());
+        let builds = self.catalog.get("builds").unwrap_or(&empty_builds);
         let tmpl = env.get_template("appcast.tmpl")?;
         let out = tmpl.render(context! {
-            builds => builds_jvalue,
+            builds => Serde(builds),
             environment => self.environment,
             edition => self.edition,
         })?;

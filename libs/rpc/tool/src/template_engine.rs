@@ -5,6 +5,8 @@
 //! escaping, recursion, and trailing-newline behavior.
 
 use anyhow::{Context, Result};
+use minijinja::syntax::SyntaxConfig;
+use minijinja::value::Serde;
 use minijinja::{AutoEscape, Environment, UndefinedBehavior};
 use serde::Serialize;
 
@@ -15,7 +17,12 @@ pub(crate) fn new_environment() -> Environment<'static> {
     environment.set_auto_escape_callback(|_| AutoEscape::None);
     environment.set_undefined_behavior(UndefinedBehavior::Strict);
     environment.set_recursion_limit(TEMPLATE_RECURSION_LIMIT);
-    environment.set_keep_trailing_newline(true);
+    environment.set_syntax(
+        SyntaxConfig::builder()
+            .keep_trailing_newline(true)
+            .build()
+            .expect("default template delimiters are valid"),
+    );
     environment
 }
 
@@ -42,7 +49,7 @@ pub(crate) fn render_template<T: Serialize>(
     environment
         .get_template(root_name)
         .with_context(|| format!("loading root template '{root_name}'"))?
-        .render(model)
+        .render(Serde(model))
         .with_context(|| format!("rendering root template '{root_name}'"))
 }
 
@@ -51,6 +58,7 @@ mod tests {
     use std::collections::BTreeMap;
 
     use minijinja::context;
+    use minijinja::value::Serde;
     use serde::Serialize;
 
     use super::new_environment;
@@ -164,7 +172,7 @@ mod tests {
         let output = environment
             .get_template("root.jinja")
             .unwrap()
-            .render(context!(model => &model))
+            .render(context!(model => Serde(&model)))
             .unwrap();
 
         assert!(
