@@ -115,6 +115,8 @@ public:
   bool is_master() const;
 
   // DBus functions.
+  void set_operation_mode_for_dbus(OperationMode mode, const std::string &duration);
+  void set_operation_mode_until_next_day(OperationMode mode);
   void report_external_activity(std::string who, bool act);
   void is_timer_running(BreakId id, bool &value);
   void get_timer_elapsed(BreakId id, int *value);

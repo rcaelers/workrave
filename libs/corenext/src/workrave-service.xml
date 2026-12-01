@@ -42,6 +42,15 @@
       <arg type="operation_mode" name="mode" direction="in" />
     </method>
 
+    <method name="SetOperationModeFor" csymbol="set_operation_mode_for_dbus">
+      <arg type="operation_mode" name="mode" direction="in" />
+      <arg type="string" name="duration" direction="in" />
+    </method>
+
+    <method name="SetOperationModeUntilNextDay" csymbol="set_operation_mode_until_next_day">
+      <arg type="operation_mode" name="mode" direction="in" />
+    </method>
+
     <method name="GetOperationMode" csymbol="get_regular_operation_mode">
       <arg type="operation_mode" name="mode" direction="out" hint="return"/>
     </method>

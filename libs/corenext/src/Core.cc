@@ -41,6 +41,7 @@
 #include "core/CoreConfig.hh"
 #include "Statistics.hh"
 
+#include "dbus/DBusDuration.hh"
 #include "dbus/DBusFactory.hh"
 #if defined(HAVE_DBUS)
 #  include "DBusWorkraveNext.hh"
@@ -254,6 +255,19 @@ void
 Core::set_operation_mode_for(OperationMode mode, std::chrono::minutes duration)
 {
   core_modes->set_operation_mode_for(mode, duration);
+}
+
+void
+Core::set_operation_mode_for_dbus(OperationMode mode, const std::string &duration)
+{
+  set_operation_mode_for(mode, workrave::dbus::parse_operation_mode_duration(duration));
+}
+
+void
+Core::set_operation_mode_until_next_day(OperationMode mode)
+{
+  using namespace std::chrono_literals;
+  set_operation_mode_for(mode, -1min);
 }
 
 //! Temporarily overrides the operation mode.

@@ -55,6 +55,7 @@
 #include "utils/AssetPath.hh"
 #include "utils/Paths.hh"
 
+#include "dbus/DBusDuration.hh"
 #include "dbus/DBusFactory.hh"
 #if defined(PLATFORM_OS_WINDOWS_NATIVE)
 #  undef interface
@@ -481,6 +482,19 @@ Core::set_operation_mode_for(OperationMode mode, std::chrono::minutes duration)
     {
       CoreConfig::operation_mode_auto_reset_time().set(std::chrono::system_clock::time_point{});
     }
+}
+
+void
+Core::set_operation_mode_for_dbus(OperationMode mode, const std::string &duration)
+{
+  set_operation_mode_for(mode, workrave::dbus::parse_operation_mode_duration(duration));
+}
+
+void
+Core::set_operation_mode_until_next_day(OperationMode mode)
+{
+  using namespace std::chrono_literals;
+  set_operation_mode_for(mode, -1min);
 }
 
 //! Temporarily overrides the operation mode.

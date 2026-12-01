@@ -69,6 +69,8 @@ public:
   void force_idle() override;
 
   // DBus functions.
+  void set_operation_mode_for_dbus(workrave::OperationMode mode, const std::string &duration);
+  void set_operation_mode_until_next_day(workrave::OperationMode mode);
   void report_external_activity(std::string who, bool act);
 
 private:

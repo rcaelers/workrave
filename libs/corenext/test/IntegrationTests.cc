@@ -56,6 +56,7 @@ using namespace std::chrono_literals;
 #include "utils/TimeSource.hh"
 #include "debug.hh"
 
+#include "Core.hh"
 #include "Timer.hh"
 #include "ICoreTestHooks.hh"
 
@@ -1021,7 +1022,7 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset)
 
   // Revert to normal after 2 minutes
   expect(10, "operationmode", "mode=2");
-  core->set_operation_mode_for(workrave::OperationMode::Quiet, std::chrono::minutes(2));
+  static_cast<Core &>(*core).set_operation_mode_for_dbus(workrave::OperationMode::Quiet, "2m");
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
 
@@ -1132,7 +1133,7 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset_daily_reset)
   BOOST_CHECK_EQUAL(core->get_active_operation_mode(), workrave::OperationMode::Suspended);
 
   expect(10, "operationmode", "mode=2");
-  core->set_operation_mode_for(workrave::OperationMode::Quiet, std::chrono::minutes(-1));
+  static_cast<Core &>(*core).set_operation_mode_until_next_day(workrave::OperationMode::Quiet);
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == -1min);
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
   BOOST_CHECK_EQUAL(core->get_active_operation_mode(), workrave::OperationMode::Quiet);

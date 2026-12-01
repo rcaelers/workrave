@@ -1,4 +1,5 @@
 add_library(workrave-libs-dbus STATIC
+  DBusDuration.cc
   DBusFactory.cc
   DBusException.cc
   DBusDummy.cc
@@ -28,6 +29,7 @@ if (HAVE_DBUS_TEST_GIO)
 endif()
 
 add_library(workrave-libs-dbus-stub STATIC
+  DBusDuration.cc
   DBusFactory.cc
   DBusException.cc
   DBusDummy.cc)

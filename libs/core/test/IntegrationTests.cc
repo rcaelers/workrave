@@ -1159,9 +1159,13 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset)
   tick(false, 10);
   BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
 
+  BOOST_CHECK_THROW(Core::get_instance()->set_operation_mode_for_dbus(OperationMode::Quiet, "-1"),
+                    workrave::dbus::DBusRemoteException);
+  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
+
   // Revert to normal after 2 minutes
   expect(10, "operationmode", "mode=2");
-  core->set_operation_mode_for(OperationMode::Quiet, std::chrono::minutes(2));
+  Core::get_instance()->set_operation_mode_for_dbus(OperationMode::Quiet, "2m");
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
 
@@ -1272,7 +1276,7 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset_daily_reset)
   BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Suspended);
 
   expect(10, "operationmode", "mode=2");
-  core->set_operation_mode_for(OperationMode::Quiet, std::chrono::minutes(-1));
+  Core::get_instance()->set_operation_mode_until_next_day(OperationMode::Quiet);
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == -1min);
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == std::chrono::system_clock::time_point{});
   BOOST_CHECK_EQUAL(core->get_active_operation_mode(), OperationMode::Quiet);
