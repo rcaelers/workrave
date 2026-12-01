@@ -1020,9 +1020,15 @@ BOOST_AUTO_TEST_CASE(test_operation_mode_autoreset)
   tick(false, 10);
   BOOST_CHECK_EQUAL(core->get_active_operation_mode(), workrave::OperationMode::Suspended);
 
+  auto &implementation = static_cast<Core &>(*core);
+  // Narrowing this to 32 bits before validation would wrap it to two minutes.
+  BOOST_CHECK_THROW(implementation.set_operation_mode_for_dbus(workrave::OperationMode::Quiet, "4294967298m"),
+                    workrave::dbus::DBusRemoteException);
+  BOOST_CHECK_EQUAL(core->get_active_operation_mode(), workrave::OperationMode::Suspended);
+
   // Revert to normal after 2 minutes
   expect(10, "operationmode", "mode=2");
-  static_cast<Core &>(*core).set_operation_mode_for_dbus(workrave::OperationMode::Quiet, "2m");
+  implementation.set_operation_mode_for_dbus(workrave::OperationMode::Quiet, "2m");
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_duration()() == 2min);
   BOOST_CHECK(CoreConfig::operation_mode_auto_reset_time()() == workrave::utils::TimeSource::get_real_time() + 2min);
 

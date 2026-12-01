@@ -17,6 +17,7 @@
 
 #include "dbus/DBusDuration.hh"
 
+#include <algorithm>
 #include <cctype>
 #include <charconv>
 #include <limits>
@@ -105,14 +106,17 @@ namespace workrave::dbus
         throw invalid_duration(text);
       }
 
-    const auto duration = std::chrono::duration_cast<std::chrono::minutes>(total);
-    const auto clock_remaining = std::chrono::system_clock::time_point::max() - std::chrono::system_clock::now();
-    if (duration.count() > std::numeric_limits<int>::max()
-        || duration > std::chrono::duration_cast<std::chrono::minutes>(clock_remaining))
+    // libc++ uses a 32-bit representation for std::chrono::minutes on Windows.
+    using WideMinutes = std::chrono::duration<long long, std::chrono::minutes::period>;
+    using Clock = std::chrono::system_clock;
+    const auto duration = std::chrono::duration_cast<WideMinutes>(total);
+    const auto clock_remaining = Clock::time_point::max() - std::max(Clock::now(), Clock::time_point{});
+    if (duration.count() > std::numeric_limits<int>::max() || duration > std::chrono::minutes::max()
+        || duration > std::chrono::duration_cast<WideMinutes>(clock_remaining))
       {
         throw invalid_duration(text);
       }
 
-    return duration;
+    return std::chrono::duration_cast<std::chrono::minutes>(duration);
   }
 } // namespace workrave::dbus
