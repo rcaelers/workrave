@@ -3,61 +3,82 @@ set(RPC_TOOL_BIN ${RPC_TOOL_DIR}/target/release/clang-rpc-gen${CMAKE_EXECUTABLE_
 
 set(RPC_CODEGEN "AUTO" CACHE STRING "Build RPC bindings: AUTO, ON, or OFF (use checked-in gen/ files)")
 set_property(CACHE RPC_CODEGEN PROPERTY STRINGS AUTO ON OFF)
-find_program(CARGO "cargo")
-
-# Locate libclang. Most Linux distros split LLVM into per-version packages;
-# the unversioned "libclang.so" symlink that find_library() below can match
-# only ships in the much less commonly installed libclang-<ver>-dev package.
-# The runtime package most people actually have (e.g. libclang1-21) installs
-# only a versioned soname such as /usr/lib/aarch64-linux-gnu/libclang-21.so.21
-# in a multiarch directory, which find_library() cannot match by name. Fall
-# back to globbing for those versioned libraries, picking the newest, the
-# same way the Rust clang-sys crate (used by clang-rpc-gen) locates libclang
-# at its own build time.
-find_library(RPC_LIBCLANG_LIBRARY
-  NAMES clang libclang
-  HINTS "$ENV{LIBCLANG_PATH}" /opt/homebrew/opt/llvm/lib)
-if (NOT RPC_LIBCLANG_LIBRARY)
-  file(GLOB _rpc_libclang_candidates
-    "$ENV{LIBCLANG_PATH}/libclang*.so*"
-    "$ENV{LIBCLANG_PATH}/libclang*.dylib"
-    /usr/lib/llvm-*/lib/libclang-*.so*
-    /usr/lib/*/libclang-*.so*
-    /usr/lib/libclang-*.so*
-    /usr/lib64/libclang-*.so*
-    /usr/local/lib/libclang-*.so*)
-  # libclang-cpp.so* is Clang's separate C++ interface library; clang-sys
-  # (and this glob's intent) need the C API library, plain libclang-<ver>.so*.
-  list(FILTER _rpc_libclang_candidates EXCLUDE REGEX "libclang-cpp")
-  if (_rpc_libclang_candidates)
-    list(SORT _rpc_libclang_candidates COMPARE NATURAL ORDER DESCENDING)
-    list(GET _rpc_libclang_candidates 0 RPC_LIBCLANG_LIBRARY)
-  endif()
-endif()
-if (RPC_LIBCLANG_LIBRARY)
-  get_filename_component(RPC_LIBCLANG_DIR "${RPC_LIBCLANG_LIBRARY}" DIRECTORY)
-  message(STATUS "RPC: found libclang: ${RPC_LIBCLANG_LIBRARY}")
-endif()
-
-if (RPC_CODEGEN STREQUAL "AUTO")
-  if (CARGO AND RPC_LIBCLANG_LIBRARY)
-    set(RPC_CODEGEN_ENABLED ON)
-  else()
-    set(RPC_CODEGEN_ENABLED OFF)
-  endif()
-elseif (RPC_CODEGEN STREQUAL "ON")
-  if (NOT CARGO)
-    message(FATAL_ERROR "RPC_CODEGEN=ON requires Rust/Cargo (https://rustup.rs); use RPC_CODEGEN=OFF for checked-in bindings")
-  endif()
-  if (NOT RPC_LIBCLANG_LIBRARY)
-    message(FATAL_ERROR "RPC_CODEGEN=ON requires libclang; set LIBCLANG_PATH or use RPC_CODEGEN=OFF")
-  endif()
-  set(RPC_CODEGEN_ENABLED ON)
-elseif (RPC_CODEGEN STREQUAL "OFF")
-  set(RPC_CODEGEN_ENABLED OFF)
-else()
+if (NOT RPC_CODEGEN MATCHES "^(AUTO|ON|OFF)$")
   message(FATAL_ERROR "RPC_CODEGEN must be AUTO, ON, or OFF")
 endif()
+
+set(RPC_CODEGEN_ENABLED OFF)
+if (NOT RPC_CODEGEN STREQUAL "OFF")
+  find_program(CARGO cargo)
+  if (DEFINED ENV{RUSTC} AND NOT "$ENV{RUSTC}" STREQUAL "")
+    set(_rpc_rustc "$ENV{RUSTC}")
+  else()
+    find_program(_rpc_rustc rustc NO_CACHE)
+  endif()
+
+  # A rustup shim can exist even when no Rust toolchain is installed.
+  set(_rpc_have_rust OFF)
+  if (CARGO AND _rpc_rustc)
+    execute_process(COMMAND "${CARGO}" --version
+      WORKING_DIRECTORY "${RPC_TOOL_DIR}"
+      RESULT_VARIABLE _rpc_cargo_status OUTPUT_QUIET ERROR_QUIET)
+    execute_process(COMMAND "${_rpc_rustc}" --version
+      WORKING_DIRECTORY "${RPC_TOOL_DIR}"
+      RESULT_VARIABLE _rpc_rustc_status OUTPUT_QUIET ERROR_QUIET)
+    if (_rpc_cargo_status STREQUAL "0" AND _rpc_rustc_status STREQUAL "0")
+      set(_rpc_have_rust ON)
+    endif()
+  endif()
+  if (RPC_CODEGEN STREQUAL "ON" AND NOT _rpc_have_rust)
+    message(FATAL_ERROR "RPC_CODEGEN=ON requires working Rust and Cargo (https://rustup.rs); use RPC_CODEGEN=OFF for checked-in bindings")
+  endif()
+
+  # Locate libclang. Most Linux distros split LLVM into per-version packages;
+  # the unversioned "libclang.so" symlink that find_library() below can match
+  # only ships in the much less commonly installed libclang-<ver>-dev package.
+  # The runtime package most people actually have (e.g. libclang1-21) installs
+  # only a versioned soname such as /usr/lib/aarch64-linux-gnu/libclang-21.so.21
+  # in a multiarch directory, which find_library() cannot match by name. Fall
+  # back to globbing for those versioned libraries, picking the newest, the
+  # same way the Rust clang-sys crate (used by clang-rpc-gen) locates libclang
+  # at its own build time.
+  find_library(RPC_LIBCLANG_LIBRARY
+    NAMES clang libclang
+    HINTS "$ENV{LIBCLANG_PATH}" /opt/homebrew/opt/llvm/lib)
+  if (NOT RPC_LIBCLANG_LIBRARY)
+    file(GLOB _rpc_libclang_candidates
+      "$ENV{LIBCLANG_PATH}/libclang*.so*"
+      "$ENV{LIBCLANG_PATH}/libclang*.dylib"
+      /usr/lib/llvm-*/lib/libclang-*.so*
+      /usr/lib/*/libclang-*.so*
+      /usr/lib/libclang-*.so*
+      /usr/lib64/libclang-*.so*
+      /usr/local/lib/libclang-*.so*)
+    # libclang-cpp.so* is Clang's separate C++ interface library; clang-sys
+    # (and this glob's intent) need the C API library, plain libclang-<ver>.so*.
+    list(FILTER _rpc_libclang_candidates EXCLUDE REGEX "libclang-cpp")
+    if (_rpc_libclang_candidates)
+      list(SORT _rpc_libclang_candidates COMPARE NATURAL ORDER DESCENDING)
+      list(GET _rpc_libclang_candidates 0 RPC_LIBCLANG_LIBRARY)
+    endif()
+  endif()
+  if (RPC_LIBCLANG_LIBRARY)
+    get_filename_component(RPC_LIBCLANG_DIR "${RPC_LIBCLANG_LIBRARY}" DIRECTORY)
+    message(STATUS "RPC: found libclang: ${RPC_LIBCLANG_LIBRARY}")
+  endif()
+
+  if (RPC_CODEGEN STREQUAL "ON" AND NOT RPC_LIBCLANG_LIBRARY)
+    message(FATAL_ERROR "RPC_CODEGEN=ON requires libclang; set LIBCLANG_PATH or use RPC_CODEGEN=OFF")
+  endif()
+  if (_rpc_have_rust AND RPC_LIBCLANG_LIBRARY)
+    set(RPC_CODEGEN_ENABLED ON)
+  endif()
+endif()
+
+# Invalidate previous bindings when the effective mode changes in this build tree.
+# Make does not track changes to the custom command itself.
+set(_rpc_codegen_mode_file "${CMAKE_CURRENT_BINARY_DIR}/rpc-codegen-mode")
+file(GENERATE OUTPUT "${_rpc_codegen_mode_file}" CONTENT "${RPC_CODEGEN_ENABLED}\n")
 
 if (RPC_CODEGEN_ENABLED)
   file(GLOB_RECURSE RPC_TOOL_SOURCES CONFIGURE_DEPENDS
@@ -73,7 +94,7 @@ if (RPC_CODEGEN_ENABLED)
     OUTPUT ${RPC_TOOL_BIN}
     COMMAND ${_rpc_cargo_env_command} ${CARGO} build --release --locked
     WORKING_DIRECTORY ${RPC_TOOL_DIR}
-    DEPENDS ${RPC_TOOL_SOURCES} ${RPC_TOOL_DIR}/Cargo.toml
+    DEPENDS ${RPC_TOOL_SOURCES} ${RPC_TOOL_DIR}/Cargo.toml ${RPC_TOOL_DIR}/Cargo.lock
     COMMENT "Building clang-rpc-gen (Rust)")
 
   add_custom_target(clang_rpc_gen_tool ALL DEPENDS ${RPC_TOOL_BIN})
@@ -83,21 +104,6 @@ if (RPC_CODEGEN_ENABLED)
 else()
   message(STATUS "RPC bindings: using checked-in gen/ artifacts (RPC_CODEGEN=${RPC_CODEGEN})")
 endif()
-
-function(rpc_verify_pregenerated HEADER PREGENERATED_DIR NAME)
-  set(_hash_file "${PREGENERATED_DIR}/${NAME}.sha256")
-  if (NOT EXISTS "${_hash_file}")
-    message(FATAL_ERROR "Missing pre-generated RPC hash: ${_hash_file}")
-  endif()
-  file(READ "${_hash_file}" _expected_hash)
-  string(STRIP "${_expected_hash}" _expected_hash)
-  file(SHA256 "${HEADER}" _actual_hash)
-  if (NOT _actual_hash STREQUAL _expected_hash)
-    message(FATAL_ERROR
-      "Pre-generated RPC binding ${NAME} is stale for ${HEADER}. "
-      "Configure with RPC_CODEGEN=ON and build target rpc_refresh_pregenerated.")
-  endif()
-endfunction()
 
 function(rpc_generate_parse_context TARGET_NAME DIRECTORY NAME OUTPUT_VAR)
   if (NOT TARGET ${TARGET_NAME})
@@ -282,7 +288,7 @@ macro(rpc_generate_source HEADER DIRECTORY NAME)
               ${_rpc_adapter_namespace_args}
               ${_rpc_annotations_args}
               ${_rpc_dbus_args}
-      DEPENDS ${HEADER} ${_rpc_parse_context} ${RPC_TOOL_BIN} ${_rpc_annotations_depends}
+        DEPENDS ${HEADER} ${_rpc_parse_context} ${RPC_TOOL_BIN} ${_rpc_annotations_depends} "${_rpc_codegen_mode_file}"
         COMMENT "Generating gRPC bindings for ${HEADER}")
 
       if (_rpc_PREGENERATED_DIR)
@@ -305,14 +311,11 @@ macro(rpc_generate_source HEADER DIRECTORY NAME)
                   ${_rpc_header_include_args}
                   ${_rpc_adapter_namespace_args}
                   ${_rpc_annotations_args}
-          COMMAND ${CMAKE_COMMAND} -DINPUT=${HEADER} -DOUTPUT=${_rpc_PREGENERATED_DIR}/${NAME}.sha256
-                  -P ${CMAKE_SOURCE_DIR}/cmake/modules/WriteFileHash.cmake
           DEPENDS ${HEADER} ${_rpc_parse_context} ${RPC_TOOL_BIN} ${_rpc_annotations_depends}
           COMMENT "Refreshing checked-in RPC bindings for ${HEADER}")
         add_dependencies(rpc_refresh_pregenerated ${NAME}_rpc_refresh_pregenerated)
       endif()
     else()
-      rpc_verify_pregenerated(${HEADER} ${_rpc_PREGENERATED_DIR} ${NAME})
       set(_rpc_pregen_files
         ${_rpc_PREGENERATED_DIR}/${NAME}.proto
         ${_rpc_PREGENERATED_DIR}/${NAME}ServiceImpl.hh
@@ -327,8 +330,8 @@ macro(rpc_generate_source HEADER DIRECTORY NAME)
       endforeach()
       add_custom_command(
         OUTPUT ${_rpc_proto_output} ${_rpc_types_proto_output} ${_rpc_adapter_hh} ${_rpc_adapter_cc}
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${_rpc_pregen_files} ${DIRECTORY}
-        DEPENDS ${_rpc_pregen_files}
+        COMMAND ${CMAKE_COMMAND} -E copy ${_rpc_pregen_files} ${DIRECTORY}
+        DEPENDS ${_rpc_pregen_files} "${_rpc_codegen_mode_file}"
         COMMENT "Using checked-in RPC bindings for ${HEADER}")
     endif()
 
@@ -445,7 +448,7 @@ macro(rpc_generate_dbus_source HEADER DIRECTORY NAME)
               --dbus-backend ${RPC_DBUS_BACKEND}
               --out-dbus-hh ${_rpc_dbus_hh}
               --out-dbus-cc ${_rpc_dbus_cc}
-      DEPENDS ${HEADER} ${_rpc_dbus_parse_context} ${RPC_TOOL_BIN} ${_rpc_dbus_annotations_depends}
+        DEPENDS ${HEADER} ${_rpc_dbus_parse_context} ${RPC_TOOL_BIN} ${_rpc_dbus_annotations_depends} "${_rpc_codegen_mode_file}"
         COMMENT "Generating DBus binding for ${HEADER}")
 
       if (_rpc_dbus_PREGENERATED_DIR)
@@ -477,14 +480,11 @@ macro(rpc_generate_dbus_source HEADER DIRECTORY NAME)
                   --dbus-header-include ${NAME}DBus.hh
                   --out-dbus-hh ${_rpc_dbus_PREGENERATED_DIR}/${NAME}DBusGio.hh
                   --out-dbus-cc ${_rpc_dbus_PREGENERATED_DIR}/${NAME}DBusGio.cc
-          COMMAND ${CMAKE_COMMAND} -DINPUT=${HEADER} -DOUTPUT=${_rpc_dbus_PREGENERATED_DIR}/${NAME}.sha256
-                  -P ${CMAKE_SOURCE_DIR}/cmake/modules/WriteFileHash.cmake
           DEPENDS ${HEADER} ${_rpc_dbus_parse_context} ${RPC_TOOL_BIN} ${_rpc_dbus_annotations_depends}
           COMMENT "Refreshing checked-in DBus binding for ${HEADER}")
         add_dependencies(rpc_refresh_pregenerated ${NAME}_rpc_dbus_refresh_pregenerated)
       endif()
     else()
-      rpc_verify_pregenerated(${HEADER} ${_rpc_dbus_PREGENERATED_DIR} ${NAME})
       if (RPC_DBUS_BACKEND STREQUAL "qt")
         set(_rpc_dbus_pregen_suffix Qt)
       elseif (RPC_DBUS_BACKEND STREQUAL "gio")
@@ -499,9 +499,9 @@ macro(rpc_generate_dbus_source HEADER DIRECTORY NAME)
       endif()
       add_custom_command(
         OUTPUT ${_rpc_dbus_hh} ${_rpc_dbus_cc}
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${_rpc_dbus_pregen_hh} ${_rpc_dbus_hh}
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${_rpc_dbus_pregen_cc} ${_rpc_dbus_cc}
-        DEPENDS ${_rpc_dbus_pregen_hh} ${_rpc_dbus_pregen_cc}
+        COMMAND ${CMAKE_COMMAND} -E copy ${_rpc_dbus_pregen_hh} ${_rpc_dbus_hh}
+        COMMAND ${CMAKE_COMMAND} -E copy ${_rpc_dbus_pregen_cc} ${_rpc_dbus_cc}
+        DEPENDS ${_rpc_dbus_pregen_hh} ${_rpc_dbus_pregen_cc} "${_rpc_codegen_mode_file}"
         COMMENT "Using checked-in DBus binding for ${HEADER}")
     endif()
 

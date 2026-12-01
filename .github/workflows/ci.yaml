@@ -415,9 +415,40 @@ jobs:
           name: artifacts-${{ matrix.config.upload }}
           path: _deploy
 
+  check-rpc-bindings:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        core_next: ['OFF', 'ON']
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Regenerate and compare RPC bindings
+        env:
+          WORKRAVE_CORE_NEXT: ${{ matrix.core_next }}
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace/source" -w /workspace/source \
+            -e WORKRAVE_CORE_NEXT ghcr.io/rcaelers/workrave-build:ubuntu-resolute \
+            bash -euc '
+              git config --global --add safe.directory /workspace/source
+              cmake -S . -B /tmp/workrave-rpc -G Ninja -DCMAKE_BUILD_TYPE=Release \
+                -DWITH_UI=Gtk+3 -DWITH_CORE_NEXT="$WORKRAVE_CORE_NEXT" \
+                -DWITH_DBUS=ON -DWITH_GRPC=ON -DWITH_TESTS=ON \
+                -DWITH_WINDOW_PREVIEW=ON -DWITH_CCACHE=OFF -DRPC_CODEGEN=ON
+              cmake --build /tmp/workrave-rpc --target rpc_refresh_pregenerated
+            '
+          generated=':(glob)**/gen/**'
+          if [[ -n $(git status --porcelain --untracked-files=all -- "$generated") ]]; then
+            git status --short --untracked-files=all -- "$generated"
+            git diff HEAD -- "$generated"
+            echo '::error::Checked-in RPC bindings differ. Build rpc_refresh_pregenerated with RPC_CODEGEN=ON and commit the generated files.'
+            exit 1
+          fi
+
   merge:
     runs-on: ubuntu-24.04
-    needs: [prep, build-cmake, build-msys2]
+    needs: [prep, build-cmake, build-msys2, check-rpc-bindings]
     steps:
       - name: Merge Artifacts
         uses: actions/upload-artifact/merge@v6

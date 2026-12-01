@@ -235,15 +235,24 @@ against.
 
 ## Checked-in fallback
 
-Workrave keeps both `*DBusQt.hh/.cc` and `*DBusGio.hh/.cc` outputs used by its
-native interfaces in adjacent `gen/` directories. CMake's `RPC_CODEGEN=AUTO`
-mode uses live Rust/libclang generation when both Cargo and libclang are
-available and otherwise copies the UI toolkit's checked-in pair to the normal
-backend-neutral build names.
-Use `RPC_CODEGEN=OFF` to force the fallback or `RPC_CODEGEN=ON` to require live
-generation. After changing RPC annotations, configure with codegen enabled and
-build the `rpc_refresh_pregenerated` target; source-header hashes prevent stale
-fallback files from being used silently.
+Workrave keeps pre-generated D-Bus and gRPC bindings in adjacent `gen/`
+directories. CMake supports three settings.
+
+- `AUTO` is the default when `RPC_CODEGEN` is omitted. CMake generates bindings
+  when it finds working Cargo and rustc executables and can locate libclang.
+  Otherwise it uses the checked-in bindings.
+- `ON` requires generation. CMake fails to configure if any of the generator's
+  dependencies are unavailable.
+- `OFF` uses the checked-in bindings without probing for the generator's tools.
+  CMake checks that the required files exist. Stale bindings can fail to compile.
+
+CI builds `rpc_refresh_pregenerated` with both cores and compares the generated
+files with the checked-in copies. This also catches changes to types declared
+in included headers and changes to the generator itself.
+
+When a change affects generated output, configure with `-DRPC_CODEGEN=ON`
+and the relevant features enabled, build `rpc_refresh_pregenerated`, and
+commit the regenerated files with the source change.
 
 ## A note on the `clang` crate's `clang_10_0` feature
 
