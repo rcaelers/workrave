@@ -49,7 +49,7 @@ jobs:
           subject-path: '_deploy/*'
 
       - name: Upload artifacts to GitHub
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: artifacts-root-catalog
           path: _deploy
@@ -126,7 +126,7 @@ jobs:
             ui/applets/windows/src/Debug/workrave-applet.dll
 
       - name: Upload artifacts to GitHub
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: artifacts-applet
           path: |
@@ -225,7 +225,7 @@ jobs:
           subject-path: _deploy/*
 
       - name: Upload artifacts to GitHub
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         if: ${{ matrix.config.upload }}
         with:
           name: artifacts-${{ matrix.config.upload }}
@@ -369,7 +369,9 @@ jobs:
         if: matrix.config.os == 'macos-latest'
         run: |
           brew install gettext qt python3 boost ninja spdlog pkg-config || true
-          brew link gettext --force
+          gettext_prefix="$(brew --prefix --installed gettext)"
+          echo "$gettext_prefix/bin" >> "$GITHUB_PATH"
+          echo "Libintl_ROOT=$gettext_prefix" >> "$GITHUB_ENV"
           brew outdated cmake || brew upgrade cmake
           pip3 install --break-system-packages --user Jinja2 # required for dbus support, system (distro) wide include paths are ignored
 
@@ -425,7 +427,7 @@ jobs:
           subject-path: _deploy/*
 
       - name: Upload artifacts to GitHub
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         if: matrix.config.upload
         with:
           name: artifacts-${{ matrix.config.upload }}
@@ -436,7 +438,7 @@ jobs:
     needs: [prep, build-cmake, build-msys2]
     steps:
       - name: Merge Artifacts
-        uses: actions/upload-artifact/merge@v4
+        uses: actions/upload-artifact/merge@v6
         with:
           name: all-artifacts
           pattern: artifacts-*
@@ -450,7 +452,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: all-artifacts
           path: artifacts
