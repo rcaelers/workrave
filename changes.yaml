@@ -1,5 +1,14 @@
 ---
 releases:
+  - version: 1.11.7
+    date: 2026-11-29T12:29:42+01:00
+    short: |-
+      Workrave 1.11.7 ....
+    changes:
+      - |-
+        Bug fixes:
+        - Fix link to Workrave's website in about window (#778)
+
   - version: 1.11.6
     date: 2026-11-29T12:29:42+01:00
     short: |-
