@@ -98,12 +98,12 @@ protected:
   void retranslate_all_qml_views();
   virtual void show_about();
   virtual void show_preferences();
+  virtual void show_debug();
+  virtual void show_exercises();
+  virtual void show_statistics();
 
 private:
-  void show_debug();
-  void show_exercises();
   void show_main_window();
-  void show_statistics();
   auto can_close() const -> bool;
 
   void on_main_window_closed();
@@ -117,13 +117,13 @@ protected:
   MainWindow *main_window{nullptr};
   std::unique_ptr<QmlPrefsDialog> preferences_dialog;
   std::unique_ptr<QmlAboutDialog> about_dialog;
+  std::unique_ptr<QmlStatisticsDialog> statistics_dialog;
+  QPointer<DebugDialog> debug_dialog;
+  std::unique_ptr<QmlExercisesDialog> exercises_dialog;
 
 private:
   int argc{};
   char **argv{};
-  std::unique_ptr<QmlStatisticsDialog> statistics_dialog;
-  QPointer<DebugDialog> debug_dialog;
-  std::unique_ptr<QmlExercisesDialog> exercises_dialog;
   std::unique_ptr<StatusIcon> status_icon;
   int hold_count{0};
 

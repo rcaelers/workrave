@@ -236,17 +236,10 @@ Toolkit::show_exercises()
 void
 Toolkit::show_main_window()
 {
-  if (main_window->isMinimized())
-    {
-      main_window->showNormal();
-    }
-  else
-    {
-      main_window->show();
-    }
-  main_window->raise();
-  main_window->activateWindow();
-  // TODO: move above code to open_window, WAS: main_window->open_window();
+  // open_window() shows/raises/activates the window and records
+  // timerbox_enabled("main_window") = true, so an explicit "Open" from the
+  // tray menu also turns the "Show status window" preference back on.
+  main_window->open_window();
 }
 
 void

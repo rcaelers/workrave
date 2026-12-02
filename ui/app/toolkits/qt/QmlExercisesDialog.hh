@@ -118,6 +118,10 @@ public:
   ~QmlExercisesDialog() override;
 
   void show();
+  bool is_visible() const;
+
+Q_SIGNALS:
+  void signal_visibility_changed(bool visible);
 
 private Q_SLOTS:
   void onCloseRequested();
