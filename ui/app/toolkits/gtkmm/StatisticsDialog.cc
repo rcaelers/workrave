@@ -50,11 +50,6 @@ StatisticsDialog::StatisticsDialog(std::shared_ptr<IApplicationContext> app)
   statistics = core->get_statistics();
   statistics->update();
 
-  for (int i = 0; i < 5; i++)
-    {
-      activity_labels[i] = nullptr;
-    }
-
   init_gui();
   display_calendar_date();
 }
@@ -127,8 +122,7 @@ StatisticsDialog::init_gui()
 
   create_break_page(tnotebook);
 #if !defined(PLATFORM_OS_MACOS)
-  // No details activity statistics on macOS
-  create_activity_page(tnotebook);
+  create_activity_page(*tnotebook);
 #endif
 
   tnotebook->show_all();
@@ -265,7 +259,7 @@ StatisticsDialog::create_break_page(Gtk::Widget *tnotebook)
 }
 
 void
-StatisticsDialog::create_activity_page(Gtk::Widget *tnotebook)
+StatisticsDialog::create_activity_page(Gtk::Notebook &notebook)
 {
   Gtk::HBox *box = Gtk::manage(new Gtk::HBox(false, 3));
   Gtk::Label *lab = Gtk::manage(new Gtk::Label(_("Activity")));
@@ -302,7 +296,10 @@ StatisticsDialog::create_activity_page(Gtk::Widget *tnotebook)
     }
 
   box->show_all();
-  ((Gtk::Notebook *)tnotebook)->append_page(*table, *box);
+  table->show_all_children();
+  table->set_no_show_all(true);
+  notebook.append_page(*table, *box);
+  activity_page = table;
 }
 
 void
@@ -369,39 +366,40 @@ StatisticsDialog::display_statistics(IStatistics::DailyStats *stats)
       break_labels[i][6]->set_text(Text::time_to_string(value));
     }
 
-  stringstream ss;
-
-  if (activity_labels[0] != nullptr)
+  if (activity_page == nullptr)
     {
-      // Label not available is OS X
-
-      value = stats->misc_stats[IStatistics::STATS_VALUE_TOTAL_MOVEMENT_TIME];
-      if (value > 24 * 60 * 60)
-        {
-          value = 0;
-        }
-      activity_labels[0]->set_text(Text::time_to_string(value));
-
-      value = stats->misc_stats[IStatistics::STATS_VALUE_TOTAL_MOUSE_MOVEMENT];
-      ss.str("");
-      stream_distance(ss, value);
-      activity_labels[1]->set_text(ss.str());
-
-      value = stats->misc_stats[IStatistics::STATS_VALUE_TOTAL_CLICK_MOVEMENT];
-      ss.str("");
-      stream_distance(ss, value);
-      activity_labels[2]->set_text(ss.str());
-
-      value = stats->misc_stats[IStatistics::STATS_VALUE_TOTAL_CLICKS];
-      ss.str("");
-      ss << value;
-      activity_labels[3]->set_text(ss.str());
-
-      value = stats->misc_stats[IStatistics::STATS_VALUE_TOTAL_KEYSTROKES];
-      ss.str("");
-      ss << value;
-      activity_labels[4]->set_text(ss.str());
+      return;
     }
+
+  const auto &misc = stats->misc_stats;
+  auto mouse_time = misc[IStatistics::STATS_VALUE_TOTAL_MOVEMENT_TIME];
+  if (mouse_time < 0 || mouse_time > 24 * 60 * 60)
+    {
+      mouse_time = 0;
+    }
+  const auto mouse_movement = misc[IStatistics::STATS_VALUE_TOTAL_MOUSE_MOVEMENT];
+  const auto click_movement = misc[IStatistics::STATS_VALUE_TOTAL_CLICK_MOVEMENT];
+  const auto clicks = misc[IStatistics::STATS_VALUE_TOTAL_CLICKS];
+  const auto keystrokes = misc[IStatistics::STATS_VALUE_TOTAL_KEYSTROKES];
+  if (mouse_time == 0 && mouse_movement <= 0 && click_movement <= 0 && clicks <= 0 && keystrokes <= 0)
+    {
+      activity_page->hide();
+      return;
+    }
+
+  activity_labels[0]->set_text(Text::time_to_string(mouse_time));
+
+  stringstream ss;
+  stream_distance(ss, mouse_movement);
+  activity_labels[1]->set_text(ss.str());
+
+  ss.str("");
+  stream_distance(ss, click_movement);
+  activity_labels[2]->set_text(ss.str());
+
+  activity_labels[3]->set_text(to_string(clicks));
+  activity_labels[4]->set_text(to_string(keystrokes));
+  activity_page->show();
 }
 
 void
@@ -520,12 +518,9 @@ StatisticsDialog::clear_display_statistics()
           break_labels[i][j]->set_text("");
         }
     }
-  for (int i = 0; i <= 4; i++)
+  if (activity_page != nullptr)
     {
-      if (activity_labels[i] != nullptr)
-        {
-          activity_labels[i]->set_text("");
-        }
+      activity_page->hide();
     }
 }
 
@@ -651,6 +646,7 @@ StatisticsDialog::on_history_delete_all()
         {
           if (statistics->delete_all_history())
             {
+              display_calendar_date();
               msg = HigUtil::create_alert_text(_("Files deleted!"),
                                                _("The files containing your statistics history have been deleted."));
               Gtk::MessageDialog mb_info(*this, msg, true, Gtk::MESSAGE_INFO, Gtk::BUTTONS_OK, false);

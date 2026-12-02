@@ -52,7 +52,8 @@ private:
   /** Labels for break stats. */
   Gtk::Label *break_labels[workrave::BREAK_ID_SIZEOF][9]{};
 
-  /** Labels for break stats. */
+  /** Detailed input statistics. */
+  Gtk::Widget *activity_page{nullptr};
   Gtk::Label *activity_labels[5]{};
 
   /** Usage label */
@@ -96,7 +97,7 @@ private:
   void select_day(int day);
 
   void create_break_page(Gtk::Widget *tnotebook);
-  void create_activity_page(Gtk::Widget *tnotebook);
+  void create_activity_page(Gtk::Notebook &notebook);
 
   void stream_distance(std::stringstream &stream, int64_t pixels);
   void get_calendar_day_index(int &idx, int &next, int &prev);
