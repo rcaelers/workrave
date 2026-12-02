@@ -463,7 +463,8 @@ StatisticsBridge::formatTime(int64_t secs)
 
 // ── QmlStatisticsDialog ───────────────────────────────────────────────────────
 
-QmlStatisticsDialog::QmlStatisticsDialog(std::shared_ptr<IApplicationContext> app)
+QmlStatisticsDialog::QmlStatisticsDialog(std::shared_ptr<IApplicationContext> app, QObject *parent)
+  : QObject(parent)
 {
   TRACE_ENTRY();
 
@@ -502,6 +503,8 @@ QmlStatisticsDialog::QmlStatisticsDialog(std::shared_ptr<IApplicationContext> ap
 
   view_->setSource(QUrl(QStringLiteral("qrc:/sanctuary/StatisticsDialog.qml")));
 
+  QObject::connect(view_, &QWindow::visibleChanged, this, &QmlStatisticsDialog::signal_visibility_changed);
+
   timer_ = new QTimer(bridge_);
   timer_->setInterval(1000);
   QObject::connect(timer_, &QTimer::timeout, bridge_, [this]() { bridge_->tick(); });
@@ -524,4 +527,10 @@ void
 QmlStatisticsDialog::raise()
 {
   view_->raise();
+}
+
+bool
+QmlStatisticsDialog::is_visible() const
+{
+  return view_ != nullptr && view_->isVisible();
 }

@@ -53,6 +53,9 @@ public:
 protected:
   void show_about() override;
   void show_preferences() override;
+  void show_statistics() override;
+  void show_exercises() override;
+  void show_debug() override;
 
 private:
   bool eventFilter(QObject *obj, QEvent *event) override;

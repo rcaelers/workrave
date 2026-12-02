@@ -178,14 +178,20 @@ private:
 // ── QmlStatisticsDialog ───────────────────────────────────────────────────────
 // Owns a QQuickView and a StatisticsBridge; presents the statistics window.
 
-class QmlStatisticsDialog
+class QmlStatisticsDialog : public QObject
 {
+  Q_OBJECT
+
 public:
-  explicit QmlStatisticsDialog(std::shared_ptr<IApplicationContext> app);
-  ~QmlStatisticsDialog();
+  explicit QmlStatisticsDialog(std::shared_ptr<IApplicationContext> app, QObject *parent = nullptr);
+  ~QmlStatisticsDialog() override;
 
   void show();
   void raise();
+  bool is_visible() const;
+
+Q_SIGNALS:
+  void signal_visibility_changed(bool visible);
 
 private:
   StatisticsBridge *bridge_{nullptr};
