@@ -65,6 +65,7 @@ if (PLATFORM_OS_WINDOWS)
     platforms/windows/WindowsCompat.cc
     platforms/windows/WindowsForceFocus.cc
     platforms/windows/WindowsLocker.cc
+    platforms/windows/WindowsPopupMenu.cc
     platforms/windows/WindowsTaskbarApplet.cc
     platforms/windows/TaskbarLayout.cc
     platforms/windows/WindowsStatusIcon.cc

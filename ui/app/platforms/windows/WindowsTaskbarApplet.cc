@@ -30,6 +30,7 @@
 
 #include "TaskbarLayout.hh"
 #include "WindowsImaging.hh"
+#include "WindowsPopupMenu.hh"
 #include "ui/GUIConfig.hh"
 #include "commonui/Text.hh"
 #include "commonui/nls.h"
@@ -642,7 +643,10 @@ WindowsTaskbarApplet::paint_timer(HDC dc, RECT cell, workrave::BreakId id, const
 }
 
 void
-WindowsTaskbarApplet::append_menu(HMENU menu, const menus::Node::Ptr &node, std::vector<menus::Node::Ptr> &commands)
+WindowsTaskbarApplet::append_menu(HMENU menu,
+                                 const menus::Node::Ptr &node,
+                                 std::vector<menus::Node::Ptr> &commands,
+                                 PopupMenu &popup)
 {
   if (!node->is_visible())
     {
@@ -652,7 +656,7 @@ WindowsTaskbarApplet::append_menu(HMENU menu, const menus::Node::Ptr &node, std:
     {
       for (const auto &child: group->get_children())
         {
-          append_menu(menu, child, commands);
+          append_menu(menu, child, commands, popup);
         }
     }
   else if (auto container = std::dynamic_pointer_cast<menus::ContainerNode>(node))
@@ -664,7 +668,7 @@ WindowsTaskbarApplet::append_menu(HMENU menu, const menus::Node::Ptr &node, std:
         }
       for (const auto &child: container->get_children())
         {
-          append_menu(target, child, commands);
+          append_menu(target, child, commands, popup);
         }
     }
   else if (std::dynamic_pointer_cast<menus::SeparatorNode>(node))
@@ -683,7 +687,9 @@ WindowsTaskbarApplet::append_menu(HMENU menu, const menus::Node::Ptr &node, std:
           flags |= MF_CHECKED;
         }
       commands.push_back(node);
-      append_menu_item(menu, flags, commands.size(), wide(node->get_dynamic_text_no_accel()));
+      const auto command = static_cast<UINT>(commands.size());
+      append_menu_item(menu, flags, command, wide(node->get_dynamic_text_no_accel()));
+      popup.set_item_icon(menu, command, node->get_icon_name());
     }
 }
 
@@ -691,14 +697,13 @@ void
 WindowsTaskbarApplet::show_menu(POINT point)
 {
   std::vector<menus::Node::Ptr> commands;
-  auto menu = create_popup_menu();
+  PopupMenu popup(observer);
+  const auto menu = check_handle(popup.get(), "Create popup menu");
   for (const auto &node: context->get_menu_model()->get_root()->get_children())
     {
-      append_menu(menu.get(), node, commands);
+      append_menu(menu, node, commands, popup);
     }
-  SetForegroundWindow(observer);
-  UINT command = TrackPopupMenu(menu.get(), TPM_RETURNCMD | TPM_RIGHTBUTTON, point.x, point.y, 0, observer, nullptr);
-  PostMessageW(observer, WM_NULL, 0, 0);
+  const UINT command = popup.show(point);
   if (command > 0 && command <= commands.size())
     {
       auto node = commands.at(static_cast<size_t>(command - 1));

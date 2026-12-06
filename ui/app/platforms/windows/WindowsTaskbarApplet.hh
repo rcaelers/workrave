@@ -32,6 +32,11 @@
 
 class TaskbarLayout;
 
+namespace workrave::windows
+{
+  class PopupMenu;
+}
+
 class WindowsTaskbarApplet
   : public Plugin<WindowsTaskbarApplet>
   , public ITimerBoxView
@@ -91,7 +96,10 @@ private:
   void detach();
   void paint(HDC dc, RECT rect);
   void paint_timer(HDC dc, RECT cell, workrave::BreakId id, const Palette &palette);
-  void append_menu(HMENU menu, const menus::Node::Ptr &node, std::vector<menus::Node::Ptr> &commands);
+  void append_menu(HMENU menu,
+                   const menus::Node::Ptr &node,
+                   std::vector<menus::Node::Ptr> &commands,
+                   workrave::windows::PopupMenu &popup);
   void show_menu(POINT point);
   void update_tooltip();
   static LRESULT CALLBACK window_proc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp);
