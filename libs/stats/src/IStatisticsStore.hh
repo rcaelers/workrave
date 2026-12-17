@@ -20,6 +20,7 @@
 
 #include <cstdint>
 #include <filesystem>
+#include <map>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -75,6 +76,9 @@ namespace workrave::stats
 
     //! The sum of one of the miscellaneous counters over the inclusive date range.
     [[nodiscard]] virtual int64_t get_total_misc(int counter, const Date &from, const Date &to) = 0;
+
+    //! Daily values of one of the miscellaneous counters over the inclusive date range, oldest first.
+    [[nodiscard]] virtual std::map<Date, int64_t> get_misc_by_date(int counter, const Date &from, const Date &to) = 0;
   };
 
   class StatisticsStoreFactory

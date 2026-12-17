@@ -206,6 +206,38 @@ namespace workrave::stats::test
     EXPECT_FALSE(store->load_date(gap).has_value());
   }
 
+  //! Per-date miscellaneous counter queries, which both stores must answer the same way.
+  template<typename Store>
+  inline void check_misc_by_date_queries(const std::shared_ptr<Store> &store)
+  {
+    DailyStatsRecord r1 = make_record(12);
+    r1.misc_stats[0] = 120;
+    DailyStatsRecord r2 = make_record(14);
+    r2.misc_stats[0] = 340;
+    DailyStatsRecord r3 = make_record(16);
+    r3.misc_stats[0] = 560;
+
+    store->append_history(r1);
+    store->append_history(r2);
+    store->save_today(r3);
+
+    const Date first = reference_date(12);
+    const Date middle = reference_date(14);
+    const Date today = reference_date(16);
+
+    const std::map<Date, int64_t> all = store->get_misc_by_date(0, first, today);
+    ASSERT_EQ(all.size(), 3U);
+    EXPECT_EQ(all.at(first), 120);
+    EXPECT_EQ(all.at(middle), 340);
+    EXPECT_EQ(all.at(today), 560);
+
+    const std::map<Date, int64_t> slice = store->get_misc_by_date(0, reference_date(13), reference_date(15));
+    ASSERT_EQ(slice.size(), 1U);
+    EXPECT_EQ(slice.at(middle), 340);
+
+    EXPECT_TRUE(store->get_misc_by_date(0, reference_date(1), reference_date(5)).empty());
+  }
+
   //! set_break_counter() must take effect on today immediately, without a
   //! save_today() in between.
   inline void check_break_counter_updates(const IStatisticsStore::Ptr &store)

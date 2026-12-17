@@ -19,9 +19,11 @@
 #  include "config.h"
 #endif
 
+#include <algorithm>
 #include <array>
 #include <optional>
 #include <sstream>
+#include <vector>
 
 #include <ctime>
 #include <cstring>
@@ -39,6 +41,7 @@
 #include "GtkUtil.hh"
 #include "commonui/Locale.hh"
 #include "utils/Logging.hh"
+#include "widgets/UsageChart.hh"
 
 using namespace std;
 using namespace workrave;
@@ -113,16 +116,17 @@ StatisticsDialog::init_gui()
 
   // Stats box
   HigCategoriesPanel *navbox = Gtk::manage(new HigCategoriesPanel());
-  HigCategoryPanel *statbox = Gtk::manage(new HigCategoryPanel(_("Statistics")));
+  HigCategoryPanel *statbox = Gtk::manage(new HigCategoryPanel(_("Statistics"), true));
   statbox->add_label(_("Date:"), *date_label);
-  statbox->add_widget(*tnotebook);
-  navbox->add(*statbox);
+  statbox->add_widget(*tnotebook, true, true);
+  navbox->pack_start(*statbox, true, true, 0);
 
   Gtk::HBox *hbox = Gtk::manage(new Gtk::HBox(false, 12));
   hbox->pack_start(*browsebox, false, false, 0);
   hbox->pack_start(*navbox, true, true, 0);
 
   create_break_page(tnotebook);
+  create_usage_page(tnotebook);
 
   tnotebook->show_all();
 
@@ -257,6 +261,57 @@ StatisticsDialog::create_break_page(Gtk::Widget *tnotebook)
 #endif
 }
 
+void
+StatisticsDialog::create_usage_page(Gtk::Widget *tnotebook)
+{
+  Gtk::HBox *tab_box = Gtk::manage(new Gtk::HBox(false, 3));
+  Gtk::Label *tab_label = Gtk::manage(new Gtk::Label(_("Usage")));
+  tab_box->pack_start(*tab_label, false, false, 0);
+  tab_box->show_all();
+
+  Gtk::VBox *page = Gtk::manage(new Gtk::VBox(false, 8));
+  page->set_border_width(6);
+
+  // Top bar: View type selector + summary metrics (mirroring TrafficMonitor List View).
+  Gtk::HBox *toolbar = Gtk::manage(new Gtk::HBox(false, 8));
+  Gtk::Label *view_label = Gtk::manage(new Gtk::Label(_("View type:")));
+  usage_period_combo = Gtk::manage(new Gtk::ComboBoxText());
+  usage_period_combo->append("daily", _("Daily"));
+  usage_period_combo->append("weekly", _("Weekly"));
+  usage_period_combo->append("monthly", _("Monthly"));
+  usage_period_combo->append("yearly", _("Yearly"));
+  usage_period_combo->set_active(0);
+  usage_period_combo->signal_changed().connect(sigc::mem_fun(*this, &StatisticsDialog::on_usage_period_changed));
+
+  usage_range_label = Gtk::manage(new Gtk::Label());
+  usage_range_label->set_halign(Gtk::ALIGN_END);
+
+  toolbar->pack_start(*view_label, false, false, 0);
+  toolbar->pack_start(*usage_period_combo, false, false, 0);
+  toolbar->pack_end(*usage_range_label, true, true, 0);
+  page->pack_start(*toolbar, false, false, 0);
+
+  Gtk::HBox *summary_bar = Gtk::manage(new Gtk::HBox(false, 12));
+  usage_total_label = Gtk::manage(new Gtk::Label());
+  usage_average_label = Gtk::manage(new Gtk::Label());
+  usage_peak_label = Gtk::manage(new Gtk::Label());
+  summary_bar->pack_start(*usage_total_label, false, false, 0);
+  summary_bar->pack_start(*usage_average_label, false, false, 0);
+  summary_bar->pack_start(*usage_peak_label, false, false, 0);
+  page->pack_start(*summary_bar, false, false, 0);
+
+  // Visual vertical bar chart.
+  usage_chart = Gtk::manage(new UsageChart());
+  usage_chart->signal_bucket_activated().connect(sigc::mem_fun(*this, &StatisticsDialog::on_usage_chart_bucket_activated));
+  page->pack_start(*usage_chart, true, true, 0);
+
+#if !defined(PLATFORM_OS_MACOS)
+  ((Gtk::Notebook *)tnotebook)->append_page(*page, *tab_box);
+#else
+  ((Gtk::HBox *)tnotebook)->pack_start(*page, true, true, 0);
+#endif
+}
+
 namespace
 {
   //! Today, as the calendar sees it.
@@ -282,6 +337,76 @@ namespace
 
     // Gtk counts months from zero.
     return std::chrono::year{static_cast<int>(year)} / (month + 1) / day;
+  }
+
+  std::tm to_tm_date(const workrave::stats::IStatistics::Date &date)
+  {
+    return workrave::stats::to_tm(workrave::stats::to_local_time(date, std::chrono::seconds{0}));
+  }
+
+  std::string format_short_date(const workrave::stats::IStatistics::Date &date)
+  {
+    return fmt::format(fmt::runtime("{:%x}"), to_tm_date(date));
+  }
+
+  std::string format_bucket_label(workrave::stats::UsagePeriod period, const workrave::stats::UsageBucket &bucket)
+  {
+    switch (period)
+      {
+      case workrave::stats::UsagePeriod::Daily:
+        return format_short_date(bucket.start_date);
+      case workrave::stats::UsagePeriod::Weekly:
+        return fmt::format("{} – {}", format_short_date(bucket.start_date), format_short_date(bucket.end_date));
+      case workrave::stats::UsagePeriod::Monthly:
+        return fmt::format(fmt::runtime("{:%B %Y}"), to_tm_date(bucket.start_date));
+      case workrave::stats::UsagePeriod::Yearly:
+        return std::to_string(static_cast<int>(bucket.start_date.year()));
+      }
+    return {};
+  }
+
+  std::string format_bucket_short_label(workrave::stats::UsagePeriod period,
+                                        const workrave::stats::UsageBucket &bucket,
+                                        size_t index)
+  {
+    switch (period)
+      {
+      case workrave::stats::UsagePeriod::Daily:
+        return std::to_string(static_cast<unsigned>(bucket.start_date.day()));
+      case workrave::stats::UsagePeriod::Weekly:
+        return "W" + std::to_string(index + 1);
+      case workrave::stats::UsagePeriod::Monthly:
+        return fmt::format(fmt::runtime("{:%b}"), to_tm_date(bucket.start_date));
+      case workrave::stats::UsagePeriod::Yearly:
+        return std::to_string(static_cast<int>(bucket.start_date.year()));
+      }
+    return {};
+  }
+
+  bool should_show_tick(workrave::stats::UsagePeriod period, size_t index, size_t count)
+  {
+    if (count == 0)
+      {
+        return false;
+      }
+    switch (period)
+      {
+      case workrave::stats::UsagePeriod::Daily:
+        {
+          const unsigned day = static_cast<unsigned>(index + 1);
+          return day == 1 || (day % 5 == 0);
+        }
+      case workrave::stats::UsagePeriod::Weekly:
+        return index == 0 || index + 1 == count || ((index + 1) % 5 == 0);
+      case workrave::stats::UsagePeriod::Monthly:
+        return true;
+      case workrave::stats::UsagePeriod::Yearly:
+        {
+          const size_t step = std::max<size_t>(1, (count + 9) / 10);
+          return (index % step) == 0 || index + 1 == count;
+        }
+      }
+    return false;
   }
 } // namespace
 
@@ -388,6 +513,75 @@ StatisticsDialog::display_month_statistics()
 }
 
 void
+StatisticsDialog::display_usage_statistics()
+{
+  if (usage_chart == nullptr)
+    {
+      return;
+    }
+
+  const IStatistics::Date anchor = get_calendar_date();
+  const UsageSummary summary = build_usage_summary(*statistics, usage_period, anchor, Locale::get_week_start());
+
+  const IStatistics::Date today = today_date();
+  update_usage_real_time |= date_is_within(today, summary.range_start, summary.range_end);
+
+  std::string range_text;
+  switch (usage_period)
+    {
+    case UsagePeriod::Daily:
+      range_text = fmt::format(fmt::runtime("{:%B %Y}"), to_tm_date(anchor));
+      break;
+    case UsagePeriod::Weekly:
+    case UsagePeriod::Monthly:
+      range_text = std::to_string(static_cast<int>(anchor.year()));
+      break;
+    case UsagePeriod::Yearly:
+      range_text = fmt::format("{} – {}",
+                               static_cast<int>(summary.range_start.year()),
+                               static_cast<int>(summary.range_end.year()));
+      break;
+    }
+  usage_range_label->set_text(range_text);
+
+  usage_total_label->set_text(fmt::format(fmt::runtime(_("Total: {}")), Text::time_to_string(summary.total_time.count())));
+  usage_average_label->set_text(
+    fmt::format(fmt::runtime(_("Average: {}")), Text::time_to_string(summary.average_active_time.count())));
+  usage_peak_label->set_text(fmt::format(fmt::runtime(_("Peak: {}")), Text::time_to_string(summary.max_time.count())));
+
+  const std::chrono::seconds scale_max = nice_usage_scale_max(summary.max_time, 4);
+  std::vector<std::pair<double, std::string>> y_ticks;
+  for (int i = 0; i <= 4; ++i)
+    {
+      const double ratio = static_cast<double>(i) / 4.0;
+      const int64_t secs = (scale_max.count() * i) / 4;
+      y_ticks.emplace_back(ratio, Text::time_to_string(secs));
+    }
+
+  const int64_t chart_peak = std::max<int64_t>(summary.max_time.count(), 1);
+  std::vector<UsageChart::BarEntry> chart_entries;
+  chart_entries.reserve(summary.buckets.size());
+  for (size_t i = 0; i < summary.buckets.size(); ++i)
+    {
+      const UsageBucket &bucket = summary.buckets[i];
+      const int64_t secs = bucket.active_time.count();
+      chart_entries.push_back(UsageChart::BarEntry{
+        .date = bucket.start_date,
+        .label = format_bucket_label(usage_period, bucket),
+        .short_label = format_bucket_short_label(usage_period, bucket, i),
+        .duration_text = Text::time_to_string(secs),
+        .seconds = secs,
+        .intensity = static_cast<double>(secs) / static_cast<double>(chart_peak),
+        .selected = bucket.selected,
+        .is_current = bucket.is_current,
+        .show_tick = should_show_tick(usage_period, i, summary.buckets.size()),
+      });
+    }
+
+  usage_chart->set_data(std::move(chart_entries), scale_max.count(), std::move(y_ticks), _("No usage data for this period"));
+}
+
+void
 StatisticsDialog::clear_display_statistics()
 {
   date_label->set_text("");
@@ -415,6 +609,61 @@ void
 StatisticsDialog::on_calendar_day_selected()
 {
   display_calendar_date();
+}
+
+void
+StatisticsDialog::on_usage_period_changed()
+{
+  if (usage_period_combo == nullptr)
+    {
+      return;
+    }
+
+  const int active = usage_period_combo->get_active_row_number();
+  if (active >= 0 && active <= 3)
+    {
+      usage_period = static_cast<UsagePeriod>(active);
+      display_usage_statistics();
+    }
+}
+
+void
+StatisticsDialog::select_period_range(const IStatistics::Date &start, const IStatistics::Date &end)
+{
+  if (start == end)
+    {
+      set_calendar_date(start);
+      return;
+    }
+
+  const std::vector<IStatistics::Date> dates = statistics->get_dates(start, end);
+  set_calendar_date(!dates.empty() ? dates.back() : start);
+}
+
+void
+StatisticsDialog::on_usage_chart_bucket_activated(const IStatistics::Date &date)
+{
+  if (usage_period == UsagePeriod::Daily)
+    {
+      set_calendar_date(date);
+      return;
+    }
+
+  IStatistics::Date end = date;
+  if (usage_period == UsagePeriod::Weekly)
+    {
+      end = IStatistics::Date{std::chrono::sys_days{date} + std::chrono::days{6}};
+    }
+  else if (usage_period == UsagePeriod::Monthly)
+    {
+      end = IStatistics::Date{date.year() / date.month() / std::chrono::last};
+    }
+  else if (usage_period == UsagePeriod::Yearly)
+    {
+      end = IStatistics::Date{date.year() / std::chrono::December / 31};
+    }
+
+  select_period_range(date, end);
 }
 
 workrave::stats::IStatistics::Date
@@ -449,6 +698,7 @@ StatisticsDialog::display_calendar_date()
   update_usage_real_time = false;
   display_week_statistics();
   display_month_statistics();
+  display_usage_statistics();
 
   std::optional<IStatistics::Date> first = statistics->get_first_date();
   std::optional<IStatistics::Date> last = statistics->get_last_date();
@@ -530,6 +780,7 @@ StatisticsDialog::on_history_delete_all()
               Gtk::MessageDialog mb_info(*this, msg, true, Gtk::MESSAGE_INFO, Gtk::BUTTONS_OK, false);
               mb_info.set_title(_("Info"));
               mb_info.run();
+              display_calendar_date();
               break;
             }
 

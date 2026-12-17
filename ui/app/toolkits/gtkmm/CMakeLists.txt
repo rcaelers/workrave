@@ -35,6 +35,7 @@ target_sources(workrave-toolkit-gtkmm PRIVATE
   widgets/TimeBar.cc
   widgets/TimeEntry.cc
   widgets/TimerBoxGtkView.cc
+  widgets/UsageChart.cc
   )
 
 if (HAVE_GRPC)

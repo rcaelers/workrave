@@ -402,4 +402,31 @@ Statistics::get_total_active_time(const Date &from, const Date &to) const
 
   return std::chrono::seconds{total};
 }
+
+std::map<IStatistics::Date, std::chrono::seconds>
+Statistics::get_daily_active_times(const Date &from, const Date &to) const
+{
+  std::map<Date, std::chrono::seconds> result;
+
+  if (store != nullptr)
+    {
+      for (const auto &[date, seconds]: store->get_misc_by_date(static_cast<int>(ACTIVE_TIME_STORAGE_INDEX), from, to))
+        {
+          result[date] = std::chrono::seconds{seconds};
+        }
+    }
+
+  // Override today's stored value with the live in-memory counter, which may be
+  // ahead of the store by up to one save interval.
+  if (current_day != nullptr && current_day->start.has_value())
+    {
+      const Date today = date_of(*current_day->start);
+      if (today >= from && today <= to)
+        {
+          result[today] = current_day->total_active_time.get();
+        }
+    }
+
+  return result;
+}
 // namespace workrave::stats

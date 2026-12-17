@@ -20,6 +20,7 @@
 
 #include <chrono>
 #include <functional>
+#include <map>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -60,6 +61,7 @@ namespace workrave::stats
     std::optional<Date> get_first_date() const override;
     std::optional<Date> get_last_date() const override;
     std::chrono::seconds get_total_active_time(const Date &from, const Date &to) const override;
+    std::map<Date, std::chrono::seconds> get_daily_active_times(const Date &from, const Date &to) const override;
 
   private:
     bool load_current_day();

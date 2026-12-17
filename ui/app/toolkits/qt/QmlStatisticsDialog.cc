@@ -61,6 +61,44 @@ namespace
             static_cast<int>(clock.minutes().count()),
             static_cast<int>(clock.seconds().count())};
   }
+
+  QString format_bucket_label(workrave::stats::UsagePeriod period, const workrave::stats::UsageBucket &bucket)
+  {
+    QLocale locale;
+    switch (period)
+      {
+      case workrave::stats::UsagePeriod::Daily:
+        return locale.toString(to_qdate(bucket.start_date), QLocale::ShortFormat);
+      case workrave::stats::UsagePeriod::Weekly:
+        return QStringLiteral("%1 – %2")
+          .arg(locale.toString(to_qdate(bucket.start_date), QLocale::ShortFormat))
+          .arg(locale.toString(to_qdate(bucket.end_date), QLocale::ShortFormat));
+      case workrave::stats::UsagePeriod::Monthly:
+        return locale.toString(to_qdate(bucket.start_date), QStringLiteral("MMMM yyyy"));
+      case workrave::stats::UsagePeriod::Yearly:
+        return QString::number(static_cast<int>(bucket.start_date.year()));
+      }
+    return {};
+  }
+
+  QString format_bucket_short_label(workrave::stats::UsagePeriod period,
+                                    const workrave::stats::UsageBucket &bucket,
+                                    size_t index)
+  {
+    QLocale locale;
+    switch (period)
+      {
+      case workrave::stats::UsagePeriod::Daily:
+        return QString::number(static_cast<unsigned>(bucket.start_date.day()));
+      case workrave::stats::UsagePeriod::Weekly:
+        return QStringLiteral("W%1").arg(index + 1);
+      case workrave::stats::UsagePeriod::Monthly:
+        return locale.toString(to_qdate(bucket.start_date), QStringLiteral("MMM"));
+      case workrave::stats::UsagePeriod::Yearly:
+        return QString::number(static_cast<int>(bucket.start_date.year()));
+      }
+    return {};
+  }
 } // namespace
 
 // ── StatisticsBridge ──────────────────────────────────────────────────────────
@@ -83,6 +121,10 @@ StatisticsBridge::StatisticsBridge(workrave::stats::IStatistics::Ptr statistics,
 
   // Navigate to the most recent history entry
   goLast();
+  if (selected_year_ == 0)
+    {
+      updateUsageChart();
+    }
 }
 
 // ── calendarMonthYearText ─────────────────────────────────────────────────────
@@ -205,10 +247,59 @@ StatisticsBridge::selectDate(const Date &date)
 
   updateStats();
   updateNavigation();
+  updateUsageChart();
 
   Q_EMIT calendarChanged();
   Q_EMIT dataChanged();
   Q_EMIT navChanged();
+  Q_EMIT usageChanged();
+}
+
+void
+StatisticsBridge::selectBucket(int y, int m, int d, int endY, int endM, int endD)
+{
+  const Date start = to_date(QDate(y, m, d));
+  const Date end = to_date(QDate(endY, endM, endD));
+  if (!start.ok())
+    {
+      return;
+    }
+
+  if (start == end || !end.ok())
+    {
+      selectDate(start);
+      return;
+    }
+
+  const std::vector<Date> dates = statistics_->get_dates(start, end);
+  selectDate(!dates.empty() ? dates.back() : start);
+}
+
+void
+StatisticsBridge::setActiveTab(int tab)
+{
+  const int clamped = (tab == 1) ? 1 : 0;
+  if (active_tab_ != clamped)
+    {
+      active_tab_ = clamped;
+      Q_EMIT tabChanged();
+    }
+}
+
+void
+StatisticsBridge::setUsagePeriod(int period)
+{
+  if (period < 0 || period > 3)
+    {
+      return;
+    }
+  const auto next_period = static_cast<workrave::stats::UsagePeriod>(period);
+  if (usage_period_ != next_period)
+    {
+      usage_period_ = next_period;
+      updateUsageChart();
+      Q_EMIT usageChanged();
+    }
 }
 
 //! Works out which of the navigation buttons have somewhere to go.
@@ -410,17 +501,105 @@ StatisticsBridge::updateMonthUsage()
   monthly_usage_ = (total > 0) ? formatTime(total) : QString{};
 }
 
+// ── updateUsageChart ──────────────────────────────────────────────────────────
+
+void
+StatisticsBridge::updateUsageChart()
+{
+  const QDate today_q = QDate::currentDate();
+  const Date today = to_date(today_q);
+  const Date anchor = (selected_year_ > 0) ? selectedDate() : today;
+
+  QLocale locale;
+  const int week_start = locale.firstDayOfWeek() % 7;
+  const workrave::stats::UsageSummary summary =
+    workrave::stats::build_usage_summary(*statistics_, usage_period_, anchor, today, week_start);
+
+  usage_includes_today_ = (today >= summary.range_start && today <= summary.range_end);
+
+  switch (usage_period_)
+    {
+    case workrave::stats::UsagePeriod::Daily:
+      usage_range_text_ = locale.toString(to_qdate(anchor), QStringLiteral("MMMM yyyy"));
+      break;
+    case workrave::stats::UsagePeriod::Weekly:
+    case workrave::stats::UsagePeriod::Monthly:
+      usage_range_text_ = QString::number(static_cast<int>(anchor.year()));
+      break;
+    case workrave::stats::UsagePeriod::Yearly:
+      usage_range_text_ = QStringLiteral("%1 – %2")
+                            .arg(static_cast<int>(summary.range_start.year()))
+                            .arg(static_cast<int>(summary.range_end.year()));
+      break;
+    }
+
+  usage_total_text_ = formatTime(summary.total_time.count());
+  usage_average_text_ = formatTime(summary.average_active_time.count());
+  usage_peak_text_ = formatTime(summary.max_time.count());
+
+  const std::chrono::seconds scale_max = workrave::stats::nice_usage_scale_max(summary.max_time, 4);
+  usage_scale_max_seconds_ = std::max<qint64>(scale_max.count(), 1);
+
+  QVariantList ticks;
+  for (int i = 0; i <= 4; ++i)
+    {
+      QVariantMap t;
+      t[QStringLiteral("ratio")] = static_cast<double>(i) / 4.0;
+      t[QStringLiteral("label")] = formatTime((usage_scale_max_seconds_ * i) / 4);
+      ticks.append(t);
+    }
+  usage_y_axis_ticks_ = ticks;
+
+  const int64_t chart_peak = std::max<int64_t>(summary.max_time.count(), 1);
+  QVariantList buckets;
+  buckets.reserve(static_cast<qsizetype>(summary.buckets.size()));
+  for (size_t i = 0; i < summary.buckets.size(); ++i)
+    {
+      const workrave::stats::UsageBucket &b = summary.buckets[i];
+      const int64_t secs = b.active_time.count();
+      const QDate start_q = to_qdate(b.start_date);
+      const QDate end_q = to_qdate(b.end_date);
+
+      QVariantMap item;
+      item[QStringLiteral("label")] = format_bucket_label(usage_period_, b);
+      item[QStringLiteral("shortLabel")] = format_bucket_short_label(usage_period_, b, i);
+      item[QStringLiteral("timeText")] = formatTime(secs);
+      item[QStringLiteral("seconds")] = static_cast<qint64>(secs);
+      item[QStringLiteral("ratio")] = static_cast<double>(secs) / static_cast<double>(usage_scale_max_seconds_);
+      item[QStringLiteral("intensity")] = static_cast<double>(secs) / static_cast<double>(chart_peak);
+      item[QStringLiteral("isSelected")] = b.selected;
+      item[QStringLiteral("isCurrent")] = b.is_current;
+      item[QStringLiteral("year")] = start_q.year();
+      item[QStringLiteral("month")] = start_q.month();
+      item[QStringLiteral("day")] = start_q.day();
+      item[QStringLiteral("endYear")] = end_q.year();
+      item[QStringLiteral("endMonth")] = end_q.month();
+      item[QStringLiteral("endDay")] = end_q.day();
+      buckets.append(item);
+    }
+  usage_buckets_ = buckets;
+}
+
 // ── tick ──────────────────────────────────────────────────────────────────────
 
 void
 StatisticsBridge::tick()
 {
   const QDate today = QDate::currentDate();
-  if (selected_year_ == today.year() && selected_month_ == today.month() && selected_day_ == today.day())
+  const bool is_today = (selected_year_ == today.year() && selected_month_ == today.month() && selected_day_ == today.day());
+  if (is_today || (active_tab_ == 1 && usage_includes_today_))
     {
       statistics_->update();
-      updateStats();
-      Q_EMIT dataChanged();
+      if (is_today)
+        {
+          updateStats();
+          Q_EMIT dataChanged();
+        }
+      if (usage_includes_today_)
+        {
+          updateUsageChart();
+          Q_EMIT usageChanged();
+        }
     }
 }
 
@@ -476,8 +655,8 @@ QmlStatisticsDialog::QmlStatisticsDialog(std::shared_ptr<IApplicationContext> ap
   view_ = new QQuickView;
   view_->setTitle(QObject::tr("Statistics"));
   view_->setResizeMode(QQuickView::SizeRootObjectToView);
-  view_->setMinimumSize(QSize(860, 580));
-  view_->resize(860, 580);
+  view_->setMinimumSize(QSize(880, 620));
+  view_->resize(880, 620);
 
   Ui::add_qml_import_paths(view_->engine());
 

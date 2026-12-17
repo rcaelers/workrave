@@ -29,6 +29,7 @@
 #include <QVariantMap>
 
 #include "stats/IStatistics.hh"
+#include "stats/UsageHistory.hh"
 #include "ui/IApplicationContext.hh"
 #endif
 
@@ -61,6 +62,17 @@ class StatisticsBridge : public QObject
   Q_PROPERTY(QString dailyUsage READ dailyUsage NOTIFY dataChanged)
   Q_PROPERTY(QString weeklyUsage READ weeklyUsage NOTIFY dataChanged)
   Q_PROPERTY(QString monthlyUsage READ monthlyUsage NOTIFY dataChanged)
+
+  // ── Usage chart & history ─────────────────────────────────────────────────
+  Q_PROPERTY(int activeTab READ activeTab WRITE setActiveTab NOTIFY tabChanged)
+  Q_PROPERTY(int usagePeriod READ usagePeriod WRITE setUsagePeriod NOTIFY usageChanged)
+  Q_PROPERTY(QString usageRangeText READ usageRangeText NOTIFY usageChanged)
+  Q_PROPERTY(QString usageTotalText READ usageTotalText NOTIFY usageChanged)
+  Q_PROPERTY(QString usageAverageText READ usageAverageText NOTIFY usageChanged)
+  Q_PROPERTY(QString usagePeakText READ usagePeakText NOTIFY usageChanged)
+  Q_PROPERTY(qint64 usageScaleMaxSeconds READ usageScaleMaxSeconds NOTIFY usageChanged)
+  Q_PROPERTY(QVariantList usageYAxisTicks READ usageYAxisTicks NOTIFY usageChanged)
+  Q_PROPERTY(QVariantList usageBuckets READ usageBuckets NOTIFY usageChanged)
 
 public:
   explicit StatisticsBridge(workrave::stats::IStatistics::Ptr statistics,
@@ -119,12 +131,54 @@ public:
     return monthly_usage_;
   }
 
+  int activeTab() const
+  {
+    return active_tab_;
+  }
+  void setActiveTab(int tab);
+
+  int usagePeriod() const
+  {
+    return static_cast<int>(usage_period_);
+  }
+  void setUsagePeriod(int period);
+
+  QString usageRangeText() const
+  {
+    return usage_range_text_;
+  }
+  QString usageTotalText() const
+  {
+    return usage_total_text_;
+  }
+  QString usageAverageText() const
+  {
+    return usage_average_text_;
+  }
+  QString usagePeakText() const
+  {
+    return usage_peak_text_;
+  }
+  qint64 usageScaleMaxSeconds() const
+  {
+    return usage_scale_max_seconds_;
+  }
+  QVariantList usageYAxisTicks() const
+  {
+    return usage_y_axis_ticks_;
+  }
+  QVariantList usageBuckets() const
+  {
+    return usage_buckets_;
+  }
+
   // Invokable actions
   Q_INVOKABLE void goBack();
   Q_INVOKABLE void goForward();
   Q_INVOKABLE void goFirst();
   Q_INVOKABLE void goLast();
   Q_INVOKABLE void selectDate(int y, int m, int d);
+  Q_INVOKABLE void selectBucket(int y, int m, int d, int endY, int endM, int endD);
   Q_INVOKABLE void prevMonth();
   Q_INVOKABLE void nextMonth();
   Q_INVOKABLE void deleteAllHistory();
@@ -134,6 +188,8 @@ Q_SIGNALS:
   void calendarChanged();
   void dataChanged();
   void navChanged();
+  void tabChanged();
+  void usageChanged();
   void deleteCompleted(bool success);
 
 private:
@@ -145,6 +201,7 @@ private:
   void updateStats();
   void updateWeekUsage();
   void updateMonthUsage();
+  void updateUsageChart();
   void clearStats();
 
   static QString formatTime(int64_t secs);
@@ -173,6 +230,18 @@ private:
   QString daily_usage_;
   QString weekly_usage_;
   QString monthly_usage_;
+
+  // Usage chart & history tab state
+  int active_tab_{0};
+  workrave::stats::UsagePeriod usage_period_{workrave::stats::UsagePeriod::Daily};
+  bool usage_includes_today_{false};
+  QString usage_range_text_;
+  QString usage_total_text_;
+  QString usage_average_text_;
+  QString usage_peak_text_;
+  qint64 usage_scale_max_seconds_{3600};
+  QVariantList usage_y_axis_ticks_;
+  QVariantList usage_buckets_;
 };
 
 // ── QmlStatisticsDialog ───────────────────────────────────────────────────────

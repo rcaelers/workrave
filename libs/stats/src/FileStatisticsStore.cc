@@ -429,6 +429,21 @@ namespace workrave::stats
     return total;
   }
 
+  std::map<Date, int64_t> FileStatisticsStore::get_misc_by_date(int counter, const Date &from, const Date &to)
+  {
+    std::map<Date, int64_t> result;
+
+    for (const auto &[date, record]: load_all())
+      {
+        if (date >= from && date <= to && static_cast<size_t>(counter) < record.misc_stats.size())
+          {
+            result[date] = record.misc_stats[counter];
+          }
+      }
+
+    return result;
+  }
+
   bool FileStatisticsStore::delete_all()
   {
     bool ok = true;
