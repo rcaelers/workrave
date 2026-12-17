@@ -52,6 +52,7 @@ namespace workrave::stats
     [[nodiscard]] std::optional<Date> get_first_date();
     [[nodiscard]] std::optional<Date> get_last_date();
     [[nodiscard]] int64_t get_total_misc(int counter, const Date &from, const Date &to);
+    [[nodiscard]] std::map<Date, int64_t> get_misc_by_date(int counter, const Date &from, const Date &to);
 
   private:
     [[nodiscard]] std::map<Date, DailyStatsRecord> load_all();

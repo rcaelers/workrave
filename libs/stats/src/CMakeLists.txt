@@ -3,7 +3,8 @@ add_library(workrave-libs-stats STATIC
   LocalTime.cc
   SqliteStatisticsStore.cc
   Statistics.cc
-  StatisticsStoreFactory.cc)
+  StatisticsStoreFactory.cc
+  UsageHistory.cc)
 
 target_code_coverage(workrave-libs-stats AUTO)
 

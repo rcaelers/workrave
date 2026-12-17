@@ -21,6 +21,7 @@
 #include <array>
 #include <chrono>
 #include <functional>
+#include <map>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -146,6 +147,9 @@ namespace workrave::stats
 
     //! The total active time over the inclusive date range.
     virtual std::chrono::seconds get_total_active_time(const Date &from, const Date &to) const = 0;
+
+    //! Daily active times over the inclusive date range, oldest first.
+    virtual std::map<Date, std::chrono::seconds> get_daily_active_times(const Date &from, const Date &to) const = 0;
   };
 
   //! Creates the statistics. is_active reports whether the user is active right now.

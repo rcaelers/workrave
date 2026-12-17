@@ -205,6 +205,11 @@ namespace
     check_date_queries(sqlite_store());
   }
 
+  TEST_F(SqliteStoreTest, misc_by_date_queries)
+  {
+    check_misc_by_date_queries(sqlite_store());
+  }
+
   TEST_F(SqliteStoreTest, break_counter_updates)
   {
     check_break_counter_updates(sqlite_store());

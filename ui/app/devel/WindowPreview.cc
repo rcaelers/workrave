@@ -226,6 +226,15 @@ namespace
       return from <= date && date <= to ? day.total_active_time.get() : std::chrono::seconds{0};
     }
 
+    std::map<Date, std::chrono::seconds> get_daily_active_times(const Date &from, const Date &to) const override
+    {
+      if (from <= date && date <= to)
+        {
+          return {{date, day.total_active_time.get()}};
+        }
+      return {};
+    }
+
   private:
     Date date{};
     mutable DailyStats day;

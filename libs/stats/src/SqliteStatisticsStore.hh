@@ -19,6 +19,7 @@
 #define WORKRAVE_LIBS_STATS_SQLITESTATISTICSSTORE_HH
 
 #include <filesystem>
+#include <map>
 #include <optional>
 #include <string>
 #include <vector>
@@ -66,6 +67,7 @@ namespace workrave::stats
     [[nodiscard]] std::optional<Date> get_first_date() override;
     [[nodiscard]] std::optional<Date> get_last_date() override;
     [[nodiscard]] int64_t get_total_misc(int counter, const Date &from, const Date &to) override;
+    [[nodiscard]] std::map<Date, int64_t> get_misc_by_date(int counter, const Date &from, const Date &to) override;
 
   private:
     [[nodiscard]] std::optional<Date> query_date(const char *sql, const std::optional<std::string> &day);
