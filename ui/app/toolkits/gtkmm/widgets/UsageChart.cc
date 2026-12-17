@@ -71,10 +71,14 @@ UsageChart::set_data(std::vector<BarEntry> entries,
     {
       hovered_index_ = -1;
     }
+  if (hovered_index_ >= 0)
+    {
+      trigger_tooltip_query();
+    }
   queue_draw();
 }
 
-sigc::signal<void, workrave::stats::IStatistics::Date>
+sigc::signal<void, workrave::stats::IStatistics::Date, workrave::stats::IStatistics::Date>
 UsageChart::signal_bucket_activated()
 {
   return bucket_activated_signal_;
@@ -139,6 +143,7 @@ UsageChart::on_motion_notify_event(GdkEventMotion *event)
   if (idx != hovered_index_)
     {
       hovered_index_ = idx;
+      trigger_tooltip_query();
       queue_draw();
     }
   return Gtk::DrawingArea::on_motion_notify_event(event);
@@ -163,7 +168,8 @@ UsageChart::on_button_press_event(GdkEventButton *event)
       const int idx = hit_test(event->x, event->y);
       if (idx >= 0 && idx < static_cast<int>(entries_.size()))
         {
-          bucket_activated_signal_.emit(entries_[static_cast<size_t>(idx)].date);
+          const BarEntry &entry = entries_[static_cast<size_t>(idx)];
+          bucket_activated_signal_.emit(entry.start_date, entry.end_date);
           return true;
         }
     }

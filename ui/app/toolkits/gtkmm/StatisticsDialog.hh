@@ -114,7 +114,6 @@ private:
   void on_calendar_month_changed();
   void on_calendar_day_selected();
   void on_usage_period_changed();
-  void on_usage_chart_bucket_activated(const workrave::stats::IStatistics::Date &date);
   void select_period_range(const workrave::stats::IStatistics::Date &start, const workrave::stats::IStatistics::Date &end);
   void on_history_go_back();
   void on_history_go_forward();

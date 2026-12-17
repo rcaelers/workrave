@@ -520,11 +520,11 @@ StatisticsBridge::updateUsageChart()
   switch (usage_period_)
     {
     case workrave::stats::UsagePeriod::Daily:
-      usage_range_text_ = locale.toString(to_qdate(anchor), QStringLiteral("MMMM yyyy"));
+      usage_range_text_ = locale.toString(to_qdate(summary.range_start), QStringLiteral("MMMM yyyy"));
       break;
     case workrave::stats::UsagePeriod::Weekly:
     case workrave::stats::UsagePeriod::Monthly:
-      usage_range_text_ = QString::number(static_cast<int>(anchor.year()));
+      usage_range_text_ = QString::number(static_cast<int>(summary.range_start.year()));
       break;
     case workrave::stats::UsagePeriod::Yearly:
       usage_range_text_ = QStringLiteral("%1 – %2")
@@ -538,14 +538,14 @@ StatisticsBridge::updateUsageChart()
   usage_peak_text_ = formatTime(summary.max_time.count());
 
   const std::chrono::seconds scale_max = workrave::stats::nice_usage_scale_max(summary.max_time, 4);
-  usage_scale_max_seconds_ = std::max<qint64>(scale_max.count(), 1);
+  const qint64 scale_max_seconds = std::max<qint64>(scale_max.count(), 1);
 
   QVariantList ticks;
   for (int i = 0; i <= 4; ++i)
     {
       QVariantMap t;
       t[QStringLiteral("ratio")] = static_cast<double>(i) / 4.0;
-      t[QStringLiteral("label")] = formatTime((usage_scale_max_seconds_ * i) / 4);
+      t[QStringLiteral("label")] = formatTime((scale_max_seconds * i) / 4);
       ticks.append(t);
     }
   usage_y_axis_ticks_ = ticks;
@@ -565,10 +565,9 @@ StatisticsBridge::updateUsageChart()
       item[QStringLiteral("shortLabel")] = format_bucket_short_label(usage_period_, b, i);
       item[QStringLiteral("timeText")] = formatTime(secs);
       item[QStringLiteral("seconds")] = static_cast<qint64>(secs);
-      item[QStringLiteral("ratio")] = static_cast<double>(secs) / static_cast<double>(usage_scale_max_seconds_);
+      item[QStringLiteral("ratio")] = static_cast<double>(secs) / static_cast<double>(scale_max_seconds);
       item[QStringLiteral("intensity")] = static_cast<double>(secs) / static_cast<double>(chart_peak);
       item[QStringLiteral("isSelected")] = b.selected;
-      item[QStringLiteral("isCurrent")] = b.is_current;
       item[QStringLiteral("year")] = start_q.year();
       item[QStringLiteral("month")] = start_q.month();
       item[QStringLiteral("day")] = start_q.day();

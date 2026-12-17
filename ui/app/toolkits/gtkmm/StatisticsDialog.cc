@@ -302,7 +302,7 @@ StatisticsDialog::create_usage_page(Gtk::Widget *tnotebook)
 
   // Visual vertical bar chart.
   usage_chart = Gtk::manage(new UsageChart());
-  usage_chart->signal_bucket_activated().connect(sigc::mem_fun(*this, &StatisticsDialog::on_usage_chart_bucket_activated));
+  usage_chart->signal_bucket_activated().connect(sigc::mem_fun(*this, &StatisticsDialog::select_period_range));
   page->pack_start(*usage_chart, true, true, 0);
 
 #if !defined(PLATFORM_OS_MACOS)
@@ -530,11 +530,11 @@ StatisticsDialog::display_usage_statistics()
   switch (usage_period)
     {
     case UsagePeriod::Daily:
-      range_text = fmt::format(fmt::runtime("{:%B %Y}"), to_tm_date(anchor));
+      range_text = fmt::format(fmt::runtime("{:%B %Y}"), to_tm_date(summary.range_start));
       break;
     case UsagePeriod::Weekly:
     case UsagePeriod::Monthly:
-      range_text = std::to_string(static_cast<int>(anchor.year()));
+      range_text = std::to_string(static_cast<int>(summary.range_start.year()));
       break;
     case UsagePeriod::Yearly:
       range_text = fmt::format("{} – {}",
@@ -566,14 +566,14 @@ StatisticsDialog::display_usage_statistics()
       const UsageBucket &bucket = summary.buckets[i];
       const int64_t secs = bucket.active_time.count();
       chart_entries.push_back(UsageChart::BarEntry{
-        .date = bucket.start_date,
+        .start_date = bucket.start_date,
+        .end_date = bucket.end_date,
         .label = format_bucket_label(usage_period, bucket),
         .short_label = format_bucket_short_label(usage_period, bucket, i),
         .duration_text = Text::time_to_string(secs),
         .seconds = secs,
         .intensity = static_cast<double>(secs) / static_cast<double>(chart_peak),
         .selected = bucket.selected,
-        .is_current = bucket.is_current,
         .show_tick = should_show_tick(usage_period, i, summary.buckets.size()),
       });
     }
@@ -638,32 +638,6 @@ StatisticsDialog::select_period_range(const IStatistics::Date &start, const ISta
 
   const std::vector<IStatistics::Date> dates = statistics->get_dates(start, end);
   set_calendar_date(!dates.empty() ? dates.back() : start);
-}
-
-void
-StatisticsDialog::on_usage_chart_bucket_activated(const IStatistics::Date &date)
-{
-  if (usage_period == UsagePeriod::Daily)
-    {
-      set_calendar_date(date);
-      return;
-    }
-
-  IStatistics::Date end = date;
-  if (usage_period == UsagePeriod::Weekly)
-    {
-      end = IStatistics::Date{std::chrono::sys_days{date} + std::chrono::days{6}};
-    }
-  else if (usage_period == UsagePeriod::Monthly)
-    {
-      end = IStatistics::Date{date.year() / date.month() / std::chrono::last};
-    }
-  else if (usage_period == UsagePeriod::Yearly)
-    {
-      end = IStatistics::Date{date.year() / std::chrono::December / 31};
-    }
-
-  select_period_range(date, end);
 }
 
 workrave::stats::IStatistics::Date

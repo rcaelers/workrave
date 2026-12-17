@@ -70,7 +70,6 @@ class StatisticsBridge : public QObject
   Q_PROPERTY(QString usageTotalText READ usageTotalText NOTIFY usageChanged)
   Q_PROPERTY(QString usageAverageText READ usageAverageText NOTIFY usageChanged)
   Q_PROPERTY(QString usagePeakText READ usagePeakText NOTIFY usageChanged)
-  Q_PROPERTY(qint64 usageScaleMaxSeconds READ usageScaleMaxSeconds NOTIFY usageChanged)
   Q_PROPERTY(QVariantList usageYAxisTicks READ usageYAxisTicks NOTIFY usageChanged)
   Q_PROPERTY(QVariantList usageBuckets READ usageBuckets NOTIFY usageChanged)
 
@@ -159,10 +158,6 @@ public:
   {
     return usage_peak_text_;
   }
-  qint64 usageScaleMaxSeconds() const
-  {
-    return usage_scale_max_seconds_;
-  }
   QVariantList usageYAxisTicks() const
   {
     return usage_y_axis_ticks_;
@@ -239,7 +234,6 @@ private:
   QString usage_total_text_;
   QString usage_average_text_;
   QString usage_peak_text_;
-  qint64 usage_scale_max_seconds_{3600};
   QVariantList usage_y_axis_ticks_;
   QVariantList usage_buckets_;
 };

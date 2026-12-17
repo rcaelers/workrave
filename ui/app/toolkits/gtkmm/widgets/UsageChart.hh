@@ -32,14 +32,14 @@ class UsageChart : public Gtk::DrawingArea
 public:
   struct BarEntry
   {
-    workrave::stats::IStatistics::Date date{};
+    workrave::stats::IStatistics::Date start_date{};
+    workrave::stats::IStatistics::Date end_date{};
     std::string label;
     std::string short_label;
     std::string duration_text;
     int64_t seconds{0};
     double intensity{0.0};
     bool selected{false};
-    bool is_current{false};
     bool show_tick{false};
   };
 
@@ -51,7 +51,7 @@ public:
                 std::vector<std::pair<double, std::string>> y_ticks,
                 const std::string &empty_text);
 
-  sigc::signal<void, workrave::stats::IStatistics::Date> signal_bucket_activated();
+  sigc::signal<void, workrave::stats::IStatistics::Date, workrave::stats::IStatistics::Date> signal_bucket_activated();
 
 protected:
   bool on_draw(const Cairo::RefPtr<Cairo::Context> &cr) override;
@@ -78,7 +78,7 @@ private:
   std::string empty_text_;
   int hovered_index_{-1};
 
-  sigc::signal<void, workrave::stats::IStatistics::Date> bucket_activated_signal_;
+  sigc::signal<void, workrave::stats::IStatistics::Date, workrave::stats::IStatistics::Date> bucket_activated_signal_;
 };
 
 #endif // WORKRAVE_UI_GTKMM_USAGECHART_HH

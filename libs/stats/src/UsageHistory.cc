@@ -220,9 +220,6 @@ namespace workrave::stats
     UsageSummary summary;
     summary.period = period;
 
-    const std::optional<Date> first_recorded = statistics.get_first_date();
-    const std::optional<Date> last_recorded = statistics.get_last_date();
-
     // Determine chart window anchored to effective_anchor.
     switch (period)
       {
@@ -246,6 +243,8 @@ namespace workrave::stats
         }
       case UsagePeriod::Yearly:
         {
+          const std::optional<Date> first_recorded = statistics.get_first_date();
+          const std::optional<Date> last_recorded = statistics.get_last_date();
           const std::chrono::year min_year =
             first_recorded.has_value() ? std::min(first_recorded->year(), effective_anchor.year()) : effective_anchor.year();
           const std::chrono::year max_year =
