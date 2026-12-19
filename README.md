@@ -22,6 +22,7 @@ Please visit <https://workrave.org> for more information.
   ```
 
 - Arch Linux users: use `sudo pacman -S workrave` to install from the community repository
+- openSUSE users: `sudo zypper install workrave`
 - Ubuntu and Debian users: `sudo apt-get install workrave`
 - FreeBSD users: `pkg install workrave`
 
