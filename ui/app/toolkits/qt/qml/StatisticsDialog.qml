@@ -263,12 +263,65 @@ Item {
                     anchors { fill: parent; margins: 16 }
                     spacing: 8
 
-                    // ── Title ─────────────────────────────────────────────────
-                    Text {
-                        text: qsTr("Statistics")
-                        font.pixelSize: 18
-                        font.bold: true
-                        color: tok.ink
+                    // ── Title + Tab Switcher ─────────────────────────────────
+                    Item {
+                        width: parent.width
+                        height: 30
+
+                        Text {
+                            anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                            text: qsTr("Statistics")
+                            font.pixelSize: 18
+                            font.bold: true
+                            color: tok.ink
+                        }
+
+                        Rectangle {
+                            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                            height: 28
+                            width: tabRow.implicitWidth + 6
+                            radius: tok.actionRadius
+                            color: tok.panel2
+                            border.color: tok.edge
+                            border.width: 1
+
+                            Row {
+                                id: tabRow
+                                anchors.centerIn: parent
+                                spacing: 2
+
+                                Repeater {
+                                    model: [ qsTr("Breaks"), qsTr("Usage") ]
+                                    delegate: Rectangle {
+                                        required property string modelData
+                                        required property int index
+                                        readonly property bool active: statsBridge != null
+                                                                       ? (statsBridge.activeTab === index)
+                                                                       : (index === 0)
+
+                                        height: 22
+                                        width: Math.max(tabLbl.implicitWidth + 20, 68)
+                                        radius: tok.actionRadius - 2
+                                        color: active ? tok.sageSoft : "transparent"
+
+                                        Text {
+                                            id: tabLbl
+                                            anchors.centerIn: parent
+                                            text: modelData
+                                            font.pixelSize: 12
+                                            font.weight: parent.active ? Font.DemiBold : Font.Normal
+                                            color: parent.active ? tok.sageDeep : tok.ink2
+                                        }
+
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: if (statsBridge != null) statsBridge.activeTab = index
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
 
                     Text {
@@ -289,13 +342,19 @@ Item {
                         color: tok.edge
                     }
 
-                    // ── Breaks content ────────────────────────────────────
+                    // ── Tab content ───────────────────────────────────────────
                     Item {
                         id: tabContent
                         width: parent.width
-                        height: mainContent.height - dateText.y - dateText.height - 42
+                        height: parent.height - y
 
-                        Column {
+                        // ── Tab 0: Breaks ─────────────────────────────────────
+                        Item {
+                            id: breaksPage
+                            anchors.fill: parent
+                            visible: statsBridge == null || statsBridge.activeTab === 0
+
+                            Column {
                                 anchors.fill: parent
                                 spacing: 0
 
@@ -483,9 +542,323 @@ Item {
                                 }
                             }
                         }
+
+                        // ── Tab 1: Usage (bar chart)
+                        Item {
+                            id: usagePage
+                            anchors.fill: parent
+                            visible: statsBridge != null && statsBridge.activeTab === 1
+
+                            function intensityColor(intensity) {
+                                if (intensity >= 0.75) return tok.danger
+                                if (intensity >= 0.45) return tok.warn
+                                if (intensity >= 0.20) return tok.rest
+                                return tok.sage
+                            }
+
+                            Column {
+                                anchors.fill: parent
+                                spacing: 8
+
+                                // View type selector & period range
+                                Item {
+                                    width: parent.width
+                                    height: 30
+
+                                    Row {
+                                        anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+                                        spacing: 8
+
+                                        Text {
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            text: qsTr("View type:")
+                                            font.pixelSize: 12
+                                            color: tok.ink2
+                                        }
+
+                                        ComboBox {
+                                            id: periodCombo
+                                            width: 128
+                                            height: 28
+                                            model: [ qsTr("Daily"), qsTr("Weekly"), qsTr("Monthly"), qsTr("Yearly") ]
+                                            currentIndex: statsBridge != null ? statsBridge.usagePeriod : 0
+                                            onActivated: (idx) => {
+                                                if (statsBridge != null) {
+                                                    statsBridge.usagePeriod = idx
+                                                }
+                                            }
+
+                                            contentItem: Text {
+                                                leftPadding: 10
+                                                rightPadding: 24
+                                                text: periodCombo.displayText
+                                                font.pixelSize: 12
+                                                color: tok.ink
+                                                verticalAlignment: Text.AlignVCenter
+                                                elide: Text.ElideRight
+                                            }
+
+                                            background: Rectangle {
+                                                radius: tok.actionRadius - 2
+                                                color: tok.actionBg
+                                                border.color: periodCombo.pressed || periodCombo.activeFocus ? tok.sage : tok.actionEdge
+                                                border.width: 1
+                                            }
+                                        }
+                                    }
+
+                                    Text {
+                                        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                                        text: statsBridge != null ? statsBridge.usageRangeText : ""
+                                        font.pixelSize: 12
+                                        font.weight: Font.Medium
+                                        color: tok.ink2
+                                    }
+                                }
+
+                                // Summary strip
+                                Row {
+                                    width: parent.width
+                                    spacing: 16
+
+                                    Text {
+                                        text: qsTr("Total: %1").arg(statsBridge != null ? statsBridge.usageTotalText : "0:00")
+                                        font.pixelSize: 12
+                                        font.weight: Font.DemiBold
+                                        color: tok.ink
+                                    }
+                                    Text {
+                                        text: qsTr("Average: %1").arg(statsBridge != null ? statsBridge.usageAverageText : "0:00")
+                                        font.pixelSize: 12
+                                        color: tok.ink2
+                                    }
+                                    Text {
+                                        text: qsTr("Peak: %1").arg(statsBridge != null ? statsBridge.usagePeakText : "0:00")
+                                        font.pixelSize: 12
+                                        color: tok.ink2
+                                    }
+                                }
+
+                                // Vertical bar chart
+                                Rectangle {
+                                    id: chartCard
+                                    width: parent.width
+                                    height: Math.max(170, parent.height - y)
+                                    radius: 6
+                                    color: tok.panel2
+                                    border.color: tok.edge
+                                    border.width: 1
+
+                                    property int hoveredIndex: -1
+
+                                    TextMetrics {
+                                        id: axisLabelMetrics
+                                        font.pixelSize: 10
+                                        text: {
+                                            var ticks = statsBridge != null ? statsBridge.usageYAxisTicks : []
+                                            var longest = "0:00"
+                                            for (var i = 0; i < ticks.length; ++i) {
+                                                var lbl = ticks[i].label || ""
+                                                if (lbl.length > longest.length) {
+                                                    longest = lbl
+                                                }
+                                            }
+                                            return longest
+                                        }
+                                    }
+
+                                    readonly property int leftAxisW: Math.max(54, Math.ceil(axisLabelMetrics.advanceWidth) + 16)
+                                    readonly property int padTop: 12
+                                    readonly property int padRight: 12
+                                    readonly property int padBottom: 24
+                                    readonly property real plotW: Math.max(1, width - leftAxisW - padRight)
+                                    readonly property real plotH: Math.max(1, height - padTop - padBottom)
+
+                                    function shouldShowTick(idx, count) {
+                                        if (count <= 0) return false
+                                        var slotW = plotW / count
+                                        var minPx = (statsBridge && statsBridge.usagePeriod === 3) ? 44 : 30
+                                        var stride = Math.max(1, Math.ceil(minPx / Math.max(slotW, 1)))
+                                        if (statsBridge && statsBridge.usagePeriod === 0 && stride > 1) {
+                                            stride = Math.max(stride, 5)
+                                        }
+                                        return (idx % stride) === 0
+                                    }
+
+                                    // Gridlines & Y-axis labels
+                                    Repeater {
+                                        model: statsBridge != null ? statsBridge.usageYAxisTicks : []
+                                        delegate: Item {
+                                            required property var modelData
+                                            readonly property real lineY: chartCard.padTop + chartCard.plotH * (1.0 - modelData.ratio)
+
+                                            x: 0
+                                            y: lineY - 8
+                                            width: chartCard.width
+                                            height: 16
+
+                                            Text {
+                                                x: 8
+                                                width: chartCard.leftAxisW - 14
+                                                height: 16
+                                                text: modelData.label
+                                                font.pixelSize: 10
+                                                color: tok.mute
+                                                horizontalAlignment: Text.AlignRight
+                                                verticalAlignment: Text.AlignVCenter
+                                            }
+
+                                            Rectangle {
+                                                x: chartCard.leftAxisW
+                                                y: 8
+                                                width: chartCard.plotW
+                                                height: 1
+                                                color: tok.edge
+                                            }
+                                        }
+                                    }
+
+                                    // Bars
+                                    Row {
+                                        id: barsRow
+                                        x: chartCard.leftAxisW
+                                        y: chartCard.padTop
+                                        width: chartCard.plotW
+                                        height: chartCard.plotH
+                                        spacing: 0
+
+                                        Repeater {
+                                            model: statsBridge != null ? statsBridge.usageBuckets : []
+                                            delegate: Item {
+                                                required property var modelData
+                                                required property int index
+                                                readonly property int totalCount: statsBridge != null ? statsBridge.usageBuckets.length : 1
+                                                readonly property bool isHovered: chartCard.hoveredIndex === index
+
+                                                width: barsRow.width / Math.max(totalCount, 1)
+                                                height: barsRow.height
+
+                                                Rectangle {
+                                                    anchors.fill: parent
+                                                    color: isHovered
+                                                           ? Qt.rgba(tok.ink.r, tok.ink.g, tok.ink.b, 0.05)
+                                                           : "transparent"
+                                                }
+
+                                                Rectangle {
+                                                    id: barRect
+                                                    anchors.bottom: parent.bottom
+                                                    anchors.horizontalCenter: parent.horizontalCenter
+                                                    width: Math.max(2, parent.width * 0.64)
+                                                    height: modelData.seconds > 0
+                                                            ? Math.max(2, modelData.ratio * parent.height)
+                                                            : 0
+                                                    radius: 2
+                                                    color: usagePage.intensityColor(modelData.intensity)
+                                                    opacity: modelData.isSelected || isHovered ? 1.0 : 0.85
+                                                    border.color: modelData.isSelected ? tok.ink : "transparent"
+                                                    border.width: modelData.isSelected ? 1.5 : 0
+                                                }
+
+                                                Rectangle {
+                                                    visible: modelData.isSelected && modelData.seconds === 0
+                                                    anchors.bottom: parent.bottom
+                                                    anchors.horizontalCenter: parent.horizontalCenter
+                                                    width: Math.max(4, parent.width * 0.64)
+                                                    height: 2
+                                                    color: tok.sageDeep
+                                                }
+
+                                                Text {
+                                                    visible: chartCard.shouldShowTick(index, totalCount)
+                                                    anchors.top: parent.bottom
+                                                    anchors.topMargin: 4
+                                                    anchors.horizontalCenter: parent.horizontalCenter
+                                                    text: modelData.shortLabel
+                                                    font.pixelSize: 10
+                                                    font.weight: modelData.isSelected ? Font.DemiBold : Font.Normal
+                                                    color: modelData.isSelected ? tok.ink : tok.mute
+                                                }
+
+                                            }
+                                        }
+                                    }
+
+                                    MouseArea {
+                                        id: barsMouseArea
+                                        anchors.fill: barsRow
+                                        hoverEnabled: true
+                                        cursorShape: chartCard.hoveredIndex >= 0 ? Qt.PointingHandCursor : Qt.ArrowCursor
+
+                                        property real hoverX: 0
+                                        property real hoverY: 0
+
+                                        function indexAtX(mx) {
+                                            var count = statsBridge != null ? statsBridge.usageBuckets.length : 0
+                                            if (count <= 0 || width <= 0) {
+                                                return -1
+                                            }
+                                            var idx = Math.floor(mx / (width / count))
+                                            return Math.max(0, Math.min(count - 1, idx))
+                                        }
+
+                                        onEntered: {
+                                            hoverX = mouseX
+                                            hoverY = mouseY
+                                            chartCard.hoveredIndex = indexAtX(mouseX)
+                                        }
+                                        onPositionChanged: (mouse) => {
+                                            hoverX = mouse.x
+                                            hoverY = mouse.y
+                                            chartCard.hoveredIndex = indexAtX(mouse.x)
+                                        }
+                                        onExited: chartCard.hoveredIndex = -1
+                                        onClicked: (mouse) => {
+                                            var idx = indexAtX(mouse.x)
+                                            if (statsBridge != null && idx >= 0 && idx < statsBridge.usageBuckets.length) {
+                                                var b = statsBridge.usageBuckets[idx]
+                                                statsBridge.selectBucket(
+                                                    b.year, b.month, b.day,
+                                                    b.endYear, b.endMonth, b.endDay)
+                                            }
+                                        }
+
+                                        ToolTip {
+                                            id: barToolTip
+                                            parent: barsMouseArea
+                                            x: Math.min(Math.max(0, barsMouseArea.hoverX + 12),
+                                                        Math.max(0, barsMouseArea.width - width))
+                                            y: (barsMouseArea.hoverY - height - 8 >= 0)
+                                               ? (barsMouseArea.hoverY - height - 8)
+                                               : (barsMouseArea.hoverY + 16)
+                                            visible: barsMouseArea.containsMouse && chartCard.hoveredIndex >= 0
+                                                     && statsBridge != null
+                                                     && chartCard.hoveredIndex < statsBridge.usageBuckets.length
+                                            text: {
+                                                if (statsBridge == null || chartCard.hoveredIndex < 0
+                                                        || chartCard.hoveredIndex >= statsBridge.usageBuckets.length) {
+                                                    return ""
+                                                }
+                                                var b = statsBridge.usageBuckets[chartCard.hoveredIndex]
+                                                return b.label + "\n" + b.timeText
+                                            }
+                                        }
+                                    }
+
+                                    Text {
+                                        visible: statsBridge == null || statsBridge.usagePeakText === "0:00"
+                                        anchors.centerIn: barsRow
+                                        text: qsTr("No usage data for this period")
+                                        font.pixelSize: 12
+                                        color: tok.mute
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
+        }
 
         // ── Bottom bar ────────────────────────────────────────────────────────
         Rectangle {

@@ -1,5 +1,5 @@
 if (HAVE_TESTS)
-  add_executable(workrave-stats-test FileStatisticsStoreTests.cc SqliteStatisticsStoreTests.cc)
+  add_executable(workrave-stats-test FileStatisticsStoreTests.cc SqliteStatisticsStoreTests.cc UsageHistoryTests.cc)
   target_code_coverage(workrave-stats-test AUTO)
 
   target_link_libraries(workrave-stats-test PRIVATE workrave-libs-stats workrave-libs-utils GTest::gtest_main)

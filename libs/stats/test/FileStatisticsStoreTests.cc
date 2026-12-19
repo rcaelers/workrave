@@ -197,6 +197,11 @@ namespace
     check_date_queries(file_store());
   }
 
+  TEST_F(FileStoreTest, misc_by_date_queries)
+  {
+    check_misc_by_date_queries(file_store());
+  }
+
   TEST_F(FileStoreTest, delete_all)
   {
     auto store = file_store();

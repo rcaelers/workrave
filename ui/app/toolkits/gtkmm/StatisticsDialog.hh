@@ -19,14 +19,18 @@
 #define STATISTICSDIALOG_HH
 
 #include "stats/IStatistics.hh"
+#include "stats/UsageHistory.hh"
 #include "Hig.hh"
 #include "ui/IApplicationContext.hh"
+
+class UsageChart;
 
 namespace Gtk
 {
   class Label;
   class Button;
   class Calendar;
+  class ComboBoxText;
   class Notebook;
   class Widget;
 } // namespace Gtk
@@ -87,6 +91,15 @@ private:
   /** Delete button */
   Gtk::Button *delete_btn{nullptr};
 
+  /** Usage tab widgets */
+  Gtk::ComboBoxText *usage_period_combo{nullptr};
+  Gtk::Label *usage_range_label{nullptr};
+  Gtk::Label *usage_total_label{nullptr};
+  Gtk::Label *usage_average_label{nullptr};
+  Gtk::Label *usage_peak_label{nullptr};
+  UsageChart *usage_chart{nullptr};
+  workrave::stats::UsagePeriod usage_period{workrave::stats::UsagePeriod::Daily};
+
   bool update_usage_real_time{false};
 
   void on_history_delete_all();
@@ -94,11 +107,14 @@ private:
   void init_gui();
 
   void create_break_page(Gtk::Widget *tnotebook);
+  void create_usage_page(Gtk::Widget *tnotebook);
 
   workrave::stats::IStatistics::Date get_calendar_date() const;
   void set_calendar_date(const workrave::stats::IStatistics::Date &date);
   void on_calendar_month_changed();
   void on_calendar_day_selected();
+  void on_usage_period_changed();
+  void select_period_range(const workrave::stats::IStatistics::Date &start, const workrave::stats::IStatistics::Date &end);
   void on_history_go_back();
   void on_history_go_forward();
   void on_history_goto_last();
@@ -108,6 +124,7 @@ private:
   void clear_display_statistics();
   void display_week_statistics();
   void display_month_statistics();
+  void display_usage_statistics();
   bool on_timer();
 };
 

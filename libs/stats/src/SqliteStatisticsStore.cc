@@ -807,6 +807,33 @@ namespace workrave::stats
     return statement.step() ? statement.column_int(0) : 0;
   }
 
+  std::map<Date, int64_t>
+  SqliteStatisticsStore::get_misc_by_date(int counter, const Date &from, const Date &to)
+  {
+    std::map<Date, int64_t> result;
+
+    Statement statement(db, "SELECT day, value FROM stats_misc WHERE counter = ? AND day BETWEEN ? AND ? ORDER BY day");
+    if (!statement)
+      {
+        return result;
+      }
+
+    statement.bind(1, counter);
+    statement.bind(2, to_day(from));
+    statement.bind(3, to_day(to));
+
+    while (statement.step())
+      {
+        const Date date = to_date(statement.column_text(0));
+        if (date.ok())
+          {
+            result[date] = statement.column_int(1);
+          }
+      }
+
+    return result;
+  }
+
   bool
   SqliteStatisticsStore::delete_all()
   {
