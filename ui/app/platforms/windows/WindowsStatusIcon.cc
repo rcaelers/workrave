@@ -223,11 +223,11 @@ WindowsStatusIcon::init()
   // {0D6F89D0-0565-4E03-B930-BB07C1E786FF}
   static const GUID guid = {0xd6f89d0, 0x565, 0x4e03, {0xb9, 0x30, 0xbb, 0x7, 0xc1, 0xe7, 0x86, 0xff}};
 
-  memset(&nid, 0, sizeof(NOTIFYICONDATA));
-  nid.cbSize = sizeof(NOTIFYICONDATA);
+  memset(&nid, 0, sizeof(nid));
+  nid.cbSize = sizeof(nid);
   nid.uID = 1;
   nid.uVersion = NOTIFYICON_VERSION_4;
-  nid.uFlags = NIF_MESSAGE; // | NIF_GUID;
+  nid.uFlags = NIF_MESSAGE | NIF_SHOWTIP;
   nid.uCallbackMessage = MYWM_TRAY_MESSAGE;
   nid.hWnd = tray_hwnd;
   nid.guidItem = guid;
