@@ -73,6 +73,8 @@ public:
 #if defined(PLATFORM_OS_WINDOWS)
   static workrave::config::Setting<std::string> &theme_name();
   static workrave::config::Setting<int, LightDarkTheme> &light_dark_mode();
+  static workrave::config::Setting<int> &taskbar_position();
+  static workrave::config::Setting<double> &taskbar_offset();
 #endif
 #if defined(PLATFORM_OS_UNIX)
   static workrave::config::Setting<bool> &force_x11();

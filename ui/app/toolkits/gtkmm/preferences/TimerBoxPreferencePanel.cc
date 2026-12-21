@@ -33,6 +33,9 @@
 #include "GtkUtil.hh"
 #include "Hig.hh"
 #include "ui/GUIConfig.hh"
+#ifdef PLATFORM_OS_WINDOWS
+#  include "ui/TaskbarPosition.hh"
+#endif
 #include "ui/TimerBoxControl.hh"
 #include "utils/Platform.hh"
 
@@ -130,6 +133,45 @@ TimerBoxPreferencePanel::create_page()
     {
       enabled_cb = Gtk::manage(new Gtk::CheckButton(_("Show timers in taskbar")));
       hig->add_widget(*enabled_cb);
+
+      auto *position = Gtk::manage(new Gtk::ComboBoxText());
+      position->append(_("Rightmost available space"));
+      position->append(_("Leftmost available space"));
+      position->append(_("Before application icons"));
+      position->append(_("After application icons"));
+      position->append(_("Manual"));
+      const auto mode = taskbar_position_from_setting(GUIConfig::taskbar_position()());
+      position->set_active(static_cast<int>(mode));
+      hig->add_label(_("Taskbar position:"), *position);
+
+      auto *offset = Gtk::manage(new Gtk::SpinButton());
+      offset->set_range(0, 100);
+      offset->set_increments(1, 10);
+      offset->set_digits(2);
+      offset->set_numeric(true);
+      offset->set_value(GUIConfig::taskbar_offset()());
+      offset->set_sensitive(mode == TaskbarPosition::Manual);
+      hig->add_label(_("Offset from left (%):"), *offset);
+
+      position->signal_changed().connect([position] {
+        const int row = position->get_active_row_number();
+        if (row >= 0 && row != GUIConfig::taskbar_position()())
+          {
+            GUIConfig::taskbar_position().set(row);
+          }
+      });
+      auto offset_changed = offset->signal_value_changed().connect(
+        [offset] { GUIConfig::taskbar_offset().set(offset->get_value()); });
+      GUIConfig::taskbar_position().connect(this, [position, offset](int value) {
+        const auto mode = taskbar_position_from_setting(value);
+        position->set_active(static_cast<int>(mode));
+        offset->set_sensitive(mode == TaskbarPosition::Manual);
+      });
+      GUIConfig::taskbar_offset().connect(this, [offset, offset_changed](double value) mutable {
+        const bool was_blocked = offset_changed.block();
+        offset->set_value(value);
+        offset_changed.block(was_blocked);
+      });
     }
 #endif
 
@@ -152,6 +194,7 @@ TimerBoxPreferencePanel::create_page()
   hig->add_label(_("Rest break:"), *timer_display_button[1]);
   hig->add_label(_("Daily limit:"), *timer_display_button[2]);
 
+#ifndef PLATFORM_OS_WINDOWS
   if (name == "applet")
     {
       Gtk::Label *applet_fallback_enabled_lab = Gtk::manage(GtkUtil::create_label(_("Fallback applet enabled"), false));
@@ -164,6 +207,7 @@ TimerBoxPreferencePanel::create_page()
       applet_icon_enabled_cb->add(*applet_icon_enabled_lab);
       hig->add_widget(*applet_icon_enabled_cb);
     }
+#endif
 
   pack_end(*hig, true, true, 0);
 
@@ -225,9 +269,12 @@ TimerBoxPreferencePanel::init_page_values()
       hide_from_taskbar_cb->set_active(GUIConfig::main_window_hide_from_taskbar()());
     }
 
-  if (name == "applet")
+  if (applet_fallback_enabled_cb != nullptr)
     {
       applet_fallback_enabled_cb->set_active(GUIConfig::applet_fallback_enabled()());
+    }
+  if (applet_icon_enabled_cb != nullptr)
+    {
       applet_icon_enabled_cb->set_active(GUIConfig::applet_icon_enabled()());
     }
 

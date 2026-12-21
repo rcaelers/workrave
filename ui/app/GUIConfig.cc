@@ -218,6 +218,18 @@ GUIConfig::light_dark_mode() -> workrave::config::Setting<int, LightDarkTheme> &
 {
   return SettingCache::get<int, LightDarkTheme>(config, CFG_KEY_LIGHT_DARK_MODE, LightDarkTheme::Auto);
 }
+
+auto
+GUIConfig::taskbar_position() -> Setting<int> &
+{
+  return SettingCache::get<int>(config, "gui/applet/taskbar_position", 0);
+}
+
+auto
+GUIConfig::taskbar_offset() -> Setting<double> &
+{
+  return SettingCache::get<double>(config, "gui/applet/taskbar_offset", 50.0);
+}
 #endif
 
 #if defined(PLATFORM_OS_UNIX)

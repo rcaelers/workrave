@@ -25,11 +25,15 @@
 #include <boost/algorithm/string/split.hpp>
 
 #include <QtGui>
+#include <QSignalBlocker>
 #include <QStyle>
 
 #include "debug.hh"
 
 #include "ui/GUIConfig.hh"
+#ifdef PLATFORM_OS_WINDOWS
+#  include "ui/TaskbarPosition.hh"
+#endif
 #include "core/CoreConfig.hh"
 
 #include "Ui.hh"
@@ -185,6 +189,45 @@ TimerBoxPreferencesPanel::init()
     {
       display_layout->addWidget(ontop_cb);
     }
+
+#ifdef PLATFORM_OS_WINDOWS
+  if (name == "applet")
+    {
+      auto *position = new QComboBox;
+      position->addItem(tr("Rightmost available space"));
+      position->addItem(tr("Leftmost available space"));
+      position->addItem(tr("Before application icons"));
+      position->addItem(tr("After application icons"));
+      position->addItem(tr("Manual"));
+      const auto mode = taskbar_position_from_setting(GUIConfig::taskbar_position()());
+      position->setCurrentIndex(static_cast<int>(mode));
+      UiUtil::add_widget(display_layout, tr("Taskbar position:"), position);
+
+      auto *offset = new QDoubleSpinBox;
+      offset->setRange(0, 100);
+      offset->setValue(GUIConfig::taskbar_offset()());
+      offset->setEnabled(mode == TaskbarPosition::Manual);
+      UiUtil::add_widget(display_layout, tr("Offset from left (%):"), offset);
+
+      connect(position, &QComboBox::currentIndexChanged, this, [](int row) {
+        if (row >= 0)
+          {
+            GUIConfig::taskbar_position().set(row);
+          }
+      });
+      connect(offset, &QDoubleSpinBox::valueChanged, this, [](double value) { GUIConfig::taskbar_offset().set(value); });
+      GUIConfig::taskbar_position().connect(this, [position, offset](int value) {
+        const auto mode = taskbar_position_from_setting(value);
+        const QSignalBlocker blocker(position);
+        position->setCurrentIndex(static_cast<int>(mode));
+        offset->setEnabled(mode == TaskbarPosition::Manual);
+      });
+      GUIConfig::taskbar_offset().connect(this, [offset](double value) {
+        const QSignalBlocker blocker(offset);
+        offset->setValue(value);
+      });
+    }
+#endif
 
   UiUtil::add_widget(display_layout, tr("Placement:"), place_button);
   UiUtil::add_widget(display_layout, tr("Cycle time:"), cycle_entry);

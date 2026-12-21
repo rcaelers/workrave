@@ -11,7 +11,7 @@ if (WITH_TESTS)
   endif()
 
   add_executable(taskbar-placement-test tests/TaskbarPlacementTest.cc)
-  target_include_directories(taskbar-placement-test PRIVATE platforms/windows)
+  target_include_directories(taskbar-placement-test PRIVATE include platforms/windows)
   add_test(NAME taskbar-placement COMMAND taskbar-placement-test)
 endif()
 
