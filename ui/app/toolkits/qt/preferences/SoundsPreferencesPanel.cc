@@ -170,7 +170,7 @@ void
 SoundsPreferencesPanel::on_select_sound()
 {
   SoundEvent event = currentEvent();
-  std::string filename = sound_theme->sound_event(event)();
+  std::string filename = sound_theme->get_sound_file(event);
   if (!filename.empty())
     {
       std::filesystem::path path(filename);
@@ -192,7 +192,7 @@ void
 SoundsPreferencesPanel::on_play_sound()
 {
   SoundEvent event = currentEvent();
-  std::string filename = sound_theme->sound_event(event)();
+  std::string filename = sound_theme->get_sound_file(event);
   if (!filename.empty())
     {
       sound_theme->play_sound(filename);
@@ -203,7 +203,7 @@ void
 SoundsPreferencesPanel::on_sound_selected(const QString &filename)
 {
   SoundEvent event = currentEvent();
-  sound_theme->sound_event(event).set(filename.toStdString());
+  sound_theme->set_sound_file(event, filename.toStdString());
   update_theme_selection();
 }
 
