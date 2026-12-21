@@ -10,6 +10,17 @@ if (WITH_TESTS)
     add_test(NAME windows-resources COMMAND windows-resources-test)
   endif()
 
+  if (PLATFORM_OS_UNIX)
+    add_executable(sound-theme-test tests/SoundThemeTest.cc SoundTheme.cc)
+    target_code_coverage(sound-theme-test)
+    target_include_directories(sound-theme-test PRIVATE include)
+    target_link_libraries(sound-theme-test PRIVATE workrave-libs-audio workrave-libs-config workrave-libs-utils)
+    set(test_appdir "${CMAKE_CURRENT_BINARY_DIR}/sound-test-appdir")
+    file(COPY ../data/sounds/subtle ../data/sounds/classic DESTINATION "${test_appdir}/usr/share/sounds/workrave")
+    add_test(NAME sound-theme COMMAND sound-theme-test
+      "${test_appdir}" "${CMAKE_CURRENT_SOURCE_DIR}/../data/sounds/subtle/break-prelude.wav")
+  endif()
+
   add_executable(taskbar-placement-test tests/TaskbarPlacementTest.cc)
   target_include_directories(taskbar-placement-test PRIVATE include platforms/windows)
   add_test(NAME taskbar-placement COMMAND taskbar-placement-test)
@@ -65,6 +76,7 @@ if (PLATFORM_OS_WINDOWS)
     platforms/windows/WindowsCompat.cc
     platforms/windows/WindowsForceFocus.cc
     platforms/windows/WindowsLocker.cc
+    platforms/windows/WindowsPopupMenu.cc
     platforms/windows/WindowsTaskbarApplet.cc
     platforms/windows/TaskbarLayout.cc
     platforms/windows/WindowsStatusIcon.cc

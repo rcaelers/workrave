@@ -206,15 +206,48 @@ if [[ $DOCKER_IMAGE =~ "ubuntu" ]]; then
             version=${WORKRAVE_VERSION}${EXTRA}
         fi
 
-        export LD_LIBRARY_PATH=${OUTPUT_DIR}/AppData/usr/lib:${OUTPUT_DIR}/AppData/usr/lib/${PLATFORM}-linux-gnu
+        # The Ubuntu builders have GStreamer headers but may lack its runtime plugins.
+        gst_packages=(gstreamer1.0-tools gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa)
+        if ! dpkg-query -s "${gst_packages[@]}" >/dev/null 2>&1; then
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${gst_packages[@]}"
+        fi
 
-        cd ${OUTPUT_DIR}
-        VERSION="$version" ${SOURCES_DIR}/_ext/appimage-${PLATFORM}/linuxdeploy-${PLATFORM}.AppImage \
-            --appdir ${OUTPUT_DIR}/AppData \
+        # GstSoundPlayer uses playbin with autoaudiosink. These modules are loaded
+        # dynamically, so linuxdeploy cannot discover them from the executable.
+        appdir="${OUTPUT_DIR}/AppData"
+        plugins="$appdir/usr/lib/gstreamer-1.0"
+        mkdir -p "$plugins" "$appdir/apprun-hooks"
+        gst_plugins=$(pkg-config --variable=pluginsdir gstreamer-1.0)
+        cp "$gst_plugins"/libgst{coreelements,playback,typefindfunctions,wavparse}.so \
+            "$gst_plugins"/libgst{audioconvert,audioresample,volume,autodetect,pulseaudio,alsa}.so "$plugins/"
+        scanner=$(dpkg-query -L libgstreamer1.0-0 | grep '/gst-plugin-scanner$')
+        cp "${SCRIPTS_DIR}/ci/workrave-gstreamer.sh" "$appdir/apprun-hooks/"
+
+        export LD_LIBRARY_PATH="$appdir/usr/lib:$appdir/usr/lib/${PLATFORM}-linux-gnu"
+
+        cd "${OUTPUT_DIR}"
+        VERSION="$version" "${SOURCES_DIR}/_ext/appimage-${PLATFORM}/linuxdeploy-${PLATFORM}.AppImage" \
+            --appdir "$appdir" \
+            --executable "$scanner" \
+            --deploy-deps-only "$plugins" \
             --plugin gtk \
             --output appimage \
-            --icon-file ${OUTPUT_DIR}/AppData/usr/share/icons/hicolor/scalable/apps/workrave.svg \
-            --desktop-file ${OUTPUT_DIR}/AppData/usr/share/applications/org.workrave.Workrave.desktop
+            --icon-file "$appdir/usr/share/icons/hicolor/scalable/apps/workrave.svg" \
+            --desktop-file "$appdir/usr/share/applications/org.workrave.Workrave.desktop"
+
+        # Exercise the staged plugins without needing a sound server on the builder.
+        (
+            grep -q 'workrave-gstreamer.sh' "$appdir/AppRun"
+            export APPDIR="$appdir" XDG_CACHE_HOME="${BUILD_DIR}/gst-test"
+            # shellcheck source=tools/ci/workrave-gstreamer.sh
+            source "$appdir/apprun-hooks/workrave-gstreamer.sh"
+            test -x "$GST_PLUGIN_SCANNER_1_0"
+            for sink in autoaudiosink pulsesink alsasink; do
+                gst-inspect-1.0 "$sink" >/dev/null
+            done
+            gst-launch-1.0 -q playbin uri="file://$appdir/usr/share/sounds/workrave/subtle/break-prelude.wav" audio-sink=fakesink
+        )
 
         cp ${OUTPUT_DIR}/Workrave*.AppImage ${DEPLOY_DIR}/
         ${SCRIPTS_DIR}/ci/artifact.sh -f Workrave*.AppImage -k appimage -c ${CONFIG} -p linux

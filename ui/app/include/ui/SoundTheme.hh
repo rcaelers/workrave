@@ -64,7 +64,8 @@ public:
   auto sound_output_device() -> workrave::config::Setting<std::string> &;
   auto sound_volume() -> workrave::config::Setting<int> &;
   auto sound_mute() -> workrave::config::Setting<bool> &;
-  auto sound_event(SoundEvent event) -> workrave::config::Setting<std::string> &;
+  auto get_sound_file(SoundEvent event) -> std::string;
+  void set_sound_file(SoundEvent event, const std::string &filename);
   auto sound_event_enabled(SoundEvent event) -> workrave::config::Setting<bool> &;
 
   auto get_devices() -> std::vector<workrave::audio::SoundDevice>;
@@ -132,7 +133,7 @@ private:
   void windows_remove_deprecated_appevents();
 #endif
 
-  auto sound_event(const std::string &event) -> workrave::config::Setting<std::string> &;
+  auto sound_event(SoundEvent event) -> workrave::config::Setting<std::string> &;
   auto sound_event_enabled(const std::string &event) -> workrave::config::Setting<bool> &;
 
 private:
