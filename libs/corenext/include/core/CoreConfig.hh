@@ -27,6 +27,8 @@
 class CoreConfig
 {
 public:
+  static void restore_timer_defaults(workrave::BreakId break_id);
+
   static workrave::config::SettingGroup &key_timers();
   static workrave::config::SettingGroup &key_breaks();
   static workrave::config::SettingGroup &key_timer(workrave::BreakId break_id);
@@ -58,10 +60,6 @@ public:
 private:
   static const std::string CFG_KEY_TIMER_MONITOR;
 
-  static const std::string CFG_KEY_MICRO_BREAK;
-  static const std::string CFG_KEY_REST_BREAK;
-  static const std::string CFG_KEY_DAILY_LIMIT;
-
   static const std::string CFG_KEY_TIMERS;
   static const std::string CFG_KEY_TIMER;
 
@@ -89,22 +87,7 @@ private:
   static const std::string CFG_KEY_OPERATION_MODE_RESET_TIME;
   static const std::string CFG_KEY_USAGE_MODE;
 
-  // FIXME: remove from interface
-  struct Defaults
-  {
-    std::string name;
-
-    // Timer settings.
-    int limit;
-    int auto_reset;
-    std::string resetpred;
-    int snooze;
-
-    // Break settings
-    int max_preludes;
-  };
-
-  static Defaults default_config[];
+  static void init_timer_settings(workrave::BreakId break_id);
   static workrave::config::IConfigurator::Ptr config;
 
   static std::string expand(const std::string &key, workrave::BreakId id);

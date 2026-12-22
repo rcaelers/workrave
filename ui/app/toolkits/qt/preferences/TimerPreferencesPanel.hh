@@ -43,6 +43,7 @@ private:
   void on_exercises_changed();
   void set_prelude_sensitivity();
   void on_enabled_toggled();
+  void on_restore_defaults();
   void enable_buttons();
 
   auto create_prelude_panel() -> QWidget *;

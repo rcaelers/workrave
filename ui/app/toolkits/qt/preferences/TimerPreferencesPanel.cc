@@ -26,9 +26,11 @@
 
 #include "debug.hh"
 #include "core/CoreConfig.hh"
+#include "ui/TimerPreferences.hh"
 #include "core/ICore.hh"
 
 #include "TimeEntry.hh"
+#include "Ui.hh"
 
 using namespace workrave;
 using namespace workrave::config;
@@ -50,7 +52,15 @@ TimerPreferencesPanel::TimerPreferencesPanel(std::shared_ptr<IApplicationContext
   enabled_cb = new QCheckBox(tr("Enable timer"));
   connect(enabled_cb, &QCheckBox::stateChanged, this, &TimerPreferencesPanel::on_enabled_toggled);
 
-  layout->addWidget(enabled_cb);
+  auto *restore = new QPushButton(tr("Restore defaults"));
+  restore->setAutoDefault(false);
+  connect(restore, &QPushButton::clicked, this, &TimerPreferencesPanel::on_restore_defaults);
+
+  auto *header = new QHBoxLayout;
+  header->addWidget(enabled_cb);
+  header->addStretch();
+  header->addWidget(restore);
+  layout->addLayout(header);
 
   auto *grid = new QGridLayout;
   layout->addLayout(grid);
@@ -67,6 +77,26 @@ TimerPreferencesPanel::TimerPreferencesPanel(std::shared_ptr<IApplicationContext
   grid->setColumnStretch(1, 1);
 
   connector->connect(CoreConfig::break_enabled(break_id), dc::wrap(enabled_cb));
+}
+
+void
+TimerPreferencesPanel::on_restore_defaults()
+{
+  const auto question = tr("Restore default settings for “%1”?").arg(Ui::get_break_name(break_id));
+  auto *dialog = new QMessageBox(QMessageBox::Question,
+                                 tr("Restore defaults"),
+                                 question,
+                                 QMessageBox::Cancel | QMessageBox::RestoreDefaults,
+                                 this);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  dialog->setDefaultButton(QMessageBox::Cancel);
+  connect(dialog, &QDialog::finished, this, [this](int result) {
+    if (result == QMessageBox::RestoreDefaults)
+      {
+        workrave::ui::restore_timer_defaults(break_id);
+      }
+  });
+  dialog->open();
 }
 
 auto

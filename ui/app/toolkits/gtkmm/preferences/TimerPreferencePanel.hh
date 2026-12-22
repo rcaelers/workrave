@@ -56,6 +56,7 @@ private:
   void set_prelude_sensitivity();
 
   void on_enabled_toggled();
+  void on_restore_defaults();
   void enable_buttons();
 
   workrave::BreakId break_id;

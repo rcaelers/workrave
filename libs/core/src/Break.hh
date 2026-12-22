@@ -111,8 +111,6 @@ private:
   void config_changed_notify(const std::string &key) override;
 
 private:
-  void init_defaults();
-
   void init_timer();
   void load_timer_config();
 

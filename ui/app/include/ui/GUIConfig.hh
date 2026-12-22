@@ -100,6 +100,7 @@ public:
   static workrave::config::SettingGroup &key_timerbox(const std::string &box);
 
   static void init(workrave::config::IConfigurator::Ptr config);
+  static void restore_break_defaults(workrave::BreakId break_id);
 
 private:
   static const std::string CFG_KEY_BREAK_AUTO_NATURAL;
@@ -144,7 +145,6 @@ private:
   static const std::string CFG_KEY_TIMERBOX_ENABLED;
 
 private:
-  static std::string get_break_name(workrave::BreakId id);
   static std::string expand(const std::string &key, workrave::BreakId id);
 
 private:
