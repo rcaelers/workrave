@@ -19,8 +19,10 @@
 #  include "config.h"
 #endif
 
+
 #if defined(PLATFORM_OS_WINDOWS)
 #  include <cstdio>
+#  include <io.h>
 #  include <windows.h>
 #  include "utils/W32ActiveSetup.hh"
 #  include "platforms/windows/Remote.hh"
@@ -38,8 +40,9 @@
 #include "Application.hh"
 
 #include <spdlog/spdlog.h>
+#include <spdlog/common.h>
+#include <spdlog/sinks/ansicolor_sink.h>
 #include <spdlog/sinks/stdout_color_sinks.h>
-#include <spdlog/sinks/basic_file_sink.h>
 #include <spdlog/sinks/rotating_file_sink.h>
 #include <spdlog/pattern_formatter.h>
 #include <spdlog/cfg/env.h>
@@ -91,7 +94,7 @@ init_logging()
   const auto log_file = log_dir / "workrave.log";
 
   auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
-  auto file_sink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(log_file.string(), 1024 * 1024, 5, true);
+  auto file_sink = create_rotating_file_sink(log_file, 1024 * 1024, 5, true);
 
   auto logger{std::make_shared<spdlog::logger>("workrave", std::initializer_list<spdlog::sink_ptr>{file_sink, console_sink})};
   logger->flush_on(spdlog::level::critical);
@@ -104,7 +107,7 @@ init_logging()
   spdlog::cfg::load_env_levels();
 #if defined(HAVE_TRACING)
   const auto trace_file = log_dir / "workrave-trace.log";
-  auto trace_sink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(trace_file.string(), 1024 * 1024, 10, true);
+  auto trace_sink = create_rotating_file_sink(trace_file, 1024 * 1024, 10, true);
   auto tracer = std::make_shared<spdlog::logger>("trace", trace_sink);
   tracer->set_level(spdlog::level::trace);
   tracer->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%t] %v");
