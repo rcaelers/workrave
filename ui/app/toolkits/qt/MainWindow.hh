@@ -18,6 +18,8 @@
 #ifndef MAINWINDOW_HH
 #define MAINWINDOW_HH
 
+#include <optional>
+
 #include "ui/TimerBoxControl.hh"
 #include "ui/IApplicationContext.hh"
 
@@ -42,8 +44,13 @@ public Q_SLOTS:
 
 private:
   void move_to_start_position();
+  void mousePressEvent(QMouseEvent *event) override;
+  void mouseMoveEvent(QMouseEvent *event) override;
+  void mouseReleaseEvent(QMouseEvent *event) override;
+  void update_window_flags();
 
 private:
+  std::optional<QPoint> drag_offset;
   std::shared_ptr<ToolkitMenu> menu;
   std::shared_ptr<TimerBoxControl> timer_box_control;
   TimerBoxView *timer_box_view{nullptr};

@@ -265,6 +265,11 @@
       <summary>Hide the status window from the taskbar</summary>
       <description>Hide the status window from the taskbar and window switcher.</description>
     </key>
+    <key type="b" name="hide-title-bar">
+      <default>false</default>
+      <summary>Hide the status window title bar</summary>
+      <description>Remove the title bar and borders from the status window. Drag the timers to move it.</description>
+    </key>
     <key type="b" name="start-in-tray">
       <default>false</default>
       <summary></summary>

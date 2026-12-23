@@ -7,6 +7,7 @@ releases:
     changes:
       - |-
         New features and improvements:
+        - Drag the status window by its timers and optionally hide its title bar (#784)
         - Added a Restore defaults button to each timer's settings page (#786)
       - |-
         Bug fixes:
