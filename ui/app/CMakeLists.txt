@@ -1,6 +1,18 @@
 add_library(workrave-app OBJECT)
 
 if (WITH_TESTS)
+  add_executable(timer-defaults-test tests/TimerDefaultsTest.cc GUIConfig.cc)
+  set_target_properties(timer-defaults-test PROPERTIES USE_STUBS ON)
+  target_code_coverage(timer-defaults-test)
+  target_include_directories(timer-defaults-test PRIVATE include)
+  if (HAVE_CORE_NEXT)
+    target_link_libraries(timer-defaults-test PRIVATE workrave-libs-core-next)
+  else()
+    target_link_libraries(timer-defaults-test PRIVATE workrave-libs-core)
+  endif()
+  target_link_libraries(timer-defaults-test PRIVATE GTest::gtest_main)
+  gtest_discover_tests(timer-defaults-test)
+
   if (PLATFORM_OS_WINDOWS)
     add_executable(windows-resources-test tests/WindowsResourcesTest.cc)
     target_include_directories(windows-resources-test PRIVATE platforms/windows)

@@ -19,8 +19,11 @@
 #  include "config.h"
 #endif
 
+#include <gtkmm/button.h>
+#include <gtkmm/messagedialog.h>
 #include <gtkmm/spinbutton.h>
 #include <gtkmm/checkbutton.h>
+#include <gtkmm/windowgroup.h>
 
 #include "commonui/nls.h"
 #include "debug.hh"
@@ -33,9 +36,11 @@
 #include "TimerPreferencePanel.hh"
 #include "GtkUtil.hh"
 #include "Hig.hh"
+#include "Ui.hh"
 
 #include "ui/GUIConfig.hh"
 #include "core/CoreConfig.hh"
+#include "ui/TimerPreferences.hh"
 #include "DataConnector.hh"
 
 using namespace std;
@@ -75,7 +80,13 @@ TimerPreferencePanel::TimerPreferencePanel(std::shared_ptr<IApplicationContext> 
   box->pack_start(*categories, false, false, 0);
   box->pack_start(*prelude_frame, false, false, 0);
 
-  pack_start(*enabled_cb, false, false, 0);
+  auto *restore = Gtk::manage(new Gtk::Button(_("Restore defaults")));
+  restore->signal_clicked().connect(sigc::mem_fun(*this, &TimerPreferencePanel::on_restore_defaults));
+
+  auto *header = Gtk::manage(new Gtk::HBox(false, 6));
+  header->pack_start(*enabled_cb, false, false);
+  header->pack_end(*restore, false, false);
+  pack_start(*header, false, false);
   pack_start(*box, false, false, 0);
 
   connector->connect(CoreConfig::break_enabled(break_id), dc::wrap(enabled_cb));
@@ -86,6 +97,41 @@ TimerPreferencePanel::TimerPreferencePanel(std::shared_ptr<IApplicationContext> 
 TimerPreferencePanel::~TimerPreferencePanel()
 {
 
+}
+
+void
+TimerPreferencePanel::on_restore_defaults()
+{
+  auto *parent = dynamic_cast<Gtk::Window *>(get_toplevel());
+  if (parent == nullptr)
+    {
+      return;
+    }
+
+  // Keep the modal confirmation from blocking an incoming break window.
+  Glib::RefPtr<Gtk::WindowGroup> group;
+  if (!parent->has_group())
+    {
+      group = Gtk::WindowGroup::create();
+      group->add_window(*parent);
+    }
+
+  const auto question = Glib::ustring::compose(_("Restore default settings for “%1”?"), Ui::get_break_name(break_id));
+  Gtk::MessageDialog dialog(*parent, question, false, Gtk::MESSAGE_QUESTION, Gtk::BUTTONS_CANCEL, true);
+  dialog.set_title(_("Restore defaults"));
+  dialog.add_button(_("Restore defaults"), Gtk::RESPONSE_ACCEPT);
+  dialog.set_default_response(Gtk::RESPONSE_CANCEL);
+  const auto response = dialog.run();
+  dialog.hide();
+  if (group)
+    {
+      group->remove_window(*parent);
+    }
+
+  if (response == Gtk::RESPONSE_ACCEPT)
+    {
+      workrave::ui::restore_timer_defaults(break_id);
+    }
 }
 
 Gtk::Widget *

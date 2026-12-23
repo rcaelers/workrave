@@ -77,6 +77,7 @@ TimerBoxPreferencesPanel::init_enabled()
   if (name == "main_window")
     {
       enabled_cb->setText(tr("Show status window"));
+      enabled_cb->setChecked(GUIConfig::timerbox_enabled(name)());
     }
   else if (name == "applet")
     {
@@ -187,6 +188,10 @@ TimerBoxPreferencesPanel::init()
 
   if (name == "main_window")
     {
+      auto *hide_title_bar = new QCheckBox(tr("Hide title bar"));
+      hide_title_bar->setToolTip(tr("Drag the timers to move the status window. Right-click for the menu."));
+      connector->connect(GUIConfig::main_window_hide_title_bar(), dc::wrap(hide_title_bar));
+      display_layout->addWidget(hide_title_bar);
       display_layout->addWidget(ontop_cb);
     }
 

@@ -22,6 +22,7 @@
 #include "Toolkit.hh"
 
 #include <QApplication>
+#include <QSystemTrayIcon>
 
 #include "Icon.hh"
 #include "DailyLimitWindow.hh"
@@ -74,8 +75,13 @@ Toolkit::init(std::shared_ptr<IApplicationContext> app)
   connect(heartbeat_timer, SIGNAL(timeout()), this, SLOT(on_timer()));
   heartbeat_timer->start(1000);
 
-  main_window->show();
-  main_window->raise();
+  // Keep the menu reachable when the status window is the only way in.
+  auto update_visibility = [this](bool) {
+    main_window->setVisible(GUIConfig::timerbox_enabled("main_window")() || !GUIConfig::trayicon_enabled()()
+                            || !QSystemTrayIcon::isSystemTrayAvailable());
+  };
+  GUIConfig::trayicon_enabled().connect(main_window, update_visibility);
+  GUIConfig::timerbox_enabled("main_window").attach(main_window, update_visibility);
 }
 
 void
@@ -215,6 +221,7 @@ Toolkit::show_exercises()
 void
 Toolkit::show_main_window()
 {
+  GUIConfig::timerbox_enabled("main_window").set(true);
   main_window->show();
   main_window->raise();
 }

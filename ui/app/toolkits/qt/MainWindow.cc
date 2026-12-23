@@ -22,12 +22,14 @@
 #include "MainWindow.hh"
 
 #include <QMoveEvent>
+#include <QMouseEvent>
 #include <QApplication>
 #include <QScreen>
 #include <QWindow>
 
 #include "debug.hh"
 #include "ui/GUIConfig.hh"
+#include "utils/Platform.hh"
 
 #include "ToolkitMenu.hh"
 #include "commonui/MenuDefs.hh"
@@ -36,7 +38,6 @@ MainWindow::MainWindow(std::shared_ptr<IApplicationContext> app, QWidget *parent
   : QWidget(parent)
 {
   setFixedSize(minimumSize());
-  setWindowFlags(Qt::Tool);
 
   timer_box_view = new TimerBoxView;
   timer_box_control = std::make_shared<TimerBoxControl>(app->get_core(), "main_window", timer_box_view);
@@ -53,19 +54,85 @@ MainWindow::MainWindow(std::shared_ptr<IApplicationContext> app, QWidget *parent
   setContextMenuPolicy(Qt::CustomContextMenu);
   connect(this, SIGNAL(customContextMenuRequested(const QPoint &)), this, SLOT(on_show_contextmenu(const QPoint &)));
 
-  GUIConfig::main_window_always_on_top().attach(this, [&](bool enabled) {
-    if (enabled)
-      {
-        setWindowFlags(windowFlags() | Qt::WindowStaysOnTopHint);
-      }
-    else
-      {
-        setWindowFlags(windowFlags() & (~Qt::WindowStaysOnTopHint));
-      }
-    show();
-  });
+  GUIConfig::main_window_hide_title_bar().connect(this, [this](bool) { update_window_flags(); });
+  GUIConfig::main_window_always_on_top().connect(this, [this](bool) { update_window_flags(); });
+  update_window_flags();
 
   move_to_start_position();
+}
+
+void
+MainWindow::update_window_flags()
+{
+  // Changing the frame hides the widget and can shift its top-left corner.
+  const bool visible = isVisible();
+  const auto position = pos();
+  Qt::WindowFlags flags = Qt::Tool;
+  flags.setFlag(Qt::FramelessWindowHint, GUIConfig::main_window_hide_title_bar()());
+  flags.setFlag(Qt::WindowStaysOnTopHint, GUIConfig::main_window_always_on_top()());
+#if defined(PLATFORM_OS_WINDOWS)
+  if (windowHandle() && flags.testFlag(Qt::FramelessWindowHint) != windowFlags().testFlag(Qt::FramelessWindowHint))
+    {
+      // Recreate the native frame so its caption does not shrink the timer area.
+      hide();
+      destroy();
+    }
+#endif
+  setWindowFlags(flags);
+  if (workrave::utils::Platform::can_position_windows())
+    {
+      move(position);
+    }
+  if (visible)
+    {
+      show();
+    }
+}
+
+void
+MainWindow::mousePressEvent(QMouseEvent *event)
+{
+  if (event->button() == Qt::LeftButton && windowHandle())
+    {
+      drag_offset.reset();
+      // Let the window manager handle the drag, especially on Wayland.
+      if (windowHandle()->startSystemMove())
+        {
+          event->accept();
+          return;
+        }
+      if (workrave::utils::Platform::can_position_windows())
+        {
+          drag_offset = event->globalPosition().toPoint() - pos();
+          event->accept();
+          return;
+        }
+    }
+  QWidget::mousePressEvent(event);
+}
+
+void
+MainWindow::mouseMoveEvent(QMouseEvent *event)
+{
+  if (drag_offset && event->buttons().testFlag(Qt::LeftButton))
+    {
+      move(event->globalPosition().toPoint() - *drag_offset);
+      event->accept();
+      return;
+    }
+  QWidget::mouseMoveEvent(event);
+}
+
+void
+MainWindow::mouseReleaseEvent(QMouseEvent *event)
+{
+  if (drag_offset && event->button() == Qt::LeftButton)
+    {
+      drag_offset.reset();
+      event->accept();
+      return;
+    }
+  QWidget::mouseReleaseEvent(event);
 }
 
 void
@@ -78,6 +145,11 @@ void
 MainWindow::move_to_start_position()
 {
   TRACE_ENTRY();
+  if (!workrave::utils::Platform::can_position_windows())
+    {
+      return;
+    }
+
   int x = GUIConfig::main_window_x()();
   int y = GUIConfig::main_window_y()();
   int head = GUIConfig::main_window_head()();
@@ -123,7 +195,7 @@ MainWindow::on_show_contextmenu(const QPoint &pos)
 void
 MainWindow::moveEvent(QMoveEvent *event)
 {
-  if (isVisible())
+  if (isVisible() && workrave::utils::Platform::can_position_windows())
     {
       GUIConfig::main_window_x().set(frameGeometry().x());
       GUIConfig::main_window_y().set(frameGeometry().y());
