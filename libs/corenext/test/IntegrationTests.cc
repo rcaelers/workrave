@@ -95,7 +95,6 @@ namespace workrave
 
 using namespace workrave::config;
 
-#if SPDLOG_VERSION >= 10600
 class test_time_formatter_flag : public spdlog::custom_flag_formatter
 {
 public:
