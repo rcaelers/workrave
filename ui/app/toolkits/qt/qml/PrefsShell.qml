@@ -141,6 +141,7 @@ Item {
 
     Column {
         anchors.fill: parent
+        enabled: !restoreDialog.visible
 
         // ── Body: sidebar + content ──────────────────────────────────────────
         // No custom title bar here — the native window title bar (set via
@@ -339,6 +340,30 @@ Item {
                 height: 1; color: tok.edge
             }
 
+            Button {
+                id: restoreButton
+                anchors { left: parent.left; leftMargin: 16; verticalCenter: parent.verticalCenter }
+                visible: root.currentSection === "timers" && pageLoader.item
+                         && typeof pageLoader.item.bridge?.restoreDefaults === "function"
+                text: qsTr("Restore defaults")
+                horizontalPadding: 14
+                height: 32
+                background: Rectangle {
+                    radius: tok.actionRadius
+                    color: restoreButton.hovered ? tok.sageSoft : tok.actionBg
+                    border.color: tok.actionEdge
+                }
+                contentItem: Text {
+                    text: restoreButton.text
+                    color: tok.ink
+                    font.pixelSize: 13
+                    font.weight: Font.Medium
+                    verticalAlignment: Text.AlignVCenter
+                }
+                onClicked: restoreDialog.ask(root.currentPage, text,
+                    qsTr("Restore default settings for “%1”?").arg(root.pageMeta.title))
+            }
+
             Item {
                 id: footerCloseBtn
                 anchors { right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
@@ -371,6 +396,16 @@ Item {
                     onClicked: root.closeRequested()
                 }
             }
+        }
+    }
+
+    ConfirmDialog {
+        id: restoreDialog
+        anchors.fill: parent
+        z: 200
+        onConfirmed: (page) => {
+            if (page === root.currentPage && restoreButton.visible)
+                pageLoader.item.bridge.restoreDefaults()
         }
     }
 }

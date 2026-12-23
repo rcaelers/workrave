@@ -38,6 +38,7 @@
 #include "TimerBoxGtkView.hh"
 #include "ui/TimerBoxControl.hh"
 #include "ui/GUIConfig.hh"
+#include "utils/Platform.hh"
 #include "GtkUtil.hh"
 
 #include "IToolkitPrivate.hh"
@@ -199,16 +200,7 @@ MainWindow::init()
 
   GUIConfig::main_window_hide_from_taskbar().attach(this, [this](bool hidden) { on_hide_from_taskbar_changed(hidden); });
 
-  realize_if_needed();
-  Glib::RefPtr<Gdk::Window> window = get_window();
-
-#if defined(PLATFORM_OS_WINDOWS)
-  HWND hwnd = GtkUtil::get_hwnd(*this, "MainWindow::init_gui");
-  if (hwnd != nullptr)
-    {
-      SetWindowLong(hwnd, GWL_STYLE, GetWindowLong(hwnd, GWL_STYLE) & ~(WS_MINIMIZEBOX | WS_MAXIMIZEBOX));
-    }
-#endif
+  GUIConfig::main_window_hide_title_bar().attach(this, [this](bool hidden) { on_hide_title_bar_changed(hidden); });
 
 #if defined(PLATFORM_OS_UNIX)
   // HACK. this sets a different group leader in the WM_HINTS....
@@ -216,7 +208,7 @@ MainWindow::init()
   leader = new Gtk::Window(Gtk::WINDOW_POPUP);
   gtk_widget_realize(GTK_WIDGET(leader->gobj()));
   Glib::RefPtr<Gdk::Window> leader_window = leader->get_window();
-  window->set_group(leader_window);
+  get_window()->set_group(leader_window);
 #endif
 
   menu = std::make_shared<ToolkitMenu>(app->get_menu_model(),
@@ -243,6 +235,55 @@ MainWindow::init()
 }
 
 void
+MainWindow::on_hide_title_bar_changed(bool hidden)
+{
+#if defined(PLATFORM_OS_WINDOWS)
+  // GTK 3 keeps using a layered window after removing the frame. Recreate
+  // the native window so GDK and Windows agree on how to paint the caption.
+  const bool visible = get_visible();
+  RECT frame{};
+  bool keep_position = false;
+  if (get_realized())
+    {
+      if (visible)
+        {
+          HWND hwnd = GtkUtil::get_hwnd(*this, "MainWindow::on_hide_title_bar_changed");
+          keep_position = hwnd && !IsIconic(hwnd) && GetWindowRect(hwnd, &frame);
+          hide();
+        }
+      unrealize();
+    }
+#endif
+
+  set_decorated(!hidden);
+  realize_if_needed();
+  if (!hidden)
+    {
+      get_window()->set_decorations(Gdk::DECOR_BORDER | Gdk::DECOR_TITLE | Gdk::DECOR_MENU);
+    }
+
+#if defined(PLATFORM_OS_WINDOWS)
+  HWND hwnd = GtkUtil::get_hwnd(*this, "MainWindow::on_hide_title_bar_changed");
+  if (hwnd && !hidden)
+    {
+      SetWindowLong(hwnd, GWL_STYLE, GetWindowLong(hwnd, GWL_STYLE) & ~(WS_MINIMIZEBOX | WS_MAXIMIZEBOX));
+    }
+  if (visible)
+    {
+      const bool focus_on_map = get_focus_on_map();
+      set_focus_on_map(false);
+      show();
+      set_focus_on_map(focus_on_map);
+      if (hwnd && keep_position)
+        {
+          SetWindowPos(hwnd, nullptr, frame.left, frame.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        }
+      GtkUtil::set_always_on_top(this, GUIConfig::main_window_always_on_top()());
+    }
+#endif
+}
+
+void
 MainWindow::on_hide_from_taskbar_changed(bool hidden)
 {
   if (get_skip_taskbar_hint() == hidden)
@@ -252,6 +293,14 @@ MainWindow::on_hide_from_taskbar_changed(bool hidden)
 
   // Remap after changing the hints so window managers refresh the taskbar.
   const bool visible = get_visible();
+#if defined(PLATFORM_OS_WINDOWS)
+  int x = 0;
+  int y = 0;
+  if (visible)
+    {
+      get_position(x, y);
+    }
+#endif
   if (visible)
     {
       hide();
@@ -268,6 +317,10 @@ MainWindow::on_hide_from_taskbar_changed(bool hidden)
       const bool focus_on_map = get_focus_on_map();
       set_focus_on_map(false);
       show();
+#if defined(PLATFORM_OS_WINDOWS)
+      move(x, y);
+      GtkUtil::set_always_on_top(this, GUIConfig::main_window_always_on_top()());
+#endif
       set_focus_on_map(focus_on_map);
     }
 }
@@ -306,11 +359,17 @@ MainWindow::on_delete_event(GdkEventAny * /*any_event*/)
 }
 
 bool
-MainWindow::on_timer_view_button_press_event(const GdkEventButton *event)
+MainWindow::on_timer_view_button_press_event(GdkEventButton *event)
 {
   TRACE_ENTRY();
 
-  if ((event->type == GDK_BUTTON_PRESS) && (event->button == 3))
+  if (event->type != GDK_BUTTON_PRESS)
+    {
+      return false;
+    }
+
+  auto *gdk_event = reinterpret_cast<GdkEvent *>(event);
+  if (gdk_event_triggers_context_menu(gdk_event))
     {
       bool taking = app->get_core()->is_taking();
       if (!taking || (GUIConfig::block_mode()() != BlockMode::All && GUIConfig::block_mode()() != BlockMode::Input))
@@ -318,7 +377,17 @@ MainWindow::on_timer_view_button_press_event(const GdkEventButton *event)
           // Workaround for https://gitlab.gnome.org/GNOME/gtk/-/issues/5238
           app->get_menu_model()->update();
 
-          menu->get_menu()->popup_at_pointer((const GdkEvent *)event);
+          menu->get_menu()->popup_at_pointer(gdk_event);
+          return true;
+        }
+    }
+  else if (event->button == GDK_BUTTON_PRIMARY)
+    {
+      // Leave the clickable rest-break icon to its button handler.
+      auto *target = gtk_get_event_widget(gdk_event);
+      if (target != nullptr && gtk_widget_get_ancestor(target, GTK_TYPE_BUTTON) == nullptr)
+        {
+          begin_move_drag(event->button, static_cast<int>(event->x_root), static_cast<int>(event->y_root), event->time);
           return true;
         }
     }
@@ -330,6 +399,10 @@ void
 MainWindow::move_to_start_position()
 {
   TRACE_ENTRY();
+  if (!workrave::utils::Platform::can_position_windows())
+    {
+      return;
+    }
 
   int x = GUIConfig::main_window_x()();
   int y = GUIConfig::main_window_y()();
@@ -350,6 +423,10 @@ MainWindow::locate_window(GdkEventConfigure *event)
 {
   TRACE_ENTRY();
   (void)event;
+  if (!workrave::utils::Platform::can_position_windows())
+    {
+      return;
+    }
 
   Glib::RefPtr<Gdk::Window> window = get_window();
   if ((window->get_state() & (Gdk::WINDOW_STATE_ICONIFIED | Gdk::WINDOW_STATE_WITHDRAWN)) != 0)
@@ -366,11 +443,6 @@ MainWindow::locate_window(GdkEventConfigure *event)
   get_size(width, height);
 
   TRACE_MSG("main window = ({} {}) x ({} {})", x, y, width, height);
-
-  if (x <= 0 && y <= 0)
-    {
-      return;
-    }
 
   int head = convert_display_to_monitor(x, y);
   TRACE_MSG("main window head = ({}, {}) {}", x, y, head);

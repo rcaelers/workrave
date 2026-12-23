@@ -34,6 +34,7 @@
 #include "ui/GUIConfig.hh"
 #include "ui/IToolkit.hh"
 #include "ui/SoundTheme.hh"
+#include "ui/TimerPreferences.hh"
 #include "utils/AssetPath.hh"
 #include "utils/Ui.hh"
 
@@ -57,6 +58,15 @@ bool
 MicrobreakPrefBridge::enabled() const
 {
   return CoreConfig::break_enabled(BREAK_ID_MICRO_BREAK)();
+}
+
+void
+MicrobreakPrefBridge::restoreDefaults()
+{
+  workrave::ui::restore_timer_defaults(BREAK_ID_MICRO_BREAK);
+  Q_EMIT enabledChanged();
+  Q_EMIT timingChanged();
+  Q_EMIT optionsChanged();
 }
 
 void
@@ -330,6 +340,15 @@ bool
 RestBreakPrefBridge::enabled() const
 {
   return CoreConfig::break_enabled(BREAK_ID_REST_BREAK)();
+}
+
+void
+RestBreakPrefBridge::restoreDefaults()
+{
+  workrave::ui::restore_timer_defaults(BREAK_ID_REST_BREAK);
+  Q_EMIT enabledChanged();
+  Q_EMIT timingChanged();
+  Q_EMIT optionsChanged();
 }
 
 void
@@ -639,6 +658,15 @@ DailyLimitPrefBridge::enabled() const
 }
 
 void
+DailyLimitPrefBridge::restoreDefaults()
+{
+  workrave::ui::restore_timer_defaults(BREAK_ID_DAILY_LIMIT);
+  Q_EMIT enabledChanged();
+  Q_EMIT timingChanged();
+  Q_EMIT optionsChanged();
+}
+
+void
 DailyLimitPrefBridge::setEnabled(bool v)
 {
   CoreConfig::break_enabled(BREAK_ID_DAILY_LIMIT).set(v);
@@ -920,6 +948,19 @@ void
 StatusWindowPrefBridge::setAlwaysOnTop(bool v)
 {
   GUIConfig::main_window_always_on_top().set(v);
+  Q_EMIT changed();
+}
+
+bool
+StatusWindowPrefBridge::hideTitleBar() const
+{
+  return GUIConfig::main_window_hide_title_bar()();
+}
+
+void
+StatusWindowPrefBridge::setHideTitleBar(bool v)
+{
+  GUIConfig::main_window_hide_title_bar().set(v);
   Q_EMIT changed();
 }
 
@@ -1219,7 +1260,7 @@ SoundsPrefBridge::events() const
       m["id"]       = QString::fromStdString(id);
       m["name"]     = Ui::get_sound_event_name(event);
       m["enabled"]  = app->get_sound_theme()->sound_event_enabled(event)();
-      m["filename"] = QString::fromStdString(app->get_sound_theme()->sound_event(event)());
+      m["filename"] = QString::fromStdString(app->get_sound_theme()->get_sound_file(event));
       result.append(m);
     }
   return result;
@@ -1279,7 +1320,7 @@ void
 SoundsPrefBridge::pickEventFile(const QString &id)
 {
   auto event    = SoundTheme::sound_id_to_event(id.toStdString());
-  auto current  = QString::fromStdString(app->get_sound_theme()->sound_event(event)());
+  auto current  = QString::fromStdString(app->get_sound_theme()->get_sound_file(event));
   auto dir      = current.isEmpty() ? QString{} : QFileInfo(current).absolutePath();
   auto filename = QFileDialog::getOpenFileName(nullptr,
                                                tr("Choose sound file"),
@@ -1287,7 +1328,7 @@ SoundsPrefBridge::pickEventFile(const QString &id)
                                                tr("Sound files (*.wav *.mp3 *.ogg);;All files (*)"));
   if (!filename.isEmpty())
     {
-      app->get_sound_theme()->sound_event(event).set(filename.toStdString());
+      app->get_sound_theme()->set_sound_file(event, filename.toStdString());
       Q_EMIT soundsChanged();
     }
 }
@@ -1303,7 +1344,7 @@ void
 SoundsPrefBridge::clearEventFile(const QString &id)
 {
   auto event = SoundTheme::sound_id_to_event(id.toStdString());
-  app->get_sound_theme()->sound_event(event).set(std::string{});
+  app->get_sound_theme()->set_sound_file(event, std::string{});
   Q_EMIT soundsChanged();
 }
 

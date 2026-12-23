@@ -22,6 +22,7 @@
 #include <chrono>
 #include <condition_variable>
 #include <mutex>
+#include <optional>
 #include <thread>
 #include <vector>
 
@@ -37,6 +38,7 @@ public:
     HWND taskbar{nullptr};
     RECT bounds{};
     std::vector<workrave::taskbar::Interval> occupied;
+    std::optional<workrave::taskbar::Interval> apps;
     std::chrono::steady_clock::time_point measured;
   };
 

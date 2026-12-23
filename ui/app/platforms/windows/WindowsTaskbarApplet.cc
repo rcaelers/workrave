@@ -22,6 +22,7 @@
 #include "WindowsTaskbarApplet.hh"
 
 #include <algorithm>
+#include <cmath>
 #include <stdexcept>
 #include <utility>
 #include <vector>
@@ -30,7 +31,9 @@
 
 #include "TaskbarLayout.hh"
 #include "WindowsImaging.hh"
+#include "WindowsPopupMenu.hh"
 #include "ui/GUIConfig.hh"
+#include "ui/TaskbarPosition.hh"
 #include "ui/prefwidgets/Widgets.hh"
 #include "commonui/Text.hh"
 #include "commonui/nls.h"
@@ -67,6 +70,7 @@ namespace
 
   constexpr auto timerbox_name = "applet";
   constexpr auto window_class = L"WorkraveTaskbarApplet";
+  constexpr UINT move_command = 0xFFFF;
   constexpr COLORREF timer_background = RGB(245, 245, 220);
 
   bool use_dark_theme()
@@ -232,8 +236,8 @@ WindowsTaskbarApplet::WindowsTaskbarApplet(std::shared_ptr<IPluginContext> conte
       spdlog::warn("Cannot register taskbar applet window: {}", GetLastError());
       return;
     }
-  // A top-level observer survives Explorer restarting and owns popup menus.
-  observer = CreateWindowExW(WS_EX_TOOLWINDOW,
+  // A top-level observer survives Explorer restarting and handles menu and move input.
+  observer = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_LAYERED,
                              window_class,
                              L"Workrave taskbar observer",
                              WS_POPUP,
@@ -252,6 +256,8 @@ WindowsTaskbarApplet::WindowsTaskbarApplet(std::shared_ptr<IPluginContext> conte
   control = std::make_unique<TimerBoxControl>(this->context->get_core(), timerbox_name, this);
   timer_connection = this->context->get_toolkit()->signal_timer().connect([this] { tick(); });
   GUIConfig::timerbox_enabled(timerbox_name).connect(this, [this](bool) { tick(); });
+  GUIConfig::taskbar_position().connect(this, [this](int) { tick(); });
+  GUIConfig::taskbar_offset().connect(this, [this](double) { tick(); });
   tick();
 }
 
@@ -320,6 +326,23 @@ WindowsTaskbarApplet::init_preferences()
 {
   using namespace ui::prefwidgets;
   auto &enabled = GUIConfig::timerbox_enabled(timerbox_name);
+  auto position = Choice::create(N_("Taskbar position"))
+                    ->assign({N_("Rightmost available space"),
+                              N_("Leftmost available space"),
+                              N_("Before application icons"),
+                              N_("After application icons"),
+                              N_("Manual")})
+                    ->connect(&GUIConfig::taskbar_position(), [] {
+                      return static_cast<int>(taskbar_position_from_setting(GUIConfig::taskbar_position()()));
+                    })
+                    ->when(&enabled);
+  // Keep the full precision of a dragged position until the user edits the percentage.
+  auto offset = Value::create(N_("Offset from left (%)"), 0, 100)
+                  ->connect(&GUIConfig::taskbar_offset(), [] { return static_cast<int>(std::lround(GUIConfig::taskbar_offset()())); })
+                  ->on_save([](int value) { GUIConfig::taskbar_offset().set(value); })
+                  ->when(&GUIConfig::taskbar_position(), [](int value) {
+                    return taskbar_position_from_setting(value) == TaskbarPosition::Manual;
+                  });
   auto grouping =
     Choice::create(N_("Timer grouping"))
       ->presentation({.name = "workrave.timer-grouping"})
@@ -355,7 +378,8 @@ WindowsTaskbarApplet::init_preferences()
     }
   preferences = PanelDef::create("ui", "applet", N_("Applet"))
                 << (Box::create()->spacing(6) << (Frame::create(N_("Taskbar"))->presentation({.label = N_("Visibility")})
-                                                  << Toggle::create(N_("Show timers in taskbar"))->connect(&enabled))
+                                                  << Toggle::create(N_("Show timers in taskbar"))->connect(&enabled)
+                                                  << position << offset)
                                               << (Frame::create(N_("Display"))->presentation({.label = N_("Layout")})
                                                   << grouping
                                                   << Value::create(N_("Cycle time (seconds)"), 1, 999)
@@ -401,14 +425,14 @@ WindowsTaskbarApplet::tick()
     }
 }
 
-void
-WindowsTaskbarApplet::reposition()
+std::optional<double>
+WindowsTaskbarApplet::reposition(std::optional<int> pointer_x)
 {
   auto geometry = layout->snapshot();
   if (IsWindow(geometry.taskbar) == FALSE)
     {
       detach();
-      return;
+      return {};
     }
   // Window rectangles and UI Automation bounds must use the same physical
   // coordinate space. The scope also restores DPI context on every early return.
@@ -416,13 +440,17 @@ WindowsTaskbarApplet::reposition()
   if (IsWindow(geometry.taskbar) == FALSE || std::chrono::steady_clock::now() - geometry.measured > std::chrono::seconds(5))
     {
       detach();
-      return;
+      return {};
     }
   const auto current = get_window_rect(geometry.taskbar);
   if (EqualRect(&current, &geometry.bounds) == FALSE)
     {
       detach();
-      return;
+      return {};
+    }
+  if (move && (move->taskbar != geometry.taskbar || EqualRect(&current, &move->bounds) == FALSE))
+    {
+      end_move();
     }
 
   UINT next_dpi = GetDpiForWindow(geometry.taskbar);
@@ -432,8 +460,23 @@ WindowsTaskbarApplet::reposition()
     std::count_if(timer_slots.begin(), timer_slots.end(), [](auto id) { return id != workrave::BREAK_ID_NONE; }));
   int height = current.bottom - current.top;
   int width = scale(90);
+  const int gap = scale(6);
+  if (move && pointer_x)
+    {
+      move->offset = workrave::taskbar::offset_for_position(current.left, current.right, width, gap, *pointer_x - width / 2);
+    }
+  const auto preview = move ? move->offset : std::nullopt;
+  const auto position = preview ? TaskbarPosition::Manual : taskbar_position_from_setting(GUIConfig::taskbar_position()());
+  const auto offset = preview ? *preview : GUIConfig::taskbar_offset()();
   int next_font_height = std::max(1, std::min(scale(12), ((height - scale(4)) / std::max(1, count)) - scale(4)));
-  auto x = workrave::taskbar::find_slot(current.left, current.right, width, scale(6), geometry.occupied);
+  const auto x = workrave::taskbar::find_slot(current.left,
+                                              current.right,
+                                              width,
+                                              gap,
+                                              std::move(geometry.occupied),
+                                              position,
+                                              offset,
+                                              geometry.apps);
   if (count == 0 || !x)
     {
       detach();
@@ -457,9 +500,14 @@ WindowsTaskbarApplet::reposition()
       check_win32(ScreenToClient(geometry.taskbar, &point), "Convert taskbar coordinates");
       check_win32(SetWindowPos(window, HWND_TOP, point.x, point.y, width, height - scale(4), SWP_NOACTIVATE | SWP_SHOWWINDOW),
                   "Position taskbar applet");
-      InvalidateRect(window, nullptr, FALSE);
-      update_tooltip();
+      if (!pointer_x)
+        {
+          InvalidateRect(window, nullptr, FALSE);
+          update_tooltip();
+        }
+      return workrave::taskbar::offset_for_position(current.left, current.right, width, gap, *x);
     }
+  return {};
 }
 
 bool
@@ -527,6 +575,7 @@ WindowsTaskbarApplet::attach(HWND taskbar)
 void
 WindowsTaskbarApplet::detach()
 {
+  end_move();
   if (tooltip != nullptr && IsWindow(tooltip) != FALSE)
     {
       DestroyWindow(tooltip);
@@ -763,7 +812,10 @@ WindowsTaskbarApplet::paint_timer(HDC dc, RECT cell, workrave::BreakId id, const
 }
 
 void
-WindowsTaskbarApplet::append_menu(HMENU menu, const menus::Node::Ptr &node, std::vector<menus::Node::Ptr> &commands)
+WindowsTaskbarApplet::append_menu(HMENU menu,
+                                 const menus::Node::Ptr &node,
+                                 std::vector<menus::Node::Ptr> &commands,
+                                 PopupMenu &popup)
 {
   if (!node->is_visible())
     {
@@ -773,7 +825,7 @@ WindowsTaskbarApplet::append_menu(HMENU menu, const menus::Node::Ptr &node, std:
     {
       for (const auto &child: group->get_children())
         {
-          append_menu(menu, child, commands);
+          append_menu(menu, child, commands, popup);
         }
     }
   else if (auto container = std::dynamic_pointer_cast<menus::ContainerNode>(node))
@@ -785,7 +837,7 @@ WindowsTaskbarApplet::append_menu(HMENU menu, const menus::Node::Ptr &node, std:
         }
       for (const auto &child: container->get_children())
         {
-          append_menu(target, child, commands);
+          append_menu(target, child, commands, popup);
         }
     }
   else if (std::dynamic_pointer_cast<menus::SeparatorNode>(node))
@@ -804,7 +856,9 @@ WindowsTaskbarApplet::append_menu(HMENU menu, const menus::Node::Ptr &node, std:
           flags |= MF_CHECKED;
         }
       commands.push_back(node);
-      append_menu_item(menu, flags, commands.size(), wide(node->get_dynamic_text_no_accel()));
+      const auto command = static_cast<UINT>(commands.size());
+      append_menu_item(menu, flags, command, wide(node->get_dynamic_text_no_accel()));
+      popup.set_item_icon(menu, command, node->get_icon_name());
     }
 }
 
@@ -812,20 +866,99 @@ void
 WindowsTaskbarApplet::show_menu(POINT point)
 {
   std::vector<menus::Node::Ptr> commands;
-  auto menu = create_popup_menu();
+  PopupMenu popup(observer);
+  const auto menu = check_handle(popup.get(), "Create popup menu");
+  append_menu_item(menu, MF_STRING, move_command, wide(_("Move")));
+  append_menu_separator(menu);
   for (const auto &node: context->get_menu_model()->get_root()->get_children())
     {
-      append_menu(menu.get(), node, commands);
+      append_menu(menu, node, commands, popup);
     }
-  SetForegroundWindow(observer);
-  UINT command = TrackPopupMenu(menu.get(), TPM_RETURNCMD | TPM_RIGHTBUTTON, point.x, point.y, 0, observer, nullptr);
-  PostMessageW(observer, WM_NULL, 0, 0);
-  if (command > 0 && command <= commands.size())
+  const UINT command = popup.show(point);
+  if (command == move_command)
+    {
+      begin_move();
+    }
+  else if (command > 0 && command <= commands.size())
     {
       auto node = commands.at(static_cast<size_t>(command - 1));
       context->get_toolkit()->create_oneshot_timer(0, [node] { node->activate(); });
     }
 }
+
+void
+WindowsTaskbarApplet::begin_move()
+{
+  if (window == nullptr || IsWindowVisible(window) == FALSE)
+    {
+      return;
+    }
+  const HWND taskbar = GetParent(window);
+  if (taskbar == nullptr)
+    {
+      return;
+    }
+
+  DpiScope dpi_scope(GetWindowDpiAwarenessContext(taskbar));
+  const auto bounds = get_window_rect(taskbar);
+  // Keep the taskbar visible while routing clicks across its full width to
+  // Workrave. Explorer would otherwise receive clicks outside the applet.
+  check_win32(SetLayeredWindowAttributes(observer, 0, 1, LWA_ALPHA), "Initialize taskbar move surface");
+  move = Move{.taskbar = taskbar, .bounds = bounds, .offset = {}};
+  SendMessageW(tooltip, TTM_POP, 0, 0);
+  check_win32(SetWindowPos(observer,
+                           HWND_TOPMOST,
+                           bounds.left,
+                           bounds.top,
+                           bounds.right - bounds.left,
+                           bounds.bottom - bounds.top,
+                           SWP_NOACTIVATE | SWP_SHOWWINDOW),
+              "Show taskbar move surface");
+  if (!move || (GetForegroundWindow() != observer && SetForegroundWindow(observer) == FALSE))
+    {
+      end_move();
+      return;
+    }
+  SetFocus(observer);
+}
+
+void
+WindowsTaskbarApplet::update_move(bool commit)
+{
+  POINT pointer{};
+  if (GetPhysicalCursorPos(&pointer) == FALSE || PtInRect(&move->bounds, pointer) == FALSE)
+    {
+      if (commit)
+        {
+          end_move();
+          tick();
+        }
+      return;
+    }
+  const auto placed_offset = reposition(pointer.x);
+  if (commit && move && placed_offset)
+    {
+      move->offset = placed_offset;
+      GUIConfig::taskbar_offset().set(*placed_offset);
+      GUIConfig::taskbar_position().set(static_cast<int>(TaskbarPosition::Manual));
+      end_move();
+    }
+}
+
+void
+WindowsTaskbarApplet::end_move()
+{
+  if (move)
+    {
+      move.reset();
+      if (GetCapture() == observer)
+        {
+          ReleaseCapture();
+        }
+      ShowWindow(observer, SW_HIDE);
+    }
+}
+
 LRESULT CALLBACK
 WindowsTaskbarApplet::window_proc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp)
 {
@@ -845,6 +978,31 @@ WindowsTaskbarApplet::window_proc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp)
     {
       try
         {
+          if (hwnd == self->observer && self->move)
+            {
+              switch (message)
+                {
+                case WM_SETCURSOR:
+                  SetCursor(LoadCursorW(nullptr, MAKEINTRESOURCEW(32644))); // IDC_SIZEWE
+                  return TRUE;
+                case WM_LBUTTONDOWN:
+                  SetCapture(hwnd);
+                  return 0;
+                case WM_MOUSEMOVE:
+                case WM_LBUTTONUP:
+                  self->update_move(message == WM_LBUTTONUP);
+                  return 0;
+                default:
+                  break;
+                }
+              if (message == WM_RBUTTONUP || message == WM_CANCELMODE || message == WM_CAPTURECHANGED || message == WM_CLOSE
+                  || (message == WM_KEYDOWN && wp == VK_ESCAPE) || (message == WM_ACTIVATE && LOWORD(wp) == WA_INACTIVE))
+                {
+                  self->end_move();
+                  self->tick();
+                  return 0;
+                }
+            }
           switch (message)
             {
             case WM_SETTINGCHANGE:
@@ -862,6 +1020,11 @@ WindowsTaskbarApplet::window_proc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp)
                 HDC dc = paint.get();
                 RECT rect{};
                 GetClientRect(hwnd, &rect);
+                if (hwnd == self->observer)
+                  {
+                    FillRect(dc, &rect, static_cast<HBRUSH>(GetStockObject(BLACK_BRUSH)));
+                    return 0;
+                  }
                 // Buffered painting avoids flicker during the one-second refresh.
                 auto buffer = create_compatible_dc(dc);
                 auto bitmap = create_compatible_bitmap(dc, std::max(1L, rect.right), std::max(1L, rect.bottom));
@@ -871,14 +1034,24 @@ WindowsTaskbarApplet::window_proc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp)
                 return 0;
               }
             case WM_LBUTTONUP:
-              self->context->get_toolkit()->show_window(IToolkit::WindowType::Main);
+              if (hwnd == self->window)
+                {
+                  self->context->get_toolkit()->show_window(IToolkit::WindowType::Main);
+                }
               return 0;
             case WM_MBUTTONUP:
-              self->control->force_cycle();
-              self->control->update();
+              if (hwnd == self->window)
+                {
+                  self->control->force_cycle();
+                  self->control->update();
+                }
               return 0;
             case WM_CONTEXTMENU:
               {
+                if (hwnd != self->window)
+                  {
+                    return 0;
+                  }
                 POINT point{.x = GET_X_LPARAM(lp), .y = GET_Y_LPARAM(lp)};
                 if (point.x == -1 && point.y == -1)
                   {
@@ -902,6 +1075,11 @@ WindowsTaskbarApplet::window_proc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp)
       catch (const std::exception &error)
         {
           spdlog::warn("Taskbar applet event failed: {}", error.what());
+          if (self->move)
+            {
+              self->end_move();
+              self->tick();
+            }
         }
     }
   return DefWindowProcW(hwnd, message, wp, lp);

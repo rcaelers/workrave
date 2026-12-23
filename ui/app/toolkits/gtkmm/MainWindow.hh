@@ -58,9 +58,10 @@ private:
   void locate_window(GdkEventConfigure *event);
   void move_to_start_position();
 
-  bool on_timer_view_button_press_event(const GdkEventButton *event);
+  bool on_timer_view_button_press_event(GdkEventButton *event);
   void on_enabled_changed();
   void on_hide_from_taskbar_changed(bool hidden);
+  void on_hide_title_bar_changed(bool hidden);
 
   // UI Events.
   bool on_delete_event(GdkEventAny * /*any_event*/) override;

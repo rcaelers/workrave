@@ -291,6 +291,24 @@ namespace workrave
         config->set_value(setting, setting_cast<T>(val));
       }
 
+      // Startup must preserve saved values, including values supplied by the backend.
+      void initialize_default()
+      {
+        if (has_default_value)
+          {
+            config->set_value(setting, setting_cast<T>(default_value), CONFIG_FLAG_INITIAL);
+          }
+      }
+
+      // An explicit reset also replaces edits still waiting for their write delay.
+      void restore_default()
+      {
+        if (has_default_value)
+          {
+            config->set_value(setting, setting_cast<T>(default_value), CONFIG_FLAG_IMMEDIATE);
+          }
+      }
+
       template<typename F>
       auto connect(workrave::utils::Trackable *track_target, F func)
       {

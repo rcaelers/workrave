@@ -1,3 +1,9 @@
+if (HAVE_TESTS)
+  add_executable(rpc-duration-test DurationTest.cc)
+  target_link_libraries(rpc-duration-test PRIVATE workrave-libs-rpc-common GTest::gtest_main)
+  workrave_add_test(rpc-duration-test)
+endif()
+
 if (HAVE_GRPC AND HAVE_TESTS)
   add_executable(workrave-libs-rpc-test
     RpcTestServer.cc

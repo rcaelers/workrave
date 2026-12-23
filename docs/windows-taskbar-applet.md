@@ -11,6 +11,23 @@ Open **Preferences > User interface > Applet > Taskbar** and enable
 The **Applet** tab also lets you choose how timers are grouped, how often grouped
 timers cycle, and which timers are shown. Existing applet settings are retained.
 
+Use **Taskbar position** to choose where the applet appears.
+
+- **Rightmost available space** is the default and usually puts the timers near
+  the notification area.
+- **Leftmost available space** can keep the timers at the left edge when
+  Windows 11 centers application icons.
+- **Before application icons** and **After application icons** place the timers
+  as close to that side of the icon group as available space allows. The applet
+  hides when that side has no room or the group cannot be located.
+- **Manual** lets you set an **Offset from left (%)** or move the applet
+  directly on the taskbar.
+
+To move it, right-click the applet and choose **Move**. Move the pointer along
+the taskbar and left-click to place it. You can also drag and release. The
+applet snaps to available space and saves the position in **Manual** mode.
+Press **Esc** or right-click to cancel.
+
 ## Display and interaction
 
 - Timers are stacked vertically, with the same break icons as the main window.
@@ -31,8 +48,7 @@ uses the system colours.
 
 ## Limitations
 
-The applet supports the primary horizontal Windows 10/11 taskbar. Secondary and
-vertical taskbars are not supported, and the applet cannot be dragged.
+The applet supports the primary horizontal Windows 10/11 taskbar.
 
 If there is not enough free space, the applet hides and reappears when space
 becomes available. It also reconnects after Windows Explorer restarts.

@@ -3,7 +3,7 @@ import PrefWidgets 1.0
 
 // StatusWindowPrefPage — content for User interface > Status window preferences.
 // Expects context property: statusWindowPrefBridge (StatusWindowPrefBridge)
-// displayStyle values: 0=Rings, 1=Bars, 2=Focus
+// displayStyle values: 0=Rings, 1=Bars, 2=Focus, 3=Classic
 // placement values: 0=separate, 1=M+R together, 2=R+D together, 3=all-in-one
 // visibility values: 0=show, 1=first-due, 2=hide
 Item {
@@ -40,6 +40,15 @@ Item {
                 hint:  qsTr("The status window stays always on top of other windows")
                 checked: root.bridge ? root.bridge.alwaysOnTop : false
                 onToggled: (v) => { if (root.bridge) root.bridge.setAlwaysOnTop(v) }
+            }
+
+            PrefToggleRow {
+                width: parent.width
+                visible: root.bridge && root.bridge.displayStyle === 3
+                label: qsTr("Hide title bar")
+                hint: qsTr("Drag the timers to move the status window. Right-click for the menu.")
+                checked: root.bridge ? root.bridge.hideTitleBar : false
+                onToggled: (v) => { if (root.bridge) root.bridge.setHideTitleBar(v) }
             }
         }
 

@@ -1,6 +1,18 @@
 add_library(workrave-app OBJECT)
 
 if (WITH_TESTS)
+  add_executable(timer-defaults-test tests/TimerDefaultsTest.cc GUIConfig.cc)
+  set_target_properties(timer-defaults-test PROPERTIES USE_STUBS ON)
+  target_code_coverage(timer-defaults-test)
+  target_include_directories(timer-defaults-test PRIVATE include)
+  if (HAVE_CORE_NEXT)
+    target_link_libraries(timer-defaults-test PRIVATE workrave-libs-core-next)
+  else()
+    target_link_libraries(timer-defaults-test PRIVATE workrave-libs-core)
+  endif()
+  target_link_libraries(timer-defaults-test PRIVATE GTest::gtest_main)
+  workrave_add_test(timer-defaults-test)
+
   if (PLATFORM_OS_WINDOWS)
     add_executable(windows-resources-test tests/WindowsResourcesTest.cc)
     target_include_directories(windows-resources-test PRIVATE platforms/windows)
@@ -10,8 +22,19 @@ if (WITH_TESTS)
     add_test(NAME windows-resources COMMAND windows-resources-test)
   endif()
 
+  if (PLATFORM_OS_UNIX)
+    add_executable(sound-theme-test tests/SoundThemeTest.cc SoundTheme.cc)
+    target_code_coverage(sound-theme-test)
+    target_include_directories(sound-theme-test PRIVATE include)
+    target_link_libraries(sound-theme-test PRIVATE workrave-libs-audio workrave-libs-config workrave-libs-utils)
+    set(test_appdir "${CMAKE_CURRENT_BINARY_DIR}/sound-test-appdir")
+    file(COPY ../data/sounds/subtle ../data/sounds/classic DESTINATION "${test_appdir}/usr/share/sounds/workrave")
+    add_test(NAME sound-theme COMMAND sound-theme-test
+      "${test_appdir}" "${CMAKE_CURRENT_SOURCE_DIR}/../data/sounds/subtle/break-prelude.wav")
+  endif()
+
   add_executable(taskbar-placement-test tests/TaskbarPlacementTest.cc)
-  target_include_directories(taskbar-placement-test PRIVATE platforms/windows)
+  target_include_directories(taskbar-placement-test PRIVATE include platforms/windows)
   add_test(NAME taskbar-placement COMMAND taskbar-placement-test)
 
   add_executable(preferences-registry-test tests/PreferencesRegistryTest.cc PreferencesRegistry.cc)
@@ -133,6 +156,7 @@ if (PLATFORM_OS_WINDOWS)
     platforms/windows/WindowsCompat.cc
     platforms/windows/WindowsForceFocus.cc
     platforms/windows/WindowsLocker.cc
+    platforms/windows/WindowsPopupMenu.cc
     platforms/windows/WindowsTaskbarApplet.cc
     platforms/windows/TaskbarLayout.cc
     platforms/windows/WindowsStatusIcon.cc

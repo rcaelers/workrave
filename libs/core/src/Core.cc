@@ -266,7 +266,7 @@ Core::init_monitor(const char *display_name)
 {
   workrave::input_monitor::InputMonitorFactory::init(configurator, display_name);
 
-  configurator->set_value(CoreConfig::CFG_KEY_MONITOR_SENSITIVITY, 3, workrave::config::CONFIG_FLAG_INITIAL);
+  CoreConfig::monitor_sensitivity().initialize_default();
 
   local_monitor = std::make_shared<LocalActivityMonitor>();
 
@@ -308,48 +308,31 @@ void
 Core::load_monitor_config()
 {
   TRACE_ENTRY();
-  int noise = 0;
-  int activity = 0;
-  int idle = 0;
-  int sensitivity = 0;
-
   assert(configurator != nullptr);
   assert(local_monitor != nullptr);
 
-  if (!configurator->get_value(CoreConfig::CFG_KEY_MONITOR_NOISE, noise))
-    {
-      noise = 9000;
-    }
-  if (!configurator->get_value(CoreConfig::CFG_KEY_MONITOR_ACTIVITY, activity))
-    {
-      activity = 1000;
-    }
-  if (!configurator->get_value(CoreConfig::CFG_KEY_MONITOR_IDLE, idle))
-    {
-      idle = 5000;
-    }
-  if (!configurator->get_value(CoreConfig::CFG_KEY_MONITOR_SENSITIVITY, sensitivity))
-    {
-      sensitivity = 3;
-    }
+  int noise = CoreConfig::monitor_noise()();
+  int activity = CoreConfig::monitor_activity()();
+  int idle = CoreConfig::monitor_idle()();
+  const int sensitivity = CoreConfig::monitor_sensitivity()();
 
   // Pre 1.0 compatibility...
   if (noise < 50)
     {
       noise *= 1000;
-      configurator->set_value(CoreConfig::CFG_KEY_MONITOR_NOISE, noise);
+      CoreConfig::monitor_noise().set(noise);
     }
 
   if (activity < 50)
     {
       activity *= 1000;
-      configurator->set_value(CoreConfig::CFG_KEY_MONITOR_ACTIVITY, activity);
+      CoreConfig::monitor_activity().set(activity);
     }
 
   if (idle < 50)
     {
       idle *= 1000;
-      configurator->set_value(CoreConfig::CFG_KEY_MONITOR_IDLE, idle);
+      CoreConfig::monitor_idle().set(idle);
     }
 
   TRACE_MSG("Monitor config = {} {} {}", noise, activity, idle);

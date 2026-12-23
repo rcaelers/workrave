@@ -20,6 +20,7 @@
 
 #ifndef Q_MOC_RUN
 #include <boost/signals2.hpp>
+#include <optional>
 
 #include "ui/TimerBoxControl.hh"
 #include "ui/IApplicationContext.hh"
@@ -62,9 +63,14 @@ private:
   void on_enabled_changed();
   void switch_view(DisplayStyle style);
   void set_classic_window_chrome();
+  void mousePressEvent(QMouseEvent *event) override;
+  void mouseMoveEvent(QMouseEvent *event) override;
+  void mouseReleaseEvent(QMouseEvent *event) override;
+  void update_window_flags();
 
 private:
   std::shared_ptr<IApplicationContext> app;
+  std::optional<QPoint> drag_offset;
   std::shared_ptr<ToolkitMenu> menu;
   std::shared_ptr<TimerBoxControl> timer_box_control;
   TimerBoxView *timer_box_view{nullptr};

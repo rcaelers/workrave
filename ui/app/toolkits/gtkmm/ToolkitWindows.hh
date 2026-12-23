@@ -58,6 +58,8 @@ private:
   static GdkFilterReturn static_filter_func(void *xevent, GdkEvent *event, gpointer data);
 
 private:
+  std::unique_ptr<Gtk::Window> event_window;
+  HDEVNOTIFY device_notification{nullptr};
   boost::signals2::signal<bool(MSG *msg), IToolkitWindows::event_combiner> event_hook;
 
 #if defined(HAVE_HARPOON)

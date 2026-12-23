@@ -18,18 +18,77 @@
 #include "TaskbarLayout.hh"
 #include "WindowsAutomation.hh"
 
+#include <algorithm>
 #include <array>
 #include <spdlog/spdlog.h>
 #include <utility>
 
 using namespace workrave::windows;
+using workrave::taskbar::Interval;
 
 namespace
 {
   bool is_taskbar_control(CONTROLTYPEID type)
   {
     return type == UIA_ButtonControlTypeId || type == UIA_ListItemControlTypeId || type == UIA_MenuItemControlTypeId
-           || type == UIA_EditControlTypeId || type == UIA_CheckBoxControlTypeId || type == UIA_RadioButtonControlTypeId;
+           || type == UIA_EditControlTypeId || type == UIA_CheckBoxControlTypeId || type == UIA_RadioButtonControlTypeId
+           || type == UIA_SplitButtonControlTypeId || type == UIA_DataItemControlTypeId || type == UIA_HyperlinkControlTypeId;
+  }
+
+  std::optional<Interval> visible_span(const RECT &rect, const RECT &bounds)
+  {
+    RECT visible{};
+    if (IntersectRect(&visible, &rect, &bounds) == FALSE)
+      {
+        return {};
+      }
+    return Interval{.left = visible.left, .right = visible.right};
+  }
+
+  bool measure_controls(const UiAutomation &automation,
+                        HWND window,
+                        TaskbarLayout::Snapshot &result,
+                        bool in_classic_task_list = false)
+  {
+    constexpr std::array<PROPERTYID, 4> cached_properties{
+      UIA_AutomationIdPropertyId,
+      UIA_IsOffscreenPropertyId,
+      UIA_ControlTypePropertyId,
+      UIA_BoundingRectanglePropertyId,
+    };
+    const auto elements = automation.cached_descendants(window, cached_properties);
+    const auto length = elements.size();
+    if (length < 0 || length > 2048)
+      {
+        return false;
+      }
+    for (int i = 0; i < length; ++i)
+      {
+        const auto element = elements.at(i);
+        if (element.is_offscreen())
+          {
+            continue;
+          }
+        const bool app_button = element.is_application_button();
+        if (!app_button && !is_taskbar_control(element.control_type()))
+          {
+            continue;
+          }
+        // Explorer can expose a button or notification belonging to Workrave.
+        // The applet surface and its tooltip have neither a button role nor an Appid.
+        const auto span = visible_span(element.bounds(), result.bounds);
+        if (!span)
+          {
+            continue;
+          }
+        result.occupied.push_back(*span);
+        if (in_classic_task_list || app_button)
+          {
+            const auto group = result.apps.value_or(*span);
+            result.apps = Interval{.left = std::min(group.left, span->left), .right = std::max(group.right, span->right)};
+          }
+      }
+    return true;
   }
 
   TaskbarLayout::Snapshot measure(const UiAutomation &automation)
@@ -46,41 +105,40 @@ namespace
         return {};
       }
 
-    constexpr std::array<PROPERTYID, 4> cached_properties{
-      UIA_ProcessIdPropertyId,
-      UIA_IsOffscreenPropertyId,
-      UIA_ControlTypePropertyId,
-      UIA_BoundingRectanglePropertyId,
-    };
-    const auto elements = automation.cached_descendants(taskbar, cached_properties);
-    const auto length = elements.size();
-    if (length < 0 || length > 2048)
+    if (!measure_controls(automation, taskbar, result) || result.occupied.empty())
       {
         return {};
       }
-    bool found_controls = false;
-    for (int i = 0; i < length; ++i)
+    // The Windows 10 task list can claim the remainder of the bar as its
+    // bounds. Measure its individual buttons and reserve other visible bands
+    // by their window bounds, including controls without UI Automation peers.
+    if (const auto rebar = FindWindowExW(taskbar, nullptr, L"ReBarWindow32", nullptr))
       {
-        const auto element = elements.at(i);
-        // Our own applet and tooltip must not become obstacles on the next scan.
-        if (std::cmp_equal(element.process_id(), GetCurrentProcessId()))
+        const auto task_switcher = FindWindowExW(rebar, nullptr, L"MSTaskSwWClass", nullptr);
+        for (auto band = FindWindowExW(rebar, nullptr, nullptr, nullptr); band != nullptr;
+             band = FindWindowExW(rebar, band, nullptr, nullptr))
           {
-            continue;
+            if (band != task_switcher && IsWindowVisible(band) != FALSE)
+              {
+                if (const auto span = visible_span(get_window_rect(band), result.bounds))
+                  {
+                    result.occupied.push_back(*span);
+                  }
+              }
           }
-        if (element.is_offscreen() || !is_taskbar_control(element.control_type()))
+        if (task_switcher != nullptr)
           {
-            continue;
-          }
-        const auto rect = element.bounds();
-        if (rect.bottom > result.bounds.top && rect.top < result.bounds.bottom && rect.right > rect.left)
-          {
-            result.occupied.push_back({.left = rect.left, .right = rect.right});
-            found_controls = true;
+            const auto task_list = FindWindowExW(task_switcher, nullptr, L"MSTaskListWClass", nullptr);
+            if (task_list != nullptr && IsWindowVisible(task_list) != FALSE
+                && !measure_controls(automation, task_list, result, true))
+              {
+                return {};
+              }
           }
       }
     // Also protect the entire notification area (clock, overflow, system icons).
     HWND notify = FindWindowExW(taskbar, nullptr, L"TrayNotifyWnd", nullptr);
-    if (!found_controls || notify == nullptr)
+    if (notify == nullptr)
       {
         return {};
       }

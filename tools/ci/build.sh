@@ -189,7 +189,40 @@ fi
 
 # AppImage
 if [ -n "${CONF_APPIMAGE}" ]; then
+    # Install the runtime plugins for the payload architecture, also on cross builders.
+    if grep -q '^#define HAVE_GSTREAMER' config.h; then
+        case "$APPIMAGE_ARCH" in
+            x86_64) gst_arch=amd64 ;;
+            aarch64) gst_arch=arm64 ;;
+        esac
+        gst_packages=("gstreamer1.0-plugins-base:$gst_arch" "gstreamer1.0-plugins-good:$gst_arch" "gstreamer1.0-alsa:$gst_arch")
+        if [[ "$gst_arch" == "$(dpkg --print-architecture)" ]]; then
+            gst_packages+=(gstreamer1.0-tools)
+        fi
+        if ! dpkg-query -s "${gst_packages[@]}" >/dev/null 2>&1; then
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${gst_packages[@]}"
+        fi
+    fi
     ninja "${MAKE_FLAGS[@]}" appimage
+
+    if grep -q '^#define HAVE_GSTREAMER' config.h; then
+        (
+            export APPDIR="${OUTPUT_DIR}/AppData" XDG_CACHE_HOME="${BUILD_DIR}/gst-test"
+            grep -q 'workrave-gstreamer.sh' "$APPDIR/AppRun"
+            # shellcheck source=tools/ci/workrave-gstreamer.sh
+            source "$APPDIR/apprun-hooks/workrave-gstreamer.sh"
+            test -x "$GST_PLUGIN_SCANNER_1_0"
+            # Cross builds cannot run the target scanner or plugins on the host.
+            if [[ "$gst_arch" == "$(dpkg --print-architecture)" ]]; then
+                export LD_LIBRARY_PATH="$APPDIR/usr/lib:$APPDIR/usr/lib/${APPIMAGE_ARCH}-linux-gnu"
+                for sink in autoaudiosink pulsesink alsasink; do
+                    gst-inspect-1.0 "$sink" >/dev/null
+                done
+                gst-launch-1.0 -q playbin uri="file://$APPDIR/usr/share/sounds/workrave/subtle/break-prelude.wav" audio-sink=fakesink
+            fi
+        )
+    fi
 
     appImageFile=${BUILD_DIR}/${OUT_DIR}/Workrave-${APPIMAGE_ARCH}.AppImage
     if [ ! -f "$appImageFile" ]; then

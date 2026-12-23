@@ -84,6 +84,8 @@ public:
   static workrave::config::Setting<int, LightDarkTheme> &light_dark_mode();
 #if defined(PLATFORM_OS_WINDOWS)
   static workrave::config::Setting<std::string> &theme_name();
+  static workrave::config::Setting<int> &taskbar_position();
+  static workrave::config::Setting<double> &taskbar_offset();
 #endif
 #if defined(PLATFORM_OS_UNIX)
   static workrave::config::Setting<bool> &force_x11();
@@ -93,6 +95,7 @@ public:
   static workrave::config::Setting<int, DisplayStyle> &display_style();
   static workrave::config::Setting<bool> &main_window_always_on_top();
   static workrave::config::Setting<bool> &main_window_hide_from_taskbar();
+  static workrave::config::Setting<bool> &main_window_hide_title_bar();
   static workrave::config::Setting<bool> &main_window_start_in_tray();
   static workrave::config::Setting<int> &main_window_x();
   static workrave::config::Setting<int> &main_window_y();
@@ -111,6 +114,7 @@ public:
   static workrave::config::SettingGroup &key_timerbox(const std::string &box);
 
   static void init(workrave::config::IConfigurator::Ptr config);
+  static void restore_break_defaults(workrave::BreakId break_id);
 
 private:
   static const std::string CFG_KEY_BREAK_AUTO_NATURAL;
@@ -144,6 +148,7 @@ private:
   static const std::string CFG_KEY_MAIN_WINDOW;
   static const std::string CFG_KEY_MAIN_WINDOW_ALWAYS_ON_TOP;
   static const std::string CFG_KEY_MAIN_WINDOW_HIDE_FROM_TASKBAR;
+  static const std::string CFG_KEY_MAIN_WINDOW_HIDE_TITLE_BAR;
   static const std::string CFG_KEY_MAIN_WINDOW_START_IN_TRAY;
   static const std::string CFG_KEY_MAIN_WINDOW_X;
   static const std::string CFG_KEY_MAIN_WINDOW_Y;
@@ -160,7 +165,6 @@ private:
   static const std::string CFG_KEY_TIMERBOX_ENABLED;
 
 private:
-  static std::string get_break_name(workrave::BreakId id);
   static std::string expand(const std::string &key, workrave::BreakId id);
 
 private:

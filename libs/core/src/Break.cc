@@ -34,47 +34,6 @@
 
 using namespace std;
 
-struct Defaults
-{
-  string name;
-
-  // Timer settings.
-  int limit;
-  int auto_reset;
-  string resetpred;
-  int snooze;
-
-  // Break settings
-  int max_preludes;
-
-} default_config[] = {{
-                        // FIXME: Rename to micro_break, but in a backwards compatible manner.
-                        "micro_pause",
-                        3 * 60,
-                        30,
-                        "",
-                        150,
-                        3,
-                      },
-
-                      {
-                        "rest_break",
-                        45 * 60,
-                        10 * 60,
-                        "",
-                        180,
-                        3,
-                      },
-
-                      {
-                        "daily_limit",
-                        14400,
-                        0,
-                        "day/4:00",
-                        20 * 60,
-                        3,
-                      }};
-
 //! Constructs a new Break
 Break::Break()
 {
@@ -90,15 +49,12 @@ Break::init(BreakId id, workrave::config::IConfigurator::Ptr config, IApp *app)
   this->config = config;
   this->application = app;
 
-  Defaults &def = default_config[break_id];
-
-  break_name = def.name;
+  break_name = CoreConfig::get_break_name(break_id);
   Diagnostics::instance().register_topic(break_name + ".break.enabled",
                                          [this]() { Diagnostics::instance().report(break_name + ".break.enabled", enabled); });
   timer = new Timer(break_name);
   break_control = new BreakControl(break_id, break_name, app, timer);
 
-  init_defaults();
   init_timer();
   init_break_control();
 }
@@ -144,35 +100,6 @@ Break::expand(const string &key)
   return str;
 }
 
-void
-Break::init_defaults()
-{
-  Defaults &def = default_config[break_id];
-
-  config->set_delay(CoreConfig::CFG_KEY_TIMER_LIMIT % break_id, 2);
-  config->set_delay(CoreConfig::CFG_KEY_TIMER_AUTO_RESET % break_id, 2);
-
-  // Set defaults.
-
-  config->set_value(CoreConfig::CFG_KEY_TIMER_LIMIT % break_id, def.limit, workrave::config::CONFIG_FLAG_INITIAL);
-
-  config->set_value(CoreConfig::CFG_KEY_TIMER_AUTO_RESET % break_id, def.auto_reset, workrave::config::CONFIG_FLAG_INITIAL);
-
-  config->set_value(CoreConfig::CFG_KEY_TIMER_RESET_PRED % break_id, def.resetpred, workrave::config::CONFIG_FLAG_INITIAL);
-
-  config->set_value(CoreConfig::CFG_KEY_TIMER_SNOOZE % break_id, def.snooze, workrave::config::CONFIG_FLAG_INITIAL);
-
-  config->set_value(CoreConfig::CFG_KEY_TIMER_MONITOR % break_id, "", workrave::config::CONFIG_FLAG_INITIAL);
-
-  config->set_value(CoreConfig::CFG_KEY_TIMER_ACTIVITY_SENSITIVE % break_id, true, workrave::config::CONFIG_FLAG_INITIAL);
-
-  config->set_value(CoreConfig::CFG_KEY_BREAK_MAX_PRELUDES % break_id, def.max_preludes, workrave::config::CONFIG_FLAG_INITIAL);
-
-  config->set_value(CoreConfig::CFG_KEY_BREAK_ENABLED % break_id, true, workrave::config::CONFIG_FLAG_INITIAL);
-
-  config->set_value(CoreConfig::CFG_KEY_BREAK_QUIET_MODE % break_id, false, workrave::config::CONFIG_FLAG_INITIAL);
-}
-
 //! Returns the id of the break
 BreakId
 Break::get_id() const
@@ -191,8 +118,7 @@ Break::get_name() const
 string
 Break::get_name(BreakId id)
 {
-  Defaults &def = default_config[id];
-  return def.name;
+  return CoreConfig::get_break_name(id);
 }
 
 //! Returns the timer.
@@ -226,33 +152,21 @@ void
 Break::load_timer_config()
 {
   TRACE_ENTRY();
-  // get_value leaves the target untouched when the key is missing or unparsable.
-  Defaults &def = default_config[break_id];
-
-  // Read break limit.
-  int limit = def.limit;
-  config->get_value(CoreConfig::CFG_KEY_TIMER_LIMIT % break_id, limit);
+  const int limit = CoreConfig::timer_limit(break_id)();
   timer->set_limit(limit);
   timer->set_limit_enabled(limit > 0);
 
-  // Read autoreset interval
-  int autoreset = def.auto_reset;
-  config->get_value(CoreConfig::CFG_KEY_TIMER_AUTO_RESET % break_id, autoreset);
+  const int autoreset = CoreConfig::timer_auto_reset(break_id)();
   timer->set_auto_reset(autoreset);
   timer->set_auto_reset_enabled(autoreset > 0);
 
-  // Read reset predicate
-  string reset_pred = def.resetpred;
-  config->get_value(CoreConfig::CFG_KEY_TIMER_RESET_PRED % break_id, reset_pred);
-  if (reset_pred != "")
+  const auto reset_pred = CoreConfig::timer_reset_pred(break_id)();
+  if (!reset_pred.empty())
     {
       timer->set_auto_reset(reset_pred);
     }
 
-  // Read the snooze time.
-  int snooze = def.snooze;
-  config->get_value(CoreConfig::CFG_KEY_TIMER_SNOOZE % break_id, snooze);
-  timer->set_snooze_interval(snooze);
+  timer->set_snooze_interval(CoreConfig::timer_snooze(break_id)());
 
   // Load the monitor setting for the timer.
   string monitor_name;
@@ -288,16 +202,9 @@ Break::init_break_control()
 void
 Break::load_break_control_config()
 {
-  Defaults &def = default_config[break_id];
+  break_control->set_max_preludes(CoreConfig::break_max_preludes(break_id)());
 
-  // Maximum number of prelude windows.
-  int max_preludes = def.max_preludes;
-  config->get_value(CoreConfig::CFG_KEY_BREAK_MAX_PRELUDES % break_id, max_preludes);
-  break_control->set_max_preludes(max_preludes);
-
-  // Break enabled?
-  bool new_enabled = true;
-  config->get_value(CoreConfig::CFG_KEY_BREAK_ENABLED % break_id, new_enabled);
+  const bool new_enabled = CoreConfig::break_enabled(break_id)();
   if (enabled != new_enabled)
     {
       enabled = new_enabled;
@@ -306,8 +213,7 @@ Break::load_break_control_config()
 
   // If this break is configured to behave as in quiet mode, stop an active
   // break, just like entering global quiet mode stops all breaks.
-  bool quiet_mode = false;
-  config->get_value_with_default(CoreConfig::CFG_KEY_BREAK_QUIET_MODE % break_id, quiet_mode, false);
+  const bool quiet_mode = CoreConfig::break_quiet_mode(break_id)();
   if (quiet_mode && break_control != nullptr && break_control->is_active())
     {
       break_control->stop_break();
@@ -317,13 +223,11 @@ Break::load_break_control_config()
 void
 Break::override(BreakId id)
 {
-  int max_preludes;
-  config->get_value(CoreConfig::CFG_KEY_BREAK_MAX_PRELUDES % break_id, max_preludes);
+  int max_preludes = CoreConfig::break_max_preludes(break_id)();
 
   if (break_id != id)
     {
-      int override_max_preludes;
-      config->get_value(CoreConfig::CFG_KEY_BREAK_MAX_PRELUDES % id, override_max_preludes);
+      const int override_max_preludes = CoreConfig::break_max_preludes(id)();
       if (override_max_preludes != -1 && override_max_preludes < max_preludes)
         {
           max_preludes = override_max_preludes;

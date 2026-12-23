@@ -62,6 +62,7 @@ public:
 
   bool    enabled() const;
   Q_INVOKABLE void setEnabled(bool v);
+  Q_INVOKABLE void restoreDefaults();
 
   QString limitDisplay() const;
   double  limitNorm() const;
@@ -150,6 +151,7 @@ public:
 
   bool    enabled() const;
   Q_INVOKABLE void setEnabled(bool v);
+  Q_INVOKABLE void restoreDefaults();
 
   QString limitDisplay() const;
   double  limitNorm() const;
@@ -241,6 +243,7 @@ public:
 
   bool    enabled() const;
   Q_INVOKABLE void setEnabled(bool v);
+  Q_INVOKABLE void restoreDefaults();
 
   QString limitDisplay() const;
   double  limitNorm() const;
@@ -299,7 +302,8 @@ class StatusWindowPrefBridge : public QObject
 
   Q_PROPERTY(bool    enabled         READ enabled         NOTIFY changed)
   Q_PROPERTY(bool    alwaysOnTop     READ alwaysOnTop     NOTIFY changed)
-  // displayStyle: 0=Rings, 1=Bars, 2=Focus
+  Q_PROPERTY(bool    hideTitleBar    READ hideTitleBar    NOTIFY changed)
+  // displayStyle: 0=Rings, 1=Bars, 2=Focus, 3=Classic
   Q_PROPERTY(int     displayStyle    READ displayStyle    NOTIFY changed)
   // placement: 0=separate, 1=M+R, 2=R+D, 3=all-in-one
   Q_PROPERTY(int     placement       READ placement       NOTIFY changed)
@@ -315,6 +319,7 @@ public:
 
   bool    enabled() const;
   bool    alwaysOnTop() const;
+  bool    hideTitleBar() const;
   int     displayStyle() const;
   int     placement() const;
   QString cycleDisplay() const;
@@ -325,6 +330,7 @@ public:
 
   Q_INVOKABLE void setEnabled(bool v);
   Q_INVOKABLE void setAlwaysOnTop(bool v);
+  Q_INVOKABLE void setHideTitleBar(bool v);
   Q_INVOKABLE void setDisplayStyle(int v);
   Q_INVOKABLE void setPlacement(int v);
   Q_INVOKABLE void incrementCycle();

@@ -20,11 +20,14 @@
 
 #include "WindowsResources.hh"
 
+#include <oleauto.h>
 #include <uiautomation.h>
 #include <wrl/client.h>
 #include <chrono>
+#include <memory>
 #include <span>
 #include <stdexcept>
+#include <string_view>
 #include <utility>
 
 namespace workrave::windows
@@ -35,11 +38,13 @@ namespace workrave::windows
   class CachedAutomationElement
   {
   public:
-    int process_id() const
+    bool is_application_button() const
     {
-      int result = 0;
-      check_hresult(element->get_CachedProcessId(&result), "Read cached automation process ID");
-      return result;
+      BSTR value = nullptr;
+      const auto result = element->get_CachedAutomationId(&value);
+      const std::unique_ptr<OLECHAR, decltype(&SysFreeString)> id(value, SysFreeString);
+      check_hresult(result, "Read cached automation ID");
+      return id && std::wstring_view(id.get()).starts_with(L"Appid:");
     }
 
     bool is_offscreen() const

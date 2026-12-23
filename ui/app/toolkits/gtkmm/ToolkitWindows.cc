@@ -78,7 +78,17 @@ ToolkitWindows::init(std::shared_ptr<IApplicationContext> app)
 void
 ToolkitWindows::deinit()
 {
-  main_window->get_window()->remove_filter(static_filter_func, this);
+  if (device_notification)
+    {
+      UnregisterDeviceNotification(device_notification);
+      device_notification = nullptr;
+    }
+  if (HWND hwnd = get_event_hwnd())
+    {
+      WTSUnRegisterSessionNotification(hwnd);
+      event_window->get_window()->remove_filter(static_filter_func, this);
+    }
+  event_window.reset();
 
   Toolkit::deinit();
 }
@@ -161,20 +171,17 @@ static GUID GUID_DEVINTERFACE_MONITOR = {0xe6f07b5f, 0xee97, 0x4a90, {0xb0, 0x76
 void
 ToolkitWindows::init_filter()
 {
-  if (main_window == nullptr)
-    {
-      spdlog::error("ToolkitWindows::init_filter: no main window");
-      return;
-    }
-
-  // Before add_filter below, which dereferences the same window.
-  HWND hwnd = GtkUtil::get_hwnd(*main_window, "ToolkitWindows::init_filter");
+  // The status window gets a new HWND when its title bar changes. Keep
+  // Windows notifications on a stable, unmapped top-level window.
+  event_window = std::make_unique<Gtk::Window>();
+  gtk_widget_realize(GTK_WIDGET(event_window->gobj()));
+  HWND hwnd = get_event_hwnd();
   if (hwnd == nullptr)
     {
       return;
     }
 
-  main_window->get_window()->add_filter(static_filter_func, this);
+  event_window->get_window()->add_filter(static_filter_func, this);
 
   WTSRegisterSessionNotification(hwnd, NOTIFY_FOR_THIS_SESSION);
   DEV_BROADCAST_DEVICEINTERFACE notification;
@@ -182,7 +189,7 @@ ToolkitWindows::init_filter()
   notification.dbcc_size = sizeof(notification);
   notification.dbcc_devicetype = DBT_DEVTYP_DEVICEINTERFACE;
   notification.dbcc_classguid = GUID_DEVINTERFACE_MONITOR;
-  RegisterDeviceNotification(hwnd, &notification, DEVICE_NOTIFY_WINDOW_HANDLE);
+  device_notification = RegisterDeviceNotification(hwnd, &notification, DEVICE_NOTIFY_WINDOW_HANDLE);
 }
 
 GdkFilterReturn
@@ -319,11 +326,7 @@ ToolkitWindows::filter_func(MSG *msg)
 HWND
 ToolkitWindows::get_event_hwnd() const
 {
-  if (main_window == nullptr)
-    {
-      return nullptr;
-    }
-  return GtkUtil::get_hwnd(*main_window, "ToolkitWindows::get_event_hwnd");
+  return event_window ? GtkUtil::get_hwnd(*event_window, "ToolkitWindows::get_event_hwnd") : nullptr;
 }
 
 std::shared_ptr<Locker>

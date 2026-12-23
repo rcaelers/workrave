@@ -264,7 +264,7 @@ SoundPreferencePanel::on_sound_play()
       std::string id = (Glib::ustring)row[sound_model.label];
       SoundEvent event = SoundTheme::sound_id_to_event(id);
 
-      std::string filename = sound_theme->sound_event(event)();
+      std::string filename = sound_theme->get_sound_file(event);
       if (!filename.empty())
         {
           sound_theme->play_sound(filename);
@@ -303,7 +303,7 @@ SoundPreferencePanel::on_sound_filechooser_select()
 
           std::string id = (Glib::ustring)row[sound_model.label];
           SoundEvent event = SoundTheme::sound_id_to_event(id);
-          sound_theme->sound_event(event).set(filename);
+          sound_theme->set_sound_file(event, filename);
 
           TRACE_VAR(filename);
           update_sound_theme_selection();
@@ -326,7 +326,7 @@ SoundPreferencePanel::on_sound_events_changed()
 
       std::string id = (Glib::ustring)row[sound_model.label];
       SoundEvent event = SoundTheme::sound_id_to_event(id);
-      std::string filename = sound_theme->sound_event(event)();
+      std::string filename = sound_theme->get_sound_file(event);
 
       TRACE_VAR(filename);
 
@@ -367,7 +367,7 @@ SoundPreferencePanel::on_sound_theme_changed()
           Gtk::TreeModel::Row row = *iter;
           std::string id = (Glib::ustring)row[sound_model.label];
           SoundEvent event = SoundTheme::sound_id_to_event(id);
-          std::string filename = sound_theme->sound_event(event)();
+          std::string filename = sound_theme->get_sound_file(event);
 
           if (!filename.empty())
             {

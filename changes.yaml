@@ -39,6 +39,20 @@ releases:
         look: expect rough edges, and please share your thoughts and any issues you run into
         at https://github.com/rcaelers/workrave/discussions before the final 1.12 release.
 
+  - version: 1.11.7
+    date: 2026-11-29T12:29:42+01:00
+    short: |-
+      Workrave 1.11.7 ....
+    changes:
+      - |-
+        New features and improvements:
+        - Drag the status window by its timers and optionally hide its title bar (#784)
+        - Added a Restore defaults button to each timer's settings page (#786)
+      - |-
+        Bug fixes:
+        - Fix link to Workrave's website in about window (#778)
+        - Restored the timer tooltip when hovering over the Workrave icon in the Windows system tray (#787)
+
   - version: 1.11.6
     date: 2026-11-29T12:29:42+01:00
     short: |-

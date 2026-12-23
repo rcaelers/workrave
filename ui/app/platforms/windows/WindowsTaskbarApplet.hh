@@ -20,6 +20,7 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <vector>
 #include <windows.h>
 #include <boost/signals2/connection.hpp>
@@ -31,6 +32,11 @@
 #include "utils/Signals.hh"
 
 class TaskbarLayout;
+
+namespace workrave::windows
+{
+  class PopupMenu;
+}
 
 class WindowsTaskbarApplet
   : public Plugin<WindowsTaskbarApplet>
@@ -83,17 +89,30 @@ private:
     COLORREF frame{0};
   };
 
+  struct Move
+  {
+    HWND taskbar;
+    RECT bounds;
+    std::optional<double> offset;
+  };
+
   void init_preferences();
   void load_icons();
   void tick();
-  void reposition();
+  std::optional<double> reposition(std::optional<int> pointer_x = {});
   void sync_hold();
   bool attach(HWND taskbar);
   void detach();
   void paint(HDC dc, RECT rect);
   void paint_timer(HDC dc, RECT cell, workrave::BreakId id, const Palette &palette);
-  void append_menu(HMENU menu, const menus::Node::Ptr &node, std::vector<menus::Node::Ptr> &commands);
+  void append_menu(HMENU menu,
+                   const menus::Node::Ptr &node,
+                   std::vector<menus::Node::Ptr> &commands,
+                   workrave::windows::PopupMenu &popup);
   void show_menu(POINT point);
+  void begin_move();
+  void update_move(bool commit);
+  void end_move();
   void update_tooltip();
   static LRESULT CALLBACK window_proc(HWND hwnd, UINT message, WPARAM wp, LPARAM lp);
 
@@ -105,6 +124,7 @@ private:
   HWND observer{nullptr};
   HWND window{nullptr};
   HWND tooltip{nullptr};
+  std::optional<Move> move;
   workrave::windows::UniqueFont font;
   int font_height{0};
   std::array<workrave::windows::UniqueIcon, workrave::BREAK_ID_SIZEOF> icons{};

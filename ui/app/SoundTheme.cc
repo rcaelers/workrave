@@ -22,7 +22,9 @@
 #include "ui/SoundTheme.hh"
 
 #include <algorithm>
+#include <cstdlib>
 #include <filesystem>
+#include <string_view>
 #include <boost/property_tree/ptree.hpp>
 #include <boost/property_tree/ini_parser.hpp>
 #include <boost/format.hpp>
@@ -124,12 +126,6 @@ SoundTheme::sound_event_enabled(const std::string &event)
   return SettingCache::get<bool>(config, CFG_KEY_SOUND_EVENT + event + CFG_KEY_SOUND_EVENT_ENABLED, true);
 }
 
-workrave::config::Setting<std::string> &
-SoundTheme::sound_event(const std::string &event)
-{
-  return SettingCache::get<std::string>(config, CFG_KEY_SOUND_EVENT + event, std::string());
-}
-
 workrave::config::Setting<bool> &
 SoundTheme::sound_event_enabled(SoundEvent event)
 {
@@ -140,6 +136,52 @@ workrave::config::Setting<std::string> &
 SoundTheme::sound_event(SoundEvent event)
 {
   return SettingCache::get<std::string>(config, CFG_KEY_SOUND_EVENT + sound_event_to_id(event), std::string());
+}
+
+namespace
+{
+  std::string stored_sound_file(const std::string &filename)
+  {
+#if defined(PLATFORM_OS_UNIX)
+    // An AppImage gets a different mount point on every launch. Also recognize
+    // paths saved by older releases before falling back to the default theme.
+    constexpr std::string_view sounds = "/usr/share/sounds/workrave/";
+    auto pos = filename.find(sounds);
+    if (pos != std::string::npos && pos != 0)
+      {
+        std::filesystem::path root = filename.substr(0, pos);
+        const char *appdir = std::getenv("APPDIR");
+        if ((appdir != nullptr && root == appdir) || root.filename().string().starts_with(".mount_"))
+          {
+            return filename.substr(pos + sounds.size());
+          }
+      }
+#endif
+    return filename;
+  }
+
+  std::string resolve_sound_file(const std::string &filename)
+  {
+    if (filename.empty() || std::filesystem::path(filename).is_absolute())
+      {
+        return filename;
+      }
+
+    std::string path;
+    return AssetPath::complete_directory(filename, SearchPathId::Sounds, path) ? path : std::string{};
+  }
+} // namespace
+
+std::string
+SoundTheme::get_sound_file(SoundEvent event)
+{
+  return resolve_sound_file(sound_event(event)());
+}
+
+void
+SoundTheme::set_sound_file(SoundEvent event, const std::string &filename)
+{
+  sound_event(event).set(stored_sound_file(filename));
 }
 
 SoundEvent
@@ -200,12 +242,18 @@ SoundTheme::register_sound_events()
   ThemeInfo::Ptr theme = get_theme("subtle");
   if (theme)
     {
-      for (SoundInfo sound: theme->sounds)
+      for (const auto &sound: theme->sounds)
         {
-          std::filesystem::path path(SoundTheme::sound_event(sound.event)());
-          if (!std::filesystem::is_regular_file(path))
+          auto &setting = sound_event(sound.event);
+          auto current = setting();
+          auto filename = stored_sound_file(current);
+          if (!std::filesystem::is_regular_file(resolve_sound_file(filename)))
             {
-              SoundTheme::sound_event(sound.event).set(sound.filename);
+              filename = stored_sound_file(sound.filename);
+            }
+          if (filename != current)
+            {
+              setting.set(filename);
             }
         }
     }
@@ -218,10 +266,9 @@ SoundTheme::activate_theme(const std::string &theme_id)
   ThemeInfo::Ptr theme = get_theme(theme_id);
   if (theme)
     {
-      for (SoundInfo sound: theme->sounds)
+      for (const auto &sound: theme->sounds)
         {
-          // TRACE_MSG("activating {} {}",  sound.event, sound.filename);
-          SoundTheme::sound_event(sound.event).set(sound.filename);
+          set_sound_file(sound.event, sound.filename);
         }
     }
 }
@@ -312,7 +359,7 @@ SoundTheme::get_active_theme()
       bool is_current = true;
       for (SoundInfo sound: theme->sounds)
         {
-          if (sound.filename != SoundTheme::sound_event(sound.event)())
+          if (sound.filename != get_sound_file(sound.event))
             {
               is_current = false;
               break;
@@ -332,7 +379,7 @@ SoundTheme::get_active_theme()
     {
       SoundInfo sound_info;
       sound_info.event = sound_id_to_event(snd.id);
-      sound_info.filename = SoundTheme::sound_event(snd.event)();
+      sound_info.filename = get_sound_file(snd.event);
       theme->sounds.push_back(sound_info);
     }
 
@@ -359,7 +406,7 @@ SoundTheme::play_sound(SoundEvent snd, bool mute_after_playback)
 
   if (enabled)
     {
-      std::string filename = SoundTheme::sound_event(snd)();
+      std::string filename = get_sound_file(snd);
       if (!filename.empty())
         {
           player->play_sound(filename, mute_after_playback, SoundTheme::sound_volume()());

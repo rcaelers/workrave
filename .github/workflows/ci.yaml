@@ -354,6 +354,7 @@ jobs:
           brew install gettext qt python3 boost googletest ninja spdlog pkg-config || true
           gettext_prefix="$(brew --prefix --installed gettext)"
           echo "$gettext_prefix/bin" >> "$GITHUB_PATH"
+          echo "Libintl_ROOT=$gettext_prefix" >> "$GITHUB_ENV"
           brew outdated cmake || brew upgrade cmake
           pip3 install --break-system-packages --user Jinja2 # required for dbus support, system (distro) wide include paths are ignored
 

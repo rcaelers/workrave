@@ -26,12 +26,14 @@
 #include <QCloseEvent>
 #include <QIcon>
 #include <QMoveEvent>
+#include <QMouseEvent>
 #include <QApplication>
 #include <QScreen>
 #include <QWindow>
 
 #include "debug.hh"
 #include "ui/GUIConfig.hh"
+#include "utils/Platform.hh"
 
 #include "ToolkitMenu.hh"
 #include "commonui/MenuDefs.hh"
@@ -43,15 +45,6 @@ MainWindow::MainWindow(std::shared_ptr<IApplicationContext> app, QWidget *parent
 {
   setWindowTitle("Workrave");
   setWindowIcon(QIcon(Ui::get_status_icon_filename(OperationModeIcon::Normal)));
-#if defined(PLATFORM_OS_MACOS)
-  // Qt::Tool on macOS creates an NSPanel that auto-hides whenever another app
-  // gains focus, causing the timer window to vanish unexpectedly. A regular
-  // Qt::Window stays visible across app switches.
-  setWindowFlags(Qt::Window);
-#else
-  setWindowFlags(Qt::Tool);
-#endif
-
 
   auto *layout = new QVBoxLayout();
   layout->setContentsMargins(0, 0, 0, 0);
@@ -73,17 +66,8 @@ MainWindow::MainWindow(std::shared_ptr<IApplicationContext> app, QWidget *parent
   setContextMenuPolicy(Qt::CustomContextMenu);
   connect(this, SIGNAL(customContextMenuRequested(const QPoint &)), this, SLOT(on_show_contextmenu(const QPoint &)));
 
-  GUIConfig::main_window_always_on_top().attach(this, [&](bool enabled) {
-    if (enabled)
-      {
-        setWindowFlags(windowFlags() | Qt::WindowStaysOnTopHint);
-      }
-    else
-      {
-        setWindowFlags(windowFlags() & (~Qt::WindowStaysOnTopHint));
-      }
-    show();
-  });
+  GUIConfig::main_window_hide_title_bar().connect(this, [this](bool) { update_window_flags(); });
+  GUIConfig::main_window_always_on_top().connect(this, [this](bool) { update_window_flags(); });
 
   GUIConfig::key_timerbox("main_window").connect(this, [this]() { on_enabled_changed(); });
   timer_box_control->update();
@@ -111,11 +95,7 @@ MainWindow::set_classic_window_chrome()
   setAttribute(Qt::WA_NoSystemBackground, false);
   setAutoFillBackground(true);
 #if defined(PLATFORM_OS_MACOS)
-  // NSPanel-style utility window: compact title bar, like the Gtk main window.
-  setWindowFlags(Qt::Tool | Qt::WindowTitleHint | Qt::WindowCloseButtonHint);
   setAttribute(Qt::WA_MacAlwaysShowToolWindow);
-#else
-  setWindowFlags(Qt::Window | Qt::WindowTitleHint | Qt::WindowSystemMenuHint | Qt::WindowCloseButtonHint);
 #endif
 #if defined(PLATFORM_OS_MACOS) || defined(PLATFORM_OS_WINDOWS)
   // macOS windows always have rounded corners (~10px radius), and Windows 11
@@ -173,7 +153,6 @@ MainWindow::switch_view(DisplayStyle style)
       // on for a previous Classic view, and they don't clear on their own.
       setAttribute(Qt::WA_NoSystemBackground, true);
       setAutoFillBackground(false);
-      setWindowFlags(Qt::Window | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
       vbox->setContentsMargins(0, 0, 0, 0);
 
       qml_timer_box_view = new QmlTimerBoxView(app->get_core(), this, this);
@@ -181,6 +160,7 @@ MainWindow::switch_view(DisplayStyle style)
       vbox->addWidget(qml_timer_box_view);
     }
 
+  update_window_flags();
   timer_box_control->update();
   setFixedSize(sizeHint());
 
@@ -262,6 +242,97 @@ MainWindow::on_enabled_changed()
 }
 
 void
+MainWindow::update_window_flags()
+{
+  // Changing the frame hides the widget and can shift its top-left corner.
+  const bool visible = isVisible();
+  const auto position = pos();
+  // Quick layouts draw their own frameless, translucent surface.
+  Qt::WindowFlags flags = Qt::Window;
+#if defined(PLATFORM_OS_MACOS)
+  if (timer_box_view != nullptr)
+    {
+      flags = Qt::Tool;
+    }
+#endif
+  if (qml_timer_box_view != nullptr || GUIConfig::main_window_hide_title_bar()())
+    {
+      flags |= Qt::FramelessWindowHint;
+    }
+  else
+    {
+      flags |= Qt::WindowTitleHint | Qt::WindowCloseButtonHint;
+#if !defined(PLATFORM_OS_MACOS)
+      flags |= Qt::WindowSystemMenuHint;
+#endif
+    }
+  flags.setFlag(Qt::WindowStaysOnTopHint, GUIConfig::main_window_always_on_top()());
+#if defined(PLATFORM_OS_WINDOWS)
+  if (windowHandle() && flags.testFlag(Qt::FramelessWindowHint) != windowFlags().testFlag(Qt::FramelessWindowHint))
+    {
+      // Recreate the native frame so its caption does not shrink the timer area.
+      hide();
+      destroy();
+    }
+#endif
+  setWindowFlags(flags);
+  if (workrave::utils::Platform::can_position_windows())
+    {
+      move(position);
+    }
+  if (visible)
+    {
+      show();
+    }
+}
+
+void
+MainWindow::mousePressEvent(QMouseEvent *event)
+{
+  if (event->button() == Qt::LeftButton && windowHandle())
+    {
+      drag_offset.reset();
+      // Let the window manager handle the drag, especially on Wayland.
+      if (windowHandle()->startSystemMove())
+        {
+          event->accept();
+          return;
+        }
+      if (workrave::utils::Platform::can_position_windows())
+        {
+          drag_offset = event->globalPosition().toPoint() - pos();
+          event->accept();
+          return;
+        }
+    }
+  QWidget::mousePressEvent(event);
+}
+
+void
+MainWindow::mouseMoveEvent(QMouseEvent *event)
+{
+  if (drag_offset && event->buttons().testFlag(Qt::LeftButton))
+    {
+      move(event->globalPosition().toPoint() - *drag_offset);
+      event->accept();
+      return;
+    }
+  QWidget::mouseMoveEvent(event);
+}
+
+void
+MainWindow::mouseReleaseEvent(QMouseEvent *event)
+{
+  if (drag_offset && event->button() == Qt::LeftButton)
+    {
+      drag_offset.reset();
+      event->accept();
+      return;
+    }
+  QWidget::mouseReleaseEvent(event);
+}
+
+void
 MainWindow::heartbeat()
 {
   timer_box_control->update();
@@ -283,6 +354,11 @@ void
 MainWindow::move_to_start_position()
 {
   TRACE_ENTRY();
+  if (!workrave::utils::Platform::can_position_windows())
+    {
+      return;
+    }
+
   int x = GUIConfig::main_window_x()();
   int y = GUIConfig::main_window_y()();
   int head = GUIConfig::main_window_head()();
@@ -434,7 +510,7 @@ MainWindow::closeEvent(QCloseEvent *event)
 void
 MainWindow::moveEvent(QMoveEvent *event)
 {
-  if (isVisible())
+  if (isVisible() && workrave::utils::Platform::can_position_windows())
     {
       int x = frameGeometry().x();
       int y = frameGeometry().y();

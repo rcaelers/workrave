@@ -3,9 +3,9 @@
 For setup and usage, see the [user guide](../../../../docs/windows-taskbar-applet.md).
 
 Both the Qt and GTK Windows frontends use the same native Win32 implementation.
-The plugin reuses the existing `gui/applet` settings for enablement, grouping,
-cycle time and timer visibility. Saved applet preferences apply automatically.
-The defaults are enabled, with all timers cycling in one slot.
+The plugin stores taskbar position and manual offset alongside the existing
+`gui/applet` settings. The defaults are enabled, with all timers cycling in one
+slot at the rightmost available position.
 
 ## Hosting and placement
 
@@ -16,7 +16,7 @@ references it. Static registration makes `PluginRegistry::build()` create it
 using `IPluginContext`, and `PluginRegistry::deinit()` destroys it before toolkit
 shutdown. The plugin registers and removes the entire Windows Applet preference
 panel through `IPreferencesRegistry`, using `PanelDef("ui", "applet", "Applet")`.
-Its prefwidgets provide taskbar enablement, timer grouping, cycle time and
+Its prefwidgets provide taskbar enablement, position, offset, timer grouping, cycle time and
 per-timer visibility, bound to the existing applet settings. The built-in Applet
 panel remains unconditional on Linux. On Windows, the registered panel supplies
 the tab, without legacy applet, status-icon or toolkit-specific style controls.
@@ -37,14 +37,23 @@ The applet is an opaque layered child window so its GDI drawing has its own
 composited surface alongside the Windows 11 taskbar's DirectComposition content.
 
 `TaskbarLayout` queries UI Automation on a windowless COM MTA worker. Each scan
-caches control bounds, visibility, types and process IDs in one operation. The
-UI receives only geometry, without sharing COM objects across threads. Buttons,
-task list items, search controls and the notification area are obstacles. The
-applet ignores its own windows during discovery.
+caches control bounds, visibility, control types and automation IDs. The UI
+receives geometry, and COM objects stay on the worker. Application buttons
+are identified by their automation ID on Windows 11 and by the native task
+list on Windows 10. The applet protects the application group, buttons, search
+controls, classic taskbar bands and the notification area.
 
-The placement algorithm selects the rightmost gap that fits the display and its
-clearance. It never moves Start, app buttons or the notification area. If
-discovery fails, geometry is stale, or no gap fits, the applet hides and retries.
+The placement algorithm chooses a fitting position according to the saved
+preference. Application-relative modes only consider the selected side of
+the app group. Manual mode picks the fitting position closest to the saved
+percentage. If discovery fails, geometry is stale, or no gap fits, the applet
+hides and retries.
+
+The applet's **Move** menu command previews a manual position while the pointer
+moves along the taskbar. The menu observer briefly takes input over the taskbar
+so a placement click leaves Explorer's controls alone. A left-click saves the
+offset and selects Manual. Escape, a right-click, lost activation or a taskbar
+geometry change cancels the preview.
 It polls once per second and recreates its child after Explorer restarts. It
 does not fall back to a floating or topmost window.
 
@@ -85,7 +94,7 @@ remains usable after failure.
 ## Current scope
 
 This implementation targets the primary horizontal Windows 10/11 taskbar.
-Secondary taskbars, vertical taskbars, dragging and private XAML space
+Secondary taskbars, vertical taskbars and private XAML space
 reservation are not implemented. The applet uses its own compact text/bar view;
 the Qt status window's rings, focus and other styles do not apply. The native
 view follows the classic main window's icon-and-bar layout and default palette;
@@ -116,9 +125,13 @@ Before shipping, test on a real Windows desktop:
 2. Check all three timers, overdue values, idle-reset progress, grouping,
    cycling, hidden/disabled breaks, quiet mode and suspended mode.
 3. Exercise left/middle/right clicks, hover, menu dismissal and Quit.
-4. Switch taskbar alignment, light/dark themes, high contrast and taskbar sizes.
+4. Check each placement mode with left-aligned and centered icons. Use
+   **Move** to preview a position, cancel with Escape or a right-click, then
+   place the applet and restart Workrave to check persistence. Switch
+   light/dark themes, high contrast and taskbar sizes.
 5. Open enough applications to crowd the bar; check hiding and recovery without
-   covering taskbar controls. Also test the Widgets button and taskbar auto-hide.
+   covering taskbar controls. On Windows 10, check with visible notification
+   icons and classic toolbars. Also test the Widgets button and taskbar auto-hide.
 6. Restart Explorer and verify recovery without restarting Workrave.
 7. Change primary monitor, resolution and DPI (100%, 150%, 200%), including
    monitors with negative coordinates. Confirm the main and break windows keep

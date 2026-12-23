@@ -749,12 +749,12 @@ StatisticsDialog::on_history_delete_all()
         {
           if (statistics->delete_all_history())
             {
+              display_calendar_date();
               msg = HigUtil::create_alert_text(_("Files deleted!"),
                                                _("The files containing your statistics history have been deleted."));
               Gtk::MessageDialog mb_info(*this, msg, true, Gtk::MESSAGE_INFO, Gtk::BUTTONS_OK, false);
               mb_info.set_title(_("Info"));
               mb_info.run();
-              display_calendar_date();
               break;
             }
 

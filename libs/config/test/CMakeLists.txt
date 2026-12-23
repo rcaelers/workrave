@@ -1,4 +1,10 @@
 if (HAVE_TESTS)
+  add_executable(delayed-setting-test DelayedSettingTest.cc SimulatedTime.cc)
+  target_code_coverage(delayed-setting-test)
+  target_include_directories(delayed-setting-test PRIVATE ../src)
+  target_link_libraries(delayed-setting-test PRIVATE workrave-libs-config workrave-libs-utils GTest::gtest_main)
+  workrave_add_test(delayed-setting-test)
+
   add_executable(workrave-config-test
     SimulatedTime.cc
     ConfigTests.cc)

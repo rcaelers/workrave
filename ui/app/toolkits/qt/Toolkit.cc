@@ -126,6 +126,8 @@ Toolkit::can_close() const -> bool
 void
 Toolkit::run()
 {
+  // The tray and applet plugins have now had a chance to acquire their holds.
+  main_window->set_can_close(can_close());
   exec();
 }
 

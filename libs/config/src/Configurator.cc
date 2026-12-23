@@ -70,12 +70,12 @@ Configurator::heartbeat()
   auto it = delayed_config.begin();
   while (it != delayed_config.end())
     {
-      DelayedConfig &delayed = it->second;
-      auto next = it;
-      next++;
-
-      if (now >= delayed.until)
+      if (now >= it->second.until)
         {
+          // A listener can restore this setting or cancel another pending edit.
+          // Finish this entry before notifying and find the next key afterwards.
+          auto entry = delayed_config.extract(it);
+          auto &delayed = entry.mapped();
           std::optional<ConfigValue> old_value = backend->get_value(delayed.key, ConfigValueToType(delayed.value));
           backend->set_value(delayed.key, delayed.value);
 
@@ -91,10 +91,12 @@ Configurator::heartbeat()
                 }
             }
 
-          delayed_config.erase(it);
+          it = delayed_config.upper_bound(delayed.key);
         }
-
-      it = next;
+      else
+        {
+          ++it;
+        }
     }
 
   if (auto_save_time != 0 && now >= auto_save_time)
@@ -169,13 +171,20 @@ Configurator::set_value(const std::string &key, ConfigValue &value, workrave::co
 
   if (!skip)
     {
+      // An immediate write supersedes any pending edit, even when it restores
+      // the value already stored in the backend.
+      const bool had_pending_edit = delayed_config.erase(ckey) != 0;
       auto current_value = get_value(ckey, ConfigValueToType(value));
-      bool valid = current_value.has_value();
+      if (had_pending_edit && current_value == value)
+        {
+          fire_configurator_event(ckey);
+          return false;
+        }
       backend->set_value(ckey, value);
 
       if (dynamic_cast<IConfigBackendMonitoring *>(backend) == nullptr)
         {
-          if (!valid || current_value != value)
+          if (current_value != value)
             {
               fire_configurator_event(ckey);
 

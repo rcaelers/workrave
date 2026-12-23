@@ -23,6 +23,7 @@
 
 #include "config/IConfigurator.hh"
 #include "config/SettingCache.hh"
+#include "core/CoreConfig.hh"
 
 using namespace workrave::config;
 
@@ -56,6 +57,7 @@ const std::string GUIConfig::CFG_KEY_DISPLAY_STYLE = "gui/display_style";
 const std::string GUIConfig::CFG_KEY_MAIN_WINDOW = "gui/main_window";
 const std::string GUIConfig::CFG_KEY_MAIN_WINDOW_ALWAYS_ON_TOP = "gui/main_window/always_on_top";
 const std::string GUIConfig::CFG_KEY_MAIN_WINDOW_HIDE_FROM_TASKBAR = "gui/main_window/hide_from_taskbar";
+const std::string GUIConfig::CFG_KEY_MAIN_WINDOW_HIDE_TITLE_BAR = "gui/main_window/hide_title_bar";
 const std::string GUIConfig::CFG_KEY_MAIN_WINDOW_START_IN_TRAY = "gui/main_window/start_in_tray";
 const std::string GUIConfig::CFG_KEY_MAIN_WINDOW_X = "gui/main_window/x";
 const std::string GUIConfig::CFG_KEY_MAIN_WINDOW_Y = "gui/main_window/y";
@@ -71,13 +73,6 @@ const std::string GUIConfig::CFG_KEY_TIMERBOX_POSITION = "/position";
 const std::string GUIConfig::CFG_KEY_TIMERBOX_FLAGS = "/flags";
 const std::string GUIConfig::CFG_KEY_TIMERBOX_IMMINENT = "/imminent";
 
-std::string
-GUIConfig::get_break_name(workrave::BreakId id)
-{
-  std::array<const char *, 3> names{"micro_pause", "rest_break", "daily_limit"};
-  return names[(int)id];
-}
-
 void
 GUIConfig::init(std::shared_ptr<workrave::config::IConfigurator> config)
 {
@@ -85,32 +80,27 @@ GUIConfig::init(std::shared_ptr<workrave::config::IConfigurator> config)
 
   for (int i = 0; i < workrave::BREAK_ID_SIZEOF; i++)
     {
-      auto breakId = static_cast<workrave::BreakId>(i);
-
-      config->set_value(break_ignorable(breakId).key(), true, CONFIG_FLAG_INITIAL);
-      config->set_value(break_exercises(breakId).key(), i == workrave::BREAK_ID_REST_BREAK ? 3 : 0, CONFIG_FLAG_INITIAL);
-      config->set_value(break_auto_natural(breakId).key(), false, CONFIG_FLAG_INITIAL);
-
-      // for backward compatibility with settings of older versions, we set the default
-      // default value of `skippable` to whatever `ignorable`. This works because the old
-      // meaning of `ignorable` was "show postpone and skip"; the new meaning is
-      // "show postpone".
-      bool ignorable{};
-      config->get_value_with_default(break_ignorable(breakId).key(), ignorable, true);
-      config->set_value(break_skippable(breakId).key(), ignorable, CONFIG_FLAG_INITIAL);
-      config->set_value(break_enable_shutdown(breakId).key(), true, workrave::config::CONFIG_FLAG_INITIAL);
+      const auto id = static_cast<workrave::BreakId>(i);
+      // Older versions used one setting for both Postpone and Skip.
+      if (config->has_user_value(break_ignorable(id).key()))
+        {
+          config->set_value(break_skippable(id).key(), break_ignorable(id)(), CONFIG_FLAG_INITIAL);
+        }
+      break_ignorable(id).initialize_default();
+      break_skippable(id).initialize_default();
+      break_exercises(id).initialize_default();
+      break_auto_natural(id).initialize_default();
+      break_enable_shutdown(id).initialize_default();
     }
 
-  config->set_value(CFG_KEY_BLOCK_MODE,
-                    static_cast<std::underlying_type<BlockMode>::type>(BlockMode::Input),
-                    workrave::config::CONFIG_FLAG_INITIAL);
-  config->set_value(CFG_KEY_FOCUS_MODE, 0, workrave::config::CONFIG_FLAG_INITIAL);
-  config->set_value(CFG_KEY_TRAYICON_ENABLED, true, workrave::config::CONFIG_FLAG_INITIAL);
-  config->set_value(CFG_KEY_CLOSEWARN_ENABLED, true, workrave::config::CONFIG_FLAG_INITIAL);
-  config->set_value(CFG_KEY_AUTOSTART, true, CONFIG_FLAG_INITIAL);
-  config->set_value(CFG_KEY_LOCALE, "", CONFIG_FLAG_INITIAL);
-  config->set_value(CFG_KEY_SANCTUARY_UI_ENABLED, false, CONFIG_FLAG_INITIAL);
-  config->set_value(CFG_KEY_DISPLAY_STYLE, static_cast<int>(DisplayStyle::Rings), CONFIG_FLAG_INITIAL);
+  block_mode().initialize_default();
+  focus_mode().initialize_default();
+  trayicon_enabled().initialize_default();
+  closewarn_enabled().initialize_default();
+  autostart_enabled().initialize_default();
+  locale().initialize_default();
+  sanctuary_ui_enabled().initialize_default();
+  display_style().initialize_default();
 
 #if defined(PLATFORM_OS_WINDOWS)
   bool dark = false;
@@ -119,12 +109,24 @@ GUIConfig::init(std::shared_ptr<workrave::config::IConfigurator> config)
 #endif
 }
 
+void
+GUIConfig::restore_break_defaults(workrave::BreakId id)
+{
+  break_ignorable(id).restore_default();
+  break_skippable(id).restore_default();
+  if (id == workrave::BREAK_ID_REST_BREAK)
+    {
+      break_exercises(id).restore_default();
+      break_auto_natural(id).restore_default();
+    }
+}
+
 std::string
 GUIConfig::expand(const std::string &key, workrave::BreakId id)
 {
   std::string str = key;
   std::string::size_type pos = 0;
-  std::string name = GUIConfig::get_break_name(id);
+  std::string name = CoreConfig::get_break_name(id);
 
   while ((pos = str.find("%b", pos)) != std::string::npos)
     {
@@ -138,7 +140,7 @@ GUIConfig::expand(const std::string &key, workrave::BreakId id)
 auto
 GUIConfig::break_auto_natural(workrave::BreakId break_id) -> Setting<bool> &
 {
-  return SettingCache::get<bool>(config, expand(CFG_KEY_BREAK_AUTO_NATURAL, break_id));
+  return SettingCache::get<bool>(config, expand(CFG_KEY_BREAK_AUTO_NATURAL, break_id), false);
 }
 
 auto
@@ -180,7 +182,8 @@ GUIConfig::custom_lock_command() -> Setting<std::string> &
 auto
 GUIConfig::break_exercises(workrave::BreakId break_id) -> Setting<int> &
 {
-  return SettingCache::get<int>(config, expand(CFG_KEY_BREAK_EXERCISES, break_id), 0);
+  const int count = break_id == workrave::BREAK_ID_REST_BREAK ? 3 : 0;
+  return SettingCache::get<int>(config, expand(CFG_KEY_BREAK_EXERCISES, break_id), count);
 }
 
 auto
@@ -198,7 +201,7 @@ GUIConfig::follow_focus_assist_enabled() -> Setting<bool> &
 auto
 GUIConfig::focus_mode() -> Setting<int, FocusMode> &
 {
-  return SettingCache::get<int, FocusMode>(config, CFG_KEY_FOCUS_MODE, FocusMode::Quiet);
+  return SettingCache::get<int, FocusMode>(config, CFG_KEY_FOCUS_MODE, FocusMode::Suspended);
 }
 
 auto
@@ -216,13 +219,13 @@ GUIConfig::trayicon_enabled() -> Setting<bool> &
 auto
 GUIConfig::closewarn_enabled() -> Setting<bool> &
 {
-  return SettingCache::get<bool>(config, CFG_KEY_CLOSEWARN_ENABLED);
+  return SettingCache::get<bool>(config, CFG_KEY_CLOSEWARN_ENABLED, true);
 }
 
 auto
 GUIConfig::autostart_enabled() -> Setting<bool> &
 {
-  return SettingCache::get<bool>(config, CFG_KEY_AUTOSTART);
+  return SettingCache::get<bool>(config, CFG_KEY_AUTOSTART, true);
 }
 
 auto
@@ -242,6 +245,18 @@ auto
 GUIConfig::theme_name() -> workrave::config::Setting<std::string> &
 {
   return SettingCache::get<std::string>(config, CFG_KEY_THEME_NAME, std::string());
+}
+
+auto
+GUIConfig::taskbar_position() -> Setting<int> &
+{
+  return SettingCache::get<int>(config, "gui/applet/taskbar_position", 0);
+}
+
+auto
+GUIConfig::taskbar_offset() -> Setting<double> &
+{
+  return SettingCache::get<double>(config, "gui/applet/taskbar_offset", 50.0);
 }
 #endif
 
@@ -290,6 +305,12 @@ GUIConfig::main_window_hide_from_taskbar() -> Setting<bool> &
 }
 
 auto
+GUIConfig::main_window_hide_title_bar() -> Setting<bool> &
+{
+  return SettingCache::get<bool>(config, CFG_KEY_MAIN_WINDOW_HIDE_TITLE_BAR, false);
+}
+
+auto
 GUIConfig::main_window_start_in_tray() -> Setting<bool> &
 {
   return SettingCache::get<bool>(config, CFG_KEY_MAIN_WINDOW_START_IN_TRAY, false);
@@ -329,20 +350,20 @@ auto
 GUIConfig::timerbox_slot(const std::string &box, workrave::BreakId break_id) -> Setting<int> &
 {
   return SettingCache::get<int>(config,
-                                CFG_KEY_TIMERBOX + box + "/" + get_break_name(break_id) + CFG_KEY_TIMERBOX_POSITION,
+                                CFG_KEY_TIMERBOX + box + "/" + CoreConfig::get_break_name(break_id) + CFG_KEY_TIMERBOX_POSITION,
                                 (box == "applet" ? 0 : break_id));
 }
 
 auto
 GUIConfig::timerbox_flags(const std::string &box, workrave::BreakId break_id) -> Setting<int> &
 {
-  return SettingCache::get<int>(config, CFG_KEY_TIMERBOX + box + "/" + get_break_name(break_id) + CFG_KEY_TIMERBOX_FLAGS, 0);
+  return SettingCache::get<int>(config, CFG_KEY_TIMERBOX + box + "/" + CoreConfig::get_break_name(break_id) + CFG_KEY_TIMERBOX_FLAGS, 0);
 }
 
 auto
 GUIConfig::timerbox_imminent(const std::string &box, workrave::BreakId break_id) -> Setting<int> &
 {
-  return SettingCache::get<int>(config, CFG_KEY_TIMERBOX + box + "/" + get_break_name(break_id) + CFG_KEY_TIMERBOX_IMMINENT, 30);
+  return SettingCache::get<int>(config, CFG_KEY_TIMERBOX + box + "/" + CoreConfig::get_break_name(break_id) + CFG_KEY_TIMERBOX_IMMINENT, 30);
 }
 
 auto

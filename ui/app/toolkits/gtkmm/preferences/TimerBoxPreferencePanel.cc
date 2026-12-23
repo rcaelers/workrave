@@ -123,6 +123,13 @@ TimerBoxPreferencePanel::create_page()
           "the status icon, or an applet is shown. Some desktop environments "
           "do not support, or have disabled status icons."));
       hig->add_widget(*enabled_cb);
+
+      auto *hide_title_bar = Gtk::manage(new Gtk::CheckButton(_("Hide title bar")));
+      hide_title_bar->set_tooltip_text(_("Drag the timers to move the status window. Right-click for the menu."));
+      hide_title_bar->set_active(GUIConfig::main_window_hide_title_bar()());
+      hide_title_bar->signal_toggled().connect(
+        [hide_title_bar] { GUIConfig::main_window_hide_title_bar().set(hide_title_bar->get_active()); });
+      hig->add_widget(*hide_title_bar);
     }
 
   if (ontop_cb != nullptr)
@@ -217,9 +224,12 @@ TimerBoxPreferencePanel::init_page_values()
       hide_from_taskbar_cb->set_active(GUIConfig::main_window_hide_from_taskbar()());
     }
 
-  if (name == "applet")
+  if (applet_fallback_enabled_cb != nullptr)
     {
       applet_fallback_enabled_cb->set_active(GUIConfig::applet_fallback_enabled()());
+    }
+  if (applet_icon_enabled_cb != nullptr)
+    {
       applet_icon_enabled_cb->set_active(GUIConfig::applet_icon_enabled()());
     }
 

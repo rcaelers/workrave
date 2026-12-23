@@ -21,13 +21,14 @@
 
 #include "ui/windows/WindowsStatusIcon.hh"
 
-#include <bit>
+#include <algorithm>
 #include <cstring>
 #include <string>
 
 #include <commctrl.h>
 #include <shellapi.h>
 
+#include "WindowsPopupMenu.hh"
 #include "core/CoreTypes.hh"
 #include "utils/StringUtils.hh"
 #include "ui/GUIConfig.hh"
@@ -37,152 +38,6 @@
 const UINT MYWM_TRAY_MESSAGE = WM_USER + 0x100;
 
 #define NUM_ELEMENTS(x) (sizeof(x) / sizeof((x)[0]))
-
-namespace
-{
-  class NativeMenuTheme
-  {
-  public:
-    NativeMenuTheme()
-    {
-      // These UxTheme entry points are undocumented. Ordinal 135 had a
-      // different signature before Windows 10 1903, so check the real OS
-      // version before resolving it and leave unsupported systems unchanged.
-      using RtlGetVersion = LONG(WINAPI *)(OSVERSIONINFOW *);
-      auto get_version = std::bit_cast<RtlGetVersion>(GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "RtlGetVersion"));
-      OSVERSIONINFOW version{};
-      version.dwOSVersionInfoSize = sizeof(version);
-      if (get_version == nullptr || get_version(&version) != 0 || version.dwMajorVersion < 10
-          || (version.dwMajorVersion == 10 && version.dwBuildNumber < 18362))
-        {
-          return;
-        }
-
-      uxtheme = LoadLibraryExW(L"uxtheme.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
-      if (uxtheme != nullptr)
-        {
-          refresh_color_policy = std::bit_cast<RefreshColorPolicy>(GetProcAddress(uxtheme, MAKEINTRESOURCEA(104)));
-          allow_dark_mode_for_window = std::bit_cast<AllowDarkModeForWindow>(GetProcAddress(uxtheme, MAKEINTRESOURCEA(133)));
-          set_preferred_app_mode = std::bit_cast<SetPreferredAppMode>(GetProcAddress(uxtheme, MAKEINTRESOURCEA(135)));
-          flush_menu_themes = std::bit_cast<FlushMenuThemes>(GetProcAddress(uxtheme, MAKEINTRESOURCEA(136)));
-        }
-    }
-
-    NativeMenuTheme(const NativeMenuTheme &) = delete;
-    NativeMenuTheme(NativeMenuTheme &&) = delete;
-    NativeMenuTheme &operator=(const NativeMenuTheme &) = delete;
-    NativeMenuTheme &operator=(NativeMenuTheme &&) = delete;
-    ~NativeMenuTheme()
-    {
-      if (uxtheme != nullptr)
-        {
-          FreeLibrary(uxtheme);
-        }
-    }
-
-    void apply(HWND hwnd, LightDarkTheme theme) const
-    {
-      if (hwnd == nullptr || refresh_color_policy == nullptr || allow_dark_mode_for_window == nullptr
-          || set_preferred_app_mode == nullptr || flush_menu_themes == nullptr)
-        {
-          return;
-        }
-
-      PreferredAppMode mode = PreferredAppMode::Default;
-      HIGHCONTRASTW contrast{};
-      contrast.cbSize = sizeof(contrast);
-      if (SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(contrast), &contrast, 0)
-          && (contrast.dwFlags & HCF_HIGHCONTRASTON) == 0)
-        {
-          switch (theme)
-            {
-            case LightDarkTheme::Light:
-              mode = PreferredAppMode::ForceLight;
-              break;
-            case LightDarkTheme::Dark:
-              mode = PreferredAppMode::ForceDark;
-              break;
-            case LightDarkTheme::Auto:
-              mode = PreferredAppMode::AllowDark;
-              break;
-            }
-        }
-
-      // Refresh on every opening so Auto also follows changes made while the
-      // application is running. Flush cached menu colours when switching mode.
-      refresh_color_policy();
-      set_preferred_app_mode(mode);
-      allow_dark_mode_for_window(hwnd, mode == PreferredAppMode::AllowDark || mode == PreferredAppMode::ForceDark);
-      flush_menu_themes();
-    }
-
-  private:
-    enum class PreferredAppMode
-    {
-      Default,
-      AllowDark,
-      ForceDark,
-      ForceLight
-    };
-
-    using RefreshColorPolicy = void(WINAPI *)();
-    using AllowDarkModeForWindow = bool(WINAPI *)(HWND, bool);
-    using SetPreferredAppMode = PreferredAppMode(WINAPI *)(PreferredAppMode);
-    using FlushMenuThemes = void(WINAPI *)();
-
-    HMODULE uxtheme{nullptr};
-    RefreshColorPolicy refresh_color_policy{nullptr};
-    AllowDarkModeForWindow allow_dark_mode_for_window{nullptr};
-    SetPreferredAppMode set_preferred_app_mode{nullptr};
-    FlushMenuThemes flush_menu_themes{nullptr};
-  };
-
-  HBITMAP load_menu_bitmap(const wchar_t *resource)
-  {
-    const int width = GetSystemMetrics(SM_CXSMICON);
-    const int height = GetSystemMetrics(SM_CYSMICON);
-    HICON icon = nullptr;
-    if (FAILED(LoadIconWithScaleDown(GetModuleHandle(nullptr), resource, width, height, &icon)))
-      {
-        return nullptr;
-      }
-
-    // Native menus need a premultiplied-alpha bitmap. Draw the 32-bit icon
-    // onto a transparent DIB so the background works with any menu theme.
-    BITMAPINFO info{};
-    info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-    info.bmiHeader.biWidth = width;
-    info.bmiHeader.biHeight = -height;
-    info.bmiHeader.biPlanes = 1;
-    info.bmiHeader.biBitCount = 32;
-    info.bmiHeader.biCompression = BI_RGB;
-    void *pixels = nullptr;
-    HBITMAP bitmap = CreateDIBSection(nullptr, &info, DIB_RGB_COLORS, &pixels, nullptr, 0);
-    HDC dc = CreateCompatibleDC(nullptr);
-    BOOL drawn = FALSE;
-    if (bitmap != nullptr && dc != nullptr)
-      {
-        std::memset(pixels, 0, width * height * 4);
-        HGDIOBJ previous = SelectObject(dc, bitmap);
-        if (previous != nullptr && previous != HGDI_ERROR)
-          {
-            drawn = DrawIconEx(dc, 0, 0, icon, width, height, 0, nullptr, DI_NORMAL);
-            SelectObject(dc, previous);
-          }
-      }
-    if (dc != nullptr)
-      {
-        DeleteDC(dc);
-      }
-    DestroyIcon(icon);
-    if (!drawn && bitmap != nullptr)
-      {
-        DeleteObject(bitmap);
-        bitmap = nullptr;
-      }
-    return bitmap;
-  }
-} // namespace
 
 WindowsStatusIcon::WindowsStatusIcon(std::shared_ptr<IApplicationContext> app)
   : app(app)
@@ -375,11 +230,11 @@ WindowsStatusIcon::init()
   // {0D6F89D0-0565-4E03-B930-BB07C1E786FF}
   static const GUID guid = {0xd6f89d0, 0x565, 0x4e03, {0xb9, 0x30, 0xbb, 0x7, 0xc1, 0xe7, 0x86, 0xff}};
 
-  memset(&nid, 0, sizeof(NOTIFYICONDATA));
-  nid.cbSize = sizeof(NOTIFYICONDATA);
+  memset(&nid, 0, sizeof(nid));
+  nid.cbSize = sizeof(nid);
   nid.uID = 1;
   nid.uVersion = NOTIFYICON_VERSION_4;
-  nid.uFlags = NIF_MESSAGE; // | NIF_GUID;
+  nid.uFlags = NIF_MESSAGE | NIF_SHOWTIP;
   nid.uCallbackMessage = MYWM_TRAY_MESSAGE;
   nid.hWnd = tray_hwnd;
   nid.guidItem = guid;
@@ -412,36 +267,21 @@ WindowsStatusIcon::show_menu()
 void
 WindowsStatusIcon::show_menu(int x, int y, const std::string &submenu)
 {
-  static NativeMenuTheme theme;
-  theme.apply(nid.hWnd, GUIConfig::light_dark_mode()());
-
   auto root = menu_model->find_submenu(submenu);
   if (!root)
     {
       root = menu_model->get_root();
     }
-  HMENU menu = CreatePopupMenu();
-  std::vector<HBITMAP> bitmaps;
-  init_menu(menu, 0, root, bitmaps);
-
-  MENUINFO menu_info{};
-  menu_info.cbSize = sizeof(menu_info);
-  menu_info.fMask = MIM_STYLE;
-  menu_info.dwStyle = MNS_CHECKORBMP;
-  SetMenuInfo(menu, &menu_info);
-
-  SetForegroundWindow(nid.hWnd);
-  UINT command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, x, y, 0, nid.hWnd, nullptr);
-  PostMessage(nid.hWnd, WM_NULL, 0, 0);
-  DestroyMenu(menu);
-  // DestroyMenu does not release the bitmaps, which must stay alive until it closes.
-  for (auto bitmap: bitmaps)
-    {
-      if (bitmap != nullptr)
-        {
-          DeleteObject(bitmap);
-        }
-    }
+  UINT command;
+  {
+    workrave::windows::PopupMenu menu(nid.hWnd);
+    if (menu.get() == nullptr)
+      {
+        return;
+      }
+    init_menu(menu.get(), 0, root, menu);
+    command = menu.show({x, y});
+  }
   if (command != 0)
     {
       auto node = menu_helper.find_node(command - 1);
@@ -453,7 +293,7 @@ WindowsStatusIcon::show_menu(int x, int y, const std::string &submenu)
 }
 
 void
-WindowsStatusIcon::init_menu(HMENU current_menu, int level, menus::Node::Ptr node, std::vector<HBITMAP> &bitmaps)
+WindowsStatusIcon::init_menu(HMENU current_menu, int level, menus::Node::Ptr node, workrave::windows::PopupMenu &menu)
 {
   // Zero means cancellation in TrackPopupMenu, but is a valid legacy command
   // (Preferences). Keep the shared command IDs unchanged and offset native IDs.
@@ -479,7 +319,7 @@ WindowsStatusIcon::init_menu(HMENU current_menu, int level, menus::Node::Ptr nod
 
       for (auto &menu_to_add: n->get_children())
         {
-          init_menu(popup, level + 1, menu_to_add, bitmaps);
+          init_menu(popup, level + 1, menu_to_add, menu);
         }
     }
 
@@ -487,7 +327,7 @@ WindowsStatusIcon::init_menu(HMENU current_menu, int level, menus::Node::Ptr nod
     {
       for (auto &menu_to_add: n->get_children())
         {
-          init_menu(current_menu, level, menu_to_add, bitmaps);
+          init_menu(current_menu, level, menu_to_add, menu);
         }
     }
 
@@ -495,27 +335,14 @@ WindowsStatusIcon::init_menu(HMENU current_menu, int level, menus::Node::Ptr nod
     {
       for (auto &menu_to_add: n->get_children())
         {
-          init_menu(current_menu, level, menu_to_add, bitmaps);
+          init_menu(current_menu, level, menu_to_add, menu);
         }
     }
 
   else if (auto n = std::dynamic_pointer_cast<menus::ActionNode>(node); n)
     {
       InsertMenuW(current_menu, -1, flags, (UINT_PTR)(command), text.c_str());
-      if (auto icon = node->get_icon_name(); !icon.empty())
-        {
-          auto resource = workrave::utils::utf8_to_utf16("workrave_menu_" + icon);
-          std::replace(resource.begin(), resource.end(), L'-', L'_');
-          if (auto bitmap = load_menu_bitmap(resource.c_str()); bitmap != nullptr)
-            {
-              bitmaps.push_back(bitmap);
-              MENUITEMINFOW item{};
-              item.cbSize = sizeof(item);
-              item.fMask = MIIM_BITMAP;
-              item.hbmpItem = bitmap;
-              SetMenuItemInfoW(current_menu, command, FALSE, &item);
-            }
-        }
+      menu.set_item_icon(current_menu, command, node->get_icon_name());
     }
 
   else if (auto n = std::dynamic_pointer_cast<menus::ToggleNode>(node); n)

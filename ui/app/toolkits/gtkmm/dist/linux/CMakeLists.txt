@@ -60,6 +60,32 @@ if(CMAKE_CROSSCOMPILING)
   list(APPEND _appimage_cross_env "NO_STRIP=1")
 endif()
 
+# GstSoundPlayer uses playbin with autoaudiosink. These modules are loaded
+# dynamically, so linuxdeploy cannot discover them from the executable.
+set(_gst_stage)
+set(_gst_args)
+set(_gst_deps)
+if(HAVE_GSTREAMER)
+  pkg_get_variable(_gst_plugins gstreamer-1.0 pluginsdir)
+  pkg_get_variable(_gst_scanner_dir gstreamer-1.0 pluginscannerdir)
+  find_program(_gst_scanner gst-plugin-scanner
+               HINTS "${_gst_scanner_dir}" "${GSTREAMER_LIBDIR}/gstreamer1.0/gstreamer-1.0"
+                     "${GSTREAMER_PREFIX}/libexec/gstreamer-1.0"
+               NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
+  set(_gst_dest "${APPIMAGE_APPDIR}/usr/lib/gstreamer-1.0")
+  set(_gst_hook "${CMAKE_SOURCE_DIR}/tools/ci/workrave-gstreamer.sh")
+  set(_gst_modules)
+  foreach(module coreelements playback typefindfunctions wavparse audioconvert audioresample volume autodetect pulseaudio alsa)
+    list(APPEND _gst_modules "${_gst_plugins}/libgst${module}.so")
+  endforeach()
+  set(_gst_stage
+      COMMAND "${CMAKE_COMMAND}" -E make_directory "${_gst_dest}" "${APPIMAGE_APPDIR}/apprun-hooks"
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different ${_gst_modules} "${_gst_dest}"
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${_gst_hook}" "${APPIMAGE_APPDIR}/apprun-hooks")
+  set(_gst_args --executable "${_gst_scanner}" --deploy-deps-only "${_gst_dest}")
+  set(_gst_deps "${_gst_hook}" ${_gst_modules} "${_gst_scanner}")
+endif()
+
 add_custom_command(OUTPUT "${APPIMAGE_OUTPUT_FILE}"
                    COMMAND "${CMAKE_COMMAND}"
                            "-DAPPIMAGE_TOOLS_DIR=${APPIMAGE_TOOLS_DIR}"
@@ -69,6 +95,7 @@ add_custom_command(OUTPUT "${APPIMAGE_OUTPUT_FILE}"
                            "-DLINUXDEPLOY=${LINUXDEPLOY}"
                            "-DLINUXDEPLOY_PLUGIN_GTK=${LINUXDEPLOY_PLUGIN_GTK}"
                            -P "${CMAKE_CURRENT_SOURCE_DIR}/DownloadAppImageTools.cmake"
+                   ${_gst_stage}
                    COMMAND "${CMAKE_COMMAND}" -E env
                            "PATH=${APPIMAGE_TOOLS_DIR_ABS}:$ENV{PATH}"
                            "LD_LIBRARY_PATH=${APPIMAGE_APPDIR}/usr/lib:${APPIMAGE_APPDIR}/usr/lib/${APPIMAGE_TARGET_ARCH}-linux-gnu"
@@ -80,12 +107,13 @@ add_custom_command(OUTPUT "${APPIMAGE_OUTPUT_FILE}"
                            "VERSION=${APPIMAGE_VERSION}"
                            "${LINUXDEPLOY}"
                            --appdir "${APPIMAGE_APPDIR}"
+                           ${_gst_args}
                            --plugin gtk
                            --output appimage
                            --icon-file "${APPIMAGE_APPDIR}/usr/share/icons/hicolor/scalable/apps/workrave.svg"
                            --desktop-file "${APPIMAGE_APPDIR}/usr/share/applications/org.workrave.Workrave.desktop"
                    WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
-                   DEPENDS workrave
+                   DEPENDS workrave ${_gst_deps}
                    VERBATIM)
 
 add_custom_target(appimage DEPENDS "${APPIMAGE_OUTPUT_FILE}")

@@ -1,4 +1,4 @@
-// Copyright (C) 2007 - 2013 Rob Caelers & Raymond Penners
+// Copyright (C) 2001 - 2013 Rob Caelers & Raymond Penners
 // All rights reserved.
 //
 // This program is free software: you can redistribute it and/or modify
@@ -19,6 +19,7 @@
 #  include "config.h"
 #endif
 
+#include <array>
 #include <string>
 
 #include "core/CoreConfig.hh"
@@ -33,9 +34,6 @@ using namespace workrave::config;
 
 IConfigurator::Ptr CoreConfig::config;
 
-const string CoreConfig::CFG_KEY_MICRO_BREAK = "micro_pause";
-const string CoreConfig::CFG_KEY_REST_BREAK = "rest_break";
-const string CoreConfig::CFG_KEY_DAILY_LIMIT = "daily_limit";
 const string CoreConfig::CFG_KEY_TIMERS = "timers";
 const string CoreConfig::CFG_KEY_TIMER = "timers/%b";
 const string CoreConfig::CFG_KEY_TIMER_LIMIT = "timers/%b/limit";
@@ -64,38 +62,29 @@ const string CoreConfig::CFG_KEY_OPERATION_MODE_RESET_OPTIONS = "general/operati
 const string CoreConfig::CFG_KEY_OPERATION_MODE_RESET_TIME = "general/operation_mode_auto_reset_time";
 const string CoreConfig::CFG_KEY_USAGE_MODE = "general/usage-mode";
 
-CoreConfig::Defaults CoreConfig::default_config[] = {{
-                                                       CoreConfig::CFG_KEY_MICRO_BREAK,
-                                                       3 * 60,
-                                                       30,
-                                                       "",
-                                                       150,
-                                                       3,
-                                                     },
+namespace
+{
+  // Both core implementations use the same persistent names and times in seconds.
+  struct TimerDefaults
+  {
+    const char *name;
+    int limit;
+    int auto_reset;
+    int snooze;
+    const char *reset_pred;
+  };
 
-                                                     {
-                                                       CoreConfig::CFG_KEY_REST_BREAK,
-                                                       45 * 60,
-                                                       10 * 60,
-                                                       "",
-                                                       180,
-                                                       3,
-                                                     },
-
-                                                     {
-                                                       CoreConfig::CFG_KEY_DAILY_LIMIT,
-                                                       14400,
-                                                       0,
-                                                       "day/4:00",
-                                                       20 * 60,
-                                                       3,
-                                                     }};
+  constexpr std::array<TimerDefaults, BREAK_ID_SIZEOF> defaults{{
+    {"micro_pause", 3 * 60, 30, 150, ""},
+    {"rest_break", 45 * 60, 10 * 60, 180, ""},
+    {"daily_limit", 4 * 60 * 60, 0, 20 * 60, "day/4:00"},
+  }};
+} // namespace
 
 string
 CoreConfig::get_break_name(BreakId id)
 {
-  Defaults &def = default_config[id];
-  return def.name;
+  return defaults.at(id).name;
 }
 
 void
@@ -107,37 +96,17 @@ CoreConfig::init(IConfigurator::Ptr config)
 
   for (BreakId break_id = BREAK_ID_MICRO_BREAK; break_id < BREAK_ID_SIZEOF; break_id++)
     {
-      Defaults &def = default_config[break_id];
-
-      config->set_delay(timer_limit(break_id).key(), 2);
-      config->set_delay(timer_auto_reset(break_id).key(), 2);
-
       // Convert old settings.
 
       config->rename_key(expand("gui/breaks/%b/max_preludes", break_id), break_max_preludes(break_id).key());
       config->rename_key(expand("gui/breaks/%b/enabled", break_id), break_enabled(break_id).key());
       config->remove_key(expand("gui/breaks/%b/max_postpone", break_id));
 
-      // Set defaults.
-
-      config->set_value(CoreConfig::timer_limit(break_id).key(), def.limit, CONFIG_FLAG_INITIAL);
-
-      config->set_value(CoreConfig::timer_auto_reset(break_id).key(), def.auto_reset, CONFIG_FLAG_INITIAL);
-
-      config->set_value(CoreConfig::timer_reset_pred(break_id).key(), def.resetpred, CONFIG_FLAG_INITIAL);
-
-      config->set_value(CoreConfig::timer_snooze(break_id).key(), def.snooze, CONFIG_FLAG_INITIAL);
-
-      config->set_value(CoreConfig::break_max_preludes(break_id).key(), def.max_preludes, CONFIG_FLAG_INITIAL);
-
-      config->set_value(CoreConfig::break_enabled(break_id).key(), true, CONFIG_FLAG_INITIAL);
-
-      config->set_value(CoreConfig::break_quiet_mode(break_id).key(), false, CONFIG_FLAG_INITIAL);
+      init_timer_settings(break_id);
     }
 
-  config->set_value(CoreConfig::timer_daily_limit_use_micro_break_activity().key(), false, CONFIG_FLAG_INITIAL);
-  config->set_value(CoreConfig::operation_mode_auto_reset_duration().key(), 0, CONFIG_FLAG_INITIAL);
-  config->set_value(CoreConfig::operation_mode_auto_reset_options().key(), "30;60;120;240", CONFIG_FLAG_INITIAL);
+  operation_mode_auto_reset_duration().initialize_default();
+  operation_mode_auto_reset_options().initialize_default();
 
   string monitor_name;
   bool ret = config->get_value(expand(CoreConfig::CFG_KEY_TIMER_MONITOR, BREAK_ID_DAILY_LIMIT), monitor_name);
@@ -148,6 +117,42 @@ CoreConfig::init(IConfigurator::Ptr config)
                         "deprecated. replaced by use_microbreak_activity");
       config->set_value(CoreConfig::CFG_KEY_TIMER_DAILY_LIMIT_USE_MICRO_BREAK_ACTIVITY, true);
     }
+}
+
+void
+CoreConfig::init_timer_settings(BreakId id)
+{
+  config->set_delay(timer_limit(id).key(), 2);
+  config->set_delay(timer_auto_reset(id).key(), 2);
+
+  timer_limit(id).initialize_default();
+  timer_auto_reset(id).initialize_default();
+  timer_reset_pred(id).initialize_default();
+  timer_snooze(id).initialize_default();
+  break_max_preludes(id).initialize_default();
+  break_enabled(id).initialize_default();
+  break_quiet_mode(id).initialize_default();
+  if (id == BREAK_ID_DAILY_LIMIT)
+    {
+      timer_daily_limit_use_micro_break_activity().initialize_default();
+    }
+}
+
+void
+CoreConfig::restore_timer_defaults(BreakId id)
+{
+  timer_limit(id).restore_default();
+  if (id == BREAK_ID_DAILY_LIMIT)
+    {
+      timer_daily_limit_use_micro_break_activity().restore_default();
+    }
+  else
+    {
+      timer_auto_reset(id).restore_default();
+    }
+  timer_snooze(id).restore_default();
+  break_max_preludes(id).restore_default();
+  break_enabled(id).restore_default();
 }
 
 string
@@ -199,43 +204,45 @@ CoreConfig::key_monitor()
 Setting<int> &
 CoreConfig::timer_limit(workrave::BreakId break_id)
 {
-  return SettingCache::get<int>(config, expand(CFG_KEY_TIMER_LIMIT, break_id));
+  return SettingCache::get<int>(config, expand(CFG_KEY_TIMER_LIMIT, break_id), defaults.at(break_id).limit);
 }
 
 Setting<int> &
 CoreConfig::timer_auto_reset(workrave::BreakId break_id)
 {
-  return SettingCache::get<int>(config, expand(CFG_KEY_TIMER_AUTO_RESET, break_id));
+  return SettingCache::get<int>(config, expand(CFG_KEY_TIMER_AUTO_RESET, break_id), defaults.at(break_id).auto_reset);
 }
 
 Setting<std::string> &
 CoreConfig::timer_reset_pred(workrave::BreakId break_id)
 {
-  return SettingCache::get<std::string>(config, expand(CFG_KEY_TIMER_RESET_PRED, break_id));
+  return SettingCache::get<std::string>(config,
+                                        expand(CFG_KEY_TIMER_RESET_PRED, break_id),
+                                        std::string{defaults.at(break_id).reset_pred});
 }
 
 Setting<int> &
 CoreConfig::timer_snooze(workrave::BreakId break_id)
 {
-  return SettingCache::get<int>(config, expand(CFG_KEY_TIMER_SNOOZE, break_id));
+  return SettingCache::get<int>(config, expand(CFG_KEY_TIMER_SNOOZE, break_id), defaults.at(break_id).snooze);
 }
 
 Setting<bool> &
 CoreConfig::timer_daily_limit_use_micro_break_activity()
 {
-  return SettingCache::get<bool>(config, CFG_KEY_TIMER_DAILY_LIMIT_USE_MICRO_BREAK_ACTIVITY);
+  return SettingCache::get<bool>(config, CFG_KEY_TIMER_DAILY_LIMIT_USE_MICRO_BREAK_ACTIVITY, false);
 }
 
 Setting<int> &
 CoreConfig::break_max_preludes(workrave::BreakId break_id)
 {
-  return SettingCache::get<int>(config, expand(CFG_KEY_BREAK_MAX_PRELUDES, break_id));
+  return SettingCache::get<int>(config, expand(CFG_KEY_BREAK_MAX_PRELUDES, break_id), 3);
 }
 
 Setting<bool> &
 CoreConfig::break_enabled(workrave::BreakId break_id)
 {
-  return SettingCache::get<bool>(config, expand(CFG_KEY_BREAK_ENABLED, break_id));
+  return SettingCache::get<bool>(config, expand(CFG_KEY_BREAK_ENABLED, break_id), true);
 }
 
 Setting<bool> &
@@ -331,5 +338,8 @@ CoreConfig::operation_mode_auto_reset_time()
 Setting<std::vector<int>, std::vector<std::chrono::minutes>> &
 CoreConfig::operation_mode_auto_reset_options()
 {
-  return SettingCache::get<std::vector<int>, std::vector<std::chrono::minutes>>(config, CFG_KEY_OPERATION_MODE_RESET_OPTIONS);
+  using namespace std::chrono_literals;
+  return SettingCache::get<std::vector<int>, std::vector<std::chrono::minutes>>(config,
+                                                                                CFG_KEY_OPERATION_MODE_RESET_OPTIONS,
+                                                                                {30min, 60min, 120min, 240min});
 }

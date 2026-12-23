@@ -19,6 +19,7 @@
 #  include "config.h"
 #endif
 
+#include <cstdlib>
 #include <filesystem>
 #include <list>
 #include <string>
@@ -65,6 +66,15 @@ AssetPath::get_search_path(SearchPathId type)
     }
   if (type == Sounds)
     {
+#if defined(PLATFORM_OS_UNIX)
+      // Prefer the running AppImage's themes over a parallel system install.
+      if (const char *appdir = std::getenv("APPDIR"); appdir != nullptr && *appdir != '\0')
+        {
+          auto share = std::filesystem::path(appdir) / "usr/share";
+          data_directories.remove(share);
+          data_directories.push_front(share);
+        }
+#endif
       for (const auto &directory: data_directories)
         {
 #if defined(PLATFORM_OS_UNIX)
