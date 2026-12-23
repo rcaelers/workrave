@@ -89,6 +89,7 @@ if(NOT DEFINED ENV{WORKRAVE_GIT_VERSION})
   endif()
 else()
   # Use environment variable
+  set(WORKRAVE_GIT_VERSION "$ENV{WORKRAVE_GIT_VERSION}")
   message(STATUS "Using WORKRAVE_GIT_VERSION from environment: ${WORKRAVE_GIT_VERSION}")
 endif()
 
@@ -340,6 +341,12 @@ if ("${WITH_UI}" STREQUAL "Gtk+3")
   set (WITH_UI_GTK TRUE)
 endif()
 
+if (UNIX AND (NOT APPLE))
+  option(WITH_WAYLAND "Enable Wayland support" ON)
+else()
+  set(WITH_WAYLAND OFF)
+endif()
+
 #----------------------------------------------------------------------------------------------------
 # Locations
 
@@ -356,8 +363,9 @@ if (UNIX AND NOT APPLE)
   set (XDGCONFDIR "${SYSCONFDIR}/xdg")
   set (XDGAUTOSTARTDIR "${XDGCONFDIR}/autostart")
 elseif (APPLE)
-  set (BUNDLEDIR Workrave.app/Contents/)
-  set (BINDIR ${BUNDLEDIR}/MacOS/)
+  set(CMAKE_OSX_DEPLOYMENT_TARGET "14.4" CACHE STRING "Minimum macOS deployment target")
+  set (BUNDLEDIR Workrave.app/Contents)
+  set (BINDIR ${BUNDLEDIR}/MacOS)
   set (RESOURCESDIR ${BUNDLEDIR}/Resources)
   set (DATADIR ${RESOURCESDIR}/share                        CACHE PATH "datadir")
   set (LIBDIR ${RESOURCESDIR}/lib                           CACHE PATH "libdir")
@@ -404,7 +412,7 @@ endif()
 include(SBOM)
 
 if (WIN32)
-  option(WITH_SBOM "Enable generation of BSOM when using MSYS2/MinGW" OFF)
+  option(WITH_SBOM "Enable generation of a Windows dependency SBOM" OFF)
   file(WRITE "${EXTERNAL_SBOM_FILE}" "")
   if (WITH_SBOM)
     set (HAVE_SBOM ON)
@@ -414,7 +422,7 @@ endif()
 #----------------------------------------------------------------------------------------------------
 # Pkg-config
 
-if ("${WITH_UI_QT}" AND (NOT VCPKG_TOOLCHAIN))
+if (WITH_UI_QT AND NOT WIN32 AND NOT VCPKG_TOOLCHAIN)
   find_package(PkgConfig REQUIRED)
 endif()
 
@@ -443,6 +451,18 @@ endif()
 
 #----------------------------------------------------------------------------------------------------
 # GTK
+
+if (PKG_CONFIG_FOUND)
+  pkg_check_modules(GTK3 gtk+-3.0>=3.24.0)
+  if (GTK3_FOUND)
+    set (HAVE_GTK3 ON)
+  endif()
+
+  pkg_check_modules(GTK4 gtk4>=4.10.0)
+  if (GTK4_FOUND)
+    set (HAVE_GTK4 ON)
+  endif()
+endif()
 
 if ("${WITH_UI}" STREQUAL "Gtk+3")
   message(STATUS "Checking for: Gtk 3")
@@ -508,9 +528,44 @@ endif()
 
 if ("${WITH_UI}" STREQUAL "Qt")
   message(STATUS "Checking for: Qt")
-
+  set(QT_NO_PRIVATE_MODULE_WARNING ON)
   find_package(QT NAMES Qt6 COMPONENTS Core REQUIRED)
-  find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Widgets Core Gui Svg LinguistTools Xml REQUIRED)
+  find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Widgets Core Gui GuiPrivate Svg LinguistTools Xml Quick QuickControls2 QuickWidgets REQUIRED)
+
+  message(STATUS "Checking for Wayland ${WITH_WAYLAND}")
+  if (WITH_WAYLAND)
+    # Workrave's layer-shell integration accesses Qt Wayland private APIs, so
+    # the public WaylandClient module by itself is not sufficient. Keep this
+    # optional: distributions such as Ubuntu package the private development
+    # files separately.
+    find_package(ECM 5.68.0 NO_MODULE QUIET)
+    if (ECM_FOUND)
+      list(APPEND CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
+      find_package(Wayland QUIET COMPONENTS Client)
+    endif()
+    find_package(Qt${QT_VERSION_MAJOR}WaylandClient QUIET)
+    find_package(Qt${QT_VERSION_MAJOR}WaylandClientPrivate QUIET)
+
+    set(_wayland_missing_targets "")
+    foreach(_wayland_target Qt::WaylandClient Qt::WaylandClientPrivate Wayland::Client)
+      if (NOT TARGET ${_wayland_target})
+        list(APPEND _wayland_missing_targets ${_wayland_target})
+      endif()
+    endforeach()
+
+    if (_wayland_missing_targets)
+      list(JOIN _wayland_missing_targets ", " _wayland_missing_targets_text)
+      message(WARNING
+        "Qt Wayland integration disabled because required development targets are missing: "
+        "${_wayland_missing_targets_text}. Install the Qt Wayland private development files "
+        "to enable it.")
+      set(WITH_WAYLAND OFF)
+      set(HAVE_WAYLAND OFF)
+    else()
+      set(HAVE_WAYLAND ON)
+    endif()
+  endif()
+
   qt6_standard_project_setup()
   set(CMAKE_AUTORCC ON)
 
@@ -541,13 +596,17 @@ if ("${WITH_UI}" STREQUAL "Qt")
       set (DBUS_BACKEND "qt")
   endif()
 
-  get_target_property(QtCore_location_Release Qt${QT_VERSION_MAJOR}::Core LOCATION_Release)
-  get_filename_component(QT_BIN_DIR "${QtCore_location_Release}" DIRECTORY)
+  execute_process(COMMAND ${QT_QTPATHS_EXECUTABLE} --query QT_INSTALL_BINS
+                  OUTPUT_VARIABLE QT_BIN_DIR OUTPUT_STRIP_TRAILING_WHITESPACE
+                  COMMAND_ERROR_IS_FATAL ANY)
   if (APPLE)
-    get_filename_component(QT_INSTALL_PREFIX "${QT_BIN_DIR}/../../../" REALPATH)
+    execute_process(COMMAND ${QT_QTPATHS_EXECUTABLE} --query QT_INSTALL_LIBS
+                    OUTPUT_VARIABLE QT_LIB_DIR OUTPUT_STRIP_TRAILING_WHITESPACE
+                    COMMAND_ERROR_IS_FATAL ANY)
   endif()
 
   find_program(MACDEPLOYQT_EXECUTABLE macdeployqt HINTS "${QT_BIN_DIR}")
+  find_program(WINDEPLOYQT_EXECUTABLE windeployqt HINTS "${QT_BIN_DIR}")
 
   set (HAVE_QT ON)
   set (HAVE_APP_QT ON)
@@ -692,7 +751,8 @@ if (UNIX AND NOT APPLE)
   if (WITH_DBUSMENU)
     message(STATUS "Checking for: DBUS Menu")
 
-    pkg_check_modules(DBUSMENU dbusmenu-glib-0.4 dbusmenu-gtk3-0.4)
+    pkg_check_modules(DBUSMENU dbusmenu-glib-0.4)
+    pkg_check_modules(DBUSMENU_GTK dbusmenu-gtk3-0.4)
     if (DBUSMENU_FOUND)
       set (HAVE_DBUSMENU ON)
     else()
@@ -707,10 +767,6 @@ endif()
 
 if (UNIX AND NOT APPLE)
   option(WITH_INDICATOR "Enable Ayatana indicator support" ON)
-
-  pkg_check_modules(
-    GTK3
-    gtk+-3.0>=3.10.0)
 
   if (WITH_INDICATOR AND HAVE_DBUSMENU)
     message(STATUS "Checking for: Ayatana Indicators")
@@ -770,27 +826,34 @@ endif()
 if (UNIX AND NOT APPLE)
   option(WITH_APPINDICATOR "Enable Appindicator support" ON)
 
-  if (WITH_APPINDICATOR AND HAVE_DBUSMENU)
+  # gtkmm only: the Qt toolkit publishes its own status icon via QSystemTrayIcon,
+  # so building the indicator too would put two icons in the tray.
+  if (WITH_APPINDICATOR AND WITH_UI_GTK)
     message(STATUS "Checking for: AppIndicator")
-    pkg_check_modules(APPINDICATOR ayatana-appindicator3-0.1)
+    pkg_check_modules(APPINDICATOR ayatana-appindicator-glib)
 
-    if (APPINDICATOR_FOUND )
+    if (APPINDICATOR_FOUND)
       set (HAVE_APPINDICATOR ON)
-      set (HAVE_APPINDICATOR_AYATANA ON)
+      set (HAVE_APPINDICATOR_GLIB ON)
       set (HAVE_STATUSICON OFF)
     else()
-      pkg_check_modules(APPINDICATOR appindicator3-0.1)
-      if (APPINDICATOR_FOUND)
+      message(STATUS "ayatana-appindicator-glib not found, checking for: AppIndicator (classic)")
+      pkg_check_modules(APPINDICATOR ayatana-appindicator3-0.1)
+
+      if (APPINDICATOR_FOUND AND HAVE_DBUSMENU)
         set (HAVE_APPINDICATOR ON)
-        set (HAVE_APPINDICATOR_AYATANA OFF)
+        set (HAVE_APPINDICATOR_GLIB OFF)
         set (HAVE_STATUSICON OFF)
-        else()
+      else()
         set (WITH_APPINDICATOR OFF)
         set (HAVE_APPINDICATOR OFF)
-        set (HAVE_APPINDICATOR_AYATANA OFF)
         set (HAVE_STATUSICON ON)
-        endif()
+      endif()
     endif()
+  else()
+    set (WITH_APPINDICATOR OFF)
+    set (HAVE_APPINDICATOR OFF)
+    set (HAVE_STATUSICON ON)
   endif()
 endif()
 
@@ -883,13 +946,15 @@ set(Boost_USE_STATIC_LIBS OFF)
 set(Boost_USE_SHARED_LIBS ON)
 find_package(Boost ${BOOST_MIN_VERSION} REQUIRED COMPONENTS ${BOOST_COMPONENTS})
 
+if (HAVE_TESTS)
+  find_package(GTest CONFIG REQUIRED)
+endif()
+
 
 #----------------------------------------------------------------------------------------------------
 # Wayland
 
-option(WITH_WAYLAND "Enable Wayland support" ON)
-
-if (UNIX AND NOT APPLE)
+if (UNIX AND (NOT APPLE))
   if (WITH_WAYLAND)
     message(STATUS "Checking for: Wayland")
 
@@ -900,13 +965,28 @@ if (UNIX AND NOT APPLE)
       message(WARNING "wayland-scanner not found")
     endif()
 
-    if (WAYLAND_CLIENT_FOUND AND WAYLAND_SCANNER)
+    # The xdg-shell bindings are generated from the protocol definitions
+    # shipped by wayland-protocols (package wayland-protocols).
+    pkg_check_modules(WAYLAND_PROTOCOLS wayland-protocols)
+    if (WAYLAND_PROTOCOLS_FOUND)
+      pkg_get_variable(WAYLAND_PROTOCOLS_DATADIR wayland-protocols pkgdatadir)
+      # pkgconf >= 2.5 expands the ${pc_sysrootdir} in wayland-protocols.pc to "/",
+      # giving "//usr/share/wayland-protocols".
+      string(REGEX REPLACE "^//+" "/" WAYLAND_PROTOCOLS_DATADIR "${WAYLAND_PROTOCOLS_DATADIR}")
+    endif()
+    if (NOT WAYLAND_PROTOCOLS_DATADIR OR NOT EXISTS "${WAYLAND_PROTOCOLS_DATADIR}/stable/xdg-shell/xdg-shell.xml")
+      message(WARNING "wayland-protocols (stable/xdg-shell/xdg-shell.xml) not found")
+      set(WAYLAND_PROTOCOLS_FOUND OFF)
+    endif()
+
+    if (WAYLAND_CLIENT_FOUND AND WAYLAND_SCANNER AND WAYLAND_PROTOCOLS_FOUND)
       if (NOT TARGET Wayland::Client AND TARGET PkgConfig::WAYLAND_CLIENT)
         add_library(Wayland::Client INTERFACE IMPORTED)
         set_property(TARGET Wayland::Client PROPERTY INTERFACE_LINK_LIBRARIES PkgConfig::WAYLAND_CLIENT)
       endif()
       set (HAVE_WAYLAND ON)
     else()
+      message(STATUS "Wayland support disabled: wayland-client, wayland-scanner and wayland-protocols are all required")
       set (WITH_WAYLAND OFF)
     endif()
   endif()
@@ -994,7 +1074,7 @@ if (WIN32)
 
   set (HAVE_HARPOON ON)
 
-  if (NOT MSVC)
+  if (NOT MSVC AND HAVE_HARPOON)
     find_program(MSYS2_SHELL
                 NAMES msys2_shell.cmd
                 PATHS
@@ -1013,10 +1093,7 @@ if (WIN32)
     get_filename_component(PROGRAM_FILES_PATH
       "[HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion;ProgramFilesDir]" ABSOLUTE)
 
-    get_filename_component(PROGRAM_FILES_X86_PATH
-      "[HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion;ProgramFilesDir (x86)]" ABSOLUTE)
-
-    file(GLOB ISCC_PATHS "${PROGRAM_FILES_PATH}/Inno Setup 6" "${PROGRAM_FILES_X86_PATH}/Inno Setup 6")
+    file(GLOB ISCC_PATHS "${PROGRAM_FILES_PATH}/Inno Setup 7")
     find_program(INNOCC NAMES iscc.exe ISCC.exe PATHS ${ISCC_PATHS})
     set(ISCC "${INNOCC}")
   endif()
@@ -1268,19 +1345,6 @@ endif()
 
 #----------------------------------------------------------------------------------------------------
 # Workrave targets
-
-if (HAVE_TESTS)
-  find_package(GTest 1.12 QUIET)
-  if (NOT GTest_FOUND)
-    set(INSTALL_GTEST OFF)
-    set(gtest_force_shared_crt ON)
-    FetchContent_Declare_Logged(googletest "GoogleTest" "BSD-3-Clause"
-      URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.tar.gz
-      URL_HASH SHA256=8ad598c73ad796e0d8280b082cebd82a630d73e73cd3c70057938a6501bba5d7)
-    FetchContent_MakeAvailable(googletest)
-  endif()
-  include(GoogleTest)
-endif()
 
 add_subdirectory(po)
 add_subdirectory(libs)

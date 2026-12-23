@@ -254,6 +254,7 @@ export class PreludeWindow extends St.Widget {
     this._frame = inner_frame;
     this._timebar = timebar;
     this._label = label;
+    this._countdown_label = countdown_label;
   }
 
   avoid(window_height) {

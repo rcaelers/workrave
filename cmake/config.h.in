@@ -4,7 +4,7 @@
 #cmakedefine HAVE_APP_GTK
 #cmakedefine HAVE_APP_QT
 #cmakedefine HAVE_APPINDICATOR
-#cmakedefine HAVE_APPINDICATOR_AYATANA
+#cmakedefine HAVE_APPINDICATOR_GLIB
 #cmakedefine HAVE_CORE_NEXT
 #cmakedefine HAVE_CRASH_REPORT
 #cmakedefine HAVE_CRASHPAD
