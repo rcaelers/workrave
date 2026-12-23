@@ -10,7 +10,7 @@ if (HAVE_UNFOLD_AUTO_UPDATE)
       "Auto-update framework"
       "MIT"
       GIT_REPOSITORY https://github.com/rcaelers/unfold.git
-      GIT_TAG 4eca375e08a3177d93c34ee61b3764e55acce228
+      GIT_TAG 87313e8479139446e811302827633f9c140c1391
       EXCLUDE_FROM_ALL
     )
     if(NOT unfold_POPULATED)
@@ -24,9 +24,6 @@ if (HAVE_UNFOLD_AUTO_UPDATE)
       FetchContent_MakeAvailable(unfold)
       set(WITH_TESTS "${WORKRAVE_WITH_TESTS_BACKUP}" CACHE BOOL "Enable unit tests" FORCE)
       install(TARGETS unfold RUNTIME DESTINATION bin)
-      if (TARGET sigstore)
-        install(TARGETS sigstore RUNTIME DESTINATION bin)
-      endif()
     endif()
 
     # Prefer system/MSYS2 cmark (CMake package); fallback to FetchContent.
