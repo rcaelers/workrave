@@ -52,6 +52,7 @@ releases:
         Bug fixes:
         - Fix link to Workrave's website in about window (#778)
         - Restored the timer tooltip when hovering over the Workrave icon in the Windows system tray (#787)
+        - Restored sound playback in the Linux AppImage and preserved the selected sound theme across restarts (#790)
 
   - version: 1.11.6
     date: 2026-11-29T12:29:42+01:00
