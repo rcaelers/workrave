@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: workrave\n"
 "Report-Msgid-Bugs-To: https://github.com/rcaelers/workrave/issues\n"
-"POT-Creation-Date: 2026-11-21 12:23+0200\n"
+"POT-Creation-Date: 2026-12-24 20:39+0100\n"
 "PO-Revision-Date: 2026-11-21 12:28+0200\n"
 "Last-Translator: Jonatan Nyberg <84130654+NickWick13@users.noreply.github.com>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -75,23 +75,29 @@ msgstr "Workrave är i tyst läge. Inga pausfönster visas."
 #. Qt translations expose data from temporary QByteArrays. Copy the labels
 #. before those temporaries are destroyed at the end of this statement.
 #. Layout
-#: ui/app/Application.cc:729 ui/app/toolkits/gtkmm/GtkUtil.cc:176
+#: ui/app/Application.cc:729
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:364
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:670
+#: ui/app/toolkits/gtkmm/GtkUtil.cc:176
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:49
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:145
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:233
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:143
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:150
 #: ui/app/toolkits/gtkmm/Ui.cc:38 ui/app/toolkits/qt/qml/AppletPrefPage.qml:125
 #: ui/app/toolkits/qt/qml/MicroBreakClassic.qml:30
 #: ui/app/toolkits/qt/qml/MicroBreakOverlay.qml:92
 #: ui/app/toolkits/qt/qml/PrefsShell.qml:23
 #: ui/app/toolkits/qt/qml/PrefsShell.qml:75
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:165
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:174
 msgid "Micro-break"
 msgstr "Mikropaus"
 
-#: ui/app/Application.cc:729 ui/app/toolkits/gtkmm/GtkUtil.cc:176
+#: ui/app/Application.cc:729
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:364
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:670
+#: ui/app/toolkits/gtkmm/GtkUtil.cc:176
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:126
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:144
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:151
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:54
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:167 ui/app/toolkits/gtkmm/Ui.cc:41
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:133
@@ -103,15 +109,18 @@ msgstr "Mikropaus"
 #: ui/app/toolkits/qt/qml/RestBreakClassic.qml:220
 #: ui/app/toolkits/qt/qml/RestBreakOverlay.qml:96
 #: ui/app/toolkits/qt/qml/RestBreakOverlay.qml:576
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:173
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:182
 msgid "Rest break"
 msgstr "Vilopaus"
 
 #. label
-#: ui/app/Application.cc:729 ui/app/toolkits/gtkmm/DailyLimitWindow.cc:46
+#: ui/app/Application.cc:729
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:364
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:670
+#: ui/app/toolkits/gtkmm/DailyLimitWindow.cc:46
 #: ui/app/toolkits/gtkmm/DailyLimitWindow.cc:53
 #: ui/app/toolkits/gtkmm/GtkUtil.cc:176
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:145
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:152
 #: ui/app/toolkits/gtkmm/Ui.cc:44 ui/app/toolkits/gtkmm/Ui.cc:101
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:141
 #: ui/app/toolkits/qt/qml/DailyLimitClassic.qml:101
@@ -119,7 +128,7 @@ msgstr "Vilopaus"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:33
 #: ui/app/toolkits/qt/qml/PrefsShell.qml:25
 #: ui/app/toolkits/qt/qml/PrefsShell.qml:85
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:181
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:190
 msgid "Daily limit"
 msgstr "Daglig gräns"
 
@@ -128,41 +137,43 @@ msgid "Mode: "
 msgstr "Läge: "
 
 #: ui/app/Application.cc:736 ui/app/platforms/windows/WindowsFocusAssist.cc:78
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:664
 #: ui/applets/mate/src/main.c:387
 msgid "Suspended"
 msgstr "Pausat"
 
 #: ui/app/Application.cc:740 ui/app/platforms/windows/WindowsFocusAssist.cc:78
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:668
 #: ui/applets/mate/src/main.c:389
 msgid "Quiet"
 msgstr "Tyst"
 
-#: ui/app/Prelude.cc:35 ui/app/toolkits/gtkmm/PreludeWindow.cc:115
+#: ui/app/Prelude.cc:35 ui/app/toolkits/gtkmm/PreludeWindow.cc:112
 #: ui/app/toolkits/qt/qml/PreludeOverlay.qml:15
 msgid "Time for a micro-break?"
 msgstr "Dags för en mikropaus?"
 
-#: ui/app/Prelude.cc:37 ui/app/toolkits/gtkmm/PreludeWindow.cc:119
+#: ui/app/Prelude.cc:37 ui/app/toolkits/gtkmm/PreludeWindow.cc:116
 msgid "You need a rest break..."
 msgstr "Dags att ta en vilopaus …"
 
-#: ui/app/Prelude.cc:39 ui/app/toolkits/gtkmm/PreludeWindow.cc:123
+#: ui/app/Prelude.cc:39 ui/app/toolkits/gtkmm/PreludeWindow.cc:120
 msgid "You should stop for today..."
 msgstr "Dags att sluta för i dag …"
 
-#: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:334
+#: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
 #: ui/app/toolkits/qt/qml/PreludeClassic.qml:102
 #: ui/app/toolkits/qt/qml/PreludeOverlay.qml:16
 #, c++-format
 msgid "Break in {}"
 msgstr "Paus om {}"
 
-#: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:338
+#: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
 #, c++-format
 msgid "Disappears in {}"
 msgstr "Försvinner om {}"
 
-#: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:342
+#: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
 #, c++-format
 msgid "Silent in {}"
 msgstr "Tystnar om {}"
@@ -332,11 +343,20 @@ msgstr "Dölj statusfönstret i aktivitetsfältet"
 msgid "Hide the status window from the taskbar and window switcher."
 msgstr "Dölj statusfönstret i aktivitetsfältet och fönsterväxlaren."
 
-#: ui/app/org.workrave.gui.gschema.xml.in:381
+#: ui/app/org.workrave.gui.gschema.xml.in:302
+#, fuzzy
+msgid "Hide the status window title bar"
+msgstr "Dölj statusfönstret i aktivitetsfältet"
+
+#: ui/app/org.workrave.gui.gschema.xml.in:303
+msgid "Remove the title bar and borders from the status window. Drag the timers to move it."
+msgstr ""
+
+#: ui/app/org.workrave.gui.gschema.xml.in:386
 msgid "Audio output device"
 msgstr "Enhet för ljudutmatning"
 
-#: ui/app/org.workrave.gui.gschema.xml.in:382
+#: ui/app/org.workrave.gui.gschema.xml.in:387
 msgid "Stable identifier of the audio output device. An empty value follows the system default device."
 msgstr "Beständig identifierare för ljudutmatningsenheten. Lämna värdet tomt för att använda systemets standardenhet."
 
@@ -365,6 +385,146 @@ msgstr "Anpassa Workraves läge efter fokusstödet i Windows"
 #: ui/app/platforms/windows/WindowsFocusAssist.cc:84
 msgid "Operation mode during Focus Assist"
 msgstr "Workraves läge när fokusstödet är aktivt"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:329
+#, fuzzy
+msgid "Taskbar position"
+msgstr "Aktivitetsfältet"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:330
+#, fuzzy
+msgid "Rightmost available space"
+msgstr "(inte tillgänglig)"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:331
+#, fuzzy
+msgid "Leftmost available space"
+msgstr "(typsnittet är inte tillgängligt)"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:332
+msgid "Before application icons"
+msgstr ""
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:333
+msgid "After application icons"
+msgstr ""
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:334
+msgid "Manual"
+msgstr ""
+
+#. Keep the full precision of a dragged position until the user edits the percentage.
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:340
+msgid "Offset from left (%)"
+msgstr ""
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:347
+msgid "Timer grouping"
+msgstr "Gruppering av timrar"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:350
+msgid "Show timers separately"
+msgstr "Visa timrarna var för sig"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:351
+msgid "Group micro-break and rest break"
+msgstr "Gruppera mikropaus och vilopaus"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:352
+msgid "Group rest break and daily limit"
+msgstr "Gruppera vilopaus och daglig gräns"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:353
+msgid "Group all timers"
+msgstr "Gruppera alla timrar"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:362
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:105
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:147
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:239
+#: ui/app/toolkits/qt/qml/PrefsShell.qml:22
+msgid "Timers"
+msgstr "Timrar"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:362
+#: ui/app/toolkits/qt/qml/AppletPrefPage.qml:121
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:170
+msgid "Per-timer visibility"
+msgstr "Visa eller dölj enskilda timrar"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:371
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:373
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:93
+#: ui/app/toolkits/qt/qml/TimerVisibilityRow.qml:11
+msgid "Show"
+msgstr "Visa"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:371
+#: ui/app/toolkits/qt/qml/TimerVisibilityRow.qml:11
+msgid "When first due"
+msgstr "När timern löper ut först"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:371
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:373
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:92
+#: ui/app/toolkits/qt/qml/TimerVisibilityRow.qml:11
+msgid "Hide"
+msgstr "Dölj"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:373
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:94
+msgid "Show only when this timer is first due"
+msgstr "Visa bara när den här timern löper ut först"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:379
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:133
+#: ui/app/toolkits/qt/qml/PrefsShell.qml:35
+#: ui/app/toolkits/qt/qml/PrefsShell.qml:112
+msgid "Applet"
+msgstr "Panelprogram"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:380
+msgid "Taskbar"
+msgstr "Aktivitetsfältet"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:380
+#: ui/app/toolkits/qt/qml/AppletPrefPage.qml:27
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:27
+msgid "Visibility"
+msgstr "Synlighet"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:381
+msgid "Show timers in taskbar"
+msgstr "Visa timrar i aktivitetsfältet"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:383
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:97
+msgid "Display"
+msgstr "Visning"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:383
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:138
+msgid "Layout"
+msgstr "Layout"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:385
+msgid "Cycle time (seconds)"
+msgstr "Tid mellan växlingar (sekunder)"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:388
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:145
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:150
+msgid "Cycle time"
+msgstr "Tid mellan växlingar"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:389
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:151
+msgid "When timers share a slot, switch between them this often."
+msgstr "Hur länge varje timer visas när flera timrar delar plats."
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:871
+msgid "Move"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:90
 msgid "Software Update"
@@ -635,10 +795,11 @@ msgstr "Felsökningslogg"
 #: ui/app/toolkits/gtkmm/DebugDialog.cc:51
 #: ui/app/toolkits/gtkmm/ExercisesDialog.cc:33
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:95
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:136
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:140
 #: ui/app/toolkits/qt/qml/AboutDialog.qml:152
 #: ui/app/toolkits/qt/qml/ExercisesDialog.qml:166
-#: ui/app/toolkits/qt/qml/PrefsShell.qml:359
+#: ui/app/toolkits/qt/qml/PrefsShell.qml:384
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:878
 #: ui/app/toolkits/qt/qml/StatusWindow.qml:96
 msgid "Close"
 msgstr "Stäng"
@@ -790,13 +951,6 @@ msgstr "Fast ikonstorlek i bildpunkter, eller noll för att behålla standardsto
 msgid "Preferences"
 msgstr "Inställningar"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:105
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:140
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:193
-#: ui/app/toolkits/qt/qml/PrefsShell.qml:22
-msgid "Timers"
-msgstr "Timrar"
-
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:121
 #: ui/app/toolkits/qt/qml/PrefsShell.qml:28
 msgid "User interface"
@@ -813,12 +967,6 @@ msgstr "Allmänt"
 #: ui/app/toolkits/qt/qml/PrefsShell.qml:107
 msgid "Status window"
 msgstr "Statusfönster"
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:133
-#: ui/app/toolkits/qt/qml/PrefsShell.qml:35
-#: ui/app/toolkits/qt/qml/PrefsShell.qml:112
-msgid "Applet"
-msgstr "Panelprogram"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:140
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:142
@@ -856,7 +1004,7 @@ msgstr "Blockera tangentbord, mus och skärm"
 
 #. Options
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:93
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:126
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:172
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:105
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:125
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:124
@@ -1051,24 +1199,6 @@ msgstr "Visa vilopaus och daglig gräns på samma plats"
 msgid "Place all timers in one spot"
 msgstr "Visa alla timrar på samma plats"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:92
-#: ui/app/toolkits/qt/qml/TimerVisibilityRow.qml:11
-msgid "Hide"
-msgstr "Dölj"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:93
-#: ui/app/toolkits/qt/qml/TimerVisibilityRow.qml:11
-msgid "Show"
-msgstr "Visa"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:94
-msgid "Show only when this timer is first due"
-msgstr "Visa bara när den här timern löper ut först"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:97
-msgid "Display"
-msgstr "Visning"
-
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:106
 #: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:40
 msgid "The status window stays always on top of other windows"
@@ -1087,46 +1217,65 @@ msgstr "Visa statusfönstret"
 msgid "Note that the status window is only hidden if the status icon, or an applet is shown. Some desktop environments do not support, or have disabled status icons."
 msgstr "Statusfönstret döljs bara om statusikonen eller ett panelprogram visas. Vissa skrivbordsmiljöer saknar stöd för statusikoner eller har dem avstängda."
 
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:137
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:127
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:48
+msgid "Hide title bar"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:128
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:49
+msgid "Drag the timers to move the status window. Right-click for the menu."
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:144
 msgid "Placement"
 msgstr "Placering"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:138
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:141
-msgid "Cycle time"
-msgstr "Tid mellan växlingar"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:149
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:156
 msgid "Fallback applet enabled"
 msgstr "Aktivera reservpanelprogrammet"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:154
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:161
 msgid "Show status icon"
 msgstr "Visa statusikon"
 
 #. Enabled/Disabled checkbox
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:58
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:63
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:21
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:21
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:21
 msgid "Enable timer"
 msgstr "Aktivera timern"
 
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:83
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:121
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:122
+#: ui/app/toolkits/qt/qml/PrefsShell.qml:348
+#, fuzzy
+msgid "Restore defaults"
+msgstr "Systemets standard"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:119
+#: ui/app/toolkits/qt/qml/PrefsShell.qml:364
+#, qt-format
+msgid "Restore default settings for “%1”?"
+msgstr ""
+
 #. Prelude frame
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:95
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:141
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:73
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:93
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:92
 msgid "Break prompting"
 msgstr "Pauspåminnelser"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:97
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:143
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:97
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:96
 msgid "Prompt before breaking"
 msgstr "Påminn innan pausen börjar"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:101
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:95
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:115
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:114
@@ -1134,7 +1283,7 @@ msgid "Maximum number of prompts"
 msgstr "Högsta antal påminnelser"
 
 #. Ignorable
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:129
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:175
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:109
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:129
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:128
@@ -1142,55 +1291,55 @@ msgid "Show 'Postpone' button"
 msgstr "Visa knappen ”Skjut upp”"
 
 #. Skippable
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:133
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:179
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:117
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:137
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:136
 msgid "Show 'Skip' button"
 msgstr "Visa knappen ”Hoppa över”"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:145
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:191
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:125
 msgid "Regard micro-breaks as activity"
 msgstr "Räkna mikropauser som aktivitet"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:154
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:165
 msgid "Number of exercises"
 msgstr "Antal övningar"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:159
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:205
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:144
 msgid "Start restbreak when screen is locked"
 msgstr "Starta en vilopaus när skärmen låses"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:164
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:210
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:152
 msgid "Enable shutting down the computer from the rest screen"
 msgstr "Tillåt att datorn stängs av från pausfönstret"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:172
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:218
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:145
 msgid "Break in quiet-mode"
 msgstr "Paus i tyst läge"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:197
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
 msgid "Time before end:"
 msgstr "Tid tills den dagliga gränsen nås:"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:197
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:33
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:33
 msgid "Time between breaks"
 msgstr "Tid mellan pauser"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:204
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:54
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:53
 msgid "Break duration"
 msgstr "Pausens längd"
 
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:219
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:53
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:74
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:72
@@ -1224,153 +1373,198 @@ msgstr ""
 "datorn med jämna mellanrum. Gå runt några minuter,\n"
 "sträck på dig och slappna av."
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:48
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:116
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:51
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:119
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:273
 msgid "Statistics"
 msgstr "Statistik"
 
 #. Navigation box
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:105
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:108
 msgid "Browse history"
 msgstr "Bläddra i historiken"
 
 #. Delete button
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:110
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:113
 msgid "Delete all statistics history"
 msgstr "Radera all statistikhistorik"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:117
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:120
 msgid "Date:"
 msgstr "Datum:"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:146
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:150
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:294
 msgid "Breaks"
 msgstr "Pauser"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:154
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:158
 msgid "Break prompts"
 msgstr "Pauspåminnelser"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:155
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:159
 msgid "The number of times you were prompted to break, excluding repeated prompts for the same break"
 msgstr "Antal gånger du påmindes om en paus. Upprepade påminnelser om samma paus räknas inte."
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:159
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:163
 msgid "Repeated prompts"
 msgstr "Upprepade påminnelser"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:160
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:164
 msgid "The number of times you were repeatedly prompted to break"
 msgstr "Antal gånger du fick ytterligare en påminnelse om samma paus"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:162
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:166
 msgid "Prompted breaks taken"
 msgstr "Pauser efter påminnelse"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:163
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:167
 msgid "The number of times you took a break when being prompted"
 msgstr "Antal gånger du tog en paus efter en påminnelse"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:166
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:170
 msgid "Natural breaks taken"
 msgstr "Spontana pauser"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:167
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:171
 msgid "The number of times you took a break without being prompted"
 msgstr "Antal gånger du tog en paus utan påminnelse"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:169
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:173
 msgid "Breaks skipped"
 msgstr "Överhoppade pauser"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:169
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:173
 msgid "The number of breaks you skipped"
 msgstr "Antal pauser som du hoppade över"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:171
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:175
 msgid "Breaks postponed"
 msgstr "Uppskjutna pauser"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:172
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:176
 msgid "The number of breaks you postponed"
 msgstr "Antal pauser som du sköt upp"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:174
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:178
 msgid "Overdue time"
 msgstr "Försening"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:174
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:178
 msgid "The total time this break was overdue"
 msgstr "Sammanlagd tid som pauser av den här typen blev försenade"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:176
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:180
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:268
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:294
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:483
 msgid "Usage"
 msgstr "Användning"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:176
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:180
 msgid "Active computer usage"
 msgstr "Aktiv tid vid datorn"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:178
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:182
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:279
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:492
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:583
 msgid "Daily"
 msgstr "Per dag"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:179
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:183
 msgid "The total computer usage for the selected day"
 msgstr "Sammanlagd tid vid datorn den valda dagen"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:182
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:186
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:280
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:492
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:583
 msgid "Weekly"
 msgstr "Per vecka"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:183
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:187
 msgid "The total computer usage for the whole week of the selected day"
 msgstr "Sammanlagd tid vid datorn den vecka som den valda dagen ingår i"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:186
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:190
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:281
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:492
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:583
 msgid "Monthly"
 msgstr "Per månad"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:187
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:191
 msgid "The total computer usage for the whole month of the selected day"
 msgstr "Sammanlagd tid vid datorn den månad som den valda dagen ingår i"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:307
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:277
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:574
+msgid "View type:"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:282
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:583
+msgid "Yearly"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:432
 #, c-format
 msgid "{:%x}, from {:%X} to {:%X}"
 msgstr "{:%x}, från {:%X} till {:%X}"
 
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:547
+#, fuzzy, c++-format
+msgid "Total: {}"
+msgstr "Tid kvar totalt"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:549
+#, c++-format
+msgid "Average: {}"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:550
+#, c++-format
+msgid "Peak: {}"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:581
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:851
+msgid "No usage data for this period"
+msgstr ""
+
 #. Confirm the user's intention
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:515
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:517
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:739
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:741
 msgid "Warning"
 msgstr "Varning"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:515
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:739
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:242
 msgid "You have chosen to delete your statistics history. Continue?"
 msgstr "Du har valt att radera din statistikhistorik. Vill du fortsätta?"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:528
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:753
 msgid "Files deleted!"
 msgstr "Filerna har raderats"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:529
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:754
 msgid "The files containing your statistics history have been deleted."
 msgstr "Filerna med din statistikhistorik har raderats."
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:531
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:756
 msgid "Info"
 msgstr "Information"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:536
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:761
 msgid "File deletion failed!"
 msgstr "Det gick inte att radera filerna"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:537
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:762
 msgid "The files containing your statistics history could not be deleted. Try again?"
 msgstr "Filerna med din statistikhistorik kunde inte raderas. Vill du försöka igen?"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:539
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:764
 msgid "Error"
 msgstr "Fel"
 
@@ -1573,11 +1767,6 @@ msgstr "Upphovspersoner"
 msgid "Translators"
 msgstr "Översättare"
 
-#: ui/app/toolkits/qt/qml/AppletPrefPage.qml:27
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:27
-msgid "Visibility"
-msgstr "Synlighet"
-
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:31
 msgid "Show status applet"
 msgstr "Visa status i panelen"
@@ -1587,64 +1776,59 @@ msgid "Turn off to hide the panel applet — Workrave still runs from the tray."
 msgstr "Stäng av för att dölja panelprogrammet. Du kan fortfarande nå Workrave från meddelandefältet."
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:41
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:49
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:58
 msgid "Display style"
 msgstr "Visningsstil"
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:62
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:70
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:79
 msgid "Timer layout"
 msgstr "Timrarnas utseende"
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:68
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:76
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:85
 msgid "Three ways to render the three timers. Pick whichever reads best at a glance."
 msgstr "Välj det utseende som gör det lättast för dig att läsa av de tre timrarna."
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:81
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:89
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:98
 msgid "A · Rings"
 msgstr "A · Ringar"
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:82
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:90
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:99
 msgid "Three circular rings. Closest to the classic look."
 msgstr "Tre ringar. Liknar det klassiska utseendet mest."
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:90
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:98
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:107
 msgid "B · Bars"
 msgstr "B · Staplar"
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:91
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:99
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:108
 msgid "Icon + tiny progress bar + timecode. Compact and scannable."
 msgstr "En ikon, en liten förloppsindikator och tiden i siffror. Kompakt och lätt att läsa av."
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:99
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:107
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:116
 msgid "C · Focus"
 msgstr "C · Fokus"
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:100
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:108
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:117
 msgid "Big ring on the active timer; the others are chips alongside."
 msgstr "Den aktiva timern visas som en stor ring, de andra som små etiketter bredvid."
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:108
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:116
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:125
 msgid "D · Classic"
 msgstr "D · Klassiskt"
 
 #: ui/app/toolkits/qt/qml/AppletPrefPage.qml:109
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:117
+#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:126
 msgid "The original Workrave widget — text timers, no transparency."
 msgstr "Workraves ursprungliga utseende med tider i text och ogenomskinlig bakgrund."
-
-#: ui/app/toolkits/qt/qml/AppletPrefPage.qml:121
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:161
-msgid "Per-timer visibility"
-msgstr "Visa eller dölj enskilda timrar"
 
 #: ui/app/toolkits/qt/qml/DailyLimitClassic.qml:152
 #: ui/app/toolkits/qt/qml/DailyLimitOverlay.qml:133
@@ -2014,6 +2198,24 @@ msgstr "Välj …"
 msgid "Clear"
 msgstr "Rensa"
 
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:229
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:241
+msgid "Delete history"
+msgstr "Radera historik"
+
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:625
+#, fuzzy
+msgid "Total: %1"
+msgstr "Tid kvar totalt"
+
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:631
+msgid "Average: %1"
+msgstr ""
+
+#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:636
+msgid "Peak: %1"
+msgstr ""
+
 #: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:32
 msgid "Turn off to hide the main window — Workrave still runs from the tray."
 msgstr "Stäng av för att dölja huvudfönstret. Du kan fortfarande nå Workrave från meddelandefältet."
@@ -2022,269 +2224,158 @@ msgstr "Stäng av för att dölja huvudfönstret. Du kan fortfarande nå Workrav
 msgid "Always on top"
 msgstr "Alltid överst"
 
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:129
-msgid "Layout"
-msgstr "Layout"
+#~ msgid "Enable gRPC"
+#~ msgstr "Aktivera gRPC"
 
-#: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:142
-msgid "When timers share a slot, switch between them this often."
-msgstr "Hur länge varje timer visas när flera timrar delar plats."
+#~ msgid "Allows local applications to control Workrave through gRPC. Disabling this closes the server immediately."
+#~ msgstr "Tillåt lokala program att styra Workrave via gRPC. Om du stänger av funktionen stoppas servern omedelbart."
 
-#: ui/app/toolkits/qt/qml/TimerVisibilityRow.qml:11
-msgid "When first due"
-msgstr "När timern löper ut först"
+#~ msgid "Unix domain socket"
+#~ msgstr "Unix-domänsocket"
 
-#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:324
-msgid "Timer grouping"
-msgstr "Gruppering av timrar"
+#~ msgid "TCP/IP (loopback only)"
+#~ msgstr "TCP/IP (endast loopback)"
 
-#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:327
-msgid "Show timers separately"
-msgstr "Visa timrarna var för sig"
+#~ msgid "Connection type"
+#~ msgstr "Anslutningstyp"
 
-#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:328
-msgid "Group micro-break and rest break"
-msgstr "Gruppera mikropaus och vilopaus"
+#~ msgid "Address of the Unix-domain socket used by Workrave."
+#~ msgstr "Adressen till den Unix-domänsocket som Workrave använder."
 
-#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:329
-msgid "Group rest break and daily limit"
-msgstr "Gruppera vilopaus och daglig gräns"
+#~ msgid "Server address"
+#~ msgstr "Serveradress"
 
-#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:330
-msgid "Group all timers"
-msgstr "Gruppera alla timrar"
+#~ msgid "TCP port"
+#~ msgstr "TCP-port"
 
-#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:357
-msgid "Taskbar"
-msgstr "Aktivitetsfältet"
+#~ msgid "Debug Workrave"
+#~ msgstr "Felsök Workrave"
 
-#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:358
-msgid "Show timers in taskbar"
-msgstr "Visa timrar i aktivitetsfältet"
+#~ msgid "Micro break:"
+#~ msgstr "Mikropaus:"
 
-#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:361
-msgid "Cycle time (seconds)"
-msgstr "Tid mellan växlingar (sekunder)"
+#~ msgid "Rest break:"
+#~ msgstr "Vilopaus:"
 
-#: ui/app/toolkits/gtkmm/preferences/RemoteControlPreferencePanel.cc:31
-msgid "Enable gRPC"
-msgstr "Aktivera gRPC"
+#~ msgid "Daily limit:"
+#~ msgstr "Daglig gräns:"
 
-#: ui/app/toolkits/gtkmm/preferences/RemoteControlPreferencePanel.cc:32
-msgid "Allows local applications to control Workrave through gRPC. Disabling this closes the server immediately."
-msgstr "Tillåt lokala program att styra Workrave via gRPC. Om du stänger av funktionen stoppas servern omedelbart."
+#~ msgid "Prelude:"
+#~ msgstr "Förvarning:"
 
-#: ui/app/toolkits/gtkmm/preferences/RemoteControlPreferencePanel.cc:40
-msgid "Unix domain socket"
-msgstr "Unix-domänsocket"
+#~ msgid "Stop All"
+#~ msgstr "Stoppa alla"
 
-#: ui/app/toolkits/gtkmm/preferences/RemoteControlPreferencePanel.cc:41
-msgid "TCP/IP (loopback only)"
-msgstr "TCP/IP (endast loopback)"
+#~ msgid "Timer and break state"
+#~ msgstr "Status för timrar och pauser"
 
-#: ui/app/toolkits/gtkmm/preferences/RemoteControlPreferencePanel.cc:44
-msgid "Connection type"
-msgstr "Anslutningstyp"
+#~ msgid "Stop"
+#~ msgstr "Stoppa"
 
-#: ui/app/toolkits/gtkmm/preferences/RemoteControlPreferencePanel.cc:50
-msgid "Address of the Unix-domain socket used by Workrave."
-msgstr "Adressen till den Unix-domänsocket som Workrave använder."
+#~ msgid "About Workrave"
+#~ msgstr "Om Workrave"
 
-#: ui/app/toolkits/gtkmm/preferences/RemoteControlPreferencePanel.cc:51
-msgid "Server address"
-msgstr "Serveradress"
-
-#: ui/app/toolkits/gtkmm/preferences/RemoteControlPreferencePanel.cc:60
-msgid "TCP port"
-msgstr "TCP-port"
-
-#: ui/app/toolkits/qt/DebugDialog.cc:73
-msgid "Debug Workrave"
-msgstr "Felsök Workrave"
-
-#: ui/app/toolkits/qt/DebugDialog.cc:92
-msgid "Micro break:"
-msgstr "Mikropaus:"
-
-#: ui/app/toolkits/qt/DebugDialog.cc:93
-msgid "Rest break:"
-msgstr "Vilopaus:"
-
-#: ui/app/toolkits/qt/DebugDialog.cc:94
-msgid "Daily limit:"
-msgstr "Daglig gräns:"
-
-#: ui/app/toolkits/qt/DebugDialog.cc:95
-msgid "Prelude:"
-msgstr "Förvarning:"
-
-#: ui/app/toolkits/qt/DebugDialog.cc:99
-msgid "Stop All"
-msgstr "Stoppa alla"
-
-#: ui/app/toolkits/qt/DebugDialog.cc:116
-msgid "Timer and break state"
-msgstr "Status för timrar och pauser"
-
-#: ui/app/toolkits/qt/DebugDialog.cc:209 ui/app/toolkits/qt/DebugDialog.cc:228
-msgid "Stop"
-msgstr "Stoppa"
-
-#: ui/app/toolkits/qt/QmlAboutDialog.cc:42
-msgid "About Workrave"
-msgstr "Om Workrave"
-
-#: ui/app/toolkits/qt/QmlAutoUpdateDialog.cc:161
 #, qt-format
-msgid "A new version of %1 is available"
-msgstr "En ny version av %1 finns tillgänglig"
+#~ msgid "A new version of %1 is available"
+#~ msgstr "En ny version av %1 finns tillgänglig"
 
-#: ui/app/toolkits/qt/QmlAutoUpdateDialog.cc:162
 #, qt-format
-msgid "%1 %2 is now available — you have %3. Would you like to download it now?"
-msgstr "%1 %2 finns nu tillgänglig. Du har version %3. Vill du hämta uppdateringen nu?"
+#~ msgid "%1 %2 is now available — you have %3. Would you like to download it now?"
+#~ msgstr "%1 %2 finns nu tillgänglig. Du har version %3. Vill du hämta uppdateringen nu?"
 
-#: ui/app/toolkits/qt/QmlCrashDialog.cc:243
-msgid "Exception:"
-msgstr "Undantag:"
+#~ msgid "Exception:"
+#~ msgstr "Undantag:"
 
-#: ui/app/toolkits/qt/QmlCrashDialog.cc:244
-msgid "Address:  "
-msgstr "Adress:  "
+#~ msgid "Address:  "
+#~ msgstr "Adress:  "
 
-#: ui/app/toolkits/qt/QmlCrashDialog.cc:245
-msgid "Thread:   "
-msgstr "Tråd:   "
+#~ msgid "Thread:   "
+#~ msgstr "Tråd:   "
 
-#: ui/app/toolkits/qt/QmlCrashDialog.cc:247
-msgid "Stack Trace:"
-msgstr "Stackspårning:"
+#~ msgid "Stack Trace:"
+#~ msgstr "Stackspårning:"
 
-#: ui/app/toolkits/qt/QmlCrashDialog.cc:251
-msgid "(not available)"
-msgstr "(inte tillgänglig)"
+#~ msgid "Choose sound file"
+#~ msgstr "Välj ljudfil"
 
-#: ui/app/toolkits/qt/QmlPrefsBridges.cc:1285
-msgid "Choose sound file"
-msgstr "Välj ljudfil"
+#~ msgid "Sound files (*.wav *.mp3 *.ogg);;All files (*)"
+#~ msgstr "Ljudfiler (*.wav *.mp3 *.ogg);;Alla filer (*)"
 
-#: ui/app/toolkits/qt/QmlPrefsBridges.cc:1287
-msgid "Sound files (*.wav *.mp3 *.ogg);;All files (*)"
-msgstr "Ljudfiler (*.wav *.mp3 *.ogg);;Alla filer (*)"
+#~ msgid "Workrave — Preferences"
+#~ msgstr "Inställningar för Workrave"
 
-#: ui/app/toolkits/qt/QmlPrefsDialog.cc:58
-msgid "Workrave — Preferences"
-msgstr "Inställningar för Workrave"
-
-#: ui/app/toolkits/qt/QmlStatisticsDialog.cc:282
 #, qt-format
-msgid "%1, from %2 to %3"
-msgstr "%1, från %2 till %3"
+#~ msgid "%1, from %2 to %3"
+#~ msgstr "%1, från %2 till %3"
 
-#: ui/app/toolkits/qt/utils/Ui.cc:161
-msgid "?"
-msgstr "?"
+#~ msgid "?"
+#~ msgstr "?"
 
-#: ui/app/toolkits/qt/utils/UiUtil.cc:77
 #, c-format, qt-format
-msgid "%s%d:%02d:%02d"
-msgstr "%s%d:%02d:%02d"
+#~ msgid "%s%d:%02d:%02d"
+#~ msgstr "%s%d:%02d:%02d"
 
-#: ui/app/toolkits/qt/utils/UiUtil.cc:81
 #, c-format, qt-format
-msgid "%s%d:%02d"
-msgstr "%s%d:%02d"
+#~ msgid "%s%d:%02d"
+#~ msgstr "%s%d:%02d"
 
-#: ui/libs/prefwidgets/toolkits/qtquick/src/Models.cc:208
 #, qt-format
-msgid "%1s"
-msgstr "%1 s"
+#~ msgid "%1s"
+#~ msgstr "%1 s"
 
-#: ui/app/toolkits/qt/qml/ConfirmDialog.qml:95
-#: ui/app/toolkits/qt/qml/ConfirmDialog.qml:108
-msgid "Confirm"
-msgstr "Bekräfta"
+#~ msgid "Confirm"
+#~ msgstr "Bekräfta"
 
-#: ui/app/toolkits/qt/qml/ConfirmDialog.qml:123
-#: ui/app/toolkits/qt/qml/ConfirmDialog.qml:133
-msgid "Cancel"
-msgstr "Avbryt"
+#~ msgid "Cancel"
+#~ msgstr "Avbryt"
 
-#: ui/app/toolkits/qt/qml/CrashDialog.qml:164
-msgid "Workrave has crashed."
-msgstr "Workrave har kraschat."
+#~ msgid "Workrave has crashed."
+#~ msgstr "Workrave har kraschat."
 
-#: ui/app/toolkits/qt/qml/CrashDialog.qml:227
-msgid "Shows the crash information and files that will be submitted."
-msgstr "Visar vilka uppgifter om kraschen och vilka filer som kommer att skickas."
+#~ msgid "Shows the crash information and files that will be submitted."
+#~ msgstr "Visar vilka uppgifter om kraschen och vilka filer som kommer att skickas."
 
-#: ui/app/toolkits/qt/qml/RemoteControlPrefPage.qml:21
-msgid "Connection"
-msgstr "Anslutning"
+#~ msgid "Connection"
+#~ msgstr "Anslutning"
 
-#: ui/app/toolkits/qt/qml/RemoteControlPrefPage.qml:35
-msgid "Use a local Unix-domain socket, or a TCP/IP port bound to this computer only."
-msgstr "Använd en lokal Unix-domänsocket eller en TCP/IP-port som bara kan nås från den här datorn."
+#~ msgid "Use a local Unix-domain socket, or a TCP/IP port bound to this computer only."
+#~ msgstr "Använd en lokal Unix-domänsocket eller en TCP/IP-port som bara kan nås från den här datorn."
 
-#: ui/app/toolkits/qt/qml/RemoteControlPrefPage.qml:36
-msgid "TCP/IP"
-msgstr "TCP/IP"
+#~ msgid "TCP/IP"
+#~ msgstr "TCP/IP"
 
-#: ui/app/toolkits/qt/qml/RemoteControlPrefPage.qml:54
-msgid "Port on the loopback interface (127.0.0.1)."
-msgstr "Port på loopbackgränssnittet (127.0.0.1)."
+#~ msgid "Port on the loopback interface (127.0.0.1)."
+#~ msgstr "Port på loopbackgränssnittet (127.0.0.1)."
 
-#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:229
-#: ui/app/toolkits/qt/qml/StatisticsDialog.qml:241
-msgid "Delete history"
-msgstr "Radera historik"
+#~ msgid "Where each timer appears. Pair timers into the same slot to save space — Workrave will alternate between them."
+#~ msgstr "Välj var varje timer ska visas. Låt flera timrar dela plats för att spara utrymme. Workrave växlar då mellan dem."
 
-#: ui/app/toolkits/qt/qml/TimerPlacementPicker.qml:14
-msgid "Where each timer appears. Pair timers into the same slot to save space — Workrave will alternate between them."
-msgstr "Välj var varje timer ska visas. Låt flera timrar dela plats för att spara utrymme. Workrave växlar då mellan dem."
+#~ msgid "Next to each other"
+#~ msgstr "Bredvid varandra"
 
-#: ui/app/toolkits/qt/qml/TimerPlacementPicker.qml:16
-msgid "Next to each other"
-msgstr "Bredvid varandra"
+#~ msgid "Micro + Rest together"
+#~ msgstr "Mikropaus och vilopaus tillsammans"
 
-#: ui/app/toolkits/qt/qml/TimerPlacementPicker.qml:17
-msgid "Micro + Rest together"
-msgstr "Mikropaus och vilopaus tillsammans"
+#~ msgid "Rest + Daily together"
+#~ msgstr "Vilopaus och daglig gräns tillsammans"
 
-#: ui/app/toolkits/qt/qml/TimerPlacementPicker.qml:18
-msgid "Rest + Daily together"
-msgstr "Vilopaus och daglig gräns tillsammans"
+#~ msgid "All in one slot"
+#~ msgstr "Alla på samma plats"
 
-#: ui/app/toolkits/qt/qml/TimerPlacementPicker.qml:19
-msgid "All in one slot"
-msgstr "Alla på samma plats"
+#~ msgid "Open Workrave"
+#~ msgstr "Öppna Workrave"
 
-#: ui/applets/cinnamon/src/applet.js:438
-#: ui/applets/gnome-shell-45/src/extension.js:558
-#: ui/applets/gnome-shell/src/extension.js:498
-msgid "Open Workrave"
-msgstr "Öppna Workrave"
+#~ msgid "PreludeManager not initialized"
+#~ msgstr "PreludeManager har inte initierats"
 
-#: ui/applets/gnome-shell-45/src/prelude_manager.js:138
-#: ui/applets/gnome-shell-45/src/prelude_manager.js:175
-#: ui/applets/gnome-shell-45/src/prelude_manager.js:185
-#: ui/applets/gnome-shell-45/src/prelude_manager.js:195
-#: ui/applets/gnome-shell-45/src/prelude_manager.js:205
-msgid "PreludeManager not initialized"
-msgstr "PreludeManager har inte initierats"
+#~ msgid "PreludeManager already started"
+#~ msgstr "PreludeManager har redan startats"
 
-#: ui/applets/gnome-shell-45/src/prelude_manager.js:141
-msgid "PreludeManager already started"
-msgstr "PreludeManager har redan startats"
+#~ msgid "PreludeManager not started"
+#~ msgstr "PreludeManager har inte startats"
 
-#: ui/applets/gnome-shell-45/src/prelude_manager.js:153
-#: ui/applets/gnome-shell-45/src/prelude_manager.js:165
-msgid "PreludeManager not started"
-msgstr "PreludeManager har inte startats"
-
-#: ui/applets/gnome-shell-45/src/prelude_window.js:274
-msgid "Time for a microbreak?"
-msgstr "Dags för en mikropaus?"
+#~ msgid "Time for a microbreak?"
+#~ msgstr "Dags för en mikropaus?"
 
 #, c-format
 #~ msgid "Break in %s"
