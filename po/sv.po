@@ -3,1269 +3,509 @@
 # This file is distributed under the same license as the workrave package.
 # Daniel Nylander <po@danielnylander.se>, 2006, 2007, 2008, 2009.
 #
+# Jonatan Nyberg <84130654+NickWick13@users.noreply.github.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: workrave\n"
 "Report-Msgid-Bugs-To: https://github.com/rcaelers/workrave/issues\n"
-"POT-Creation-Date: 2026-05-16 20:30+0200\n"
-"PO-Revision-Date: 2011-02-16 19:51+0100\n"
-"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
+"POT-Creation-Date: 2026-12-24 20:45+0100\n"
+"PO-Revision-Date: 2026-11-21 12:28+0200\n"
+"Last-Translator: Jonatan Nyberg <84130654+NickWick13@users.noreply.github.com>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ui/libs/commonui/src/Text.cc:79
-#, c-format
-msgid "%s%d seconds"
-msgstr "%s%d sekunder"
+#: libs/corenext/src/org.workrave.gschema.xml.in:45
+msgid "Replaced by use-microbreak-activity"
+msgstr "Ersatt av use-microbreak-activity"
 
-#: ui/libs/commonui/src/Text.cc:75
-#, c-format, qt-format
-msgid "%s%d:%02d minutes"
-msgstr "%s%d:%02d minuter"
+#: ui/app/Application.cc:423
+msgid "Workrave could not monitor your keyboard and mouse activity.\n"
+msgstr "Workrave kunde inte registrera tangentbords- och musaktiviteten.\n"
 
-#: ui/libs/commonui/src/Text.cc:71
-#, c-format, qt-format
-msgid "%s%d:%02d:%02d hours"
-msgstr "%s%d:%02d:%02d timmar"
+#: ui/app/Application.cc:627
+msgid "Workrave is still running. You can access Workrave by clicking on the white sheep icon. Click on this balloon to disable this message"
+msgstr "Workrave körs fortfarande. Klicka på ikonen med det vita fåret för att öppna Workrave. Klicka på det här meddelandet om du inte vill se det igen."
 
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:157
-msgid "(font not available)"
-msgstr "(typsnitt inte tillgängligt)"
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:164
-#, c++-format
-msgid "<h3>Version {}</h3>\n"
+#: ui/app/Application.cc:643
+msgid ""
+"Workrave is in suspended mode.\n"
+"Mouse and keyboard activity will not be monitored."
 msgstr ""
+"Workrave är pausat.\n"
+"Tangentbords- och musaktiviteten registreras inte."
 
-#: ui/app/toolkits/gtkmm/Ui.cc:113
-msgid "?"
-msgstr ""
+#: ui/app/Application.cc:651
+msgid "Workrave is in quiet mode. No break windows will appear."
+msgstr "Workrave är i tyst läge. Inga pausfönster visas."
 
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:131
-#, c++-format
-msgid "A new version of {} is available"
-msgstr ""
+#. Qt translations expose data from temporary QByteArrays. Copy the labels
+#. before those temporaries are destroyed at the end of this statement.
+#: ui/app/Application.cc:662
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:530
+#: ui/app/toolkits/gtkmm/GtkUtil.cc:176
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:49
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:145
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:233 ui/app/toolkits/gtkmm/Ui.cc:38
+msgid "Micro-break"
+msgstr "Mikropaus"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:183
-msgid "Active computer usage"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:271
-msgid "Activity"
-msgstr "Aktivitet"
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
-msgid "Applet"
-msgstr "Panelprogram"
-
-#: ui/app/org.workrave.Workrave.desktop.in:5
-msgid "Assists in the prevention and recovery of Repetitive Strain Injury (RSI)"
-msgstr "Hjälper till att förebygga och återhämta sig från musarm (RSI)."
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:250
-msgid "Auto"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:235
-msgid "Auto update"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:236
-msgid "Automatically check for updates"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:38
-msgid "Backward shoulder stretch"
-msgstr "Sträck ut skuldrorna bakåt"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
-msgid "Beta"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:75
-msgid "Block input"
-msgstr "Blockera tangentbord/mus"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:76
-msgid "Block input and screen"
-msgstr "Blockera tangentbord/mus och skärm"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:96
-msgid "Block mode:"
-msgstr "Blockeringsläge:"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:195
-msgid "Break duration:"
-msgstr "Längd på paus:"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:86
-msgid "Break ignored"
-msgstr "Paus ignorerad"
-
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:264
-#, c-format
-msgid "Break in %s"
-msgstr "Paus om %s"
-
-#: ui/app/toolkits/gtkmm/Prelude.cc:51
-#, fuzzy, c++-format
-msgid "Break in {}"
-msgstr "Paus om"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:83
-msgid "Break prompt"
-msgstr "Pausuppmaning"
-
-#. Prelude frame
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:95
-msgid "Break prompting"
-msgstr "Pausuppmaningar"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:161
-msgid "Break prompts"
-msgstr "Uppmanade pauser"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:153
-msgid "Breaks"
-msgstr "Pauser"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:178
-msgid "Breaks postponed"
-msgstr "Framflyttade pauser"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:176
-msgid "Breaks skipped"
-msgstr "Överhoppade pauser"
-
-#. Navigation box
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:108
-msgid "Browse history"
-msgstr "Bläddra i historik"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:274
-msgid "Check for _Updates"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:150
-msgid "Choose a sound"
-msgstr "Välj ett ljud"
-
-#. Dialog
-#: ui/app/toolkits/gtkmm/DebugDialog.cc:51
-#: ui/app/toolkits/gtkmm/ExercisesDialog.cc:33
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:90
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:143
-msgid "Close"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:73
-#, fuzzy
-msgid "Cover your eyes with your palms in such a way that you can still open your eyelids. Now open your eyes and look into the darkness of your palms. This exercise gives better relief to your eyes compared to simply closing them."
-msgstr "Täck för dina ögon med dina handflator på så sätt att du fortfarande kan öppna dina ögonlock. Öppna nu ögonen och se in i mörkret i handflatorna. Denna övning ger bättre avlastning för ögonen jämfört med att bara stänga dem."
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:132
-msgid "Crash report"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:49
-msgid "Crash report details"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
-#, fuzzy
-msgid "Custom proxy"
-msgstr "Anpassad"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:128
-msgid "Cycle time:"
-msgstr "Tidscykler:"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:185
-#, fuzzy
-msgid "Daily"
-msgstr "Daglig gräns"
+#: ui/app/Application.cc:662
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:530
+#: ui/app/toolkits/gtkmm/GtkUtil.cc:176
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:126
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:54
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:167 ui/app/toolkits/gtkmm/Ui.cc:41
+msgid "Rest break"
+msgstr "Vilopaus"
 
 #. label
-#: ui/app/Application.cc:667 ui/app/toolkits/gtkmm/DailyLimitWindow.cc:46
+#: ui/app/Application.cc:662
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:530
+#: ui/app/toolkits/gtkmm/DailyLimitWindow.cc:46
 #: ui/app/toolkits/gtkmm/DailyLimitWindow.cc:53
-#: ui/app/toolkits/gtkmm/GtkUtil.cc:174 ui/app/toolkits/gtkmm/Ui.cc:44
+#: ui/app/toolkits/gtkmm/GtkUtil.cc:176 ui/app/toolkits/gtkmm/Ui.cc:44
 #: ui/app/toolkits/gtkmm/Ui.cc:101
 msgid "Daily limit"
 msgstr "Daglig gräns"
 
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:229
-#, c-format
-msgid "Daily limit %s overdue"
-msgstr "Daglig gräns överskriden med %s"
-
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:225
-#, c-format
-msgid "Daily limit in %s"
-msgstr "Daglig gräns på %s"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:135
-msgid "Daily limit:"
-msgstr "Daglig gräns:"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:249
-msgid "Dark"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:251
-#, fuzzy
-msgid "Dark mode:"
-msgstr "Blockeringsläge:"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:120
-msgid "Date:"
-msgstr "Datum:"
-
-#: ui/app/toolkits/gtkmm/DebugDialog.cc:33
-msgid "Debug log"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:88
-msgid "Debug monitoring"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:443
-msgid "Default"
-msgstr ""
-
-#. Delete button
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:113
-msgid "Delete all statistics history"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:171
-msgid "Details..."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:268
-#, c-format
-msgid "Disappears in %s"
-msgstr "Försvinner om %s"
-
-#: ui/app/toolkits/gtkmm/Prelude.cc:53
-#, fuzzy, c++-format
-msgid "Disappears in {}"
-msgstr "Försvinner om"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:97
-msgid "Display"
-msgstr "Visa"
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:309
-msgid "Downloading installer"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:284
-msgid "Effective mouse movement:"
-msgstr "Effektiva musrörelser:"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:163
-msgid "Enable shutting down the computer from the rest screen"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:63
-msgid "Enable this option if Workrave fails to detect when you are using your computer"
-msgstr ""
-
-#. Enabled/Disabled checkbox
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:58
-msgid "Enable timer"
-msgstr "Aktivera tidtagare"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:152
-msgid "End exercises"
-msgstr "Avsluta övningar"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:665
-msgid "Error"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:136
-msgid "Error color"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:136
-msgid "Error color for symbolic icons"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:134
-msgid "Event"
-msgstr "Händelse"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:110
-msgid "Exercise change"
-msgstr "Övning ändrad"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:104
-msgid "Exercise ended"
-msgstr "Övning avslutad"
-
-#: ui/app/toolkits/gtkmm/ExercisesDialog.cc:29
-msgid "Exercises"
-msgstr "Övningar"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:107
-msgid "Exercises ended"
-msgstr "Övningar avslutade"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:112
-msgid "Exercises player"
-msgstr "Övningar"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:387
-msgid "Failed to download appcast"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:390
-msgid "Failed to download installer"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:396
-msgid "Failed to execute installer"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:393
-msgid "Failed to validate installer integrity. Aborting upgrade"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:139
-#, fuzzy
-msgid "Fallback applet enabled"
-msgstr "Panelprogram aktiverat"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:662
-msgid "File deletion failed!"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:654
-msgid "Files deleted!"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:22
-msgid "Finger stretch"
-msgstr "Sträck ut fingrarna"
-
-#: ui/app/platforms/windows/WindowsFocusAssist.cc:80
-#: ui/app/platforms/windows/WindowsFocusAssist.cc:81
-msgid "Focus Assist"
-msgstr ""
-
-#: ui/app/Menus.cc:177
-#, qt-format
-msgid "For %1% hours"
-msgstr ""
-
-#: ui/app/Menus.cc:187
-#, fuzzy, qt-format
-msgid "For %1% minutes"
-msgstr "%s%d:%02d minuter"
-
-#: ui/app/Menus.cc:176
-msgid "For 1 hour"
-msgstr ""
-
-#: ui/app/Menus.cc:187
-msgid "For 1 minute"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:217
-msgid "Force the use of X11 on Wayland (requires restart of Workrave)"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:128
-msgid "Foreground color"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:129
-msgid "Foreground color for symbolic icons"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:120
-msgid "General"
-msgstr "Allmänt"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:238
-msgid "Get updates as soon as they are available"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:285
-msgid "Hibernate"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:92
-msgid "Hide"
-msgstr "Dölj"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:167
-msgid "Icon Size"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:243
-#, fuzzy
-msgid "Icon Theme:"
-msgstr "Ljudtema:"
-
-#: ui/app/Menus.cc:164
-msgid "Indefinitely"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:657
-msgid "Info"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:39
-msgid "Interlace your fingers behind your back. Then turn your elbows gently inward, while straightening your arms. Hold this position for 5 to 15 seconds, and repeat this exercise twice."
-msgstr "Fläta fingrarna bakom ryggen. Vrid dina armbågar försiktigt innåt, samtidigt som du sträcker på armarna. Håll kvar i denna position mellan 5 och 15 sekunder, och upprepa denna övning två gånger."
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:401
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:407
-msgid "Internal failure. Aborting upgrade"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:384
-msgid "Invalid appcast"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:5
-msgid "Keep one arm horizontally stretched in front of your chest. Push this arm with your other arm towards you until you feel a mild tension in your shoulder. Hold this position briefly, and repeat the exercise for your other arm."
-msgstr "Sträck ut en arm horisonellt framför bröstkorgen. Tryck denna arm med din andra arm mot dig tills du känner en lätt sträckning i skuldran. Håll kvar i denna position en kort stund och upprepa övningen för din andra arm."
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:289
-msgid "Keystrokes:"
-msgstr "Tangenttryckningar:"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:176
-msgid "Language:"
-msgstr "Språk:"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:248
-msgid "Light"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:273
-#, fuzzy
-msgid "Lock"
-msgstr "_Lås"
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:269
-#, fuzzy
-msgid "Lock..."
-msgstr "_Lås"
-
-#: ui/data/exercises/exercises.xml.in:46
-msgid "Look at the upper left corner of the outside border of your monitor. Follow the border slowly to the upper right corner. Continue to the next corner, until you got around it two times. Then, reverse the exercise."
-msgstr "Se på översta vänstra hörnet på den yttersta kanten på din skärm. Följ kanten långsamt med ögonen till det övre högra hörnet. Fortsätt till nästa hörna tills du har gått runt två gånger. Upprepa övningen fast det motsatta hållet."
-
-#: ui/data/exercises/exercises.xml.in:65
-msgid "Look for the furthest point you can see behind your monitor. Focus your eyes on the remote point. Then focus on your monitor border. Repeat it. If you cannot look very far from your monitor, face another direction with a longer view. Then switch your focus between a distant object and a pen held at the same distance from your eyes as your monitor."
-msgstr "Se på den punkt som är längst bort bakom din skärm. Fokusera dina ögon på punkten. Fokusera sedan på kanten av din skärm. Upprepa det. Om du inte kan se speciellt långt bakom din skärm, vänd dig mot en annan riktning med längre utsikt. Byt fokus mellan en objekt långt bort och en penna som hålls på samma avstånd från dina ögon som din skärm."
-
-#: ui/data/exercises/exercises.xml.in:72
-msgid "Look into the darkness"
-msgstr "Se in i mörkret"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:101
-msgid "Maximum number of prompts:"
-msgstr "Maximalt antal uppmaningar:"
-
-#. FIXME: duplicate
-#: ui/app/Application.cc:667 ui/app/toolkits/gtkmm/GtkUtil.cc:174
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:48
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:144
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:236 ui/app/toolkits/gtkmm/Ui.cc:38
-msgid "Micro-break"
-msgstr "Mikropaus"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:98
-msgid "Micro-break ended"
-msgstr "Mikropaus avslutad"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:95
-msgid "Micro-break started"
-msgstr "Mikropaus påbörjad"
-
-#. Layout
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:133
-msgid "Micro-break:"
-msgstr "Mikropaus:"
-
-#: ui/app/Application.cc:674 ui/app/Application.cc:678
-#, fuzzy
+#: ui/app/Application.cc:669 ui/app/Application.cc:673
 msgid "Mode: "
-msgstr "_Läge"
+msgstr "Läge: "
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:135
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:137
-msgid "Monitoring"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:193
-msgid "Monthly"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:287
-msgid "Mouse button clicks:"
-msgstr "Klick på musknappar:"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:281
-msgid "Mouse movement:"
-msgstr "Musrörelser:"
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
-msgid "Mouse sensitivity:"
-msgstr "Musrörelser:"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:279
-msgid "Mouse usage:"
-msgstr "Musanvändning:"
-
-#: ui/data/exercises/exercises.xml.in:45
-msgid "Move the eyes"
-msgstr "Rör på ögonen"
-
-#: ui/data/exercises/exercises.xml.in:79
-msgid "Move the shoulders"
-msgstr "Rör på skuldrorna"
-
-#: ui/data/exercises/exercises.xml.in:87
-msgid "Move the shoulders up and down"
-msgstr "Rör på skuldrorna upp och ner"
-
-#. Volume
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:90
-#, fuzzy
-msgid "Mute sounds during rest break and daily limit"
-msgstr "Placera vilopaus och daglig gräns på samma ställe"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:173
-msgid "Natural breaks taken"
-msgstr "Naturliga pauser tagna"
-
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:164
-#, fuzzy
-msgid "Natural rest break"
-msgstr "Naturliga pauser tagna"
-
-#: ui/data/exercises/exercises.xml.in:30
-msgid "Neck tilt stretch"
-msgstr "Utsträckning av nacken"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:93
-msgid "Next"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:147
-msgid "Next exercise"
-msgstr "Nästa övning"
-
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, c-format
-msgid "Next rest break in %s"
-msgstr "Nästa vilopaus om %s"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:74
-msgid "No blocking"
-msgstr "Ingen blockering"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
-msgid "No proxy"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:61
-msgid "No sounds"
-msgstr "Inga ljud"
-
-#: ui/applets/mate/src/main.c:385
-#, fuzzy
-msgid "Normal"
-msgstr "_Normal"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:206
-msgid "Note that not all desktop environments show system tray icons, or have disabled system tray icons by default."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:113
-msgid "Note that the status window is only hidden if the status icon, or an applet is shown. Some desktop environments do not support, or have disabled status icons."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:110
-msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:153
-msgid "Number of exercises:"
-msgstr "Antal övningar:"
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:72
-msgid "Number of pixels the mouse should move before it is considered activity."
-msgstr ""
-
-#: ui/app/platforms/windows/WindowsFocusAssist.cc:84
-msgid "Operation mode during Focus Assist:"
-msgstr ""
-
-#. Options
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:94
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:126
-msgid "Options"
-msgstr "Alternativ"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:119
-msgid "Orientation"
-msgstr "Orientering"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:181
-msgid "Overdue time"
-msgstr "Överskriden tid"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:157
-msgid "Padding"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:158
-msgid "Padding that should be put around icons in the tray"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:317
-msgid "Pause"
-msgstr "Paus"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:148
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:325
-msgid "Pause exercises"
-msgstr "Pausa övningar"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:76
-msgid "Place all timers in one spot"
-msgstr "Placera alla pauser på samma ställe"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:74
-msgid "Place micro-break and rest break in one spot"
-msgstr "Placera mikropauser och vilopauser på samma ställe"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:75
-msgid "Place rest break and daily limit in one spot"
-msgstr "Placera vilopaus och daglig gräns på samma ställe"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:73
-msgid "Place timers next to each other"
-msgstr "Placera tiderna bredvid varandra"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:127
-msgid "Placement:"
-msgstr "Placering:"
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:129
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:147
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:167
-msgid "Play"
-msgstr "Spela upp"
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:62
-msgid "Play sounds using sound card"
-msgstr "Spela upp ljud med ljudkort"
-
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:202
-msgid "Please relax for a few seconds"
-msgstr "Slappna av i ett par sekunder"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:210
-msgid "Postpone time:"
-msgstr "Flytta fram tid:"
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:45
-msgid "Preferences"
-msgstr "Inställningar"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:92
-#, fuzzy
-msgid "Previous"
-msgstr "Föregående övning"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:146
-msgid "Previous exercise"
-msgstr "Föregående övning"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:97
-msgid "Prompt before breaking"
-msgstr "Uppmaning före pauser"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:169
-msgid "Prompted breaks taken"
-msgstr "Uppmanade pauser tagna"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
-msgid "Proxy Type:"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:260
-msgid "Proxy:"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:88
-msgid "Put your hands on the armrests of your chair when you are sitting down and press your body up until your arms are straight. Try to move your head even further by lowering your shoulders. Slowly move back into your chair."
-msgstr "Ta tag i armstöden på din stol när du sitter ner och tryck din kropp uppåt tills dina armar är raka. Försök att flytta ditt huvud längre genom att sänka skuldrorna. Rör dig sakta tillbaka till stolen."
-
-#: ui/app/Menus.cc:110
-msgid "Q_uiet"
-msgstr "_Tyst"
-
-#: ui/app/Menus.cc:295
-#, qt-format
-msgid "Q_uiet (until %1%)"
-msgstr ""
-
-#: ui/app/Menus.cc:308
-msgid "Q_uiet (until next day)"
-msgstr ""
-
-#: ui/app/Application.cc:678 ui/app/platforms/windows/WindowsFocusAssist.cc:78
-#: ui/applets/mate/src/main.c:389
-#, fuzzy
-msgid "Quiet"
-msgstr "_Tyst"
-
-#: ui/applets/mate/src/main.c:381
-msgid "Reading mode"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:144
-msgid "Regard micro-breaks as activity"
-msgstr "Anse mikropaus vara en aktivitet"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
-msgid "Release Candidate"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-msgid "Release channel:"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:148
-msgid "Release notes"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:166
-msgid "Repeated prompts"
-msgstr "Upprepade uppmaningar"
-
-#: libs/corenext/src/org.workrave.gschema.xml.in:45
-#, fuzzy
-msgid "Replaced by use-microbreak-activity"
-msgstr "Anse mikropaus vara en aktivitet"
-
-#: ui/app/Application.cc:667 ui/app/toolkits/gtkmm/GtkUtil.cc:174
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:125
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:53
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:168 ui/app/toolkits/gtkmm/Ui.cc:41
-msgid "Rest break"
-msgstr "Vilopaus"
-
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, c-format
-msgid "Rest break %s overdue"
-msgstr "Tidspunkt för vilopaus har överskridits med %s minuter"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:92
-msgid "Rest break ended"
-msgstr "Vilopaus avslutad"
-
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, c-format
-msgid "Rest break for %s"
-msgstr "Vilopaus i %s"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:89
-msgid "Rest break started"
-msgstr "Vilopaus påbörjad"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:134
-msgid "Rest break:"
-msgstr "Vilopaus:"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:317
-msgid "Resume"
-msgstr "Återuppta"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:321
-msgid "Resume exercises"
-msgstr "Återuppta övningar"
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:315
-msgid "Running installer"
-msgstr ""
-
-#: ui/app/Menus.cc:79
-#, fuzzy
-msgid "S_tatistics"
-msgstr "Statistik"
-
-#: ui/data/exercises/exercises.xml.in:23
-msgid "Separate and stretch your fingers until a mild tension is felt, and hold this for 10 seconds. Relax, then bend your fingers at the knuckles, and hold again for 10 seconds. Repeat this exercise once more."
-msgstr "Sträck ut och räta på fingrarna tills du märker en lätt sträckning. Håll kvar i 10 sekunder. Slappna av och knyt fingrarna och håll kvar i 10 sekunder. Upprepa övningen en gång till."
-
-#: ui/app/platforms/windows/WindowsFocusAssist.cc:82
-msgid "Set operation mode based on Windows Focus Assist"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:4
-msgid "Shoulder-arm stretch"
-msgstr "Utsträckning av skuldror och armar"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:93
-msgid "Show"
-msgstr "Visa"
-
-#. Ignorable
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:129
-#, fuzzy
-msgid "Show 'Postpone' button"
-msgstr "Visa knappar för \"Flytta fram\" och \"Hoppa över\""
-
-#. Skippable
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:133
-#, fuzzy
-msgid "Show 'Skip' button"
-msgstr "Visa knappar för \"Flytta fram\" och \"Hoppa över\""
-
-#: ui/applets/mate/src/main.c:379
-#, fuzzy
-msgid "Show log"
-msgstr "Visa _logg"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:94
-msgid "Show only when this timer is first due"
-msgstr "Visa endast första gången perioden går ut"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:144
-#, fuzzy
-msgid "Show status icon"
-msgstr "Visa statusfönster"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:112
-msgid "Show status window"
-msgstr "Visa statusfönster"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:205
-msgid "Show system tray icon"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:277
-#, fuzzy
-msgid "Shutdown"
-msgstr "_Stäng ner"
-
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:272
-#, c-format
-msgid "Silent in %s"
-msgstr "Tyst om %s"
-
-#: ui/app/toolkits/gtkmm/Prelude.cc:55
-#, fuzzy, c++-format
-msgid "Silent in {}"
-msgstr "Tyst om"
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:90
-msgid "Software Update"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:234
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:265
-msgid "Software updates"
-msgstr ""
-
-#. Sound themes
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:98
-msgid "Sound Events"
-msgstr "Ljudhändelser"
-
-#. Options
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:56
-msgid "Sound Options"
-msgstr "Ljudalternativ"
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:106
-msgid "Sound Theme:"
-msgstr "Ljudtema:"
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:85
-msgid "Sound:"
-msgstr "Ljud:"
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:143
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:145
-msgid "Sounds"
-msgstr "Ljud"
-
-#: ui/data/exercises/exercises.xml.in:80
-msgid "Spin your right arm slowly round like a plane propeller beside your body. Do this 4 times forwards, 4 times backwards and relax for a few seconds. Repeat with the left arm."
-msgstr "Pendla din högra arm långsamt runt som en flygplanspropeller. Gör detta 4 gånger framåt, 4 gånger bakåt och slappna av ett par sekunder. Upprepa med vänstra armen."
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
-msgid "Stable"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:190
-#, fuzzy
-msgid "Start Workrave on logon"
-msgstr "Starta Workrave vid uppstart av Windows"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:158
-msgid "Start restbreak when screen is locked"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:31
-msgid "Start with your head in a comfortable straight position. Then, slowly tilt your head to your right shoulder to gently stretch the muscles on the left side of your neck. Hold this position for 5 seconds. Then, tilt your head to the left side to stretch your other side. Do this twice for each side."
-msgstr "Se rakt fram och hitta en behaglig position med huvudet. Lägg sedan högra örat mot högra skuldran så att du försiktigt sträcker musklerna på vänstra sidan av nacken. Håll kvar i 5 sekunder. Upprepa hela övningen med vänster öra mot vänster skuldra. Upprepa båda övningarna 2 gånger till på varje sida."
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:46
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:119
-msgid "Statistics"
-msgstr "Statistik"
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-msgid "Status Window"
-msgstr "Statusfönster"
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:162
-msgid "Submit crash report to the Workrave developers"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:149
-msgid "Success color"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:150
-msgid "Success color for symbolic icons"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:281
-#, fuzzy
-msgid "Suspend"
-msgstr "V_iloläge"
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:289
-#, fuzzy
-msgid "Suspend hybrid"
-msgstr "V_iloläge"
-
-#: ui/app/Application.cc:674 ui/app/platforms/windows/WindowsFocusAssist.cc:78
+#: ui/app/Application.cc:669 ui/app/platforms/windows/WindowsFocusAssist.cc:78
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:524
 #: ui/applets/mate/src/main.c:387
-#, fuzzy
 msgid "Suspended"
-msgstr "V_iloläge"
+msgstr "Pausat"
 
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:116
-msgid "System default"
-msgstr "Systemstandard"
+#: ui/app/Application.cc:673 ui/app/platforms/windows/WindowsFocusAssist.cc:78
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:528
+#: ui/applets/mate/src/main.c:389
+msgid "Quiet"
+msgstr "Tyst"
 
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
-msgid "System proxy"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/widgets/TimerBoxGtkView.cc:166
-msgid "Take rest break now"
-msgstr "Ta en vilopaus nu"
-
-#: ui/app/Menus.cc:119
-msgid "Temporarily Quiet..."
-msgstr ""
-
-#: ui/app/Menus.cc:116
-msgid "Temporarily Suspended..."
-msgstr ""
-
-#: ui/app/workrave.metainfo.xml:17
-msgid "The break warning window"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:663
-msgid "The files containing your statistics history could not be deleted. Try again?"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:655
-msgid "The files containing your statistics history have been deleted."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:71
-msgid "The following logging will be attached to the crash report:"
-msgstr ""
-
-#: ui/app/workrave.metainfo.xml:25
-#, fuzzy
-msgid "The main window"
-msgstr "Visa statusfönster"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:179
-msgid "The number of breaks you postponed"
-msgstr "Antalet pauser du har flyttat fram"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:176
-msgid "The number of breaks you skipped"
-msgstr "Antalet pauser du har hoppat över"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:170
-msgid "The number of times you took a break when being prompted"
-msgstr "Antalet gånger du tog en paus när du blev uppmanad"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:174
-msgid "The number of times you took a break without being prompted"
-msgstr "Antalet gånger du tog en paus utan att bli uppmanad"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:162
-msgid "The number of times you were prompted to break, excluding repeated prompts for the same break"
-msgstr "Antalet gånger du blev uppmanad att ta en paus, undantaget upprepade uppmaningar för samma paus"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:167
-msgid "The number of times you were repeatedly prompted to break"
-msgstr "Antalet gånger du blev upprepningsvis uppmanad att ta en paus"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:120
-msgid "The orientation of the tray"
-msgstr "Lådans orientering"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:168
-msgid "The pixel size that icons should be forced to, or zero"
-msgstr ""
-
-#: ui/app/workrave.metainfo.xml:21
-#, fuzzy
-msgid "The restbreak window"
-msgstr "Ta en vilopaus nu"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:106
-msgid "The status window stays always on top of other windows"
-msgstr "Statusfönstret är alltid överst"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:186
-#, fuzzy
-msgid "The total computer usage for the selected day"
-msgstr "Total användning av datorn"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:194
-msgid "The total computer usage for the whole month of the selected day"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:190
-msgid "The total computer usage for the whole week of the selected day"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:285
-msgid "The total mouse movement you would have had if you moved your mouse in straight lines between clicks"
-msgstr "De totala musrörelserna du skulle haft om du har rört musen i en rak linje mellan olika klick"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:289
-msgid "The total number of keys pressed"
-msgstr "Totalt antal tangenter tryckta"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:288
-msgid "The total number of mouse button clicks"
-msgstr "Totalt antal musknappsklick"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:282
-msgid "The total on-screen mouse movement"
-msgstr "De totala musrörelserna på skärmen"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:181
-msgid "The total time this break was overdue"
-msgstr "Den totala tiden som denna paus var fördröjd"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:280
-msgid "The total time you were using the mouse"
-msgstr "Den totala tiden du har använt musen"
-
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:164
-#, fuzzy
-msgid "This is your natural rest break."
-msgstr "Du behöver ta en vilopaus..."
-
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:169
-msgid ""
-"This is your rest break. Make sure you stand up and\n"
-"walk away from your computer on a regular basis. Just\n"
-"walk around for a few minutes, stretch, and relax."
-msgstr ""
-"Detta är din vilopaus. Se till att du ställer dig upp och går\n"
-"bort från din dator på en regelbunden basis. Gå bara\n"
-"runt i några minuter, stretcha och slappna av."
-
-#: ui/app/toolkits/gtkmm/Toolkit.cc:294
-#: ui/applets/gnome3/src/libgnome-panel/WorkraveApplet.c:356
-#: ui/applets/gnome3/src/libpanel-applet-v5/WorkraveApplet.c:366
-#: ui/applets/mate/src/main.c:254 ui/applets/xfce/src/main.c:350
-msgid "This program assists in the prevention and recovery of Repetitive Strain Injury (RSI)."
-msgstr "Detta program hjälper till att förebygga och återhämta sig från musarm (RSI)."
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:188
-msgid "Time before end:"
-msgstr "Tid före slut:"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:188
-msgid "Time between breaks:"
-msgstr "Tid mellan pauser:"
-
-#: ui/app/toolkits/gtkmm/Prelude.cc:35
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:112
+#: ui/app/Prelude.cc:35 ui/app/toolkits/gtkmm/PreludeWindow.cc:112
 msgid "Time for a micro-break?"
 msgstr "Dags för en mikropaus?"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:100
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:130
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:184
-msgid "Timers"
-msgstr "Tidtagare"
+#: ui/app/Prelude.cc:37 ui/app/toolkits/gtkmm/PreludeWindow.cc:116
+msgid "You need a rest break..."
+msgstr "Dags att ta en vilopaus …"
 
-#: ui/data/exercises/exercises.xml.in:64
-msgid "Train focusing the eyes"
-msgstr "Träna fokusering med ögonen"
+#: ui/app/Prelude.cc:39 ui/app/toolkits/gtkmm/PreludeWindow.cc:120
+msgid "You should stop for today..."
+msgstr "Dags att sluta för i dag …"
 
-#: ui/data/exercises/exercises.xml.in:125
-msgid "Turn your head"
-msgstr "Vrid på huvudet"
-
-#: ui/data/exercises/exercises.xml.in:126
-msgid "Turn your head left and keep it there for 2 seconds. Then turn your head right and keep it there for 2 seconds."
-msgstr "Vrid på huvudet åt vänster och håll det kvar där i 2 sekunder. Vrid sedan ditt huvud åt höger och håll det där i 2 sekunder."
-
-#: ui/app/Menus.cc:196
-msgid "Until next day"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:183
-msgid "Usage"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:229
-msgid "Use GNOME Shell extension for showing break prompts on Wayland (EXPERIMENTAL)"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:56
-msgid "Use alternate monitor"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:116
-msgid "User interface"
-msgstr "Användargränssnitt"
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:312
-msgid "Verifying installer"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:211
+#: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
 #, c++-format
-msgid "Version {}\n"
+msgid "Break in {}"
+msgstr "Paus om {}"
+
+#: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
+#, c++-format
+msgid "Disappears in {}"
+msgstr "Försvinner om {}"
+
+#: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
+#, c++-format
+msgid "Silent in {}"
+msgstr "Tystnar om {}"
+
+#: ui/app/Menus.cc:64 ui/applets/mate/src/main.c:360
+msgid "_Open"
+msgstr "_Öppna"
+
+#: ui/app/Menus.cc:71 ui/applets/mate/src/main.c:364
+msgid "_Preferences"
+msgstr "_Inställningar"
+
+#: ui/app/Menus.cc:75
+msgid "_Rest break"
+msgstr "_Vilopaus"
+
+#: ui/app/Menus.cc:79 ui/applets/mate/src/main.c:366
+msgid "_Exercises"
+msgstr "_Övningar"
+
+#: ui/app/Menus.cc:82
+msgid "S_tatistics"
+msgstr "S_tatistik"
+
+#: ui/app/Menus.cc:91 ui/applets/mate/src/main.c:370
+msgid "_Mode"
+msgstr "_Läge"
+
+#: ui/app/Menus.cc:99
+msgid "_Normal"
+msgstr "_Normalt"
+
+#: ui/app/Menus.cc:106
+msgid "_Suspended"
+msgstr "_Pausat"
+
+#: ui/app/Menus.cc:113
+msgid "Q_uiet"
+msgstr "_Tyst"
+
+#: ui/app/Menus.cc:119
+msgid "Temporarily Suspended..."
+msgstr "Pausa tillfälligt …"
+
+#: ui/app/Menus.cc:122
+msgid "Temporarily Quiet..."
+msgstr "Tyst läge tillfälligt …"
+
+#: ui/app/Menus.cc:128
+msgid "_Reading mode"
+msgstr "_Läsläge"
+
+#: ui/app/Menus.cc:138 ui/applets/mate/src/main.c:372
+msgid "_About"
+msgstr "_Om"
+
+#: ui/app/Menus.cc:142 ui/applets/mate/src/main.c:374
+msgid "_Quit"
+msgstr "_Avsluta"
+
+#: ui/app/Menus.cc:169
+msgid "Indefinitely"
+msgstr "Tills vidare"
+
+#: ui/app/Menus.cc:181
+msgid "For 1 hour"
+msgstr "I 1 timme"
+
+#: ui/app/Menus.cc:182
+#, qt-format
+msgid "For %1% hours"
+msgstr "I %1% timmar"
+
+#: ui/app/Menus.cc:188
+msgid "and 1 minute"
+msgstr "och 1 minut"
+
+#: ui/app/Menus.cc:188
+#, qt-format
+msgid "and %1% minutes"
+msgstr "och %1% minuter"
+
+#: ui/app/Menus.cc:192
+msgid "For 1 minute"
+msgstr "I 1 minut"
+
+#: ui/app/Menus.cc:192
+#, qt-format
+msgid "For %1% minutes"
+msgstr "I %1% minuter"
+
+#: ui/app/Menus.cc:201
+msgid "Until next day"
+msgstr "Till nästa dag"
+
+#: ui/app/Menus.cc:297
+#, qt-format
+msgid "Q_uiet (until %1%)"
+msgstr "_Tyst (till %1%)"
+
+#: ui/app/Menus.cc:302
+#, qt-format
+msgid "_Suspended (until %1%)"
+msgstr "_Pausat (till %1%)"
+
+#: ui/app/Menus.cc:310
+msgid "Q_uiet (until next day)"
+msgstr "_Tyst (till nästa dag)"
+
+#: ui/app/Menus.cc:315
+msgid "_Suspended (until next day)"
+msgstr "_Pausat (till nästa dag)"
+
+#: ui/app/org.workrave.gui.gschema.xml.in:265
+msgid "Hide the status window from the taskbar"
+msgstr "Dölj statusfönstret i aktivitetsfältet"
+
+#: ui/app/org.workrave.gui.gschema.xml.in:266
+msgid "Hide the status window from the taskbar and window switcher."
+msgstr "Dölj statusfönstret i aktivitetsfältet och fönsterväxlaren."
+
+#: ui/app/org.workrave.gui.gschema.xml.in:270
+#, fuzzy
+msgid "Hide the status window title bar"
+msgstr "Dölj statusfönstret i aktivitetsfältet"
+
+#: ui/app/org.workrave.gui.gschema.xml.in:271
+msgid "Remove the title bar and borders from the status window. Drag the timers to move it."
 msgstr ""
 
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:82
-msgid "Volume:"
-msgstr "Volym:"
+#: ui/app/org.workrave.gui.gschema.xml.in:354
+msgid "Audio output device"
+msgstr "Enhet för ljudutmatning"
 
-#: ui/app/toolkits/gtkmm/widgets/TimerBoxGtkView.cc:184
-msgid "Wait"
-msgstr "Vänta"
-
-#. Confirm the user's intention
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:641
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:643
-msgid "Warning"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:141
-msgid "Warning color"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:142
-msgid "Warning color for symbolic icons"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:156
-msgid "Wavefiles"
-msgstr "Wave-filer"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:189
-msgid "Weekly"
-msgstr ""
+#: ui/app/org.workrave.gui.gschema.xml.in:355
+msgid "Stable identifier of the audio output device. An empty value follows the system default device."
+msgstr "Beständig identifierare för ljudutmatningsenheten. Lämna värdet tomt för att använda systemets standardenhet."
 
 #: ui/app/org.workrave.Workrave.desktop.in:4 ui/app/workrave.metainfo.xml:4
 #: ui/applets/gnome3/src/libgnome-panel/WorkraveModule.c:27
 msgid "Workrave"
 msgstr "Workrave"
 
-#: ui/applets/gnome3/src/libgnome-panel/WorkraveModule.c:27
-msgid "Workrave Applet"
-msgstr "Workrave-panelprogram"
+#: ui/app/org.workrave.Workrave.desktop.in:5
+msgid "Assists in the prevention and recovery of Repetitive Strain Injury (RSI)"
+msgstr "Hjälper dig att förebygga belastningsskador (RSI) och återhämta dig efter dem"
 
-#: ui/app/workrave.metainfo.xml:5
+#: ui/app/org.workrave.Workrave.desktop.in:6
+msgid "typing;break;timer;wrists;health;rsi;"
+msgstr "skrivande;paus;timer;handleder;hälsa;rsi;belastningsskador;musarm;"
+
+#: ui/app/platforms/windows/WindowsFocusAssist.cc:80
+#: ui/app/platforms/windows/WindowsFocusAssist.cc:81
+msgid "Focus Assist"
+msgstr "Fokusstöd"
+
+#: ui/app/platforms/windows/WindowsFocusAssist.cc:82
+msgid "Set operation mode based on Windows Focus Assist"
+msgstr "Anpassa Workraves läge efter fokusstödet i Windows"
+
+#: ui/app/platforms/windows/WindowsFocusAssist.cc:84
 #, fuzzy
-msgid "Workrave assists in the recovery and prevention of Repetitive Strain Injury (RSI)"
-msgstr "Hjälper till att förebygga och återhämta sig från musarm (RSI)."
+msgid "Operation mode during Focus Assist:"
+msgstr "Workraves läge när fokusstödet är aktivt"
 
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:230
-msgid "Workrave can use its GNOME Shell extension to enhance its integration with the desktop environment running on Wayland."
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:731
+msgid "Move"
 msgstr ""
 
-#: ui/app/Application.cc:425
-msgid "Workrave could not monitor your keyboard and mouse activity.\n"
-msgstr ""
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:90
+msgid "Software Update"
+msgstr "Programuppdatering"
 
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:136
-msgid "Workrave crash reporter"
-msgstr ""
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:131
+#, c++-format
+msgid "A new version of {} is available"
+msgstr "En ny version av {} finns tillgänglig"
 
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:218
-msgid "Workrave does not fully support Wayland natively. This option forces the use of X11 on Wayland. Changing this option requires a restart of Workrave."
-msgstr ""
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:139
+#, c++-format
+msgid "{} {} is now available -- you have {}. Would you like to download it now?"
+msgstr "{} {} finns nu tillgänglig. Du har version {}. Vill du hämta uppdateringen nu?"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:148
+msgid "Release notes"
+msgstr "Versionsinformation"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:164
+#, c++-format
+msgid "<h3>Version {}</h3>\n"
+msgstr "<h3>Version {}</h3>\n"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:211
+#, c++-format
+msgid "Version {}\n"
+msgstr "Version {}\n"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:258
+msgid "_Skip this version"
+msgstr "_Hoppa över den här versionen"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:264
+msgid "_Remind me later"
+msgstr "_Påminn mig senare"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:267
+msgid "_Install update"
+msgstr "_Installera uppdateringen"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:274
+msgid "_Close"
+msgstr "_Stäng"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:309
+msgid "Downloading installer"
+msgstr "Hämtar installationsprogrammet"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:312
+msgid "Verifying installer"
+msgstr "Verifierar installationsprogrammet"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:315
+msgid "Running installer"
+msgstr "Kör installationsprogrammet"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
+msgid "Stable"
+msgstr "Stabil"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
+msgid "Release Candidate"
+msgstr "Utgivningskandidat"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
+msgid "Beta"
+msgstr "Beta"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
+msgid "No proxy"
+msgstr "Ingen proxy"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
+msgid "System proxy"
+msgstr "Systemets proxy"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
+msgid "Custom proxy"
+msgstr "Egen proxy"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:234
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:265
+msgid "Software updates"
+msgstr "Programuppdateringar"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:235
+msgid "Auto update"
+msgstr "Automatisk uppdatering"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:236
+msgid "Automatically check for updates"
+msgstr "Sök automatiskt efter uppdateringar"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:238
+msgid "Get updates as soon as they are available"
+msgstr "Hämta uppdateringar så snart de finns tillgängliga"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
+#, fuzzy
+msgid "Release channel"
+msgstr "Uppdateringskanal"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
+#, fuzzy
+msgid "Proxy Type"
+msgstr "Proxytyp"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:260
+#, fuzzy
+msgid "Proxy"
+msgstr "Proxy"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:274
+#, fuzzy
+msgid "Check for _updates"
+msgstr "Sök efter _uppdateringar"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:384
+msgid "Invalid appcast"
+msgstr "Ogiltigt uppdateringsflöde"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:387
+msgid "Failed to download appcast"
+msgstr "Det gick inte att hämta uppdateringsflödet"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:390
+msgid "Failed to download installer"
+msgstr "Det gick inte att hämta installationsprogrammet"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:393
+msgid "Failed to validate installer integrity. Aborting upgrade"
+msgstr "Det gick inte att verifiera installationsprogrammets integritet. Uppdateringen avbryts."
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:396
+msgid "Failed to execute installer"
+msgstr "Det gick inte att köra installationsprogrammet"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:401
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:407
+msgid "Internal failure. Aborting upgrade"
+msgstr "Internt fel. Uppdateringen avbryts."
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:278
+msgid "Lock..."
+msgstr "Lås …"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:282
+msgid "Lock"
+msgstr "Lås"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:286
+msgid "Shutdown"
+msgstr "Stäng av"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:290
+msgid "Suspend"
+msgstr "Vänteläge"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:294
+msgid "Hibernate"
+msgstr "Viloläge"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:298
+msgid "Suspend hybrid"
+msgstr "Hybridviloläge"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:416
+msgid "_Skip"
+msgstr "_Hoppa över"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:426
+msgid "_Postpone"
+msgstr "_Skjut upp"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:596
+msgid "You cannot skip this break while another non-skippable break is overdue."
+msgstr "Du kan inte hoppa över den här pausen. Det finns redan en försenad paus som du måste ta."
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:610
+msgid "You cannot postpone this break while another non-postponable break is overdue."
+msgstr "Du kan inte skjuta upp den här pausen. Det finns redan en försenad paus som inte får skjutas upp."
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:107
+msgid "Crash report details"
+msgstr "Uppgifter i kraschrapporten"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:110
+msgid "Crash details"
+msgstr "Uppgifter om kraschen"
 
 #: ui/app/toolkits/gtkmm/CrashDialog.cc:156
-msgid "Workrave encountered a problem and crashed. Please help us to diagnose and fix this problem by sending a crash report."
-msgstr ""
+msgid "Crash Info"
+msgstr "Kraschinformation"
 
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:64
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:148
-msgid "Workrave has crashed."
-msgstr ""
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:298
+msgid "(file not found or not readable)"
+msgstr "(filen hittades inte eller kan inte läsas)"
 
-#: ui/app/workrave.metainfo.xml:9
-msgid "Workrave is a free program that assists in the recovery and prevention of Repetitive Strain Injury (RSI). It frequently alerts you to take microbreaks, rest breaks and restricts you to your daily computer usage."
-msgstr ""
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:331
+msgid "Crash report"
+msgstr "Kraschrapport"
 
-#: ui/app/Application.cc:657
-msgid "Workrave is in quiet mode. No break windows will appear."
-msgstr ""
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:336
+msgid "Workrave crash reporter"
+msgstr "Workraves kraschrapportering"
 
-#: ui/app/Application.cc:649
-msgid ""
-"Workrave is in suspended mode.\n"
-"Mouse and keyboard activity will not be monitored."
-msgstr ""
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:373
+msgid "Workrave encountered a problem and crashed. Please help us diagnose and fix this problem by sending a crash report."
+msgstr "Workrave stötte på ett problem och kraschade. Skicka gärna en kraschrapport för att hjälpa oss att hitta och åtgärda felet."
 
-#: ui/app/Application.cc:633
-msgid "Workrave is still running. You can access Workrave by clicking on the white sheep icon. Click on this balloon to disable this message"
-msgstr ""
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:395
+msgid "Submit crash report to the Workrave developers"
+msgstr "Skicka en kraschrapport till Workraves utvecklare"
 
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:66
-msgid "Workrave needs to be restarted manually after changing this setting"
-msgstr ""
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:404
+msgid "Details..."
+msgstr "Detaljer …"
 
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:602
-msgid "You cannot postpone this break while another non-postponable break is overdue."
-msgstr ""
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:409
+msgid "<small><i>Shows the crash information and files that will be submitted.</i></small>"
+msgstr "<small><i>Visar vilka uppgifter om kraschen och vilka filer som kommer att skickas.</i></small>"
 
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:588
-msgid "You cannot skip this break while another non-skippable break is overdue."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:641
-msgid "You have chosen to delete your statistics history. Continue?"
-msgstr ""
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:416
+#, fuzzy
+msgid "Additional comments (optional)"
+msgstr "Ytterligare kommentarer (valfritt)"
 
 #: ui/app/toolkits/gtkmm/DailyLimitWindow.cc:54
 msgid ""
@@ -1273,130 +513,1011 @@ msgid ""
 "behind the computer. If your working day is not over yet,\n"
 "find something else to do, such as reviewing a document."
 msgstr ""
-"Du har nått din dagliga gräns. Sluta arbeta med datorn.\n"
-"Om din arbetsdag ännu inte är över, hitta på något\n"
-"annat att göra, såsom granska ett dokument."
+"Du har nått din dagliga gräns. Sluta arbeta vid datorn.\n"
+"Om arbetsdagen inte är slut, välj en annan uppgift,\n"
+"till exempel att läsa ett dokument på papper."
 
-#: ui/app/toolkits/gtkmm/Prelude.cc:37
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:116
-msgid "You need a rest break..."
-msgstr "Du behöver ta en vilopaus..."
+#: ui/app/toolkits/gtkmm/DebugDialog.cc:33
+msgid "Debug log"
+msgstr "Felsökningslogg"
 
-#: ui/app/toolkits/gtkmm/Prelude.cc:39
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:120
-msgid "You should stop for today..."
-msgstr "Du bör sluta för idag..."
+#. Dialog
+#: ui/app/toolkits/gtkmm/DebugDialog.cc:51
+#: ui/app/toolkits/gtkmm/ExercisesDialog.cc:33
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:90
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:137
+msgid "Close"
+msgstr "Stäng"
 
-#: ui/app/Menus.cc:135 ui/applets/mate/src/main.c:372
+#: ui/app/toolkits/gtkmm/ExercisesDialog.cc:29
+msgid "Exercises"
+msgstr "Övningar"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:92
+msgid "Previous"
+msgstr "Föregående"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:93
+msgid "Next"
+msgstr "Nästa"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:112
+msgid "Exercises player"
+msgstr "Övningsvisare"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:146
+msgid "Previous exercise"
+msgstr "Föregående övning"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:147
+msgid "Next exercise"
+msgstr "Nästa övning"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:148
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:325
+msgid "Pause exercises"
+msgstr "Pausa övningarna"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:152
+msgid "End exercises"
+msgstr "Avsluta övningarna"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:317
+msgid "Resume"
+msgstr "Fortsätt"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:317
+msgid "Pause"
+msgstr "Pausa"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:321
+msgid "Resume exercises"
+msgstr "Fortsätt med övningarna"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:203
+msgid "Please relax for a few seconds"
+msgstr "Slappna av i några sekunder"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
+#, fuzzy, c++-format
+msgid "Next rest break in {}"
+msgstr "Nästa vilopaus om {}"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
+#, fuzzy, c++-format
+msgid "Rest break {} overdue"
+msgstr "Vilopausen är {} försenad"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
+#, fuzzy, c++-format
+msgid "Daily limit in {}"
+msgstr "Den dagliga gränsen nås om {}"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
+#, fuzzy, c++-format
+msgid "Daily limit {} overdue"
+msgstr "Den dagliga gränsen överskreds för {} sedan"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:119
+msgid "Orientation"
+msgstr "Orientering"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:120
+msgid "The orientation of the tray"
+msgstr "Meddelandefältets orientering"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:128
+msgid "Foreground color"
+msgstr "Förgrundsfärg"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:129
+msgid "Foreground color for symbolic icons"
+msgstr "Förgrundsfärg för symboliska ikoner"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:136
+msgid "Error color"
+msgstr "Färg för fel"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:136
+msgid "Error color for symbolic icons"
+msgstr "Färg för symboliska felikoner"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:141
+msgid "Warning color"
+msgstr "Färg för varningar"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:142
+msgid "Warning color for symbolic icons"
+msgstr "Färg för symboliska varningsikoner"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:149
+msgid "Success color"
+msgstr "Färg för lyckade åtgärder"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:150
+msgid "Success color for symbolic icons"
+msgstr "Färg för symboliska ikoner för lyckade åtgärder"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:157
+msgid "Padding"
+msgstr "Utfyllnad"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:158
+msgid "Padding that should be put around icons in the tray"
+msgstr "Utrymme runt ikonerna i meddelandefältet"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:167
+msgid "Icon Size"
+msgstr "Ikonstorlek"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:168
+msgid "The pixel size that icons should be forced to, or zero"
+msgstr "Fast ikonstorlek i bildpunkter, eller noll för att behålla standardstorleken"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:45
+msgid "Preferences"
+msgstr "Inställningar"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:100
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:197
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:239
+msgid "Timers"
+msgstr "Timrar"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:116
+msgid "User interface"
+msgstr "Användargränssnitt"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:120
+msgid "General"
+msgstr "Allmänt"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
 #, fuzzy
-msgid "_About"
-msgstr "_Om..."
+msgid "Status Window"
+msgstr "Statusfönster"
 
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:274
-msgid "_Close"
-msgstr ""
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
+msgid "Applet"
+msgstr "Panelprogram"
 
-#: ui/app/Menus.cc:76 ui/applets/mate/src/main.c:366
-msgid "_Exercises"
-msgstr "_Övningar"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:135
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:137
+msgid "Monitoring"
+msgstr "Aktivitetsregistrering"
 
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:267
-msgid "_Install update"
-msgstr ""
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:143
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:145
+msgid "Sounds"
+msgstr "Ljud"
 
-#: ui/app/Menus.cc:88 ui/applets/mate/src/main.c:370
-msgid "_Mode"
-msgstr "_Läge"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:73
+msgid "No blocking"
+msgstr "Ingen blockering"
 
-#: ui/app/Menus.cc:96
-msgid "_Normal"
-msgstr "_Normal"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:74
+msgid "Block input"
+msgstr "Blockera tangentbord och mus"
 
-#: ui/app/Menus.cc:64 ui/applets/mate/src/main.c:360
-msgid "_Open"
-msgstr "_Öppna"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:75
+msgid "Block input and screen"
+msgstr "Blockera tangentbord, mus och skärm"
 
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:418
+#. Options
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:93
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:172
+msgid "Options"
+msgstr "Alternativ"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
 #, fuzzy
-msgid "_Postpone"
-msgstr "_Flytta fram"
+msgid "Block mode"
+msgstr "Blockeringsläge"
 
-#: ui/app/Menus.cc:70 ui/applets/mate/src/main.c:364
-msgid "_Preferences"
-msgstr "_Inställningar"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:115
+msgid "System default"
+msgstr "Systemets standard"
 
-#: ui/app/Menus.cc:138 ui/applets/mate/src/main.c:374
-msgid "_Quit"
-msgstr "_Avsluta"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:156
+msgid "(font not available)"
+msgstr "(typsnittet är inte tillgängligt)"
 
-#: ui/app/Menus.cc:125
-msgid "_Reading mode"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:264
-msgid "_Remind me later"
-msgstr ""
-
-#: ui/app/Menus.cc:73
-msgid "_Rest break"
-msgstr "_Vilopaus"
-
-#: ui/applets/mate/src/main.c:368
-msgid "_Restbreak"
-msgstr "_Vilopaus"
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:408
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
 #, fuzzy
-msgid "_Skip"
-msgstr "_Hoppa över"
+msgid "Language"
+msgstr "Språk"
 
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:258
-msgid "_Skip this version"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:189
+msgid "Start Workrave on logon"
+msgstr "Starta Workrave vid inloggning"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:204
+msgid "Show system tray icon"
+msgstr "Visa en ikon i meddelandefältet"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:205
+msgid "Note that not all desktop environments show system tray icons, or have disabled system tray icons by default."
+msgstr "Vissa skrivbordsmiljöer saknar stöd för ikoner i meddelandefältet eller har dem avstängda som standard."
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:216
+msgid "Force the use of X11 on Wayland (requires restart of Workrave)"
+msgstr "Använd alltid X11 under Wayland (kräver att Workrave startas om)"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:217
+msgid "Workrave does not fully support Wayland natively. This option forces the use of X11 on Wayland. Changing this option requires a restart of Workrave."
+msgstr "Workrave har ännu inte fullt stöd för Wayland. Med den här inställningen använder Workrave alltid X11 under Wayland. Starta om Workrave för att ändringen ska träda i kraft."
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:228
+msgid "Use GNOME Shell extension for showing break prompts on Wayland (EXPERIMENTAL)"
+msgstr "Använd GNOME Shell-tillägget för att visa pauspåminnelser under Wayland (experimentellt)"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:229
+msgid "Workrave can use its GNOME Shell extension to enhance its integration with the desktop environment running on Wayland."
+msgstr "Med tillägget för GNOME Shell kan Workrave fungera bättre tillsammans med skrivbordsmiljön under Wayland."
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
+#, fuzzy
+msgid "Icon Theme"
+msgstr "Ikontema"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:247
+msgid "Light"
+msgstr "Ljust"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:248
+msgid "Dark"
+msgstr "Mörkt"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:249
+msgid "Auto"
+msgstr "Automatiskt"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:250
+#, fuzzy
+msgid "Dark mode"
+msgstr "Mörkt läge"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:433
+msgid "Default"
+msgstr "Standard"
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:56
+msgid "Use alternate monitor"
+msgstr "Använd en annan metod för att registrera aktivitet"
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:63
+msgid "Enable this option if Workrave fails to detect when you are using your computer"
+msgstr "Aktivera detta om Workrave inte märker när du använder datorn."
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:66
+msgid "Workrave needs to be restarted manually after changing this setting"
+msgstr "Du måste starta om Workrave manuellt när du har ändrat den här inställningen."
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
+#, fuzzy
+msgid "Mouse sensitivity"
+msgstr "Muskänslighet"
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:72
+msgid "Number of pixels the mouse should move before it is considered activity."
+msgstr "Antal bildpunkter som muspekaren måste flyttas för att rörelsen ska räknas som aktivitet."
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:88
+msgid "Debug monitoring"
+msgstr "Felsök aktivitetsregistreringen"
+
+#. Options
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:57
+msgid "Sound Options"
+msgstr "Ljudalternativ"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:62
+msgid "No sounds"
+msgstr "Inga ljud"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:63
+msgid "Play sounds using sound card"
+msgstr "Spela upp ljud via ljudkortet"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
+#, fuzzy
+msgid "Volume"
+msgstr "Volym"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
+#, fuzzy
+msgid "Sound"
+msgstr "Ljud"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:92
+#, fuzzy
+msgid "Output device"
+msgstr "Utmatningsenhet"
+
+#. Volume
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:99
+msgid "Mute sounds during rest break and daily limit"
+msgstr "Stäng av ljudet under vilopauser och när den dagliga gränsen nås"
+
+#. Sound themes
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:107
+msgid "Sound Events"
+msgstr "Ljudhändelser"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
+#, fuzzy
+msgid "Sound theme"
+msgstr "Ljudtema"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:138
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:156
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:176
+msgid "Play"
+msgstr "Spela upp"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:143
+msgid "Event"
+msgstr "Händelse"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:159
+msgid "Choose a sound"
+msgstr "Välj ett ljud"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:165
+msgid "Wavefiles"
+msgstr "WAV-filer"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:76
+msgid "Place timers next to each other"
+msgstr "Visa timrarna bredvid varandra"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:77
+msgid "Place micro-break and rest break in one spot"
+msgstr "Visa mikropaus och vilopaus på samma plats"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:78
+msgid "Place rest break and daily limit in one spot"
+msgstr "Visa vilopaus och daglig gräns på samma plats"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:79
+msgid "Place all timers in one spot"
+msgstr "Visa alla timrar på samma plats"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:95
+msgid "Hide"
+msgstr "Dölj"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:96
+msgid "Show"
+msgstr "Visa"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:97
+msgid "Show only when this timer is first due"
+msgstr "Visa bara när den här timern löper ut först"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:100
+msgid "Display"
+msgstr "Visning"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:109
+msgid "The status window stays always on top of other windows"
+msgstr "Visa alltid statusfönstret ovanpå andra fönster"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:119
+msgid "Hide from taskbar and window switcher"
+msgstr "Dölj i aktivitetsfältet och fönsterväxlaren"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:123
+msgid "Show status window"
+msgstr "Visa statusfönstret"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:125
+msgid "Note that the status window is only hidden if the status icon, or an applet is shown. Some desktop environments do not support, or have disabled status icons."
+msgstr "Statusfönstret döljs bara om statusikonen eller ett panelprogram visas. Vissa skrivbordsmiljöer saknar stöd för statusikoner eller har dem avstängda."
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:130
+msgid "Hide title bar"
 msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:131
+msgid "Drag the timers to move the status window. Right-click for the menu."
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:141
+msgid "Show timers in taskbar"
+msgstr "Visa timrar i aktivitetsfältet"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:145
+#, fuzzy
+msgid "Rightmost available space"
+msgstr "(inte tillgänglig)"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:146
+#, fuzzy
+msgid "Leftmost available space"
+msgstr "(typsnittet är inte tillgängligt)"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:147
+msgid "Before application icons"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:148
+msgid "After application icons"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:149
+msgid "Manual"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:152
+#, fuzzy
+msgid "Taskbar position:"
+msgstr "Aktivitetsfältet"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:161
+msgid "Offset from left (%):"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
+#, fuzzy
+msgid "Placement:"
+msgstr "Placering"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
+#, fuzzy
+msgid "Cycle time:"
+msgstr "Tid mellan växlingar"
+
+#. Layout
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:200
+msgid "Micro-break:"
+msgstr "Mikropaus:"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:201
+msgid "Rest break:"
+msgstr "Vilopaus:"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:202
+msgid "Daily limit:"
+msgstr "Daglig gräns:"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:207
+msgid "Fallback applet enabled"
+msgstr "Aktivera reservpanelprogrammet"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:212
+msgid "Show status icon"
+msgstr "Visa statusikon"
+
+#. Enabled/Disabled checkbox
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:63
+msgid "Enable timer"
+msgstr "Aktivera timern"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:83
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:121
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:122
+#, fuzzy
+msgid "Restore defaults"
+msgstr "Systemets standard"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:119
+#, qt-format
+msgid "Restore default settings for “%1”?"
+msgstr ""
+
+#. Prelude frame
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:141
+msgid "Break prompting"
+msgstr "Pauspåminnelser"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:143
+msgid "Prompt before breaking"
+msgstr "Påminn innan pausen börjar"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
+#, fuzzy
+msgid "Maximum number of prompts"
+msgstr "Högsta antal påminnelser"
+
+#. Ignorable
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:175
+msgid "Show 'Postpone' button"
+msgstr "Visa knappen ”Skjut upp”"
+
+#. Skippable
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:179
+msgid "Show 'Skip' button"
+msgstr "Visa knappen ”Hoppa över”"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:191
+msgid "Regard micro-breaks as activity"
+msgstr "Räkna mikropauser som aktivitet"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
+#, fuzzy
+msgid "Number of exercises"
+msgstr "Antal övningar"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:205
+msgid "Start restbreak when screen is locked"
+msgstr "Starta en vilopaus när skärmen låses"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:210
+msgid "Enable shutting down the computer from the rest screen"
+msgstr "Tillåt att datorn stängs av från pausfönstret"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:218
+msgid "Break in quiet-mode"
+msgstr "Paus i tyst läge"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
+msgid "Time before end:"
+msgstr "Tid tills den dagliga gränsen nås:"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
+#, fuzzy
+msgid "Time between breaks"
+msgstr "Tid mellan pauser"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
+#, fuzzy
+msgid "Break duration"
+msgstr "Pausens längd"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
+#, fuzzy
+msgid "Postpone time"
+msgstr "Tid till nästa påminnelse när en paus skjuts upp"
+
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
+#, fuzzy, c++-format
+msgid "Rest break for {}"
+msgstr "Vilopaus i {}"
+
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:163
+msgid "Natural rest break"
+msgstr "Spontan vilopaus"
+
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:163
+msgid "This is your natural rest break."
+msgstr "Det här är en vilopaus som du har tagit på eget initiativ."
+
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:168
+msgid ""
+"This is your rest break. Make sure you stand up and\n"
+"walk away from your computer on a regular basis. Just\n"
+"walk around for a few minutes, stretch, and relax."
+msgstr ""
+"Nu är det dags för en vilopaus. Res dig och gå ifrån\n"
+"datorn med jämna mellanrum. Gå runt några minuter,\n"
+"sträck på dig och slappna av."
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:46
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:114
+msgid "Statistics"
+msgstr "Statistik"
+
+#. Navigation box
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:103
+msgid "Browse history"
+msgstr "Bläddra i historiken"
+
+#. Delete button
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:108
+msgid "Delete all statistics history"
+msgstr "Radera all statistikhistorik"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:115
+msgid "Date:"
+msgstr "Datum:"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:147
+msgid "Breaks"
+msgstr "Pauser"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:155
+msgid "Break prompts"
+msgstr "Pauspåminnelser"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:156
+msgid "The number of times you were prompted to break, excluding repeated prompts for the same break"
+msgstr "Antal gånger du påmindes om en paus. Upprepade påminnelser om samma paus räknas inte."
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:160
+msgid "Repeated prompts"
+msgstr "Upprepade påminnelser"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:161
+msgid "The number of times you were repeatedly prompted to break"
+msgstr "Antal gånger du fick ytterligare en påminnelse om samma paus"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:163
+msgid "Prompted breaks taken"
+msgstr "Pauser efter påminnelse"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:164
+msgid "The number of times you took a break when being prompted"
+msgstr "Antal gånger du tog en paus efter en påminnelse"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:167
+msgid "Natural breaks taken"
+msgstr "Spontana pauser"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:168
+msgid "The number of times you took a break without being prompted"
+msgstr "Antal gånger du tog en paus utan påminnelse"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:170
+msgid "Breaks skipped"
+msgstr "Överhoppade pauser"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:170
+msgid "The number of breaks you skipped"
+msgstr "Antal pauser som du hoppade över"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:172
+msgid "Breaks postponed"
+msgstr "Uppskjutna pauser"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:173
+msgid "The number of breaks you postponed"
+msgstr "Antal pauser som du sköt upp"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:175
+msgid "Overdue time"
+msgstr "Försening"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:175
+msgid "The total time this break was overdue"
+msgstr "Sammanlagd tid som pauser av den här typen blev försenade"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:177
+msgid "Usage"
+msgstr "Användning"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:177
+msgid "Active computer usage"
+msgstr "Aktiv tid vid datorn"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:179
+msgid "Daily"
+msgstr "Per dag"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:180
+msgid "The total computer usage for the selected day"
+msgstr "Sammanlagd tid vid datorn den valda dagen"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:183
+msgid "Weekly"
+msgstr "Per vecka"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:184
+msgid "The total computer usage for the whole week of the selected day"
+msgstr "Sammanlagd tid vid datorn den vecka som den valda dagen ingår i"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:187
+msgid "Monthly"
+msgstr "Per månad"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:188
+msgid "The total computer usage for the whole month of the selected day"
+msgstr "Sammanlagd tid vid datorn den månad som den valda dagen ingår i"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
+#, fuzzy
+msgid "Activity"
+msgstr "Aktivitetsövervakare"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:273
+msgid "Mouse usage:"
+msgstr "Musanvändning:"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:274
+msgid "The total time you were using the mouse"
+msgstr "Den totala tiden du har använt musen"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:275
+msgid "Mouse movement:"
+msgstr "Musrörelser:"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:276
+msgid "The total on-screen mouse movement"
+msgstr "De totala musrörelserna på skärmen"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:278
+msgid "Effective mouse movement:"
+msgstr "Effektiva musrörelser:"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:279
+msgid "The total mouse movement you would have had if you moved your mouse in straight lines between clicks"
+msgstr "De totala musrörelserna du skulle haft om du har rört musen i en rak linje mellan olika klick"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:281
+msgid "Mouse button clicks:"
+msgstr "Klick på musknappar:"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:282
+msgid "The total number of mouse button clicks"
+msgstr "Totalt antal musknappsklick"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:283
+msgid "Keystrokes:"
+msgstr "Tangenttryckningar:"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:283
+msgid "The total number of keys pressed"
+msgstr "Totalt antal tangenter tryckta"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:322
+#, c-format
+msgid "{:%x}, from {:%X} to {:%X}"
+msgstr "{:%x}, från {:%X} till {:%X}"
+
+#. Confirm the user's intention
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:636
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:638
+msgid "Warning"
+msgstr "Varning"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:636
+msgid "You have chosen to delete your statistics history. Continue?"
+msgstr "Du har valt att radera din statistikhistorik. Vill du fortsätta?"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:650
+msgid "Files deleted!"
+msgstr "Filerna har raderats"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:651
+msgid "The files containing your statistics history have been deleted."
+msgstr "Filerna med din statistikhistorik har raderats."
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:653
+msgid "Info"
+msgstr "Information"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:658
+msgid "File deletion failed!"
+msgstr "Det gick inte att radera filerna"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:659
+msgid "The files containing your statistics history could not be deleted. Try again?"
+msgstr "Filerna med din statistikhistorik kunde inte raderas. Vill du försöka igen?"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:661
+msgid "Error"
+msgstr "Fel"
+
+#: ui/app/toolkits/gtkmm/Toolkit.cc:295
+#: ui/applets/gnome3/src/libgnome-panel/WorkraveApplet.c:356
+#: ui/applets/gnome3/src/libpanel-applet-v5/WorkraveApplet.c:366
+#: ui/applets/mate/src/main.c:254 ui/applets/xfce/src/main.c:350
+msgid "This program assists in the prevention and recovery of Repetitive Strain Injury (RSI)."
+msgstr "Programmet hjälper dig att förebygga belastningsskador (RSI) och återhämta dig efter dem."
+
+#: ui/app/toolkits/gtkmm/Ui.cc:83
+msgid "Break prompt"
+msgstr "Pauspåminnelse"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:86
+msgid "Break ignored"
+msgstr "Paus ignorerad"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:89
+msgid "Rest break started"
+msgstr "Vilopaus påbörjad"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:92
+msgid "Rest break ended"
+msgstr "Vilopaus avslutad"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:95
+msgid "Micro-break started"
+msgstr "Mikropaus påbörjad"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:98
+msgid "Micro-break ended"
+msgstr "Mikropaus avslutad"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:104
+msgid "Exercise ended"
+msgstr "Övning avslutad"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:107
+msgid "Exercises ended"
+msgstr "Övningar avslutade"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:110
+msgid "Exercise change"
+msgstr "Byte av övning"
+
+#: ui/app/toolkits/gtkmm/widgets/TimerBoxGtkView.cc:166
+msgid "Take rest break now"
+msgstr "Ta en vilopaus nu"
+
+#: ui/app/toolkits/gtkmm/widgets/TimerBoxGtkView.cc:184
+msgid "Wait"
+msgstr "Vänta"
+
+#: ui/app/workrave.metainfo.xml:5
+msgid "Workrave assists in the recovery and prevention of Repetitive Strain Injury (RSI)"
+msgstr "Workrave hjälper dig att förebygga belastningsskador (RSI) och återhämta dig efter dem"
+
+#: ui/app/workrave.metainfo.xml:9
+msgid "Workrave is a free program that assists in the recovery and prevention of Repetitive Strain Injury (RSI). It frequently alerts you to take microbreaks, rest breaks and restricts you to your daily computer usage."
+msgstr "Workrave är ett fritt program som hjälper dig att förebygga belastningsskador (RSI) och återhämta dig efter dem. Det påminner dig regelbundet om att ta mikropauser och vilopauser och begränsar din dagliga tid vid datorn."
+
+#: ui/app/workrave.metainfo.xml:17
+msgid "The break warning window"
+msgstr "Fönstret med pauspåminnelsen"
+
+#: ui/app/workrave.metainfo.xml:21
+msgid "The restbreak window"
+msgstr "Vilopausfönstret"
+
+#: ui/app/workrave.metainfo.xml:25
+msgid "The main window"
+msgstr "Huvudfönstret"
+
+#: ui/applets/gnome3/src/libgnome-panel/WorkraveModule.c:27
+msgid "Workrave Applet"
+msgstr "Panelprogram för Workrave"
 
 #: ui/applets/mate/src/main.c:362
 msgid "_Statistics"
 msgstr "_Statistik"
 
-#: ui/app/Menus.cc:103
-msgid "_Suspended"
-msgstr "V_iloläge"
+#: ui/applets/mate/src/main.c:368
+msgid "_Restbreak"
+msgstr "_Vilopaus"
 
-#: ui/app/Menus.cc:300
-#, fuzzy, qt-format
-msgid "_Suspended (until %1%)"
-msgstr "V_iloläge"
+#: ui/applets/mate/src/main.c:379
+msgid "Show log"
+msgstr "Visa logg"
 
-#: ui/app/Menus.cc:313
-msgid "_Suspended (until next day)"
-msgstr ""
+#: ui/applets/mate/src/main.c:381
+msgid "Reading mode"
+msgstr "Läsläge"
 
-#: ui/app/Menus.cc:183
-#, fuzzy, qt-format
-msgid "and %1% minutes"
+#: ui/applets/mate/src/main.c:385
+msgid "Normal"
+msgstr "Normalt"
+
+#: ui/data/exercises/exercises.xml.in:4
+msgid "Shoulder-arm stretch"
+msgstr "Stretcha axlar och armar"
+
+#: ui/data/exercises/exercises.xml.in:5
+msgid "Keep one arm horizontally stretched in front of your chest. Push this arm with your other arm towards you until you feel a mild tension in your shoulder. Hold this position briefly, and repeat the exercise for your other arm."
+msgstr "Håll ena armen vågrätt framför bröstet. Dra den mot dig med den andra armen tills det stramar lätt i axeln. Håll kvar en kort stund och upprepa med den andra armen."
+
+#: ui/data/exercises/exercises.xml.in:22
+msgid "Finger stretch"
+msgstr "Stretcha fingrarna"
+
+#: ui/data/exercises/exercises.xml.in:23
+msgid "Separate and stretch your fingers until a mild tension is felt, and hold this for 10 seconds. Relax, then bend your fingers at the knuckles, and hold again for 10 seconds. Repeat this exercise once more."
+msgstr "Spreta med fingrarna och sträck ut dem tills det stramar lätt. Håll kvar i 10 sekunder. Slappna av, böj sedan fingrarna vid knogarna och håll kvar i 10 sekunder. Upprepa övningen en gång till."
+
+#: ui/data/exercises/exercises.xml.in:30
+msgid "Neck tilt stretch"
+msgstr "Stretcha sidan av nacken"
+
+#: ui/data/exercises/exercises.xml.in:31
+msgid "Start with your head in a comfortable straight position. Then, slowly tilt your head to your right shoulder to gently stretch the muscles on the left side of your neck. Hold this position for 5 seconds. Then, tilt your head to the left side to stretch your other side. Do this twice for each side."
+msgstr "Håll huvudet rakt i en bekväm ställning. Luta det långsamt mot höger axel så att det stramar lätt på vänster sida av nacken. Håll kvar i 5 sekunder. Luta sedan huvudet åt vänster för att stretcha den andra sidan. Gör övningen två gånger på varje sida."
+
+#: ui/data/exercises/exercises.xml.in:38
+msgid "Backward shoulder stretch"
+msgstr "Stretcha axlarna med armarna bakom ryggen"
+
+#: ui/data/exercises/exercises.xml.in:39
+msgid "Interlace your fingers behind your back. Then turn your elbows gently inward, while straightening your arms. Hold this position for 5 to 15 seconds, and repeat this exercise twice."
+msgstr "Fläta ihop fingrarna bakom ryggen. Vrid försiktigt armbågarna inåt samtidigt som du sträcker ut armarna. Håll kvar i 5–15 sekunder och upprepa övningen två gånger."
+
+#: ui/data/exercises/exercises.xml.in:45
+msgid "Move the eyes"
+msgstr "Följ skärmkanten med blicken"
+
+#: ui/data/exercises/exercises.xml.in:46
+msgid "Look at the upper left corner of the outside border of your monitor. Follow the border slowly to the upper right corner. Continue to the next corner, until you got around it two times. Then, reverse the exercise."
+msgstr "Titta på skärmens övre vänstra hörn. Följ långsamt ytterkanten med blicken till det övre högra hörnet. Fortsätt från hörn till hörn tills du har följt kanten två varv. Byt sedan riktning."
+
+#: ui/data/exercises/exercises.xml.in:64
+msgid "Train focusing the eyes"
+msgstr "Växla fokus med blicken"
+
+#: ui/data/exercises/exercises.xml.in:65
+msgid "Look for the furthest point you can see behind your monitor. Focus your eyes on the remote point. Then focus on your monitor border. Repeat it. If you cannot look very far from your monitor, face another direction with a longer view. Then switch your focus between a distant object and a pen held at the same distance from your eyes as your monitor."
+msgstr "Leta upp den mest avlägsna punkt du kan se bakom skärmen. Fäst blicken på den och sedan på skärmens kant. Upprepa. Om du inte ser så långt bakom skärmen kan du vända dig åt ett annat håll där du ser längre. Växla då mellan att titta på ett föremål långt bort och på en penna som du håller på samma avstånd som skärmen."
+
+#: ui/data/exercises/exercises.xml.in:72
+msgid "Look into the darkness"
+msgstr "Titta in i mörkret"
+
+#: ui/data/exercises/exercises.xml.in:73
+msgid "Cover your eyes with your palms in such a way that you can still open your eyelids. Now open your eyes and look into the darkness of your palms. This exercise gives better relief to your eyes compared to simply closing them."
+msgstr "Kupa handflatorna över ögonen så att du fortfarande kan öppna dem. Öppna ögonen och titta in i mörkret bakom händerna. Det låter ögonen vila bättre än om du bara blundar."
+
+#: ui/data/exercises/exercises.xml.in:79
+msgid "Move the shoulders"
+msgstr "Rör på axlarna"
+
+#: ui/data/exercises/exercises.xml.in:80
+msgid "Spin your right arm slowly round like a plane propeller beside your body. Do this 4 times forwards, 4 times backwards and relax for a few seconds. Repeat with the left arm."
+msgstr "Gör långsamma cirklar med höger arm vid sidan av kroppen, som en flygplanspropeller. Gör fyra varv framåt och fyra bakåt. Slappna av några sekunder och upprepa med vänster arm."
+
+#: ui/data/exercises/exercises.xml.in:87
+msgid "Move the shoulders up and down"
+msgstr "Höj och sänk axlarna"
+
+#: ui/data/exercises/exercises.xml.in:88
+msgid "Put your hands on the armrests of your chair when you are sitting down and press your body up until your arms are straight. Try to move your head even further by lowering your shoulders. Slowly move back into your chair."
+msgstr "Sitt på en stol och lägg händerna på armstöden. Tryck dig uppåt tills armarna är raka. Sänk axlarna för att lyfta huvudet lite högre. Sänk dig sedan långsamt tillbaka i stolen."
+
+#: ui/data/exercises/exercises.xml.in:125
+msgid "Turn your head"
+msgstr "Vrid på huvudet"
+
+#: ui/data/exercises/exercises.xml.in:126
+msgid "Turn your head left and keep it there for 2 seconds. Then turn your head right and keep it there for 2 seconds."
+msgstr "Vrid huvudet åt vänster och håll kvar i 2 sekunder. Vrid det sedan åt höger och håll kvar i 2 sekunder."
+
+#: ui/libs/commonui/src/Text.cc:71
+#, c-format, qt-format
+msgid "%s%d:%02d:%02d hours"
+msgstr "%s%d:%02d:%02d timmar"
+
+#: ui/libs/commonui/src/Text.cc:75
+#, c-format, qt-format
+msgid "%s%d:%02d minutes"
 msgstr "%s%d:%02d minuter"
 
-#: ui/app/Menus.cc:183
-msgid "and 1 minute"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:52
-msgid "crash details"
-msgstr ""
-
-#: ui/app/org.workrave.Workrave.desktop.in:6
-msgid "typing;break;timer;wrists;health;rsi;"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:325
+#: ui/libs/commonui/src/Text.cc:79
 #, c-format
-msgid "{:%x}, from {:%X} to {:%X}"
-msgstr "{:%x}, från {:%X} till {:%X}"
+msgid "%s%d seconds"
+msgstr "%s%d sekunder"
 
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:139
-#, c++-format
-msgid "{} {} is now available -- you have {}. Would you like to download it now?"
-msgstr ""
+#~ msgid "?"
+#~ msgstr "?"
+
+#, c-format
+#~ msgid "Break in %s"
+#~ msgstr "Paus om %s"
+
+#, c-format
+#~ msgid "Disappears in %s"
+#~ msgstr "Försvinner om %s"
+
+#, c-format
+#~ msgid "Silent in %s"
+#~ msgstr "Tyst om %s"
+
+#, qt-format
+#~ msgid "%1 %2 is now available — you have %3. Would you like to download it now?"
+#~ msgstr "%1 %2 finns nu tillgänglig. Du har version %3. Vill du hämta uppdateringen nu?"
+
+#~ msgid "%1 of %2"
+#~ msgstr "%1 av %2"
+
+#, qt-format
+#~ msgid "%1, from %2 to %3"
+#~ msgstr "%1, från %2 till %3"
+
+#, qt-format
+#~ msgid "%1s"
+#~ msgstr "%1 s"
+
+#, c-format, qt-format
+#~ msgid "%s%d:%02d"
+#~ msgstr "%s%d:%02d"
+
+#, c-format, qt-format
+#~ msgid "%s%d:%02d:%02d"
+#~ msgstr "%s%d:%02d:%02d"
+
+#~ msgid "A cap on how long you'll work at the computer in a day. Workrave nudges you to stop when you reach it."
+#~ msgstr "En gräns för hur länge du arbetar vid datorn under en dag. Workrave påminner dig om att sluta när du når gränsen."
 
 #~ msgid ""
 #~ "A connection has been established with a remote Workrave.\n"
@@ -1405,8 +1526,24 @@ msgstr ""
 #~ "En anslutning har etablerats med en fjärrinstans av Workrave.\n"
 #~ "Denna Workrave använder andra pausinställningar. Lös problemet.."
 
+#~ msgid "A longer break with guided exercises. Workrave suggests one every 30–60 minutes of activity."
+#~ msgstr "En längre paus med vägledda övningar. Workrave föreslår en sådan paus efter 30–60 minuters aktivitet."
+
+#, qt-format
+#~ msgid "A new version of %1 is available"
+#~ msgstr "En ny version av %1 finns tillgänglig"
+
+#~ msgid "A short pause to look away, stretch, and reset. Workrave reminds you several times an hour."
+#~ msgstr "En kort paus för att titta bort från skärmen, sträcka på sig och hämta nya krafter. Workrave påminner dig flera gånger i timmen."
+
+#~ msgid "A · Rings"
+#~ msgstr "A · Ringar"
+
 #~ msgid "About %s"
 #~ msgstr "Om %s"
+
+#~ msgid "About Workrave"
+#~ msgstr "Om Workrave"
 
 #~ msgid "About..."
 #~ msgstr "Om..."
@@ -1418,17 +1555,89 @@ msgstr ""
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Bekräftar begäran om master från klient %s: %d."
 
+#~ msgid "Active time required before a rest break is prompted."
+#~ msgstr "Hur länge du behöver vara aktiv innan du får en påminnelse om en vilopaus."
+
+#~ msgid "Activity detection"
+#~ msgstr "Aktivitetsregistrering"
+
+#~ msgid "Address of the Unix-domain socket used by Workrave."
+#~ msgstr "Adressen till den Unix-domänsocket som Workrave använder."
+
+#~ msgid "Address:  "
+#~ msgstr "Adress:  "
+
+#~ msgid "Adds a Workrave icon to the system tray for quick access."
+#~ msgstr "Visar en Workrave-ikon i meddelandefältet som ger snabb åtkomst till programmet."
+
+#~ msgid "Adds a power button to the rest break window so you can stop work and shut down or sleep the computer."
+#~ msgstr "Lägger till en knapp i vilopausfönstret så att du kan avsluta arbetet och stänga av datorn eller försätta den i strömsparläge."
+
+#~ msgid "Adds power buttons to the daily limit window so you can stop work and shut down or sleep the computer."
+#~ msgstr "Lägger till knappar i fönstret för den dagliga gränsen så att du kan avsluta arbetet och stänga av datorn eller försätta den i strömsparläge."
+
 #~ msgid "Advanced"
 #~ msgstr "Avancerat"
+
+#~ msgid "All in one slot"
+#~ msgstr "Alla på samma plats"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Tillåt inkommande anslutningar"
 
+#~ msgid "Allow local applications to control Workrave through gRPC."
+#~ msgstr "Tillåt lokala program att styra Workrave via gRPC."
+
+#~ msgid "Allow local applications to inspect and control Workrave."
+#~ msgstr "Tillåt lokala program att läsa av och styra Workrave."
+
+#~ msgid "Allows local applications to control Workrave through gRPC. Disabling this closes the server immediately."
+#~ msgstr "Tillåt lokala program att styra Workrave via gRPC. Om du stänger av funktionen stoppas servern omedelbart."
+
+#~ msgid "Always on top"
+#~ msgstr "Alltid överst"
+
 #~ msgid "An exception occurred '%s'"
 #~ msgstr "Ett undantag inträffade \"%s\""
 
+#~ msgid "Are you sure you want to put the computer to sleep?"
+#~ msgstr "Vill du försätta datorn i strömsparläge?"
+
+#~ msgid "Are you sure you want to shut down the computer?"
+#~ msgstr "Vill du stänga av datorn?"
+
+#~ msgid "Authors"
+#~ msgstr "Upphovspersoner"
+
+#~ msgid "B · Bars"
+#~ msgstr "B · Staplar"
+
+#~ msgid "Big ring on the active timer; the others are chips alongside."
+#~ msgstr "Den aktiva timern visas som en stor ring, de andra som små etiketter bredvid."
+
+#~ msgid "Break window covers everything but your wallpaper."
+#~ msgstr "Pausfönstret täcker allt utom skrivbordsbakgrunden."
+
+#~ msgid "C · Focus"
+#~ msgstr "C · Fokus"
+
+#~ msgid "Cancel"
+#~ msgstr "Avbryt"
+
 #~ msgid "Cannot resolve my own hostname. Deactivating distribution."
 #~ msgstr "Kan inte slå upp mitt egna värdnamn. Inaktiverar distribution."
+
+#~ msgid "Choose sound file"
+#~ msgstr "Välj ljudfil"
+
+#~ msgid "Choose which sounds Workrave plays at break events, and adjust the volume."
+#~ msgstr "Välj vilka ljud Workrave ska spela upp när något händer i samband med en paus och ställ in volymen."
+
+#~ msgid "Choose…"
+#~ msgstr "Välj …"
+
+#~ msgid "Clear"
+#~ msgstr "Rensa"
 
 #, fuzzy, c-format
 #~ msgid "Client %s access denied."
@@ -1481,8 +1690,14 @@ msgstr ""
 #~ msgid "Close your eyes and breathe out as long as you can and try to relax. When breathing in, again do it as slowly as possible. Try to count slowly to 8 for each time you breathe in and out. To extra relax your eyes, try closing them in micro pauses too."
 #~ msgstr "Stäng dina ögon och andas ut så länge du kan och försök att slappna av. När du andas in igen, gör det så sakta som möjligt. Försök att räkna sakta till 8 för varje gång du andas ut och in. För att slappna av extra mycket i ögonen, försök att stänga dem i mikropauser."
 
+#~ msgid "Command to execute when the custom screen lock method is selected."
+#~ msgstr "Kommando som körs när en egen metod för skärmlås har valts."
+
 #~ msgid "Configuration conflict"
 #~ msgstr "Konflikt i konfigurationen"
+
+#~ msgid "Confirm"
+#~ msgstr "Bekräfta"
 
 #, fuzzy
 #~ msgid "Connect"
@@ -1492,6 +1707,12 @@ msgstr ""
 #~ msgid "Connecting to %s."
 #~ msgstr "Ansluter till %s."
 
+#~ msgid "Connection"
+#~ msgstr "Anslutning"
+
+#~ msgid "Connection type"
+#~ msgstr "Anslutningstyp"
+
 #, fuzzy, c-format
 #~ msgid "Could not connect to client %s."
 #~ msgstr "Kunde inte ansluta till klient %s: %d."
@@ -1499,11 +1720,35 @@ msgstr ""
 #~ msgid "Could not enable network operation."
 #~ msgstr "Kunde inte aktivera nätverksfunktionen."
 
+#~ msgid "Counts time the screen is locked as part of your break. Prevents being prompted right after you unlock."
+#~ msgstr "Räknar tiden då skärmen är låst som en del av pausen. Då slipper du få en pauspåminnelse direkt när du låser upp skärmen."
+
 #~ msgid "Credits"
 #~ msgstr "Tack till"
 
+#~ msgid "Custom lock command"
+#~ msgstr "Eget kommando för skärmlås"
+
+#~ msgid "Custom screen lock command"
+#~ msgstr "Eget kommando för att låsa skärmen"
+
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Tid mellan växlingar (sekunder)"
+
+#~ msgid "D · Classic"
+#~ msgstr "D · Klassiskt"
+
 #~ msgid "Daily usage"
 #~ msgstr "Daglig användning"
+
+#~ msgid "Debug"
+#~ msgstr "Felsökning"
+
+#~ msgid "Debug Workrave"
+#~ msgstr "Felsök Workrave"
+
+#~ msgid "Delete history"
+#~ msgstr "Radera historik"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Inaktiverar nätverksfunktion."
@@ -1516,8 +1761,32 @@ msgstr ""
 #~ msgid "Disconnecting %s"
 #~ msgstr "Kopplar ner %s."
 
+#~ msgid "Display style"
+#~ msgstr "Visningsstil"
+
+#~ msgid "During a microbreak you're usually still seated. Turn on to limit the time spent at the computer; turn off to limit only active use."
+#~ msgstr "Under en mikropaus sitter du oftast kvar. Aktivera detta för att begränsa tiden du tillbringar vid datorn. Stäng av det för att bara begränsa den aktiva tiden."
+
+#~ msgid "During breaks"
+#~ msgstr "Under pauser"
+
+#~ msgid "Enable gRPC"
+#~ msgstr "Aktivera gRPC"
+
 #~ msgid "Enable networking"
 #~ msgstr "Aktivera nätverk"
+
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Tillåt att datorn stängs av från fönstret för den dagliga gränsen"
+
+#~ msgid "Enable sounds"
+#~ msgstr "Aktivera ljud"
+
+#~ msgid "Enable the gRPC server"
+#~ msgstr "Aktivera gRPC-servern"
+
+#~ msgid "End break early"
+#~ msgstr "Avsluta pausen i förtid"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1526,11 +1795,29 @@ msgstr ""
 #~ "Ange värdnamnet och portnummer till en dator på nätverket\n"
 #~ "som du önskar att ansluta till."
 
+#~ msgid "Exception:"
+#~ msgstr "Undantag:"
+
+#~ msgid "Exercise"
+#~ msgstr "Övning"
+
+#~ msgid "Exercises complete — please relax"
+#~ msgstr "Övningarna är klara. Slappna av en stund."
+
 #~ msgid "Fist roll"
 #~ msgstr "Vrid handen"
 
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Ställ dig med ansiktet mot en vägg (eller liknande). Placera händerna på väggen i skulderhöjd med armbågarna lätt böjda. Tryck kroppen mot väggen utan att ändra vinkel på armbågarna. Tryck dig tillbaka från väggen igen utan att ändra vinkel på armbågarna."
+
+#~ msgid "Group all timers"
+#~ msgstr "Gruppera alla timrar"
+
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Gruppera mikropaus och vilopaus"
+
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Gruppera vilopaus och daglig gräns"
 
 #~ msgid "Host name"
 #~ msgstr "Värdnamn"
@@ -1541,17 +1828,80 @@ msgstr ""
 #~ msgid "Hosts"
 #~ msgstr "Värdar"
 
+#~ msgid "How Workrave behaves on your system, and how forcefully it interrupts."
+#~ msgstr "Välj hur Workrave fungerar på datorn och i vilken utsträckning pauserna ska hindra dig från att fortsätta arbeta."
+
+#~ msgid "How Workrave detects your activity — keyboard, mouse, and system idle state."
+#~ msgstr "Så registrerar Workrave när du använder tangentbordet och musen och när datorn är inaktiv."
+
+#~ msgid "How long each microbreak lasts."
+#~ msgstr "Hur länge varje mikropaus varar."
+
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Hur länge varje vilopaus varar."
+
+#~ msgid "How long you've been using the keyboard or mouse before being prompted."
+#~ msgstr "Hur länge du använder tangentbordet eller musen innan du får en pauspåminnelse."
+
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Jag kunde inte initiera Bonobo"
 
 #~ msgid "I'm now master."
 #~ msgstr "Jag är nu master."
 
+#~ msgid "Icon + tiny progress bar + timecode. Compact and scannable."
+#~ msgstr "En ikon, en liten förloppsindikator och tiden i siffror. Kompakt och lätt att läsa av."
+
+#~ msgid "Icon theme"
+#~ msgstr "Ikontema"
+
+#~ msgid "Identifier of the screen lock method used by break windows. An empty value selects the first available method."
+#~ msgstr "Identifierare för den metod som pausfönstren använder för att låsa skärmen. Lämna värdet tomt för att välja den första tillgängliga metoden."
+
 #~ msgid "Inactive"
 #~ msgstr "Inaktiv"
 
+#~ msgid "Interface color scheme"
+#~ msgstr "Gränssnittets färgschema"
+
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Håll huvudet rakt och käken parallellt med golvet. Flytta långsamt huvudet bakåt (så att du skapar en dubbelhaka). Håll kvar denna position i 2 sekunder och slappna av. Flytta huvudet på samma sätt framåt, håll kvar i 2 sekunder och slappna av igen."
+
+#~ msgid "Keyboard and mouse are blocked. You can still see your desktop."
+#~ msgstr "Tangentbordet och musen blockeras. Du kan fortfarande se skrivbordet."
+
+#~ msgid "Language used for Workrave's interface."
+#~ msgstr "Språket i Workraves gränssnitt."
+
+#~ msgid "Launches Workrave automatically when you sign in."
+#~ msgstr "Startar Workrave automatiskt när du loggar in."
+
+#~ msgid "Layout"
+#~ msgstr "Layout"
+
+#~ msgid "Light or dark colour scheme for the Workrave windows."
+#~ msgstr "Ljust eller mörkt färgschema för Workraves fönster."
+
+#~ msgid "Limit number of prompts"
+#~ msgstr "Begränsa antalet påminnelser"
+
+#~ msgid "Linux display server"
+#~ msgstr "Visningsserver i Linux"
+
+#~ msgid "Lock & power"
+#~ msgstr "Skärmlås och ström"
+
+#~ msgid "Lock method"
+#~ msgstr "Metod för skärmlås"
+
+#~ msgid "Lock screen"
+#~ msgstr "Lås skärmen"
+
+#~ msgid "Micro + Rest together"
+#~ msgstr "Mikropaus och vilopaus tillsammans"
+
+#~ msgid "Micro break:"
+#~ msgstr "Mikropaus:"
 
 #, fuzzy
 #~ msgid "Mode"
@@ -1575,6 +1925,9 @@ msgstr ""
 #~ msgid "Network operation started."
 #~ msgstr "Nätverksfunktion startad."
 
+#~ msgid "Next to each other"
+#~ msgstr "Bredvid varandra"
+
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "Icke-master-klient %s avvisade begäran om master."
@@ -1583,21 +1936,69 @@ msgstr ""
 #~ msgid "Open"
 #~ msgstr "_Öppna"
 
+#~ msgid "Open Workrave"
+#~ msgstr "Öppna Workrave"
+
+#~ msgid "Open debug window"
+#~ msgstr "Öppna felsökningsfönstret"
+
+#~ msgid "Open the debug window to inspect raw activity events and monitor state."
+#~ msgstr "Öppna felsökningsfönstret för att se vilka händelser som registreras och aktivitetsövervakarens aktuella status."
+
 #~ msgid "Password:"
 #~ msgstr "Lösenord:"
+
+#~ msgid "Per-timer visibility"
+#~ msgstr "Visa eller dölj enskilda timrar"
+
+#~ msgid "Play a sound when a break starts or ends."
+#~ msgstr "Spela upp ett ljud när en paus börjar eller slutar."
 
 #~ msgid "Play sounds using built-in speaker"
 #~ msgstr "Spela upp ljud med den inbyggda högtalaren"
 
+#~ msgid "Please stand up and walk away from your computer"
+#~ msgstr "Res dig och gå ifrån datorn en stund"
+
+#~ msgid "Please stop and relax"
+#~ msgstr "Ta en paus och slappna av"
+
 #~ msgid "Port"
 #~ msgstr "Port"
+
+#~ msgid "Port on the loopback interface (127.0.0.1)."
+#~ msgstr "Port på loopbackgränssnittet (127.0.0.1)."
 
 #~ msgid "Port:"
 #~ msgstr "Port:"
 
+#~ msgid "Postpone and skip will unlock after resting"
+#~ msgstr "När du har vilat en stund kan du skjuta upp eller hoppa över pausen"
+
+#~ msgid "Preferred screen lock method"
+#~ msgstr "Föredragen metod för att låsa skärmen"
+
+#~ msgid "Preferred sleep operation"
+#~ msgstr "Föredraget strömsparläge"
+
+#~ msgid "Prelude:"
+#~ msgstr "Förvarning:"
+
+#~ msgid "PreludeManager already started"
+#~ msgstr "PreludeManager har redan startats"
+
+#~ msgid "PreludeManager not initialized"
+#~ msgstr "PreludeManager har inte initierats"
+
+#~ msgid "PreludeManager not started"
+#~ msgstr "PreludeManager har inte startats"
+
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Detta program hjälper till att förebygga och återhämta sig från musarm (RSI)."
+
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Påminn innan gränsen träder i kraft"
 
 #~ msgid "Put your underarm on a table and make a fist. Roll your fist away from your body untill it rests on your nuckles. Keep it for 2 seconds and roll it back. Repeat this 5 times for each hand. If the muscle is stretched to much, let your fingers rest on the table while rolling."
 #~ msgstr "Lägg din underarm på ett bord och knyt handen. Vrid dina hand bort från kroppen tills den vilar på dina knogar. Håll den där i 2 sekunder och vrid den tillbaka. Upprepa denna övning 5 gånger för varje hand. Om muskeln sträcks ut för mycket, låt din fingrar vila på bordet under tiden du vrider."
@@ -1627,6 +2028,9 @@ msgstr ""
 #~ msgid "Relax the eyes"
 #~ msgstr "Slappna av med ögonen"
 
+#~ msgid "Remote control"
+#~ msgstr "Fjärrstyrning"
+
 #, fuzzy, c-format
 #~ msgid "Removing client %s."
 #~ msgstr "Tar bort klient %s."
@@ -1638,8 +2042,23 @@ msgstr ""
 #~ msgid "Requesting master status from %s."
 #~ msgstr "Begär masterstatus från %s."
 
+#~ msgid "Rest + Daily together"
+#~ msgstr "Vilopaus och daglig gräns tillsammans"
+
 #~ msgid "Restbreak"
 #~ msgstr "Vilopaus"
+
+#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
+#~ msgstr "Kör Workrave med XWayland i stället för direkt med Wayland. Du måste starta om Workrave för att ändringen ska träda i kraft."
+
+#~ msgid "Select a light, dark, or automatically detected interface color scheme."
+#~ msgstr "Välj ett ljust eller mörkt färgschema för gränssnittet, eller låt det väljas automatiskt."
+
+#~ msgid "Select the visual style used to display timers."
+#~ msgstr "Välj hur timrarna ska visas."
+
+#~ msgid "Server address"
+#~ msgstr "Serveradress"
 
 #~ msgid "Server port:"
 #~ msgstr "Serverport:"
@@ -1650,8 +2069,38 @@ msgstr ""
 #~ msgid "Shared secret:"
 #~ msgstr "Delad hemlighet:"
 
+#~ msgid "Shell command for locking the screen. When set, appears as 'Custom command' in the lock method list."
+#~ msgstr "Skalkommando som låser skärmen. När du har angett ett kommando kan du välja ”Eget kommando” bland metoderna för skärmlås."
+
 #~ msgid "Show _log"
 #~ msgstr "Visa _logg"
+
+#~ msgid "Show a gentle reminder a few seconds before the break starts."
+#~ msgstr "Visa en diskret påminnelse några sekunder innan pausen börjar."
+
+#~ msgid "Show a gentle reminder a few seconds before the limit is enforced."
+#~ msgstr "Visa en diskret påminnelse några sekunder innan gränsen träder i kraft."
+
+#~ msgid "Show status applet"
+#~ msgstr "Visa status i panelen"
+
+#~ msgid "Show timers separately"
+#~ msgstr "Visa timrarna var för sig"
+
+#~ msgid "Shows the crash information and files that will be submitted."
+#~ msgstr "Visar vilka uppgifter om kraschen och vilka filer som kommer att skickas."
+
+#~ msgid "Silences system audio when a rest break or daily limit begins."
+#~ msgstr "Stänger av systemljudet när en vilopaus börjar eller när den dagliga gränsen nås."
+
+#~ msgid "Sleep action"
+#~ msgstr "Strömsparåtgärd"
+
+#~ msgid "Sound files (*.wav *.mp3 *.ogg);;All files (*)"
+#~ msgstr "Ljudfiler (*.wav *.mp3 *.ogg);;Alla filer (*)"
+
+#~ msgid "Stack Trace:"
+#~ msgstr "Stackspårning:"
 
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Ställ dig vid skrivbordet och placera båda handflatorna på bordet med fingrarna pekandes mot din kropp. Sträck försiktigt handlederna och underarmarna."
@@ -1663,11 +2112,41 @@ msgstr ""
 #~ msgid "Starting %s"
 #~ msgstr "Tyst om %s"
 
+#~ msgid "Stop"
+#~ msgstr "Stoppa"
+
+#~ msgid "Stop All"
+#~ msgstr "Stoppa alla"
+
+#~ msgid "Stop exercises"
+#~ msgstr "Avsluta övningarna"
+
 #~ msgid "Stretch your back"
 #~ msgstr "Strekk ryggen"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Suspendera tidtagare vid inaktivitet"
+
+#~ msgid "System"
+#~ msgstr "System"
+
+#~ msgid "System sleep operation used by break windows."
+#~ msgstr "Det strömsparläge som pausfönstren använder."
+
+#~ msgid "TCP port"
+#~ msgstr "TCP-port"
+
+#~ msgid "TCP port used when the gRPC transport is set to TCP/IP."
+#~ msgstr "TCP-port som används när TCP/IP har valts som transport för gRPC."
+
+#~ msgid "TCP/IP"
+#~ msgstr "TCP/IP"
+
+#~ msgid "TCP/IP (loopback only)"
+#~ msgstr "TCP/IP (endast loopback)"
+
+#~ msgid "Taskbar"
+#~ msgstr "Aktivitetsfältet"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1675,6 +2154,18 @@ msgstr ""
 #~ msgstr ""
 #~ "Följande lista anger de värdar som Workrave ansluter till vid uppstart.\n"
 #~ "Klicka på värdnamnet eller portnumret för att redigera."
+
+#~ msgid "The little always-visible window with your three timers."
+#~ msgstr "Det lilla fönstret som alltid syns och visar dina tre timrar."
+
+#~ msgid "The original Workrave widget — text timers, no transparency."
+#~ msgstr "Workraves ursprungliga utseende med tider i text och ogenomskinlig bakgrund."
+
+#~ msgid "The system-tray or panel applet showing your three timers."
+#~ msgstr "Panelprogrammet som visar de tre timrarna i meddelandefältet eller på panelen."
+
+#~ msgid "Theme"
+#~ msgstr "Tema"
 
 #, fuzzy
 #~ msgid ""
@@ -1686,15 +2177,155 @@ msgstr ""
 #~ "bort från din dator på en regelbunden basis. Gå bara\n"
 #~ "runt i några minuter, stretcha och slappna av."
 
+#~ msgid "Thread:   "
+#~ msgstr "Tråd:   "
+
+#~ msgid "Three circular rings. Closest to the classic look."
+#~ msgstr "Tre ringar. Liknar det klassiska utseendet mest."
+
+#~ msgid "Three ways to render the three timers. Pick whichever reads best at a glance."
+#~ msgstr "Välj det utseende som gör det lättast för dig att läsa av de tre timrarna."
+
+#~ msgid "Time for a break?"
+#~ msgstr "Dags för en paus?"
+
+#~ msgid "Time for a microbreak?"
+#~ msgstr "Dags för en mikropaus?"
+
+#~ msgid "Timer and break state"
+#~ msgstr "Status för timrar och pauser"
+
+#~ msgid "Timer display style"
+#~ msgstr "Timrarnas utseende"
+
+#~ msgid "Timer grouping"
+#~ msgstr "Gruppering av timrar"
+
+#~ msgid "Timer layout"
+#~ msgstr "Timrarnas utseende"
+
+#~ msgid "Timing"
+#~ msgstr "Tidsinställningar"
+
 #~ msgid "Too many alias levels for a locale, may indicate a loop"
 #~ msgstr "För många aliasnivåer för en lokal, kan indikera en slinga"
+
+#~ msgid "Total left"
+#~ msgstr "Tid kvar totalt"
+
+#, fuzzy
+#~ msgid "Total: %1"
+#~ msgstr "Tid kvar totalt"
+
+#, fuzzy, c++-format
+#~ msgid "Total: {}"
+#~ msgstr "Tid kvar totalt"
+
+#~ msgid "Translators"
+#~ msgstr "Översättare"
+
+#~ msgid "Turn off to hide the main window — Workrave still runs from the tray."
+#~ msgstr "Stäng av för att dölja huvudfönstret. Du kan fortfarande nå Workrave från meddelandefältet."
+
+#~ msgid "Turn off to hide the panel applet — Workrave still runs from the tray."
+#~ msgstr "Stäng av för att dölja panelprogrammet. Du kan fortfarande nå Workrave från meddelandefältet."
+
+#~ msgid "Unix domain socket"
+#~ msgstr "Unix-domänsocket"
+
+#~ msgid "Use Sanctuary UI"
+#~ msgstr "Använd gränssnittet Sanctuary"
+
+#~ msgid "Use a Unix-domain socket or a loopback TCP/IP socket."
+#~ msgstr "Använd en Unix-domänsocket eller en TCP/IP-socket på loopbackgränssnittet."
+
+#~ msgid "Use a local Unix-domain socket, or a TCP/IP port bound to this computer only."
+#~ msgstr "Använd en lokal Unix-domänsocket eller en TCP/IP-port som bara kan nås från den här datorn."
+
+#~ msgid "Use the Sanctuary design for break windows and the status window."
+#~ msgstr "Använd utseendet Sanctuary för pausfönstren och statusfönstret."
+
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Använd gränssnittet Sanctuary"
 
 #~ msgid "Username:"
 #~ msgstr "Användarnamn:"
 
+#~ msgid "Uses the Workrave GNOME Shell extension to show break prompts on Wayland. Experimental."
+#~ msgstr "Använder Workraves GNOME Shell-tillägg för att visa pauspåminnelser under Wayland. Funktionen är experimentell."
+
+#~ msgid "Visibility"
+#~ msgstr "Synlighet"
+
+#~ msgid "Visual style used for Workrave's icons."
+#~ msgstr "Utseende på Workraves ikoner."
+
+#~ msgid "What Workrave does to the rest of your screen when a break starts."
+#~ msgstr "Välj vad som ska hända med resten av skärmen när en paus börjar."
+
+#~ msgid "What the Sleep button does — suspend, hibernate, or hybrid sleep."
+#~ msgstr "Välj om strömsparknappen ska sätta datorn i vänteläge, viloläge eller hybridviloläge."
+
+#~ msgid "When enabled, break windows and the status window use the new QML-based design. Restart Workrave after changing this setting."
+#~ msgstr "Med den här inställningen använder pausfönstren och statusfönstret det nya QML-baserade utseendet. Starta om Workrave när du har ändrat inställningen."
+
+#~ msgid "When first due"
+#~ msgstr "När timern löper ut först"
+
+#~ msgid "When off, Workrave keeps reminding you until the break starts."
+#~ msgstr "Om du stänger av detta fortsätter Workrave att påminna dig tills pausen börjar."
+
+#~ msgid "When off, Workrave keeps reminding you until the limit is enforced."
+#~ msgstr "Om du stänger av detta fortsätter Workrave att påminna dig tills gränsen träder i kraft."
+
+#~ msgid "When off, no daily limit prompts will be shown."
+#~ msgstr "Om du stänger av detta får du inga påminnelser om den dagliga gränsen."
+
+#~ msgid "When off, no microbreak prompts will be shown."
+#~ msgstr "Om du stänger av detta får du inga påminnelser om mikropauser."
+
+#~ msgid "When off, no rest break prompts will be shown."
+#~ msgstr "Om du stänger av detta får du inga påminnelser om vilopauser."
+
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Om det här är aktiverat fungerar mikropauserna som i tyst läge. Inga pausfönster visas."
+
+#~ msgid "When postponed, Workrave reminds you again after this long."
+#~ msgstr "Om du skjuter upp pausen dröjer det så här länge innan Workrave påminner dig igen."
+
+#~ msgid "When timers share a slot, switch between them this often."
+#~ msgstr "Hur länge varje timer visas när flera timrar delar plats."
+
+#~ msgid "When today's active time crosses this, the daily-limit window appears."
+#~ msgstr "När din aktiva tid i dag passerar den här gränsen visas fönstret för den dagliga gränsen."
+
+#~ msgid "Where each timer appears. Pair timers into the same slot to save space — Workrave will alternate between them."
+#~ msgstr "Välj var varje timer ska visas. Låt flera timrar dela plats för att spara utrymme. Workrave växlar då mellan dem."
+
+#~ msgid "Whether the postpone button appears on the break window."
+#~ msgstr "Visa knappen ”Skjut upp” i pausfönstret."
+
+#~ msgid "Whether the skip button appears on the break window."
+#~ msgstr "Visa knappen ”Hoppa över” i pausfönstret."
+
+#~ msgid "Which screen-lock backend to use when the Lock button is pressed."
+#~ msgstr "Metod som används för att låsa skärmen när du trycker på låsknappen."
+
 #, fuzzy
 #~ msgid "Workrave failed to start"
 #~ msgstr "Starta Workrave vid uppstart av Windows"
+
+#~ msgid "Workrave has crashed."
+#~ msgstr "Workrave har kraschat."
+
+#~ msgid "Workrave picks this many at random from its library each rest break."
+#~ msgstr "Antal övningar som Workrave väljer slumpmässigt ur sitt bibliotek för varje vilopaus."
+
+#~ msgid "Workrave shows the break window but doesn't interrupt input."
+#~ msgstr "Workrave visar pausfönstret och du kan fortsätta att använda tangentbordet och musen."
+
+#~ msgid "Workrave — Preferences"
+#~ msgstr "Inställningar för Workrave"
 
 #~ msgid "Wrist and lower arm desk stretch"
 #~ msgstr "Sträck ut handled och underarm"
@@ -1729,8 +2360,17 @@ msgstr ""
 #~ msgid "_Show Log..."
 #~ msgstr "_Visa logg..."
 
-#~ msgid "_Translated by"
-#~ msgstr "_Översatt av"
-
 #~ msgid "_Written by"
 #~ msgstr "_Skrivet av"
+
+#~ msgid "e.g. /usr/bin/pmset displaysleepnow"
+#~ msgstr "t.ex. /usr/bin/pmset displaysleepnow"
+
+#~ msgid "gRPC TCP port"
+#~ msgstr "TCP-port för gRPC"
+
+#~ msgid "gRPC transport"
+#~ msgstr "Transport för gRPC"
+
+#~ msgid "of %1"
+#~ msgstr "av %1"

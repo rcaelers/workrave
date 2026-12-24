@@ -7,1277 +7,506 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Workrave Japanese\n"
 "Report-Msgid-Bugs-To: https://github.com/rcaelers/workrave/issues\n"
-"POT-Creation-Date: 2026-05-16 20:30+0200\n"
-"PO-Revision-Date: 2011-02-16 19:24+0100\n"
-"Last-Translator: Masanobu Yokota <masanobu.yokota@nifty.com>\n"
-"Language-Team: Masanobu Yokota <masanobu.yokota@nifty.com>\n"
+"POT-Creation-Date: 2026-12-24 20:45+0100\n"
+"PO-Revision-Date: 2026-11-02 12:00+0900\n"
+"Last-Translator: Lesstep <275432938+rogervokma-stack@users.noreply.github.com>\n"
+"Language-Team: Japanese\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Poedit-Language: Japanese\n"
 "X-Poedit-Country: JAPAN\n"
 "X-Poedit-SourceCharset: utf-8\n"
 
-#: ui/libs/commonui/src/Text.cc:79
-#, c-format
-msgid "%s%d seconds"
-msgstr "%s%d 秒"
-
-#: ui/libs/commonui/src/Text.cc:75
-#, c-format, qt-format
-msgid "%s%d:%02d minutes"
-msgstr "%s%d 分 %02d 秒"
-
-#: ui/libs/commonui/src/Text.cc:71
-#, c-format, qt-format
-msgid "%s%d:%02d:%02d hours"
-msgstr "%s%d 時間 %02d 分 %02d 秒"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:157
-msgid "(font not available)"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:164
-#, c++-format
-msgid "<h3>Version {}</h3>\n"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/Ui.cc:113
-msgid "?"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:131
-#, c++-format
-msgid "A new version of {} is available"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:183
-msgid "Active computer usage"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:271
-msgid "Activity"
-msgstr "操作"
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
-msgid "Applet"
-msgstr "アプレット"
-
-#: ui/app/org.workrave.Workrave.desktop.in:5
-#, fuzzy
-msgid "Assists in the prevention and recovery of Repetitive Strain Injury (RSI)"
-msgstr "Workrave(仕事に夢中？)は反復運動過多損傷 (RSI：Repetitive Strain Injury)を予防し回復を促します。"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:250
-msgid "Auto"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:235
-msgid "Auto update"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:236
-msgid "Automatically check for updates"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:38
-msgid "Backward shoulder stretch"
-msgstr "肩を後ろにストレッチ"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
-msgid "Beta"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:75
-msgid "Block input"
-msgstr "インプットをブロック"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:76
-msgid "Block input and screen"
-msgstr "インプットとスクリーンをブロック"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:96
-msgid "Block mode:"
-msgstr "ブロック（操作禁止）モード："
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:195
-msgid "Break duration:"
-msgstr "休憩時間："
-
-#: ui/app/toolkits/gtkmm/Ui.cc:86
-msgid "Break ignored"
-msgstr "休憩無視"
-
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:264
-#, c-format
-msgid "Break in %s"
-msgstr "休憩まで %s"
-
-#: ui/app/toolkits/gtkmm/Prelude.cc:51
-#, fuzzy, c++-format
-msgid "Break in {}"
-msgstr "休憩まで %s"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:83
-msgid "Break prompt"
-msgstr "休憩のきっかけ"
-
-#. Prelude frame
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:95
-msgid "Break prompting"
-msgstr "休憩のきっかけ"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:161
-msgid "Break prompts"
-msgstr "休憩のきっかけ"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:153
-msgid "Breaks"
-msgstr "休憩"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:178
-msgid "Breaks postponed"
-msgstr "延期された休憩"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:176
-msgid "Breaks skipped"
-msgstr "とばされた休憩"
-
-#. Navigation box
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:108
-msgid "Browse history"
-msgstr "履歴を見る"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:274
-msgid "Check for _Updates"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:150
-#, fuzzy
-msgid "Choose a sound"
-msgstr "サウンドなし"
-
-#. Dialog
-#: ui/app/toolkits/gtkmm/DebugDialog.cc:51
-#: ui/app/toolkits/gtkmm/ExercisesDialog.cc:33
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:90
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:143
-msgid "Close"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:73
-#, fuzzy
-msgid "Cover your eyes with your palms in such a way that you can still open your eyelids. Now open your eyes and look into the darkness of your palms. This exercise gives better relief to your eyes compared to simply closing them."
-msgstr "まぶたを開けたまま手のひらで目を覆ってください。手のひらの中で目を開けて暗い手のひらの中を見てください。この方法は、まぶたを閉じる方法よりも、より、目を休めることが出来ます。"
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:132
-msgid "Crash report"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:49
-msgid "Crash report details"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
-msgid "Custom proxy"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:128
-msgid "Cycle time:"
-msgstr "交互に表示する周期："
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:185
-#, fuzzy
-msgid "Daily"
-msgstr "一日の制限時間"
-
-#. label
-#: ui/app/Application.cc:667 ui/app/toolkits/gtkmm/DailyLimitWindow.cc:46
-#: ui/app/toolkits/gtkmm/DailyLimitWindow.cc:53
-#: ui/app/toolkits/gtkmm/GtkUtil.cc:174 ui/app/toolkits/gtkmm/Ui.cc:44
-#: ui/app/toolkits/gtkmm/Ui.cc:101
-msgid "Daily limit"
-msgstr "一日の制限時間"
-
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:229
-#, c-format
-msgid "Daily limit %s overdue"
-msgstr "一日の制限時間の超過は %s"
-
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:225
-#, c-format
-msgid "Daily limit in %s"
-msgstr "一日の制限時間まで %s"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:135
-msgid "Daily limit:"
-msgstr "一日の制限時間："
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:249
-msgid "Dark"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:251
-#, fuzzy
-msgid "Dark mode:"
-msgstr "ブロック（操作禁止）モード："
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:120
-msgid "Date:"
-msgstr "日付："
-
-#: ui/app/toolkits/gtkmm/DebugDialog.cc:33
-msgid "Debug log"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:88
-msgid "Debug monitoring"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:443
-msgid "Default"
-msgstr ""
-
-#. Delete button
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:113
-msgid "Delete all statistics history"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:171
-msgid "Details..."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:268
-#, c-format
-msgid "Disappears in %s"
-msgstr "消えるまで %s"
-
-#: ui/app/toolkits/gtkmm/Prelude.cc:53
-#, fuzzy, c++-format
-msgid "Disappears in {}"
-msgstr "消えるまで %s"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:97
-msgid "Display"
-msgstr "ディスプレイ"
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:309
-msgid "Downloading installer"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:284
-msgid "Effective mouse movement:"
-msgstr "実効マウス移動距離："
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:163
-msgid "Enable shutting down the computer from the rest screen"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:63
-msgid "Enable this option if Workrave fails to detect when you are using your computer"
-msgstr ""
-
-#. Enabled/Disabled checkbox
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:58
-msgid "Enable timer"
-msgstr "タイマー作動"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:152
-#, fuzzy
-msgid "End exercises"
-msgstr "体操"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:665
-msgid "Error"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:136
-msgid "Error color"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:136
-msgid "Error color for symbolic icons"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:134
-msgid "Event"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/Ui.cc:110
-#, fuzzy
-msgid "Exercise change"
-msgstr "体操終了"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:104
-msgid "Exercise ended"
-msgstr "体操終了"
-
-#: ui/app/toolkits/gtkmm/ExercisesDialog.cc:29
-msgid "Exercises"
-msgstr "体操"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:107
-msgid "Exercises ended"
-msgstr "体操終了"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:112
-msgid "Exercises player"
-msgstr "体操"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:387
-msgid "Failed to download appcast"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:390
-msgid "Failed to download installer"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:396
-msgid "Failed to execute installer"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:393
-msgid "Failed to validate installer integrity. Aborting upgrade"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:139
-#, fuzzy
-msgid "Fallback applet enabled"
-msgstr "アプレットを動作可能にする"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:662
-msgid "File deletion failed!"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:654
-msgid "Files deleted!"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:22
-msgid "Finger stretch"
-msgstr "指を伸ばす"
-
-#: ui/app/platforms/windows/WindowsFocusAssist.cc:80
-#: ui/app/platforms/windows/WindowsFocusAssist.cc:81
-msgid "Focus Assist"
-msgstr ""
-
-#: ui/app/Menus.cc:177
-#, qt-format
-msgid "For %1% hours"
-msgstr ""
-
-#: ui/app/Menus.cc:187
-#, fuzzy, qt-format
-msgid "For %1% minutes"
-msgstr "%s%d 分 %02d 秒"
-
-#: ui/app/Menus.cc:176
-msgid "For 1 hour"
-msgstr ""
-
-#: ui/app/Menus.cc:187
-msgid "For 1 minute"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:217
-msgid "Force the use of X11 on Wayland (requires restart of Workrave)"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:128
-msgid "Foreground color"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:129
-msgid "Foreground color for symbolic icons"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:120
-msgid "General"
-msgstr "一般"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:238
-msgid "Get updates as soon as they are available"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:285
-msgid "Hibernate"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:92
-msgid "Hide"
-msgstr "隠す"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:167
-msgid "Icon Size"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:243
-#, fuzzy
-msgid "Icon Theme:"
-msgstr "サウンド："
-
-#: ui/app/Menus.cc:164
-msgid "Indefinitely"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:657
-msgid "Info"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:39
-msgid "Interlace your fingers behind your back. Then turn your elbows gently inward, while straightening your arms. Hold this position for 5 to 15 seconds, and repeat this exercise twice."
-msgstr "背の後ろで指を組み合わせてください。次に、腕を真っすぐにしたまま、肘をゆっくりと内側に動かしてください。5～15秒間保持します。これを2度繰り返してください"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:401
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:407
-msgid "Internal failure. Aborting upgrade"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:384
-msgid "Invalid appcast"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:5
-msgid "Keep one arm horizontally stretched in front of your chest. Push this arm with your other arm towards you until you feel a mild tension in your shoulder. Hold this position briefly, and repeat the exercise for your other arm."
-msgstr "あなたの胸の前に片方の腕を水平にして伸ばしてください。もう片方の腕で、肩をストレッチするように、胸の方向に押してください。この状態で少し時間を置き、反対の腕も同じように繰り返してください。"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:289
-msgid "Keystrokes:"
-msgstr "キーストローク："
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:176
-msgid "Language:"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:248
-msgid "Light"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:273
-#, fuzzy
-msgid "Lock"
-msgstr "_ロック"
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:269
-#, fuzzy
-msgid "Lock..."
-msgstr "_ロック"
-
-#: ui/data/exercises/exercises.xml.in:46
-msgid "Look at the upper left corner of the outside border of your monitor. Follow the border slowly to the upper right corner. Continue to the next corner, until you got around it two times. Then, reverse the exercise."
-msgstr "モニターの外側の上左隅を見てください。上右隅までゆっくりと視線を移してください。同じように次の隅まで視線を移し、2回転してください。次に反対まわりで同じように行ってください。"
-
-#: ui/data/exercises/exercises.xml.in:65
-msgid "Look for the furthest point you can see behind your monitor. Focus your eyes on the remote point. Then focus on your monitor border. Repeat it. If you cannot look very far from your monitor, face another direction with a longer view. Then switch your focus between a distant object and a pen held at the same distance from your eyes as your monitor."
-msgstr "モニターの向こう側で見ることができる最も遠い場所を捜してください。その場所に目の焦点を合わせてください。次に、モニターの境目を注視してください。それを繰り返してください。モニターの向こう側であまり遠くを見ることができなければ、他の方向で探してください。遠くの場所とモニターと同じくらいの距離に置いた手とを交互に見てください。"
-
-#: ui/data/exercises/exercises.xml.in:72
-msgid "Look into the darkness"
-msgstr "暗い場所を見る"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:101
-msgid "Maximum number of prompts:"
-msgstr "きっかけの最大数："
-
-#. FIXME: duplicate
-#: ui/app/Application.cc:667 ui/app/toolkits/gtkmm/GtkUtil.cc:174
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:48
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:144
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:236 ui/app/toolkits/gtkmm/Ui.cc:38
-msgid "Micro-break"
-msgstr "小休止"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:98
-msgid "Micro-break ended"
-msgstr "小休止終了"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:95
-msgid "Micro-break started"
-msgstr "小休止開始"
-
-#. Layout
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:133
-msgid "Micro-break:"
-msgstr "小休止："
-
-#: ui/app/Application.cc:674 ui/app/Application.cc:678
-#, fuzzy
-msgid "Mode: "
-msgstr "モード(_M)"
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:135
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:137
-msgid "Monitoring"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:193
-msgid "Monthly"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:287
-msgid "Mouse button clicks:"
-msgstr "マウスクリック回数："
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:281
-msgid "Mouse movement:"
-msgstr "マウス移動距離："
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
-msgid "Mouse sensitivity:"
-msgstr "マウス移動距離："
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:279
-msgid "Mouse usage:"
-msgstr "マウス使用時間："
-
-#: ui/data/exercises/exercises.xml.in:45
-msgid "Move the eyes"
-msgstr "目の運動"
-
-#: ui/data/exercises/exercises.xml.in:79
-msgid "Move the shoulders"
-msgstr "肩を動かす"
-
-#: ui/data/exercises/exercises.xml.in:87
-msgid "Move the shoulders up and down"
-msgstr "肩の上下運動"
-
-#. Volume
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:90
-#, fuzzy
-msgid "Mute sounds during rest break and daily limit"
-msgstr "休憩と一日の制限時間を交互に表示"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:173
-msgid "Natural breaks taken"
-msgstr "自発的休憩"
-
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:164
-#, fuzzy
-msgid "Natural rest break"
-msgstr "自発的休憩"
-
-#: ui/data/exercises/exercises.xml.in:30
-msgid "Neck tilt stretch"
-msgstr "首のストレッチ"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:93
-msgid "Next"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:147
-#, fuzzy
-msgid "Next exercise"
-msgstr "体操の回数："
-
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, c-format
-msgid "Next rest break in %s"
-msgstr "次の休憩まで %s"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:74
-msgid "No blocking"
-msgstr "ブロックなし"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
-msgid "No proxy"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:61
-msgid "No sounds"
-msgstr "サウンドなし"
-
-#: ui/applets/mate/src/main.c:385
-#, fuzzy
-msgid "Normal"
-msgstr "通常モード(_N)"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:206
-msgid "Note that not all desktop environments show system tray icons, or have disabled system tray icons by default."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:113
-msgid "Note that the status window is only hidden if the status icon, or an applet is shown. Some desktop environments do not support, or have disabled status icons."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:110
-msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:153
-msgid "Number of exercises:"
-msgstr "体操の回数："
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:72
-msgid "Number of pixels the mouse should move before it is considered activity."
-msgstr ""
-
-#: ui/app/platforms/windows/WindowsFocusAssist.cc:84
-msgid "Operation mode during Focus Assist:"
-msgstr ""
-
-#. Options
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:94
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:126
-msgid "Options"
-msgstr "オプション"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:119
-msgid "Orientation"
-msgstr "方向"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:181
-msgid "Overdue time"
-msgstr "遅延(超過)時間"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:157
-msgid "Padding"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:158
-msgid "Padding that should be put around icons in the tray"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:317
-msgid "Pause"
-msgstr "一時停止"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:148
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:325
-#, fuzzy
-msgid "Pause exercises"
-msgstr "体操の回数："
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:76
-msgid "Place all timers in one spot"
-msgstr "すべてのタイマーを一箇所に交互に表示"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:74
-msgid "Place micro-break and rest break in one spot"
-msgstr "小休止と休憩を交互に表示"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:75
-msgid "Place rest break and daily limit in one spot"
-msgstr "休憩と一日の制限時間を交互に表示"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:73
-msgid "Place timers next to each other"
-msgstr "タイマーを並べて表示"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:127
-msgid "Placement:"
-msgstr "配置方法："
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:129
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:147
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:167
-msgid "Play"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:62
-msgid "Play sounds using sound card"
-msgstr "サウンドカードを使って音を出す"
-
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:202
-msgid "Please relax for a few seconds"
-msgstr "少しの間リラックスしてください"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:210
-msgid "Postpone time:"
-msgstr "延期時間："
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:45
-msgid "Preferences"
-msgstr "設定"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:92
-msgid "Previous"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:146
-msgid "Previous exercise"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:97
-msgid "Prompt before breaking"
-msgstr "休憩の前にきっかけ表示"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:169
-msgid "Prompted breaks taken"
-msgstr "休憩が取られたきっかけ"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
-msgid "Proxy Type:"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:260
-msgid "Proxy:"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:88
-msgid "Put your hands on the armrests of your chair when you are sitting down and press your body up until your arms are straight. Try to move your head even further by lowering your shoulders. Slowly move back into your chair."
-msgstr "座ったまま、いすの肘掛に腕を置いて、腕がまっすぐになるまで、身体を押しあげてください。肩を伸ばして頭をさらに上にあげてください。ゆっくり椅子に戻ってください。"
-
-#: ui/app/Menus.cc:110
-msgid "Q_uiet"
-msgstr "静粛モード(_u)"
-
-#: ui/app/Menus.cc:295
-#, qt-format
-msgid "Q_uiet (until %1%)"
-msgstr ""
-
-#: ui/app/Menus.cc:308
-msgid "Q_uiet (until next day)"
-msgstr ""
-
-#: ui/app/Application.cc:678 ui/app/platforms/windows/WindowsFocusAssist.cc:78
-#: ui/applets/mate/src/main.c:389
-#, fuzzy
-msgid "Quiet"
-msgstr "静粛モード(_u)"
-
-#: ui/applets/mate/src/main.c:381
-msgid "Reading mode"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:144
-msgid "Regard micro-breaks as activity"
-msgstr "小休止を操作とみなす"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
-msgid "Release Candidate"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-msgid "Release channel:"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:148
-msgid "Release notes"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:166
-msgid "Repeated prompts"
-msgstr "繰り返しきっかけ"
-
 #: libs/corenext/src/org.workrave.gschema.xml.in:45
-#, fuzzy
 msgid "Replaced by use-microbreak-activity"
-msgstr "小休止を操作とみなす"
+msgstr "use-microbreak-activityに置き換えられました"
 
-#: ui/app/Application.cc:667 ui/app/toolkits/gtkmm/GtkUtil.cc:174
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:125
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:53
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:168 ui/app/toolkits/gtkmm/Ui.cc:41
-msgid "Rest break"
-msgstr "休憩"
-
-#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, c-format
-msgid "Rest break %s overdue"
-msgstr "休憩時間の遅延は %s"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:92
-msgid "Rest break ended"
-msgstr "休憩終了"
-
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, c-format
-msgid "Rest break for %s"
-msgstr "休憩時間の残り %s"
-
-#: ui/app/toolkits/gtkmm/Ui.cc:89
-msgid "Rest break started"
-msgstr "休憩開始"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:134
-msgid "Rest break:"
-msgstr "休憩："
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:317
-msgid "Resume"
-msgstr "再開"
-
-#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:321
-#, fuzzy
-msgid "Resume exercises"
-msgstr "体操の回数："
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:315
-msgid "Running installer"
-msgstr ""
-
-#: ui/app/Menus.cc:79
-#, fuzzy
-msgid "S_tatistics"
-msgstr "統計"
-
-#: ui/data/exercises/exercises.xml.in:23
-msgid "Separate and stretch your fingers until a mild tension is felt, and hold this for 10 seconds. Relax, then bend your fingers at the knuckles, and hold again for 10 seconds. Repeat this exercise once more."
-msgstr "軽いストレッチを感じられるまで、指を離して伸ばし、10秒間保持してください。リラックスして、指の関節を曲げて、10秒間保持してください。これをもう一度繰り返してください。"
-
-#: ui/app/platforms/windows/WindowsFocusAssist.cc:82
-msgid "Set operation mode based on Windows Focus Assist"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:4
-msgid "Shoulder-arm stretch"
-msgstr "肩と腕のストレッチ"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:93
-msgid "Show"
-msgstr "表示する"
-
-#. Ignorable
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:129
-#, fuzzy
-msgid "Show 'Postpone' button"
-msgstr "「延期」「とばす」ボタン表示"
-
-#. Skippable
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:133
-#, fuzzy
-msgid "Show 'Skip' button"
-msgstr "「延期」「とばす」ボタン表示"
-
-#: ui/applets/mate/src/main.c:379
-#, fuzzy
-msgid "Show log"
-msgstr "ログ(_l)"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:94
-msgid "Show only when this timer is first due"
-msgstr "このタイマーの初めての期限の時だけ表示"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:144
-#, fuzzy
-msgid "Show status icon"
-msgstr "ステータスウィンドウを表示する"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:112
-msgid "Show status window"
-msgstr "ステータスウィンドウを表示する"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:205
-msgid "Show system tray icon"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:277
-#, fuzzy
-msgid "Shutdown"
-msgstr "_シャットダウン"
-
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:272
-#, c-format
-msgid "Silent in %s"
-msgstr "音が消えるまで %s"
-
-#: ui/app/toolkits/gtkmm/Prelude.cc:55
-#, fuzzy, c++-format
-msgid "Silent in {}"
-msgstr "音が消えるまで %s"
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:90
-msgid "Software Update"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:234
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:265
-msgid "Software updates"
-msgstr ""
-
-#. Sound themes
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:98
-msgid "Sound Events"
-msgstr ""
-
-#. Options
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:56
-#, fuzzy
-msgid "Sound Options"
-msgstr "オプション"
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:106
-#, fuzzy
-msgid "Sound Theme:"
-msgstr "サウンド："
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:85
-msgid "Sound:"
-msgstr "サウンド："
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:143
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:145
-#, fuzzy
-msgid "Sounds"
-msgstr "サウンド："
-
-#: ui/data/exercises/exercises.xml.in:80
-msgid "Spin your right arm slowly round like a plane propeller beside your body. Do this 4 times forwards, 4 times backwards and relax for a few seconds. Repeat with the left arm."
-msgstr "右腕を身体に沿わせて、プロペラのようにゆっくり円形にまわしてください。前に4回、後ろに4回まわしたら、数秒間リラックスしてください。左の腕でも同じように繰り返してください。"
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
-msgid "Stable"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:190
-msgid "Start Workrave on logon"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:158
-msgid "Start restbreak when screen is locked"
-msgstr ""
-
-#: ui/data/exercises/exercises.xml.in:31
-msgid "Start with your head in a comfortable straight position. Then, slowly tilt your head to your right shoulder to gently stretch the muscles on the left side of your neck. Hold this position for 5 seconds. Then, tilt your head to the left side to stretch your other side. Do this twice for each side."
-msgstr "先ず、頭をまっすぐにしてください。次に、首の左側の筋肉を伸ばすように、右肩へ頭をゆっくり傾けてください。5秒間保持してください。次に、反対側を伸ばすために左側への頭を傾けてください。各々これを2度繰り返してください。"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:46
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:119
-msgid "Statistics"
-msgstr "統計"
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-msgid "Status Window"
-msgstr "ステータス・ウィンドウ"
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:162
-msgid "Submit crash report to the Workrave developers"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:149
-msgid "Success color"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:150
-msgid "Success color for symbolic icons"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:281
-#, fuzzy
-msgid "Suspend"
-msgstr "一時停止(_S)"
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:289
-#, fuzzy
-msgid "Suspend hybrid"
-msgstr "一時停止(_S)"
-
-#: ui/app/Application.cc:674 ui/app/platforms/windows/WindowsFocusAssist.cc:78
-#: ui/applets/mate/src/main.c:387
-#, fuzzy
-msgid "Suspended"
-msgstr "一時停止(_S)"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:116
-msgid "System default"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
-msgid "System proxy"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/widgets/TimerBoxGtkView.cc:166
-#, fuzzy
-msgid "Take rest break now"
-msgstr "次の休憩まで %s"
-
-#: ui/app/Menus.cc:119
-msgid "Temporarily Quiet..."
-msgstr ""
-
-#: ui/app/Menus.cc:116
-msgid "Temporarily Suspended..."
-msgstr ""
-
-#: ui/app/workrave.metainfo.xml:17
-msgid "The break warning window"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:663
-msgid "The files containing your statistics history could not be deleted. Try again?"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:655
-msgid "The files containing your statistics history have been deleted."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:71
-msgid "The following logging will be attached to the crash report:"
-msgstr ""
-
-#: ui/app/workrave.metainfo.xml:25
-#, fuzzy
-msgid "The main window"
-msgstr "ステータスウィンドウを表示する"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:179
-msgid "The number of breaks you postponed"
-msgstr "延期された休憩の数"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:176
-msgid "The number of breaks you skipped"
-msgstr "とばされた休憩の数"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:170
-msgid "The number of times you took a break when being prompted"
-msgstr "きっかけの後で取られた休憩の数"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:174
-msgid "The number of times you took a break without being prompted"
-msgstr "きっかけ無しに取られた休憩の数"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:162
-msgid "The number of times you were prompted to break, excluding repeated prompts for the same break"
-msgstr "同じ休憩のために繰り返されたきっかけを除く、きっかけの回数"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:167
-msgid "The number of times you were repeatedly prompted to break"
-msgstr "繰り返された休憩のきっかけの数"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:120
-#, fuzzy
-msgid "The orientation of the tray"
-msgstr "トレイの方向。"
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:168
-msgid "The pixel size that icons should be forced to, or zero"
-msgstr ""
-
-#: ui/app/workrave.metainfo.xml:21
-#, fuzzy
-msgid "The restbreak window"
-msgstr "次の休憩まで %s"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:106
-msgid "The status window stays always on top of other windows"
-msgstr "ステータスウィンドウを常に最前面に表示する"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:186
-#, fuzzy
-msgid "The total computer usage for the selected day"
-msgstr "コンピュータ使用時間の合計"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:194
-msgid "The total computer usage for the whole month of the selected day"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:190
-msgid "The total computer usage for the whole week of the selected day"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:285
-msgid "The total mouse movement you would have had if you moved your mouse in straight lines between clicks"
-msgstr "クリックの間に直線距離を移動したと考えた場合の、マウスの移動距離"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:289
-msgid "The total number of keys pressed"
-msgstr "キーが押された回数"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:288
-msgid "The total number of mouse button clicks"
-msgstr "マウスボタンの押された回数"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:282
-msgid "The total on-screen mouse movement"
-msgstr "スクリーン上のマウス移動距離の合計"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:181
-msgid "The total time this break was overdue"
-msgstr "この休憩の遅延(超過)時間の合計"
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:280
-msgid "The total time you were using the mouse"
-msgstr "マウスを使用した時間の合計"
-
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:164
-#, fuzzy
-msgid "This is your natural rest break."
-msgstr "休憩が必要です..."
-
-#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:169
-msgid ""
-"This is your rest break. Make sure you stand up and\n"
-"walk away from your computer on a regular basis. Just\n"
-"walk around for a few minutes, stretch, and relax."
-msgstr ""
-"残りの休憩時間。\n"
-"コンピュータから離れて歩きましょう。\n"
-"しばらくの間、周りを歩き回って、伸びをしてリラックスしましょう。"
-
-#: ui/app/toolkits/gtkmm/Toolkit.cc:294
-#: ui/applets/gnome3/src/libgnome-panel/WorkraveApplet.c:356
-#: ui/applets/gnome3/src/libpanel-applet-v5/WorkraveApplet.c:366
-#: ui/applets/mate/src/main.c:254 ui/applets/xfce/src/main.c:350
-msgid "This program assists in the prevention and recovery of Repetitive Strain Injury (RSI)."
-msgstr "Workrave(仕事に夢中？)は反復運動過多損傷 (RSI：Repetitive Strain Injury)を予防し回復を促します。"
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:188
-msgid "Time before end:"
-msgstr "終了までの時間："
-
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:188
-msgid "Time between breaks:"
-msgstr "休憩までの時間："
-
-#: ui/app/toolkits/gtkmm/Prelude.cc:35
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:112
-msgid "Time for a micro-break?"
-msgstr "小休止の時間？"
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:100
-#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:130
-#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:184
-msgid "Timers"
-msgstr "タイマー"
-
-#: ui/data/exercises/exercises.xml.in:64
-msgid "Train focusing the eyes"
-msgstr "目の焦点合わせ運動"
-
-#: ui/data/exercises/exercises.xml.in:125
-msgid "Turn your head"
-msgstr "頭を回す"
-
-#: ui/data/exercises/exercises.xml.in:126
-msgid "Turn your head left and keep it there for 2 seconds. Then turn your head right and keep it there for 2 seconds."
-msgstr "顔を左に向け2秒保持してください。次に、顔を右に向け2秒保持してください。"
-
-#: ui/app/Menus.cc:196
-msgid "Until next day"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:183
-msgid "Usage"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:229
-msgid "Use GNOME Shell extension for showing break prompts on Wayland (EXPERIMENTAL)"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:56
-msgid "Use alternate monitor"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:116
-msgid "User interface"
-msgstr "ユーザーインターフェース"
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:312
-msgid "Verifying installer"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:211
-#, c++-format
-msgid "Version {}\n"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:82
-msgid "Volume:"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/widgets/TimerBoxGtkView.cc:184
-msgid "Wait"
-msgstr "ウェイト"
-
-#. Confirm the user's intention
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:641
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:643
-msgid "Warning"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:141
-msgid "Warning color"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:142
-msgid "Warning color for symbolic icons"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:156
-msgid "Wavefiles"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:189
-msgid "Weekly"
-msgstr ""
-
-#: ui/app/org.workrave.Workrave.desktop.in:4 ui/app/workrave.metainfo.xml:4
-#: ui/applets/gnome3/src/libgnome-panel/WorkraveModule.c:27
-msgid "Workrave"
-msgstr "Workrave(仕事に夢中?)"
-
-#: ui/applets/gnome3/src/libgnome-panel/WorkraveModule.c:27
-msgid "Workrave Applet"
-msgstr "Workrave(仕事に夢中?) アプレット"
-
-#: ui/app/workrave.metainfo.xml:5
-#, fuzzy
-msgid "Workrave assists in the recovery and prevention of Repetitive Strain Injury (RSI)"
-msgstr "Workrave(仕事に夢中？)は反復運動過多損傷 (RSI：Repetitive Strain Injury)を予防し回復を促します。"
-
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:230
-msgid "Workrave can use its GNOME Shell extension to enhance its integration with the desktop environment running on Wayland."
-msgstr ""
-
-#: ui/app/Application.cc:425
+#: ui/app/Application.cc:423
 msgid "Workrave could not monitor your keyboard and mouse activity.\n"
-msgstr ""
+msgstr "Workraveはキーボードとマウスの操作を監視できませんでした。\n"
 
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:136
-msgid "Workrave crash reporter"
-msgstr ""
+#: ui/app/Application.cc:627
+msgid "Workrave is still running. You can access Workrave by clicking on the white sheep icon. Click on this balloon to disable this message"
+msgstr "Workraveは引き続き実行中です。白い羊のアイコンをクリックすると、Workraveを開けます。このメッセージを表示しないようにするには、このバルーンをクリックしてください。"
 
-#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:218
-msgid "Workrave does not fully support Wayland natively. This option forces the use of X11 on Wayland. Changing this option requires a restart of Workrave."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:156
-msgid "Workrave encountered a problem and crashed. Please help us to diagnose and fix this problem by sending a crash report."
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:64
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:148
-msgid "Workrave has crashed."
-msgstr ""
-
-#: ui/app/workrave.metainfo.xml:9
-msgid "Workrave is a free program that assists in the recovery and prevention of Repetitive Strain Injury (RSI). It frequently alerts you to take microbreaks, rest breaks and restricts you to your daily computer usage."
-msgstr ""
-
-#: ui/app/Application.cc:657
-msgid "Workrave is in quiet mode. No break windows will appear."
-msgstr ""
-
-#: ui/app/Application.cc:649
+#: ui/app/Application.cc:643
 msgid ""
 "Workrave is in suspended mode.\n"
 "Mouse and keyboard activity will not be monitored."
 msgstr ""
+"Workraveは一時停止モードです。\n"
+"マウスとキーボードの操作は監視されません。"
 
-#: ui/app/Application.cc:633
-msgid "Workrave is still running. You can access Workrave by clicking on the white sheep icon. Click on this balloon to disable this message"
+#: ui/app/Application.cc:651
+msgid "Workrave is in quiet mode. No break windows will appear."
+msgstr "Workraveは静粛モードです。休憩ウィンドウは表示されません。"
+
+#. Qt translations expose data from temporary QByteArrays. Copy the labels
+#. before those temporaries are destroyed at the end of this statement.
+#: ui/app/Application.cc:662
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:530
+#: ui/app/toolkits/gtkmm/GtkUtil.cc:176
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:49
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:145
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:233 ui/app/toolkits/gtkmm/Ui.cc:38
+msgid "Micro-break"
+msgstr "小休止"
+
+#: ui/app/Application.cc:662
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:530
+#: ui/app/toolkits/gtkmm/GtkUtil.cc:176
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:126
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:54
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:167 ui/app/toolkits/gtkmm/Ui.cc:41
+msgid "Rest break"
+msgstr "休憩"
+
+#. label
+#: ui/app/Application.cc:662
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:530
+#: ui/app/toolkits/gtkmm/DailyLimitWindow.cc:46
+#: ui/app/toolkits/gtkmm/DailyLimitWindow.cc:53
+#: ui/app/toolkits/gtkmm/GtkUtil.cc:176 ui/app/toolkits/gtkmm/Ui.cc:44
+#: ui/app/toolkits/gtkmm/Ui.cc:101
+msgid "Daily limit"
+msgstr "一日の制限時間"
+
+#: ui/app/Application.cc:669 ui/app/Application.cc:673
+msgid "Mode: "
+msgstr "モード： "
+
+#: ui/app/Application.cc:669 ui/app/platforms/windows/WindowsFocusAssist.cc:78
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:524
+#: ui/applets/mate/src/main.c:387
+msgid "Suspended"
+msgstr "一時停止"
+
+#: ui/app/Application.cc:673 ui/app/platforms/windows/WindowsFocusAssist.cc:78
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:528
+#: ui/applets/mate/src/main.c:389
+msgid "Quiet"
+msgstr "静粛"
+
+#: ui/app/Prelude.cc:35 ui/app/toolkits/gtkmm/PreludeWindow.cc:112
+msgid "Time for a micro-break?"
+msgstr "小休止の時間？"
+
+#: ui/app/Prelude.cc:37 ui/app/toolkits/gtkmm/PreludeWindow.cc:116
+msgid "You need a rest break..."
+msgstr "休憩が必要です..."
+
+#: ui/app/Prelude.cc:39 ui/app/toolkits/gtkmm/PreludeWindow.cc:120
+msgid "You should stop for today..."
+msgstr "今日はもうやめましょう..."
+
+#: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
+#, c++-format
+msgid "Break in {}"
+msgstr "休憩まで{}"
+
+#: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
+#, c++-format
+msgid "Disappears in {}"
+msgstr "消えるまで{}"
+
+#: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
+#, c++-format
+msgid "Silent in {}"
+msgstr "静かになるまで{}"
+
+#: ui/app/Menus.cc:64 ui/applets/mate/src/main.c:360
+msgid "_Open"
+msgstr "開く(_O)"
+
+#: ui/app/Menus.cc:71 ui/applets/mate/src/main.c:364
+msgid "_Preferences"
+msgstr "設定(_P)"
+
+#: ui/app/Menus.cc:75
+msgid "_Rest break"
+msgstr "休憩(_R)"
+
+#: ui/app/Menus.cc:79 ui/applets/mate/src/main.c:366
+msgid "_Exercises"
+msgstr "体操(_E)"
+
+#: ui/app/Menus.cc:82
+msgid "S_tatistics"
+msgstr "統計(_T)"
+
+#: ui/app/Menus.cc:91 ui/applets/mate/src/main.c:370
+msgid "_Mode"
+msgstr "モード(_M)"
+
+#: ui/app/Menus.cc:99
+msgid "_Normal"
+msgstr "通常モード(_N)"
+
+#: ui/app/Menus.cc:106
+msgid "_Suspended"
+msgstr "一時停止(_S)"
+
+#: ui/app/Menus.cc:113
+msgid "Q_uiet"
+msgstr "静粛モード(_u)"
+
+#: ui/app/Menus.cc:119
+msgid "Temporarily Suspended..."
+msgstr "一時的に停止..."
+
+#: ui/app/Menus.cc:122
+msgid "Temporarily Quiet..."
+msgstr "一時的に静粛モード..."
+
+#: ui/app/Menus.cc:128
+msgid "_Reading mode"
+msgstr "閲覧モード(_R)"
+
+#: ui/app/Menus.cc:138 ui/applets/mate/src/main.c:372
+msgid "_About"
+msgstr "バージョン情報(_A)"
+
+#: ui/app/Menus.cc:142 ui/applets/mate/src/main.c:374
+msgid "_Quit"
+msgstr "終了(_Q)"
+
+#: ui/app/Menus.cc:169
+msgid "Indefinitely"
+msgstr "無期限"
+
+#: ui/app/Menus.cc:181
+msgid "For 1 hour"
+msgstr "1時間"
+
+#: ui/app/Menus.cc:182
+#, qt-format
+msgid "For %1% hours"
+msgstr "%1%時間"
+
+#: ui/app/Menus.cc:188
+msgid "and 1 minute"
+msgstr "1分"
+
+#: ui/app/Menus.cc:188
+#, qt-format
+msgid "and %1% minutes"
+msgstr "%1%分"
+
+#: ui/app/Menus.cc:192
+msgid "For 1 minute"
+msgstr "1分間"
+
+#: ui/app/Menus.cc:192
+#, qt-format
+msgid "For %1% minutes"
+msgstr "%1%分間"
+
+#: ui/app/Menus.cc:201
+msgid "Until next day"
+msgstr "翌日まで"
+
+#: ui/app/Menus.cc:297
+#, qt-format
+msgid "Q_uiet (until %1%)"
+msgstr "静粛モード（%1%まで）(_u)"
+
+#: ui/app/Menus.cc:302
+#, qt-format
+msgid "_Suspended (until %1%)"
+msgstr "一時停止（%1%まで）(_S)"
+
+#: ui/app/Menus.cc:310
+msgid "Q_uiet (until next day)"
+msgstr "静粛モード（翌日まで）(_u)"
+
+#: ui/app/Menus.cc:315
+msgid "_Suspended (until next day)"
+msgstr "一時停止（翌日まで）(_S)"
+
+#: ui/app/org.workrave.gui.gschema.xml.in:265
+msgid "Hide the status window from the taskbar"
 msgstr ""
 
-#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:66
-msgid "Workrave needs to be restarted manually after changing this setting"
+#: ui/app/org.workrave.gui.gschema.xml.in:266
+msgid "Hide the status window from the taskbar and window switcher."
 msgstr ""
 
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:602
-msgid "You cannot postpone this break while another non-postponable break is overdue."
+#: ui/app/org.workrave.gui.gschema.xml.in:270
+#, fuzzy
+msgid "Hide the status window title bar"
+msgstr "ステータスウィンドウを表示する"
+
+#: ui/app/org.workrave.gui.gschema.xml.in:271
+msgid "Remove the title bar and borders from the status window. Drag the timers to move it."
 msgstr ""
 
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:588
+#: ui/app/org.workrave.gui.gschema.xml.in:354
+msgid "Audio output device"
+msgstr "オーディオ出力デバイス"
+
+#: ui/app/org.workrave.gui.gschema.xml.in:355
+msgid "Stable identifier of the audio output device. An empty value follows the system default device."
+msgstr "オーディオ出力デバイスの固定識別子です。空の場合は、システムのデフォルトのデバイスに従います。"
+
+#: ui/app/org.workrave.Workrave.desktop.in:4 ui/app/workrave.metainfo.xml:4
+#: ui/applets/gnome3/src/libgnome-panel/WorkraveModule.c:27
+msgid "Workrave"
+msgstr "Workrave"
+
+#: ui/app/org.workrave.Workrave.desktop.in:5
+msgid "Assists in the prevention and recovery of Repetitive Strain Injury (RSI)"
+msgstr "反復運動過多損傷（RSI）の予防と回復を支援します"
+
+#: ui/app/org.workrave.Workrave.desktop.in:6
+msgid "typing;break;timer;wrists;health;rsi;"
+msgstr "typing;break;timer;wrists;health;rsi;タイピング;休憩;タイマー;手首;健康;腱鞘炎;"
+
+#: ui/app/platforms/windows/WindowsFocusAssist.cc:80
+#: ui/app/platforms/windows/WindowsFocusAssist.cc:81
+msgid "Focus Assist"
+msgstr "集中モード（Focus Assist）"
+
+#: ui/app/platforms/windows/WindowsFocusAssist.cc:82
+msgid "Set operation mode based on Windows Focus Assist"
+msgstr "Windowsの集中モードに基づいて動作モードを設定する"
+
+#: ui/app/platforms/windows/WindowsFocusAssist.cc:84
+#, fuzzy
+msgid "Operation mode during Focus Assist:"
+msgstr "集中モード中の動作モード"
+
+#: ui/app/platforms/windows/WindowsTaskbarApplet.cc:731
+msgid "Move"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:90
+msgid "Software Update"
+msgstr "ソフトウェアの更新"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:131
+#, c++-format
+msgid "A new version of {} is available"
+msgstr "{}の新しいバージョンが利用可能です"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:139
+#, c++-format
+msgid "{} {} is now available -- you have {}. Would you like to download it now?"
+msgstr "{} {}が利用可能になりました。お使いのバージョンは{}です。今すぐダウンロードしますか？"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:148
+msgid "Release notes"
+msgstr "リリースノート"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:164
+#, c++-format
+msgid "<h3>Version {}</h3>\n"
+msgstr "<h3>バージョン{}</h3>\n"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:211
+#, c++-format
+msgid "Version {}\n"
+msgstr "バージョン{}\n"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:258
+msgid "_Skip this version"
+msgstr "このバージョンをスキップ(_S)"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:264
+msgid "_Remind me later"
+msgstr "後で通知(_R)"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:267
+msgid "_Install update"
+msgstr "更新をインストール(_I)"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:274
+msgid "_Close"
+msgstr "閉じる(_C)"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:309
+msgid "Downloading installer"
+msgstr "インストーラーをダウンロード中"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:312
+msgid "Verifying installer"
+msgstr "インストーラーを検証中"
+
+#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:315
+msgid "Running installer"
+msgstr "インストーラーを実行中"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
+msgid "Stable"
+msgstr "安定版"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
+msgid "Release Candidate"
+msgstr "リリース候補版"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:231
+msgid "Beta"
+msgstr "ベータ版"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
+msgid "No proxy"
+msgstr "プロキシなし"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
+msgid "System proxy"
+msgstr "システムのプロキシ"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:232
+msgid "Custom proxy"
+msgstr "カスタムプロキシ"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:234
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:265
+msgid "Software updates"
+msgstr "ソフトウェアの更新"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:235
+msgid "Auto update"
+msgstr "自動更新"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:236
+msgid "Automatically check for updates"
+msgstr "更新を自動的に確認する"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:238
+msgid "Get updates as soon as they are available"
+msgstr "更新が利用可能になりしだい取得する"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
+#, fuzzy
+msgid "Release channel"
+msgstr "リリースチャンネル"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
+#, fuzzy
+msgid "Proxy Type"
+msgstr "プロキシの種類"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:260
+#, fuzzy
+msgid "Proxy"
+msgstr "プロキシ"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:274
+#, fuzzy
+msgid "Check for _updates"
+msgstr "更新を確認(_U)"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:384
+msgid "Invalid appcast"
+msgstr "更新情報（appcast）が無効です。"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:387
+msgid "Failed to download appcast"
+msgstr "更新情報（appcast）のダウンロードに失敗しました。"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:390
+msgid "Failed to download installer"
+msgstr "インストーラーのダウンロードに失敗しました。"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:393
+msgid "Failed to validate installer integrity. Aborting upgrade"
+msgstr "インストーラーの整合性の検証に失敗しました。アップグレードを中止します。"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:396
+msgid "Failed to execute installer"
+msgstr "インストーラーの実行に失敗しました。"
+
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:401
+#: ui/app/toolkits/gtkmm/AutoUpdater.cc:407
+msgid "Internal failure. Aborting upgrade"
+msgstr "内部エラーが発生しました。アップグレードを中止します。"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:278
+msgid "Lock..."
+msgstr "ロック..."
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:282
+msgid "Lock"
+msgstr "ロック"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:286
+msgid "Shutdown"
+msgstr "シャットダウン"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:290
+msgid "Suspend"
+msgstr "サスペンド"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:294
+msgid "Hibernate"
+msgstr "休止状態"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:298
+msgid "Suspend hybrid"
+msgstr "ハイブリッドスリープ"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:416
+msgid "_Skip"
+msgstr "スキップ(_S)"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:426
+msgid "_Postpone"
+msgstr "延期(_P)"
+
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:596
 msgid "You cannot skip this break while another non-skippable break is overdue."
-msgstr ""
+msgstr "スキップできない別の休憩が遅れている間は、この休憩をスキップできません。"
 
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:641
-msgid "You have chosen to delete your statistics history. Continue?"
-msgstr ""
+#: ui/app/toolkits/gtkmm/BreakWindow.cc:610
+msgid "You cannot postpone this break while another non-postponable break is overdue."
+msgstr "延期できない別の休憩が遅れている間は、この休憩を延期できません。"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:107
+msgid "Crash report details"
+msgstr "クラッシュレポートの詳細"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:110
+msgid "Crash details"
+msgstr "クラッシュの詳細"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:156
+msgid "Crash Info"
+msgstr "クラッシュ情報"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:298
+msgid "(file not found or not readable)"
+msgstr "（ファイルが見つからないか、読み取れません）"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:331
+msgid "Crash report"
+msgstr "クラッシュレポート"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:336
+msgid "Workrave crash reporter"
+msgstr "Workraveクラッシュレポーター"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:373
+msgid "Workrave encountered a problem and crashed. Please help us diagnose and fix this problem by sending a crash report."
+msgstr "Workraveで問題が発生し、クラッシュしました。クラッシュレポートを送信して、問題の診断と修正にご協力ください。"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:395
+msgid "Submit crash report to the Workrave developers"
+msgstr "クラッシュレポートをWorkraveの開発者に送信する"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:404
+msgid "Details..."
+msgstr "詳細..."
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:409
+msgid "<small><i>Shows the crash information and files that will be submitted.</i></small>"
+msgstr "<small><i>送信されるクラッシュ情報とファイルを表示します。</i></small>"
+
+#: ui/app/toolkits/gtkmm/CrashDialog.cc:416
+#, fuzzy
+msgid "Additional comments (optional)"
+msgstr "追加のコメント（任意）"
 
 #: ui/app/toolkits/gtkmm/DailyLimitWindow.cc:54
 msgid ""
@@ -1289,126 +518,992 @@ msgstr ""
 "まだ、勤務時間が残っているのでしたら、書類調べなどのほかの仕事を\n"
 "してください。"
 
-#: ui/app/toolkits/gtkmm/Prelude.cc:37
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:116
-msgid "You need a rest break..."
-msgstr "休憩が必要です..."
+#: ui/app/toolkits/gtkmm/DebugDialog.cc:33
+msgid "Debug log"
+msgstr "デバッグログ"
 
-#: ui/app/toolkits/gtkmm/Prelude.cc:39
-#: ui/app/toolkits/gtkmm/PreludeWindow.cc:120
-msgid "You should stop for today..."
-msgstr "今日はもうやめましょう..."
+#. Dialog
+#: ui/app/toolkits/gtkmm/DebugDialog.cc:51
+#: ui/app/toolkits/gtkmm/ExercisesDialog.cc:33
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:90
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:137
+msgid "Close"
+msgstr "閉じる"
 
-#: ui/app/Menus.cc:135 ui/applets/mate/src/main.c:372
+#: ui/app/toolkits/gtkmm/ExercisesDialog.cc:29
+msgid "Exercises"
+msgstr "体操"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:92
+msgid "Previous"
+msgstr "前へ"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:93
+msgid "Next"
+msgstr "次へ"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:112
+msgid "Exercises player"
+msgstr "体操"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:146
+msgid "Previous exercise"
+msgstr "前の体操"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:147
+msgid "Next exercise"
+msgstr "次の体操"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:148
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:325
+msgid "Pause exercises"
+msgstr "体操を一時停止"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:152
+msgid "End exercises"
+msgstr "体操を終了"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:317
+msgid "Resume"
+msgstr "再開"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:317
+msgid "Pause"
+msgstr "一時停止"
+
+#: ui/app/toolkits/gtkmm/ExercisesPanel.cc:321
+msgid "Resume exercises"
+msgstr "体操を再開"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:203
+msgid "Please relax for a few seconds"
+msgstr "少しの間リラックスしてください"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
+#, fuzzy, c++-format
+msgid "Next rest break in {}"
+msgstr "次の休憩まで{}"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
+#, fuzzy, c++-format
+msgid "Rest break {} overdue"
+msgstr "休憩が{}遅れています"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
+#, fuzzy, c++-format
+msgid "Daily limit in {}"
+msgstr "一日の制限時間まで{}"
+
+#: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
+#, fuzzy, c++-format
+msgid "Daily limit {} overdue"
+msgstr "一日の制限時間を{}超えています"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:119
+msgid "Orientation"
+msgstr "方向"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:120
+msgid "The orientation of the tray"
+msgstr "トレイの方向"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:128
+msgid "Foreground color"
+msgstr "前景色"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:129
+msgid "Foreground color for symbolic icons"
+msgstr "シンボリックアイコンの前景色"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:136
+msgid "Error color"
+msgstr "エラーの色"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:136
+msgid "Error color for symbolic icons"
+msgstr "シンボリックアイコンのエラーの色"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:141
+msgid "Warning color"
+msgstr "警告の色"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:142
+msgid "Warning color for symbolic icons"
+msgstr "シンボリックアイコンの警告の色"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:149
+msgid "Success color"
+msgstr "成功の色"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:150
+msgid "Success color for symbolic icons"
+msgstr "シンボリックアイコンの成功の色"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:157
+msgid "Padding"
+msgstr "パディング"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:158
+msgid "Padding that should be put around icons in the tray"
+msgstr "トレイ内のアイコンの周囲に設けるパディング"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:167
+msgid "Icon Size"
+msgstr "アイコンサイズ"
+
+#: ui/app/toolkits/gtkmm/platforms/unix/gtktrayicon.c:168
+msgid "The pixel size that icons should be forced to, or zero"
+msgstr "アイコンを強制的に合わせるピクセルサイズ、または0"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:45
+msgid "Preferences"
+msgstr "設定"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:100
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:197
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:239
+msgid "Timers"
+msgstr "タイマー"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:116
+msgid "User interface"
+msgstr "ユーザーインターフェース"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:120
+msgid "General"
+msgstr "一般"
+
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
 #, fuzzy
-msgid "_About"
-msgstr "workrave(仕事に夢中?)について(_A)"
+msgid "Status Window"
+msgstr "ステータスウィンドウ"
 
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:274
-msgid "_Close"
-msgstr ""
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
+msgid "Applet"
+msgstr "アプレット"
 
-#: ui/app/Menus.cc:76 ui/applets/mate/src/main.c:366
-msgid "_Exercises"
-msgstr "体操(_E)"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:135
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:137
+msgid "Monitoring"
+msgstr "監視"
 
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:267
-msgid "_Install update"
-msgstr ""
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:143
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:145
+msgid "Sounds"
+msgstr "サウンド"
 
-#: ui/app/Menus.cc:88 ui/applets/mate/src/main.c:370
-msgid "_Mode"
-msgstr "モード(_M)"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:73
+msgid "No blocking"
+msgstr "ブロックなし"
 
-#: ui/app/Menus.cc:96
-msgid "_Normal"
-msgstr "通常モード(_N)"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:74
+msgid "Block input"
+msgstr "入力をブロック"
 
-#: ui/app/Menus.cc:64 ui/applets/mate/src/main.c:360
-msgid "_Open"
-msgstr "開く(_O)"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:75
+msgid "Block input and screen"
+msgstr "入力と画面をブロック"
 
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:418
+#. Options
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:93
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:172
+msgid "Options"
+msgstr "オプション"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
 #, fuzzy
-msgid "_Postpone"
-msgstr "_延期"
+msgid "Block mode"
+msgstr "ブロック（操作禁止）モード"
 
-#: ui/app/Menus.cc:70 ui/applets/mate/src/main.c:364
-msgid "_Preferences"
-msgstr "設定(_P)"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:115
+msgid "System default"
+msgstr "システムのデフォルト"
 
-#: ui/app/Menus.cc:138 ui/applets/mate/src/main.c:374
-msgid "_Quit"
-msgstr "終了(_Q)"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:156
+msgid "(font not available)"
+msgstr "（フォントを利用できません）"
 
-#: ui/app/Menus.cc:125
-msgid "_Reading mode"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:264
-msgid "_Remind me later"
-msgstr ""
-
-#: ui/app/Menus.cc:73
-msgid "_Rest break"
-msgstr "休憩(_R)"
-
-#: ui/applets/mate/src/main.c:368
-msgid "_Restbreak"
-msgstr "休憩(_R)"
-
-#: ui/app/toolkits/gtkmm/BreakWindow.cc:408
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
 #, fuzzy
-msgid "_Skip"
-msgstr "_とばす"
+msgid "Language"
+msgstr "言語"
 
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:258
-msgid "_Skip this version"
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:189
+msgid "Start Workrave on logon"
+msgstr "ログイン時にWorkraveを起動する"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:204
+msgid "Show system tray icon"
+msgstr "システムトレイにアイコンを表示する"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:205
+msgid "Note that not all desktop environments show system tray icons, or have disabled system tray icons by default."
+msgstr "すべてのデスクトップ環境がシステムトレイアイコンを表示するわけではなく、初期状態で無効になっている環境もあります。"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:216
+msgid "Force the use of X11 on Wayland (requires restart of Workrave)"
+msgstr "WaylandでX11の使用を強制する（Workraveの再起動が必要）"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:217
+msgid "Workrave does not fully support Wayland natively. This option forces the use of X11 on Wayland. Changing this option requires a restart of Workrave."
+msgstr "WorkraveはWaylandのネイティブ動作に完全には対応していません。このオプションは、Wayland上でX11の使用を強制します。変更後はWorkraveの再起動が必要です。"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:228
+msgid "Use GNOME Shell extension for showing break prompts on Wayland (EXPERIMENTAL)"
+msgstr "Waylandで休憩の呼びかけを表示するためにGNOME Shell拡張機能を使用する（実験的）"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:229
+msgid "Workrave can use its GNOME Shell extension to enhance its integration with the desktop environment running on Wayland."
+msgstr "Waylandで動作するデスクトップ環境との統合を強化するために、WorkraveのGNOME Shell拡張機能を使用できます。"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
+#, fuzzy
+msgid "Icon Theme"
+msgstr "アイコンテーマ"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:247
+msgid "Light"
+msgstr "ライト"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:248
+msgid "Dark"
+msgstr "ダーク"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:249
+msgid "Auto"
+msgstr "自動"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:250
+#, fuzzy
+msgid "Dark mode"
+msgstr "ダークモード"
+
+#: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:433
+msgid "Default"
+msgstr "デフォルト"
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:56
+msgid "Use alternate monitor"
+msgstr "代替の監視機能を使用する"
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:63
+msgid "Enable this option if Workrave fails to detect when you are using your computer"
+msgstr "Workraveがコンピューターの使用を検出できない場合は、このオプションを有効にしてください。"
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:66
+msgid "Workrave needs to be restarted manually after changing this setting"
+msgstr "この設定を変更した後は、Workraveを手動で再起動する必要があります。"
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
+#, fuzzy
+msgid "Mouse sensitivity"
+msgstr "マウスの感度"
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:72
+msgid "Number of pixels the mouse should move before it is considered activity."
+msgstr "マウスの移動が操作とみなされるために必要なピクセル数です。"
+
+#: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:88
+msgid "Debug monitoring"
+msgstr "監視のデバッグ"
+
+#. Options
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:57
+msgid "Sound Options"
+msgstr "サウンドのオプション"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:62
+msgid "No sounds"
+msgstr "サウンドなし"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:63
+msgid "Play sounds using sound card"
+msgstr "サウンドカードを使って音を出す"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
+#, fuzzy
+msgid "Volume"
+msgstr "音量"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
+#, fuzzy
+msgid "Sound"
+msgstr "サウンド"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:92
+#, fuzzy
+msgid "Output device"
+msgstr "出力デバイス"
+
+#. Volume
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:99
+msgid "Mute sounds during rest break and daily limit"
+msgstr "休憩と一日の制限時間の間はサウンドをミュートする"
+
+#. Sound themes
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:107
+msgid "Sound Events"
+msgstr "サウンドイベント"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
+#, fuzzy
+msgid "Sound theme"
+msgstr "サウンドテーマ"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:138
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:156
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:176
+msgid "Play"
+msgstr "再生"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:143
+msgid "Event"
+msgstr "イベント"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:159
+msgid "Choose a sound"
+msgstr "サウンドを選択"
+
+#: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:165
+msgid "Wavefiles"
+msgstr "WAVファイル"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:76
+msgid "Place timers next to each other"
+msgstr "タイマーを並べて表示"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:77
+msgid "Place micro-break and rest break in one spot"
+msgstr "小休止と休憩を交互に表示"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:78
+msgid "Place rest break and daily limit in one spot"
+msgstr "休憩と一日の制限時間を交互に表示"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:79
+msgid "Place all timers in one spot"
+msgstr "すべてのタイマーを一箇所に交互に表示"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:95
+msgid "Hide"
+msgstr "表示しない"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:96
+msgid "Show"
+msgstr "表示する"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:97
+msgid "Show only when this timer is first due"
+msgstr "このタイマーの初めての期限の時だけ表示"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:100
+msgid "Display"
+msgstr "表示"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:109
+msgid "The status window stays always on top of other windows"
+msgstr "ステータスウィンドウを常に最前面に表示する"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:119
+msgid "Hide from taskbar and window switcher"
 msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:123
+msgid "Show status window"
+msgstr "ステータスウィンドウを表示する"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:125
+msgid "Note that the status window is only hidden if the status icon, or an applet is shown. Some desktop environments do not support, or have disabled status icons."
+msgstr "ステータスウィンドウを隠せるのは、ステータスアイコンまたはアプレットが表示されている場合だけです。ステータスアイコンに対応していない、または無効にしているデスクトップ環境もあります。"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:130
+msgid "Hide title bar"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:131
+msgid "Drag the timers to move the status window. Right-click for the menu."
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:141
+msgid "Show timers in taskbar"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:145
+msgid "Rightmost available space"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:146
+#, fuzzy
+msgid "Leftmost available space"
+msgstr "（フォントを利用できません）"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:147
+msgid "Before application icons"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:148
+msgid "After application icons"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:149
+msgid "Manual"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:152
+msgid "Taskbar position:"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:161
+msgid "Offset from left (%):"
+msgstr ""
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
+#, fuzzy
+msgid "Placement:"
+msgstr "配置"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
+#, fuzzy
+msgid "Cycle time:"
+msgstr "交互に表示する周期"
+
+#. Layout
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:200
+msgid "Micro-break:"
+msgstr "小休止："
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:201
+msgid "Rest break:"
+msgstr "休憩："
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:202
+msgid "Daily limit:"
+msgstr "一日の制限時間："
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:207
+msgid "Fallback applet enabled"
+msgstr "フォールバックアプレットを有効にする"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:212
+msgid "Show status icon"
+msgstr "ステータスアイコンを表示する"
+
+#. Enabled/Disabled checkbox
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:63
+msgid "Enable timer"
+msgstr "タイマーを有効にする"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:83
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:121
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:122
+#, fuzzy
+msgid "Restore defaults"
+msgstr "システムのデフォルト"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:119
+#, qt-format
+msgid "Restore default settings for “%1”?"
+msgstr ""
+
+#. Prelude frame
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:141
+msgid "Break prompting"
+msgstr "休憩の呼びかけ"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:143
+msgid "Prompt before breaking"
+msgstr "休憩の前に呼びかけを表示"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
+#, fuzzy
+msgid "Maximum number of prompts"
+msgstr "呼びかけの最大回数"
+
+#. Ignorable
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:175
+msgid "Show 'Postpone' button"
+msgstr "「延期」ボタンを表示する"
+
+#. Skippable
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:179
+msgid "Show 'Skip' button"
+msgstr "「スキップ」ボタンを表示する"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:191
+msgid "Regard micro-breaks as activity"
+msgstr "小休止を操作とみなす"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
+#, fuzzy
+msgid "Number of exercises"
+msgstr "体操の数"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:205
+msgid "Start restbreak when screen is locked"
+msgstr "画面がロックされたときに休憩を開始する"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:210
+msgid "Enable shutting down the computer from the rest screen"
+msgstr "休憩画面からコンピューターをシャットダウンできるようにする"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:218
+#, fuzzy
+msgid "Break in quiet-mode"
+msgstr "休憩無視"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
+msgid "Time before end:"
+msgstr "終了までの時間："
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
+#, fuzzy
+msgid "Time between breaks"
+msgstr "休憩の間隔"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
+#, fuzzy
+msgid "Break duration"
+msgstr "休憩時間"
+
+#: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
+#, fuzzy
+msgid "Postpone time"
+msgstr "延期時間"
+
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
+#, fuzzy, c++-format
+msgid "Rest break for {}"
+msgstr "{}の休憩"
+
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:163
+msgid "Natural rest break"
+msgstr "自発的休憩"
+
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:163
+msgid "This is your natural rest break."
+msgstr "これは自発的な休憩です。"
+
+#: ui/app/toolkits/gtkmm/RestBreakWindow.cc:168
+msgid ""
+"This is your rest break. Make sure you stand up and\n"
+"walk away from your computer on a regular basis. Just\n"
+"walk around for a few minutes, stretch, and relax."
+msgstr ""
+"これは休憩です。席を立って、定期的に\n"
+"コンピューターから離れて歩きましょう。\n"
+"しばらくの間、周りを歩き回って、伸びをしてリラックスしましょう。"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:46
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:114
+msgid "Statistics"
+msgstr "統計"
+
+#. Navigation box
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:103
+msgid "Browse history"
+msgstr "履歴を見る"
+
+#. Delete button
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:108
+msgid "Delete all statistics history"
+msgstr "統計の履歴をすべて削除"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:115
+msgid "Date:"
+msgstr "日付："
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:147
+msgid "Breaks"
+msgstr "休憩"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:155
+msgid "Break prompts"
+msgstr "休憩の呼びかけ"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:156
+msgid "The number of times you were prompted to break, excluding repeated prompts for the same break"
+msgstr "同じ休憩への繰り返しを除いた、休憩の呼びかけの回数"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:160
+msgid "Repeated prompts"
+msgstr "繰り返しの呼びかけ"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:161
+msgid "The number of times you were repeatedly prompted to break"
+msgstr "休憩の呼びかけを繰り返した回数"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:163
+msgid "Prompted breaks taken"
+msgstr "呼びかけで取った休憩"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:164
+msgid "The number of times you took a break when being prompted"
+msgstr "呼びかけの後に休憩を取った回数"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:167
+msgid "Natural breaks taken"
+msgstr "自発的休憩"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:168
+msgid "The number of times you took a break without being prompted"
+msgstr "呼びかけなしで休憩を取った回数"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:170
+msgid "Breaks skipped"
+msgstr "スキップした休憩"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:170
+msgid "The number of breaks you skipped"
+msgstr "休憩をスキップした回数"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:172
+msgid "Breaks postponed"
+msgstr "延期された休憩"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:173
+msgid "The number of breaks you postponed"
+msgstr "延期された休憩の数"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:175
+msgid "Overdue time"
+msgstr "超過時間"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:175
+msgid "The total time this break was overdue"
+msgstr "この休憩が予定を超えた時間の合計"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:177
+msgid "Usage"
+msgstr "使用時間"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:177
+msgid "Active computer usage"
+msgstr "コンピューターの操作時間"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:179
+msgid "Daily"
+msgstr "一日"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:180
+msgid "The total computer usage for the selected day"
+msgstr "選択した日のコンピューター使用時間の合計"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:183
+msgid "Weekly"
+msgstr "一週間"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:184
+msgid "The total computer usage for the whole week of the selected day"
+msgstr "選択した日を含む週全体のコンピューター使用時間の合計"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:187
+msgid "Monthly"
+msgstr "一か月"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:188
+msgid "The total computer usage for the whole month of the selected day"
+msgstr "選択した日を含む月全体のコンピューター使用時間の合計"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
+#, fuzzy
+msgid "Activity"
+msgstr "操作モニター"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:273
+msgid "Mouse usage:"
+msgstr "マウス使用時間："
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:274
+msgid "The total time you were using the mouse"
+msgstr "マウスを使用した時間の合計"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:275
+msgid "Mouse movement:"
+msgstr "マウス移動距離："
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:276
+msgid "The total on-screen mouse movement"
+msgstr "スクリーン上のマウス移動距離の合計"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:278
+msgid "Effective mouse movement:"
+msgstr "実効マウス移動距離："
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:279
+msgid "The total mouse movement you would have had if you moved your mouse in straight lines between clicks"
+msgstr "クリックの間に直線距離を移動したと考えた場合の、マウスの移動距離"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:281
+msgid "Mouse button clicks:"
+msgstr "マウスクリック回数："
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:282
+msgid "The total number of mouse button clicks"
+msgstr "マウスボタンの押された回数"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:283
+msgid "Keystrokes:"
+msgstr "キーストローク："
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:283
+msgid "The total number of keys pressed"
+msgstr "キーが押された回数"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:322
+#, c-format
+msgid "{:%x}, from {:%X} to {:%X}"
+msgstr "{:%x}, {:%X} から {:%X}"
+
+#. Confirm the user's intention
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:636
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:638
+msgid "Warning"
+msgstr "警告"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:636
+msgid "You have chosen to delete your statistics history. Continue?"
+msgstr "統計の履歴を削除しようとしています。続行しますか？"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:650
+msgid "Files deleted!"
+msgstr "ファイルを削除しました"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:651
+msgid "The files containing your statistics history have been deleted."
+msgstr "統計の履歴を含むファイルを削除しました。"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:653
+msgid "Info"
+msgstr "情報"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:658
+msgid "File deletion failed!"
+msgstr "ファイルの削除に失敗しました"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:659
+msgid "The files containing your statistics history could not be deleted. Try again?"
+msgstr "統計の履歴を含むファイルを削除できませんでした。もう一度試しますか？"
+
+#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:661
+msgid "Error"
+msgstr "エラー"
+
+#: ui/app/toolkits/gtkmm/Toolkit.cc:295
+#: ui/applets/gnome3/src/libgnome-panel/WorkraveApplet.c:356
+#: ui/applets/gnome3/src/libpanel-applet-v5/WorkraveApplet.c:366
+#: ui/applets/mate/src/main.c:254 ui/applets/xfce/src/main.c:350
+msgid "This program assists in the prevention and recovery of Repetitive Strain Injury (RSI)."
+msgstr "このプログラムは、反復運動過多損傷（RSI）の予防と回復を支援します。"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:83
+msgid "Break prompt"
+msgstr "休憩の呼びかけ"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:86
+msgid "Break ignored"
+msgstr "休憩無視"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:89
+msgid "Rest break started"
+msgstr "休憩開始"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:92
+msgid "Rest break ended"
+msgstr "休憩終了"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:95
+msgid "Micro-break started"
+msgstr "小休止開始"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:98
+msgid "Micro-break ended"
+msgstr "小休止終了"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:104
+msgid "Exercise ended"
+msgstr "体操終了"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:107
+msgid "Exercises ended"
+msgstr "体操終了"
+
+#: ui/app/toolkits/gtkmm/Ui.cc:110
+msgid "Exercise change"
+msgstr "体操の切り替え"
+
+#: ui/app/toolkits/gtkmm/widgets/TimerBoxGtkView.cc:166
+msgid "Take rest break now"
+msgstr "今すぐ休憩を取る"
+
+#: ui/app/toolkits/gtkmm/widgets/TimerBoxGtkView.cc:184
+msgid "Wait"
+msgstr "ウェイト"
+
+#: ui/app/workrave.metainfo.xml:5
+msgid "Workrave assists in the recovery and prevention of Repetitive Strain Injury (RSI)"
+msgstr "Workraveは反復運動過多損傷（RSI）の回復と予防を支援します"
+
+#: ui/app/workrave.metainfo.xml:9
+msgid "Workrave is a free program that assists in the recovery and prevention of Repetitive Strain Injury (RSI). It frequently alerts you to take microbreaks, rest breaks and restricts you to your daily computer usage."
+msgstr "Workraveは、反復運動過多損傷（RSI）の回復と予防を支援する無料のプログラムです。小休止や休憩を取るよう頻繁にお知らせし、一日のコンピューター使用時間を制限します。"
+
+#: ui/app/workrave.metainfo.xml:17
+msgid "The break warning window"
+msgstr "休憩の予告ウィンドウ"
+
+#: ui/app/workrave.metainfo.xml:21
+msgid "The restbreak window"
+msgstr "休憩ウィンドウ"
+
+#: ui/app/workrave.metainfo.xml:25
+msgid "The main window"
+msgstr "メインウィンドウ"
+
+#: ui/applets/gnome3/src/libgnome-panel/WorkraveModule.c:27
+msgid "Workrave Applet"
+msgstr "Workraveアプレット"
 
 #: ui/applets/mate/src/main.c:362
 msgid "_Statistics"
 msgstr "統計(_S)"
 
-#: ui/app/Menus.cc:103
-msgid "_Suspended"
-msgstr "一時停止(_S)"
+#: ui/applets/mate/src/main.c:368
+msgid "_Restbreak"
+msgstr "休憩(_R)"
 
-#: ui/app/Menus.cc:300
-#, fuzzy, qt-format
-msgid "_Suspended (until %1%)"
-msgstr "一時停止(_S)"
+#: ui/applets/mate/src/main.c:379
+msgid "Show log"
+msgstr "ログを表示"
 
-#: ui/app/Menus.cc:313
-msgid "_Suspended (until next day)"
-msgstr ""
+#: ui/applets/mate/src/main.c:381
+msgid "Reading mode"
+msgstr "閲覧モード"
 
-#: ui/app/Menus.cc:183
-#, fuzzy, qt-format
-msgid "and %1% minutes"
+#: ui/applets/mate/src/main.c:385
+msgid "Normal"
+msgstr "通常"
+
+#: ui/data/exercises/exercises.xml.in:4
+msgid "Shoulder-arm stretch"
+msgstr "肩と腕のストレッチ"
+
+#: ui/data/exercises/exercises.xml.in:5
+msgid "Keep one arm horizontally stretched in front of your chest. Push this arm with your other arm towards you until you feel a mild tension in your shoulder. Hold this position briefly, and repeat the exercise for your other arm."
+msgstr "あなたの胸の前に片方の腕を水平にして伸ばしてください。もう片方の腕で、肩をストレッチするように、胸の方向に押してください。この状態で少し時間を置き、反対の腕も同じように繰り返してください。"
+
+#: ui/data/exercises/exercises.xml.in:22
+msgid "Finger stretch"
+msgstr "指を伸ばす"
+
+#: ui/data/exercises/exercises.xml.in:23
+msgid "Separate and stretch your fingers until a mild tension is felt, and hold this for 10 seconds. Relax, then bend your fingers at the knuckles, and hold again for 10 seconds. Repeat this exercise once more."
+msgstr "軽いストレッチを感じられるまで、指を離して伸ばし、10秒間保持してください。リラックスして、指の関節を曲げて、10秒間保持してください。これをもう一度繰り返してください。"
+
+#: ui/data/exercises/exercises.xml.in:30
+msgid "Neck tilt stretch"
+msgstr "首のストレッチ"
+
+#: ui/data/exercises/exercises.xml.in:31
+msgid "Start with your head in a comfortable straight position. Then, slowly tilt your head to your right shoulder to gently stretch the muscles on the left side of your neck. Hold this position for 5 seconds. Then, tilt your head to the left side to stretch your other side. Do this twice for each side."
+msgstr "先ず、頭をまっすぐにしてください。次に、首の左側の筋肉を伸ばすように、右肩へ頭をゆっくり傾けてください。5秒間保持してください。次に、反対側を伸ばすために左側への頭を傾けてください。各々これを2度繰り返してください。"
+
+#: ui/data/exercises/exercises.xml.in:38
+msgid "Backward shoulder stretch"
+msgstr "肩を後ろにストレッチ"
+
+#: ui/data/exercises/exercises.xml.in:39
+msgid "Interlace your fingers behind your back. Then turn your elbows gently inward, while straightening your arms. Hold this position for 5 to 15 seconds, and repeat this exercise twice."
+msgstr "背の後ろで指を組み合わせてください。次に、腕を真っすぐにしたまま、肘をゆっくりと内側に動かしてください。5～15秒間保持します。これを2度繰り返してください"
+
+#: ui/data/exercises/exercises.xml.in:45
+msgid "Move the eyes"
+msgstr "目の運動"
+
+#: ui/data/exercises/exercises.xml.in:46
+msgid "Look at the upper left corner of the outside border of your monitor. Follow the border slowly to the upper right corner. Continue to the next corner, until you got around it two times. Then, reverse the exercise."
+msgstr "モニターの外側の上左隅を見てください。上右隅までゆっくりと視線を移してください。同じように次の隅まで視線を移し、2回転してください。次に反対まわりで同じように行ってください。"
+
+#: ui/data/exercises/exercises.xml.in:64
+msgid "Train focusing the eyes"
+msgstr "目の焦点合わせ運動"
+
+#: ui/data/exercises/exercises.xml.in:65
+msgid "Look for the furthest point you can see behind your monitor. Focus your eyes on the remote point. Then focus on your monitor border. Repeat it. If you cannot look very far from your monitor, face another direction with a longer view. Then switch your focus between a distant object and a pen held at the same distance from your eyes as your monitor."
+msgstr "モニターの向こう側で見ることができる最も遠い場所を捜してください。その場所に目の焦点を合わせてください。次に、モニターの境目を注視してください。それを繰り返してください。モニターの向こう側であまり遠くを見ることができなければ、他の方向で探してください。遠くの物と、モニターと同じ距離に持ったペンとを交互に見てください。"
+
+#: ui/data/exercises/exercises.xml.in:72
+msgid "Look into the darkness"
+msgstr "暗い場所を見る"
+
+#: ui/data/exercises/exercises.xml.in:73
+msgid "Cover your eyes with your palms in such a way that you can still open your eyelids. Now open your eyes and look into the darkness of your palms. This exercise gives better relief to your eyes compared to simply closing them."
+msgstr "まぶたを開けられるように、手のひらで目を覆ってください。そのまま目を開けて、手のひらの暗闇を見てください。この体操は、ただ目を閉じるよりも、目がよく休まります。"
+
+#: ui/data/exercises/exercises.xml.in:79
+msgid "Move the shoulders"
+msgstr "肩を動かす"
+
+#: ui/data/exercises/exercises.xml.in:80
+msgid "Spin your right arm slowly round like a plane propeller beside your body. Do this 4 times forwards, 4 times backwards and relax for a few seconds. Repeat with the left arm."
+msgstr "右腕を身体に沿わせて、プロペラのようにゆっくり円形にまわしてください。前に4回、後ろに4回まわしたら、数秒間リラックスしてください。左の腕でも同じように繰り返してください。"
+
+#: ui/data/exercises/exercises.xml.in:87
+msgid "Move the shoulders up and down"
+msgstr "肩の上下運動"
+
+#: ui/data/exercises/exercises.xml.in:88
+msgid "Put your hands on the armrests of your chair when you are sitting down and press your body up until your arms are straight. Try to move your head even further by lowering your shoulders. Slowly move back into your chair."
+msgstr "座ったまま、いすの肘掛に腕を置いて、腕がまっすぐになるまで、身体を押しあげてください。肩を下げて頭をさらに上にあげてください。ゆっくり椅子に戻ってください。"
+
+#: ui/data/exercises/exercises.xml.in:125
+msgid "Turn your head"
+msgstr "頭を回す"
+
+#: ui/data/exercises/exercises.xml.in:126
+msgid "Turn your head left and keep it there for 2 seconds. Then turn your head right and keep it there for 2 seconds."
+msgstr "顔を左に向け2秒保持してください。次に、顔を右に向け2秒保持してください。"
+
+#: ui/libs/commonui/src/Text.cc:71
+#, c-format, qt-format
+msgid "%s%d:%02d:%02d hours"
+msgstr "%s%d 時間 %02d 分 %02d 秒"
+
+#: ui/libs/commonui/src/Text.cc:75
+#, c-format, qt-format
+msgid "%s%d:%02d minutes"
 msgstr "%s%d 分 %02d 秒"
 
-#: ui/app/Menus.cc:183
-msgid "and 1 minute"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/CrashDialog.cc:52
-msgid "crash details"
-msgstr ""
-
-#: ui/app/org.workrave.Workrave.desktop.in:6
-msgid "typing;break;timer;wrists;health;rsi;"
-msgstr ""
-
-#: ui/app/toolkits/gtkmm/StatisticsDialog.cc:325
+#: ui/libs/commonui/src/Text.cc:79
 #, c-format
-msgid "{:%x}, from {:%X} to {:%X}"
-msgstr "{:%x}, {:%X} から {:%X}"
+msgid "%s%d seconds"
+msgstr "%s%d 秒"
 
-#: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:139
-#, c++-format
-msgid "{} {} is now available -- you have {}. Would you like to download it now?"
-msgstr ""
+#, c-format
+#~ msgid "Break in %s"
+#~ msgstr "休憩まで %s"
+
+#, c-format
+#~ msgid "Disappears in %s"
+#~ msgstr "消えるまで %s"
+
+#, c-format
+#~ msgid "Silent in %s"
+#~ msgstr "音が消えるまで %s"
+
+#~ msgid "%1 of %2"
+#~ msgstr "%1/%2"
+
+#~ msgid "A cap on how long you'll work at the computer in a day. Workrave nudges you to stop when you reach it."
+#~ msgstr "一日にコンピューターで作業する時間の上限です。上限に達すると、Workraveが作業をやめるよう促します。"
+
+#~ msgid "A longer break with guided exercises. Workrave suggests one every 30–60 minutes of activity."
+#~ msgstr "ガイド付きの体操を行う、長めの休憩です。Workraveは、操作時間30～60分ごとに1回提案します。"
+
+#~ msgid "A short pause to look away, stretch, and reset. Workrave reminds you several times an hour."
+#~ msgstr "目を離し、体を伸ばして、気持ちを切り替えるための短い休止です。Workraveは1時間に数回お知らせします。"
+
+#~ msgid "A · Rings"
+#~ msgstr "A · リング"
 
 #~ msgid "About %s"
 #~ msgstr "%s について"
@@ -1423,11 +1518,68 @@ msgstr ""
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "クライアント %s からの マスターリクエストを承認"
 
+#~ msgid "Active time required before a rest break is prompted."
+#~ msgstr "休憩の呼びかけが表示されるまでに必要な操作時間です。"
+
+#~ msgid "Activity detection"
+#~ msgstr "操作の検出"
+
+#~ msgid "Adds a Workrave icon to the system tray for quick access."
+#~ msgstr "すばやく開けるように、システムトレイにWorkraveのアイコンを追加します。"
+
+#~ msgid "Adds a power button to the rest break window so you can stop work and shut down or sleep the computer."
+#~ msgstr "休憩ウィンドウに電源ボタンを追加します。作業を終えて、コンピューターをシャットダウンまたはスリープできます。"
+
+#~ msgid "Adds power buttons to the daily limit window so you can stop work and shut down or sleep the computer."
+#~ msgstr "一日の制限時間のウィンドウに電源ボタンを追加します。作業を終えて、コンピューターをシャットダウンまたはスリープできます。"
+
 #~ msgid "Advanced"
 #~ msgstr "高度な設定"
 
+#~ msgid "All in one slot"
+#~ msgstr "すべて1つの枠に"
+
+#~ msgid "Allow local applications to control Workrave through gRPC."
+#~ msgstr "ローカルのアプリケーションがgRPC経由でWorkraveを制御できるようにします。"
+
+#~ msgid "Allow local applications to inspect and control Workrave."
+#~ msgstr "ローカルのアプリケーションがWorkraveを参照・制御できるようにします。"
+
+#~ msgid "Always on top"
+#~ msgstr "常に最前面に表示する"
+
+#~ msgid "Are you sure you want to put the computer to sleep?"
+#~ msgstr "本当にコンピューターをスリープ状態にしますか？"
+
+#~ msgid "Are you sure you want to shut down the computer?"
+#~ msgstr "本当にコンピューターをシャットダウンしますか？"
+
+#~ msgid "Authors"
+#~ msgstr "作者"
+
+#~ msgid "B · Bars"
+#~ msgstr "B · バー"
+
+#~ msgid "Big ring on the active timer; the others are chips alongside."
+#~ msgstr "動作中のタイマーに大きなリングを表示し、ほかのタイマーは横に小さなチップで並べます。"
+
+#~ msgid "Break window covers everything but your wallpaper."
+#~ msgstr "休憩ウィンドウが壁紙以外のすべてを覆います。"
+
+#~ msgid "C · Focus"
+#~ msgstr "C · フォーカス"
+
 #~ msgid "Cannot resolve my own hostname. Deactivating distribution."
 #~ msgstr "自分のホスト名が解決できません。分散処理を停止します。"
+
+#~ msgid "Choose which sounds Workrave plays at break events, and adjust the volume."
+#~ msgstr "休憩のイベントでWorkraveが再生するサウンドを選び、音量を調整します。"
+
+#~ msgid "Choose…"
+#~ msgstr "選択…"
+
+#~ msgid "Clear"
+#~ msgstr "クリア"
 
 #, fuzzy, c-format
 #~ msgid "Client %s access denied."
@@ -1477,6 +1629,9 @@ msgstr ""
 #~ msgid "Client timeout from %s."
 #~ msgstr "%s からクライアントタイムアウト。"
 
+#~ msgid "Command to execute when the custom screen lock method is selected."
+#~ msgstr "カスタムの画面ロック方法を選択したときに実行するコマンドです。"
+
 #, fuzzy
 #~ msgid "Connect"
 #~ msgstr "接続(_C)"
@@ -1492,11 +1647,34 @@ msgstr ""
 #~ msgid "Could not enable network operation."
 #~ msgstr "ネットワークオペレーションを起動できません。"
 
+#~ msgid "Counts time the screen is locked as part of your break. Prevents being prompted right after you unlock."
+#~ msgstr "画面がロックされている時間を休憩に含めます。ロック解除の直後に呼びかけが表示されるのを防ぎます。"
+
 #~ msgid "Credits"
 #~ msgstr "クレジット"
 
+#~ msgid "Custom lock command"
+#~ msgstr "カスタムのロックコマンド"
+
+#~ msgid "Custom screen lock command"
+#~ msgstr "カスタムの画面ロックコマンド"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "交互に表示する周期"
+
+#~ msgid "D · Classic"
+#~ msgstr "D · クラシック"
+
 #~ msgid "Daily usage"
 #~ msgstr "一日の使用時間"
+
+#~ msgid "Debug"
+#~ msgstr "デバッグ"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "統計の履歴をすべて削除"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "ネットワークオペレーションを停止中。"
@@ -1509,8 +1687,29 @@ msgstr ""
 #~ msgid "Disconnecting %s"
 #~ msgstr "%s を切断中。"
 
+#~ msgid "Display style"
+#~ msgstr "表示スタイル"
+
+#~ msgid "During a microbreak you're usually still seated. Turn on to limit the time spent at the computer; turn off to limit only active use."
+#~ msgstr "小休止中はたいてい座ったままです。オンにするとコンピューターの前で過ごす時間を制限し、オフにすると操作している時間だけを制限します。"
+
+#~ msgid "During breaks"
+#~ msgstr "休憩中"
+
 #~ msgid "Enable networking"
 #~ msgstr "ネットワーク作動"
+
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "一日の制限時間の画面からコンピューターをシャットダウンできるようにする"
+
+#~ msgid "Enable sounds"
+#~ msgstr "サウンドを有効にする"
+
+#~ msgid "Enable the gRPC server"
+#~ msgstr "gRPCサーバーを有効にする"
+
+#~ msgid "End break early"
+#~ msgstr "休憩を早めに終了"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1519,8 +1718,22 @@ msgstr ""
 #~ "接続したいコンピュータのホスト名と\n"
 #~ "ポート番号を入力。"
 
+#~ msgid "Exercise"
+#~ msgstr "体操"
+
+#~ msgid "Exercises complete — please relax"
+#~ msgstr "体操が完了しました。リラックスしてください"
+
 #~ msgid "Fist roll"
 #~ msgstr "拳を回す"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "小休止と休憩を交互に表示"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "休憩と一日の制限時間の間はサウンドをミュートする"
 
 #~ msgid "Host name"
 #~ msgstr "ホスト名"
@@ -1531,14 +1744,74 @@ msgstr ""
 #~ msgid "Hosts"
 #~ msgstr "ホスト"
 
+#~ msgid "How Workrave behaves on your system, and how forcefully it interrupts."
+#~ msgstr "お使いのシステムでのWorkraveの動作と、どれだけ強く作業を中断させるかです。"
+
+#~ msgid "How Workrave detects your activity — keyboard, mouse, and system idle state."
+#~ msgstr "キーボード、マウス、システムのアイドル状態から、Workraveが操作を検出する方法です。"
+
+#~ msgid "How long each microbreak lasts."
+#~ msgstr "それぞれの小休止の長さです。"
+
+#~ msgid "How long each rest break lasts."
+#~ msgstr "それぞれの休憩の長さです。"
+
+#~ msgid "How long you've been using the keyboard or mouse before being prompted."
+#~ msgstr "呼びかけが表示されるまでに、キーボードやマウスを使い続ける時間です。"
+
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Bonobo の初期化不可能"
 
 #~ msgid "I'm now master."
 #~ msgstr "私がマスター。"
 
+#~ msgid "Icon + tiny progress bar + timecode. Compact and scannable."
+#~ msgstr "アイコン＋小さな進捗バー＋タイムコード。コンパクトで、ひと目で確認できます。"
+
+#~ msgid "Icon theme"
+#~ msgstr "アイコンテーマ"
+
+#~ msgid "Identifier of the screen lock method used by break windows. An empty value selects the first available method."
+#~ msgstr "休憩ウィンドウで使用する画面ロック方法の識別子です。空の場合は、利用可能な最初の方法が選択されます。"
+
 #~ msgid "Inactive"
 #~ msgstr "動作停止"
+
+#~ msgid "Interface color scheme"
+#~ msgstr "インターフェースのカラースキーム"
+
+#~ msgid "Keyboard and mouse are blocked. You can still see your desktop."
+#~ msgstr "キーボードとマウスの操作がブロックされます。デスクトップは引き続き見えます。"
+
+#~ msgid "Language used for Workrave's interface."
+#~ msgstr "Workraveのインターフェースに使用する言語です。"
+
+#~ msgid "Launches Workrave automatically when you sign in."
+#~ msgstr "ログインすると、Workraveが自動的に起動します。"
+
+#~ msgid "Layout"
+#~ msgstr "レイアウト"
+
+#~ msgid "Light or dark colour scheme for the Workrave windows."
+#~ msgstr "Workraveのウィンドウに使用するライトまたはダークのカラースキームです。"
+
+#~ msgid "Limit number of prompts"
+#~ msgstr "呼びかけの回数を制限する"
+
+#~ msgid "Linux display server"
+#~ msgstr "Linuxのディスプレイサーバー"
+
+#~ msgid "Lock & power"
+#~ msgstr "ロックと電源"
+
+#~ msgid "Lock method"
+#~ msgstr "ロック方法"
+
+#~ msgid "Lock screen"
+#~ msgstr "画面をロック"
+
+#~ msgid "Micro + Rest together"
+#~ msgstr "小休止と休憩を一緒に"
 
 #, fuzzy
 #~ msgid "Mode"
@@ -1556,6 +1829,9 @@ msgstr ""
 #~ msgid "Network operation started."
 #~ msgstr "ネットワークオペレーション開始。"
 
+#~ msgid "Next to each other"
+#~ msgstr "並べて表示"
+
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "マスターでないクライアント %s がマスターリクエストは拒否。"
@@ -1564,11 +1840,29 @@ msgstr ""
 #~ msgid "Open"
 #~ msgstr "開く(_O)"
 
+#~ msgid "Open debug window"
+#~ msgstr "デバッグウィンドウを開く"
+
+#~ msgid "Open the debug window to inspect raw activity events and monitor state."
+#~ msgstr "デバッグウィンドウを開いて、操作イベントの生データと監視の状態を確認します。"
+
 #~ msgid "Password:"
 #~ msgstr "パスワード："
 
+#~ msgid "Per-timer visibility"
+#~ msgstr "タイマーごとの表示設定"
+
+#~ msgid "Play a sound when a break starts or ends."
+#~ msgstr "休憩の開始時と終了時にサウンドを再生します。"
+
 #~ msgid "Play sounds using built-in speaker"
 #~ msgstr "内蔵スピーカを使って音を出す"
+
+#~ msgid "Please stand up and walk away from your computer"
+#~ msgstr "席を立って、コンピューターから離れてください"
+
+#~ msgid "Please stop and relax"
+#~ msgstr "作業を止めてリラックスしてください"
 
 #~ msgid "Port"
 #~ msgstr "ポート"
@@ -1576,9 +1870,21 @@ msgstr ""
 #~ msgid "Port:"
 #~ msgstr "ポート："
 
+#~ msgid "Postpone and skip will unlock after resting"
+#~ msgstr "休憩後に「延期」と「スキップ」が使えるようになります"
+
+#~ msgid "Preferred screen lock method"
+#~ msgstr "優先する画面ロック方法"
+
+#~ msgid "Preferred sleep operation"
+#~ msgstr "優先するスリープ動作"
+
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Workrave(仕事に夢中？)は反復運動過多損傷 (RSI：Repetitive Strain Injury)を予防し回復を促します。"
+
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "制限を適用する前に呼びかけを表示"
 
 #~ msgid "Put your underarm on a table and make a fist. Roll your fist away from your body untill it rests on your nuckles. Keep it for 2 seconds and roll it back. Repeat this 5 times for each hand. If the muscle is stretched to much, let your fingers rest on the table while rolling."
 #~ msgstr "腕を机の上において、拳を握ります。指の（第一）関節が机に接するまで、拳を外側に倒します。そのままで2秒保持し戻します。両手を5回ずつ繰り返します。もし筋肉を伸ばし過ぎているようでしたら、外側に回したときに指を伸ばして休めます。"
@@ -1605,6 +1911,9 @@ msgstr ""
 #~ msgid "Rejecting master request from client %s."
 #~ msgstr "クライアント %s からのマスターリクエストを拒否。"
 
+#~ msgid "Remote control"
+#~ msgstr "リモート制御"
+
 #, fuzzy, c-format
 #~ msgid "Removing client %s."
 #~ msgstr "クライアント %s を削除中。"
@@ -1613,21 +1922,63 @@ msgstr ""
 #~ msgid "Requesting master status from %s."
 #~ msgstr "%s からマスターステータスの要求。"
 
+#~ msgid "Rest + Daily together"
+#~ msgstr "休憩と一日の制限時間を一緒に"
+
+#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
+#~ msgstr "ネイティブのWaylandではなくXWaylandでWorkraveを実行します。Workraveの再起動が必要です。"
+
+#~ msgid "Select a light, dark, or automatically detected interface color scheme."
+#~ msgstr "インターフェースのカラースキームとして、ライト、ダーク、自動検出のいずれかを選択します。"
+
+#~ msgid "Select the visual style used to display timers."
+#~ msgstr "タイマーの表示に使用するビジュアルスタイルを選択します。"
+
 #~ msgid "Server port:"
 #~ msgstr "サーバーポート："
 
 #~ msgid "Server settings"
 #~ msgstr "サーバー設定"
 
+#~ msgid "Shell command for locking the screen. When set, appears as 'Custom command' in the lock method list."
+#~ msgstr "画面をロックするシェルコマンドです。設定すると、ロック方法の一覧に「カスタムコマンド」として表示されます。"
+
 #~ msgid "Show _log"
 #~ msgstr "ログ(_l)"
+
+#~ msgid "Show a gentle reminder a few seconds before the break starts."
+#~ msgstr "休憩が始まる数秒前に、控えめなお知らせを表示します。"
+
+#~ msgid "Show a gentle reminder a few seconds before the limit is enforced."
+#~ msgstr "制限が適用される数秒前に、控えめなお知らせを表示します。"
+
+#~ msgid "Show status applet"
+#~ msgstr "ステータスアプレットを表示する"
+
+#~ msgid "Silences system audio when a rest break or daily limit begins."
+#~ msgstr "休憩または一日の制限時間が始まると、システムの音声をミュートします。"
+
+#~ msgid "Sleep action"
+#~ msgstr "スリープ動作"
 
 #, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "音が消えるまで %s"
 
+#~ msgid "Stop exercises"
+#~ msgstr "体操を停止"
+
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "不動作時にタイマーを停止"
+
+#~ msgid "System"
+#~ msgstr "システム"
+
+#~ msgid "System sleep operation used by break windows."
+#~ msgstr "休憩ウィンドウで使用するシステムのスリープ動作です。"
+
+#~ msgid "TCP port used when the gRPC transport is set to TCP/IP."
+#~ msgstr "gRPCトランスポートがTCP/IPに設定されているときに使用するTCPポートです。"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1635,6 +1986,18 @@ msgstr ""
 #~ msgstr ""
 #~ "以下のリストは Workrave(仕事に夢中?) が起動時に接続するホスト名です。\n"
 #~ "修正はホスト名またはポート番号をクリックする。"
+
+#~ msgid "The little always-visible window with your three timers."
+#~ msgstr "3つのタイマーを表示する、常に表示されている小さなウィンドウです。"
+
+#~ msgid "The original Workrave widget — text timers, no transparency."
+#~ msgstr "従来のWorkraveウィジェットです。テキスト表示のタイマーで、透過はありません。"
+
+#~ msgid "The system-tray or panel applet showing your three timers."
+#~ msgstr "3つのタイマーを表示する、システムトレイまたはパネルのアプレットです。"
+
+#~ msgid "Theme"
+#~ msgstr "テーマ"
 
 #, fuzzy
 #~ msgid ""
@@ -1646,12 +2009,133 @@ msgstr ""
 #~ "コンピュータから離れて歩きましょう。\n"
 #~ "しばらくの間、周りを歩き回って、伸びをしてリラックスしましょう。"
 
+#~ msgid "Three circular rings. Closest to the classic look."
+#~ msgstr "3つの円形リング。クラシックな外観に最も近い表示です。"
+
+#~ msgid "Three ways to render the three timers. Pick whichever reads best at a glance."
+#~ msgstr "3つのタイマーを表示する3つの方法です。ひと目で見やすいものを選んでください。"
+
+#~ msgid "Time for a break?"
+#~ msgstr "休憩の時間？"
+
+#~ msgid "Timer display style"
+#~ msgstr "タイマーの表示スタイル"
+
+#, fuzzy
+#~ msgid "Timer grouping"
+#~ msgstr "タイマーのレイアウト"
+
+#~ msgid "Timer layout"
+#~ msgstr "タイマーのレイアウト"
+
+#~ msgid "Timing"
+#~ msgstr "タイミング"
+
+#~ msgid "Total left"
+#~ msgstr "全体の残り時間"
+
+#, fuzzy
+#~ msgid "Total: %1"
+#~ msgstr "全体の残り時間"
+
+#, fuzzy, c++-format
+#~ msgid "Total: {}"
+#~ msgstr "全体の残り時間"
+
+#~ msgid "Translators"
+#~ msgstr "翻訳者"
+
+#~ msgid "Turn off to hide the main window — Workrave still runs from the tray."
+#~ msgstr "オフにするとメインウィンドウを隠します。Workraveはトレイで引き続き動作します。"
+
+#~ msgid "Turn off to hide the panel applet — Workrave still runs from the tray."
+#~ msgstr "オフにするとパネルアプレットを隠します。Workraveはトレイで引き続き動作します。"
+
+#~ msgid "Use Sanctuary UI"
+#~ msgstr "Sanctuary UIを使用する"
+
+#~ msgid "Use a Unix-domain socket or a loopback TCP/IP socket."
+#~ msgstr "UnixドメインソケットまたはループバックのTCP/IPソケットを使用します。"
+
+#~ msgid "Use the Sanctuary design for break windows and the status window."
+#~ msgstr "休憩ウィンドウとステータスウィンドウにSanctuaryデザインを使用します。"
+
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Sanctuaryインターフェースを使用する"
+
 #~ msgid "Username:"
 #~ msgstr "ユーザ名："
+
+#~ msgid "Uses the Workrave GNOME Shell extension to show break prompts on Wayland. Experimental."
+#~ msgstr "WaylandでWorkraveのGNOME Shell拡張機能を使って、休憩の呼びかけを表示します。実験的な機能です。"
+
+#~ msgid "Visibility"
+#~ msgstr "表示"
+
+#~ msgid "Visual style used for Workrave's icons."
+#~ msgstr "Workraveのアイコンに使用する見た目のスタイルです。"
+
+#~ msgid "What Workrave does to the rest of your screen when a break starts."
+#~ msgstr "休憩の開始時に、Workraveが画面の残りの部分に対して行う動作です。"
+
+#~ msgid "What the Sleep button does — suspend, hibernate, or hybrid sleep."
+#~ msgstr "スリープボタンの動作で、サスペンド、休止状態、ハイブリッドスリープのいずれかです。"
+
+#~ msgid "When enabled, break windows and the status window use the new QML-based design. Restart Workrave after changing this setting."
+#~ msgstr "有効にすると、休憩ウィンドウとステータスウィンドウに、QMLベースの新しいデザインを使用します。この設定を変更したら、Workraveを再起動してください。"
+
+#~ msgid "When first due"
+#~ msgstr "最初に期限が来たとき"
+
+#~ msgid "When off, Workrave keeps reminding you until the break starts."
+#~ msgstr "オフにすると、休憩が始まるまでWorkraveが繰り返しお知らせします。"
+
+#~ msgid "When off, Workrave keeps reminding you until the limit is enforced."
+#~ msgstr "オフにすると、制限が適用されるまでWorkraveが繰り返しお知らせします。"
+
+#~ msgid "When off, no daily limit prompts will be shown."
+#~ msgstr "オフにすると、一日の制限時間の呼びかけは表示されません。"
+
+#~ msgid "When off, no microbreak prompts will be shown."
+#~ msgstr "オフにすると、小休止の呼びかけは表示されません。"
+
+#~ msgid "When off, no rest break prompts will be shown."
+#~ msgstr "オフにすると、休憩の呼びかけは表示されません。"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workraveは静粛モードです。休憩ウィンドウは表示されません。"
+
+#~ msgid "When postponed, Workrave reminds you again after this long."
+#~ msgstr "延期すると、この時間が経過した後にWorkraveが再度お知らせします。"
+
+#~ msgid "When timers share a slot, switch between them this often."
+#~ msgstr "タイマーが同じ枠を共有している場合に、切り替える間隔です。"
+
+#~ msgid "When today's active time crosses this, the daily-limit window appears."
+#~ msgstr "今日の操作時間がこの値を超えると、一日の制限時間のウィンドウが表示されます。"
+
+#~ msgid "Where each timer appears. Pair timers into the same slot to save space — Workrave will alternate between them."
+#~ msgstr "各タイマーを表示する位置です。タイマーを同じ枠にまとめると場所を節約でき、Workraveがそれらを交互に表示します。"
+
+#~ msgid "Whether the postpone button appears on the break window."
+#~ msgstr "休憩ウィンドウに「延期」ボタンを表示するかどうかです。"
+
+#~ msgid "Whether the skip button appears on the break window."
+#~ msgstr "休憩ウィンドウに「スキップ」ボタンを表示するかどうかです。"
+
+#~ msgid "Which screen-lock backend to use when the Lock button is pressed."
+#~ msgstr "ロックボタンを押したときに使用する画面ロックのバックエンドです。"
 
 #, fuzzy
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workrave(仕事に夢中?) アプレット"
+
+#~ msgid "Workrave picks this many at random from its library each rest break."
+#~ msgstr "休憩のたびに、Workraveのライブラリからこの数だけランダムに選びます。"
+
+#~ msgid "Workrave shows the break window but doesn't interrupt input."
+#~ msgstr "Workraveは休憩ウィンドウを表示しますが、入力は妨げません。"
 
 #~ msgid "_About..."
 #~ msgstr "workrave(仕事に夢中?)について(_A)"
@@ -1683,8 +2167,17 @@ msgstr ""
 #~ msgid "_Show Log..."
 #~ msgstr "ログ表示(_S)"
 
-#~ msgid "_Translated by"
-#~ msgstr "翻訳者(_T) "
-
 #~ msgid "_Written by"
 #~ msgstr "著作者(_W) "
+
+#~ msgid "e.g. /usr/bin/pmset displaysleepnow"
+#~ msgstr "例：/usr/bin/pmset displaysleepnow"
+
+#~ msgid "gRPC TCP port"
+#~ msgstr "gRPCのTCPポート"
+
+#~ msgid "gRPC transport"
+#~ msgstr "gRPCトランスポート"
+
+#~ msgid "of %1"
+#~ msgstr "/ %1"
