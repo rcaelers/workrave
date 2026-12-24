@@ -29,7 +29,7 @@ public:
   using Ptr = std::shared_ptr<ActivityMonitorStub>;
 
 public:
-  ActivityMonitorStub();
+  ActivityMonitorStub() = default;
   ~ActivityMonitorStub() override = default;
 
   void set_active(bool active);
