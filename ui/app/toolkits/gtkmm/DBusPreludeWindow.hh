@@ -18,7 +18,7 @@
 #ifndef WORKRAVE_UI_DBUSPRELUDEWINDOW_HH
 #define WORKRAVE_UI_DBUSPRELUDEWINDOW_HH
 
-#include "Prelude.hh"
+#include "ui/Prelude.hh"
 #include "ui/IPreludeWindow.hh"
 #include "core/IApp.hh"
 #include "dbus/IDBus.hh"

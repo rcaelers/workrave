@@ -18,6 +18,7 @@
 #ifndef BREAKWINDOW_HH
 #define BREAKWINDOW_HH
 
+#include <memory>
 #include <gtkmm.h>
 
 #include "ui/IBreakWindow.hh"
@@ -137,7 +138,7 @@ private:
 
   // Supported system operations (like suspend, hibernate, shutdown)
   std::vector<System::SystemOperation> supported_system_operations;
-  SysoperModelColumns *sysoper_model_columns{nullptr};
+  std::unique_ptr<SysoperModelColumns> sysoper_model_columns;
 
   bool accel_added{false};
   Glib::RefPtr<Gtk::AccelGroup> accel_group;
@@ -156,6 +157,14 @@ private:
 #endif
 #if defined(HAVE_WAYLAND)
   std::shared_ptr<WaylandWindowManager> window_manager;
+  std::shared_ptr<WaylandLayerSurface> layer_surface;
+
+  //! Waiting for the compositor to confirm fullscreen, so it can be undone again
+  bool unfullscreen_pending{false};
+  sigc::connection unfullscreen_connection;
+
+  void arm_unfullscreen();
+  bool on_window_state_event(GdkEventWindowState *event) override;
 #endif
 
   void get_operation_name_and_icon(System::SystemOperation::SystemOperationType type, const char **name, const char **icon_name);

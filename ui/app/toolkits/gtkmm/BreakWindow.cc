@@ -58,6 +58,7 @@
 #  include "desktop-window.h"
 #endif
 #if defined(HAVE_WAYLAND)
+#  include "IToolkitUnixPrivate.hh"
 #  include "WaylandWindowManager.hh"
 #endif
 
@@ -79,14 +80,9 @@ BreakWindow::BreakWindow(std::shared_ptr<IApplicationContext> app,
   TRACE_ENTRY();
 
 #if defined(HAVE_WAYLAND)
-  if (Platform::running_on_wayland())
+  if (auto toolkit_priv = std::dynamic_pointer_cast<IToolkitUnixPrivate>(app->get_toolkit()); toolkit_priv)
     {
-      auto wm = std::make_shared<WaylandWindowManager>();
-      bool success = wm->init();
-      if (success)
-        {
-          window_manager = wm;
-        }
+      window_manager = toolkit_priv->get_wayland_window_manager();
     }
 #endif
 
@@ -252,6 +248,10 @@ BreakWindow::~BreakWindow()
       frame->set_frame_flashing(0);
     }
 
+#if defined(HAVE_WAYLAND)
+  unfullscreen_connection.disconnect();
+#endif
+
 #if defined(PLATFORM_OS_WINDOWS)
   delete desktop_window;
 #endif
@@ -337,7 +337,7 @@ BreakWindow::create_sysoper_combobox()
       return nullptr;
     }
 
-  sysoper_model_columns = new SysoperModelColumns(has_button_images);
+  sysoper_model_columns = std::make_unique<SysoperModelColumns>(has_button_images);
 
   Glib::RefPtr<Gtk::ListStore> model = Gtk::ListStore::create(*sysoper_model_columns);
 
@@ -351,8 +351,7 @@ BreakWindow::create_sysoper_combobox()
   // if there are no operations to put in the combobox
   if (model->children().empty())
     {
-      delete sysoper_model_columns;
-      sysoper_model_columns = nullptr;
+      sysoper_model_columns.reset();
       return nullptr;
     }
 
@@ -715,7 +714,7 @@ BreakWindow::start()
 #if defined(HAVE_WAYLAND)
   if (window_manager && block_mode != BlockMode::Off)
     {
-      window_manager->init_surface(*this, head.get_monitor(), true);
+      layer_surface = window_manager->init_surface(*this, head.get_monitor(), true);
     }
 #endif
 
@@ -733,6 +732,9 @@ BreakWindow::start()
     {
       desktop_window->set_visible(true);
     }
+#endif
+#if defined(HAVE_WAYLAND)
+  arm_unfullscreen();
 #endif
   show_all();
 
@@ -784,10 +786,9 @@ BreakWindow::stop()
     }
 
 #if defined(HAVE_WAYLAND)
-  if (window_manager)
-    {
-      window_manager->clear_surfaces();
-    }
+  layer_surface.reset();
+  unfullscreen_connection.disconnect();
+  unfullscreen_pending = false;
 #endif
 
   hide();
@@ -817,6 +818,73 @@ void
 BreakWindow::update_break_window()
 {
 }
+
+#if defined(HAVE_WAYLAND)
+//! Requests a fullscreen window that is taken out of the fullscreen state again.
+/*!
+ *  Wayland has no protocol that lets a client pick the output it appears on.
+ *  The layer-shell protocol solves this, but it is unavailable on Mutter, so
+ *  the window is mapped fullscreen on the desired monitor instead. Staying
+ *  fullscreen is not an option: xdg_toplevel.set_fullscreen requires the
+ *  compositor to hide everything below a non-opaque surface, which renders the
+ *  translucent break window on a black backdrop. Leaving the fullscreen state
+ *  once the compositor has honoured it keeps the window on the monitor it was
+ *  placed on, while restoring normal compositing.
+ */
+void
+BreakWindow::arm_unfullscreen()
+{
+  TRACE_ENTRY();
+  if (!fullscreen_grab || window_manager || !Platform::running_on_wayland())
+    {
+      return;
+    }
+
+  if (!app || (app->get_toolkit()->get_head_count() <= 1))
+    {
+      return;
+    }
+
+  const auto screen = get_screen();
+  if (!screen)
+    {
+      return;
+    }
+
+  const int monitor_index = head.get_monitor_index(screen);
+  if (monitor_index < 0)
+    {
+      TRACE_MSG("no monitor index for head");
+      return;
+    }
+
+  unfullscreen_connection.disconnect();
+  unfullscreen_pending = true;
+  fullscreen_on_monitor(screen, monitor_index);
+}
+
+bool
+BreakWindow::on_window_state_event(GdkEventWindowState *event)
+{
+  if (unfullscreen_pending && ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0)
+      && ((event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) != 0))
+    {
+      unfullscreen_pending = false;
+
+      // Leave the fullscreen state only after the compositor has presented a
+      // frame. Unsetting it right away allows the compositor to coalesce both
+      // requests, in which case the window never moves to the right monitor.
+      unfullscreen_connection = Glib::signal_timeout().connect(
+        [this]() {
+          unfullscreen();
+          return false;
+        },
+        100);
+    }
+
+  return Gtk::Window::on_window_state_event(event);
+}
+#endif
 
 bool
 BreakWindow::on_draw(const Cairo::RefPtr<Cairo::Context> &cr)

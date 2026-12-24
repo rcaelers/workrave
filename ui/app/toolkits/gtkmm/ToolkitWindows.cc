@@ -41,7 +41,7 @@
 using namespace workrave;
 using namespace workrave::config;
 
-ToolkitWindows::ToolkitWindows(int argc, char **argv)
+ToolkitWindows::ToolkitWindows(int &argc, char **argv)
   : Toolkit(argc, argv)
 {
   gdk_init(nullptr, nullptr);
@@ -275,8 +275,10 @@ ToolkitWindows::filter_func(MSG *msg)
     case WM_TIMECHANGE:
       {
         TRACE_MSG("WM_TIMECHANGE {} {}", msg->wParam, msg->lParam);
+#if !defined(HAVE_CORE_NEXT)
         auto core = app->get_core();
         core->time_changed();
+#endif
       }
       break;
 

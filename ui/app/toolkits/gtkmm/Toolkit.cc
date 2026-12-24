@@ -40,7 +40,7 @@ using namespace workrave;
 using namespace workrave::config;
 using namespace workrave::utils;
 
-Toolkit::Toolkit(int argc, char **argv)
+Toolkit::Toolkit(int &argc, char **argv)
   : argc(argc)
   , argv(argv)
 {
@@ -241,7 +241,7 @@ Toolkit::create_prelude_window(int screen_index, workrave::BreakId break_id)
       return nullptr;
     }
   HeadInfo head = *optional_head;
-  return std::make_shared<PreludeWindow>(head, break_id);
+  return std::make_shared<PreludeWindow>(app, head, break_id);
 }
 
 void
@@ -283,7 +283,7 @@ Toolkit::show_about()
       Glib::RefPtr<Gdk::Pixbuf> pixbuf = GtkUtil::create_pixbuf("workrave.png");
       about_dialog = new Gtk::AboutDialog;
 
-      about_dialog->set_name("Workrave");
+      about_dialog->set_program_name("Workrave");
       std::vector<Glib::ustring> authors;
       for (int index = 0; workrave_authors[index] != nullptr; index++)
         {

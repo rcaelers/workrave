@@ -25,6 +25,7 @@
 #include <giomm.h>
 
 #include "GtkUtil.hh"
+#include "ui/GUIConfig.hh"
 #include "utils/Exception.hh"
 #include "utils/Enum.hh"
 #include "commonui/Text.hh"

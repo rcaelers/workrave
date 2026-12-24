@@ -20,11 +20,12 @@
 #endif
 
 #include "ToolkitMenu.hh"
-#include "commonui/MenuModel.hh"
 
 #if defined(PLATFORM_OS_WINDOWS)
 #  include <vector>
 #endif
+
+#include "commonui/MenuModel.hh"
 
 using namespace detail;
 

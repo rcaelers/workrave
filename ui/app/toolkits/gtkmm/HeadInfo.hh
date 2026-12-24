@@ -22,8 +22,9 @@
 #  undef max
 #endif
 
+#include <gdkmm/monitor.h>
 #include <gdkmm/rectangle.h>
-#include "gdkmm/monitor.h"
+#include <gdkmm/screen.h>
 
 class HeadInfo
 {
@@ -36,6 +37,7 @@ public:
   int get_y() const;
   bool is_primary() const;
   Glib::RefPtr<Gdk::Monitor> get_monitor() const;
+  int get_monitor_index(Glib::RefPtr<Gdk::Screen> screen) const;
 
   bool primary{false};
   Gdk::Rectangle geometry;

@@ -23,12 +23,40 @@
 #include "AppIndicatorMenu.hh"
 
 #include <filesystem>
+#include <string>
 
 #include <glib.h>
+#include <spdlog/spdlog.h>
 
+#if !defined(HAVE_APPINDICATOR_GLIB)
+#  include <gtk/gtk.h>
+#endif
+
+#include "utils/AssetPath.hh"
 #include "utils/Signals.hh"
 #include "ui/GUIConfig.hh"
-#include "GtkUtil.hh"
+
+using namespace workrave::utils;
+
+namespace
+{
+  std::string
+  get_image_filename(const std::string &image)
+  {
+    std::string theme = GUIConfig::icon_theme()();
+    if (!theme.empty())
+      {
+        theme += G_DIR_SEPARATOR_S;
+      }
+
+    std::string path;
+    if (!AssetPath::complete_directory(theme + image, SearchPathId::Images, path))
+      {
+        AssetPath::complete_directory(image, SearchPathId::Images, path);
+      }
+    return path;
+  }
+} // namespace
 
 AppIndicatorMenu::AppIndicatorMenu(std::shared_ptr<IPluginContext> context)
   : context(context)
@@ -36,17 +64,24 @@ AppIndicatorMenu::AppIndicatorMenu(std::shared_ptr<IPluginContext> context)
 {
   indicator = app_indicator_new("workrave", "workrave", APP_INDICATOR_CATEGORY_APPLICATION_STATUS);
 
-  // AppIndicator exports this menu over D-Bus and also uses it for its XEmbed fallback.
-  menu = std::make_shared<ToolkitMenu>(context->get_menu_model());
-  auto gtk_menu = menu->get_menu();
-  gtk_menu->insert_action_group("app", menu->get_action_group());
-  gtk_menu->show_all();
-  app_indicator_set_menu(indicator, gtk_menu->gobj());
+  menu = std::make_unique<GioMenu>(context->get_menu_model());
+#if defined(HAVE_APPINDICATOR_GLIB)
+  app_indicator_set_actions(indicator, menu->get_actions());
+  app_indicator_set_menu(indicator, menu->get_menu());
   app_indicator_set_status(indicator, APP_INDICATOR_STATUS_ACTIVE);
-  app_indicator_set_attention_icon(indicator, "workrave");
+  app_indicator_set_attention_icon(indicator, "workrave", "workrave-icon");
+#else
+  // AppIndicator exports this menu over D-Bus and also uses it for its XEmbed fallback.
+  GtkWidget *gtk_menu = gtk_menu_new_from_model(G_MENU_MODEL(menu->get_menu()));
+  gtk_widget_insert_action_group(gtk_menu, "indicator", G_ACTION_GROUP(menu->get_actions()));
+  gtk_widget_show_all(gtk_menu);
+  app_indicator_set_menu(indicator, GTK_MENU(gtk_menu));
+  app_indicator_set_status(indicator, APP_INDICATOR_STATUS_ACTIVE);
+  app_indicator_set_attention_icon_full(indicator, "workrave", "workrave-icon");
+#endif
 
   g_signal_connect(G_OBJECT(indicator),
-                   APP_INDICATOR_SIGNAL_CONNECTION_CHANGED,
+                   "connection-changed",
                    G_CALLBACK(&AppIndicatorMenu::on_appindicator_connection_changed),
                    this);
 
@@ -80,15 +115,15 @@ AppIndicatorMenu::on_operation_mode_changed(workrave::OperationMode mode)
   switch (mode)
     {
     case workrave::OperationMode::Normal:
-      file = GtkUtil::get_image_filename("workrave-icon-medium.png");
+      file = get_image_filename("workrave-icon-medium.png");
       break;
 
     case workrave::OperationMode::Quiet:
-      file = GtkUtil::get_image_filename("workrave-quiet-icon-medium.png");
+      file = get_image_filename("workrave-quiet-icon-medium.png");
       break;
 
     case workrave::OperationMode::Suspended:
-      file = GtkUtil::get_image_filename("workrave-suspended-icon-medium.png");
+      file = get_image_filename("workrave-suspended-icon-medium.png");
       break;
     }
 
@@ -100,7 +135,11 @@ AppIndicatorMenu::on_operation_mode_changed(workrave::OperationMode mode)
       std::string directory = path.parent_path().string();
       std::string filename = path.filename().string();
       app_indicator_set_icon_theme_path(indicator, directory.c_str());
-      app_indicator_set_icon(indicator, filename.c_str());
+#if defined(HAVE_APPINDICATOR_GLIB)
+      app_indicator_set_icon(indicator, filename.c_str(), "workrave-icon");
+#else
+      app_indicator_set_icon_full(indicator, filename.c_str(), "workrave-icon");
+#endif
     }
 }
 

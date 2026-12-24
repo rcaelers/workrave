@@ -80,16 +80,16 @@ SoundPreferencePanel::create_panel()
       sound_volume_scale->set_increments(1.0, 5.0);
       connector->connect(sound_theme->sound_volume(), dc::wrap(sound_volume_scale->get_adjustment()));
 
-      hig->add_label(_("Volume:"), *sound_volume_scale, true, true);
+      hig->add_label(std::string(_("Volume")) + ":", *sound_volume_scale, true, true);
     }
 
-  hig->add_label(_("Sound:"), *sound_button);
+  hig->add_label(std::string(_("Sound")) + ":", *sound_button);
 
   if (sound_theme->capability(workrave::audio::SoundCapability::DEVICE))
     {
       device_combo = Gtk::manage(new Gtk::ComboBoxText());
       device_combo->signal_changed().connect(sigc::mem_fun(*this, &SoundPreferencePanel::on_device_changed));
-      hig->add_label(_("Output device:"), *device_combo);
+      hig->add_label(std::string(_("Output device")) + ":", *device_combo);
       update_device_selection();
     }
 
@@ -112,7 +112,7 @@ SoundPreferencePanel::create_panel()
   update_sound_theme_selection();
 
   sound_theme_button->signal_changed().connect(sigc::mem_fun(*this, &SoundPreferencePanel::on_sound_theme_changed));
-  hig->add_label(_("Sound Theme:"), *sound_theme_button);
+  hig->add_label(std::string(_("Sound theme")) + ":", *sound_theme_button);
 
   sound_store = Gtk::ListStore::create(sound_model);
   sound_treeview.set_model(sound_store);

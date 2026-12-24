@@ -23,6 +23,8 @@
 
 #include "HeadInfo.hh"
 
+#include <gdkmm/display.h>
+
 int
 HeadInfo::get_width() const
 {
@@ -57,4 +59,32 @@ Glib::RefPtr<Gdk::Monitor>
 HeadInfo::get_monitor() const
 {
   return monitor;
+}
+
+//! Returns the display monitor index of this head, or -1 when it is unknown.
+int
+HeadInfo::get_monitor_index(const Glib::RefPtr<Gdk::Screen> screen) const
+{
+  if (!screen || !get_monitor())
+    {
+      return -1;
+    }
+
+  auto display = screen->get_display();
+  if (!display)
+    {
+      return -1;
+    }
+
+  int num_monitors = display->get_n_monitors();
+
+  for (int i = 0; i < num_monitors; ++i)
+    {
+      auto m = display->get_monitor(i);
+      if (m && m->gobj() == get_monitor()->gobj())
+        {
+          return i;
+        }
+    }
+  return -1;
 }

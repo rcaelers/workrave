@@ -51,6 +51,7 @@ PanelList::add_row(const std::string &id, const std::string &name, const std::st
 
   Gtk::Image *img = Gtk::manage(new Gtk::Image());
   img->set_from_icon_name(image, Gtk::IconSize(Gtk::ICON_SIZE_INVALID));
+  img->set_pixel_size(24);
   grid->attach(*img, 0, 0, 1, 1);
 
   auto *label = Gtk::manage(new Gtk::Label(name));
@@ -73,4 +74,18 @@ PanelList::activated_signal_t &
 PanelList::signal_activated()
 {
   return activated_signal;
+}
+
+void
+PanelList::select_row(const std::string &id)
+{
+  for (auto *child: list_box->get_children())
+    {
+      if (auto *row = dynamic_cast<Gtk::ListBoxRow *>(child);
+          (row != nullptr) && id == static_cast<const char *>(row->get_data("id")))
+        {
+          list_box->select_row(*row);
+          return;
+        }
+    }
 }

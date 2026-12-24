@@ -243,7 +243,7 @@ AutoUpdater::init_preferences()
                                        })
                              ->when(&workrave::updater::Config::enabled())
                              ->on_save([](bool first) { workrave::updater::Config::priority().set(first ? 1 : 0); })
-                        << ui::prefwidgets::Choice::create(N_("Release channel:"))
+                        << ui::prefwidgets::Choice::create(N_("Release channel"))
                              ->connect(&workrave::updater::Config::channel(),
                                        {{workrave::updater::Channel::Stable, 0},
                                         {workrave::updater::Channel::Candidate, 1},
@@ -251,13 +251,13 @@ AutoUpdater::init_preferences()
                                         {workrave::updater::Channel::Alpha, 3}})
                              ->assign(channels)
                              ->when(&workrave::updater::Config::enabled())
-                        << ui::prefwidgets::Choice::create(N_("Proxy Type:"))
+                        << ui::prefwidgets::Choice::create(N_("Proxy Type"))
                              ->connect(
                                &workrave::updater::Config::proxy_type(),
                                {{unfold::ProxyType::None, 0}, {unfold::ProxyType::System, 1}, {unfold::ProxyType::Custom, 2}})
                              ->assign(proxy_types)
                              ->when(&workrave::updater::Config::enabled())
-                        << ui::prefwidgets::Entry::create(N_("Proxy:"))
+                        << ui::prefwidgets::Entry::create(N_("Proxy"))
                              ->connect(&workrave::updater::Config::proxy())
                              ->when(&workrave::updater::Config::proxy_type(),
                                     [](unfold::ProxyType t) { return t == unfold::ProxyType::Custom; }));
@@ -271,7 +271,7 @@ AutoUpdater::init_menu()
 {
   auto menu_model = context->get_menu_model();
   auto section = menu_model->find_section("workrave.section.tail");
-  auto item = menus::ActionNode::create(CHECK_FOR_UPDATE, N_("Check for _Updates"), [this] { on_check_for_update(); });
+  auto item = menus::ActionNode::create(CHECK_FOR_UPDATE, N_("Check for _updates"), [this] { on_check_for_update(); });
   section->add_before(item, "workrave.about");
   menu_model->update();
 }

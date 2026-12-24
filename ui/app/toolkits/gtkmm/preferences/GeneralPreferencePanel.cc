@@ -38,7 +38,6 @@
 
 #if defined(PLATFORM_OS_WINDOWS)
 #  include <windows.h>
-#  define RUNKEY "Software\\Microsoft\\Windows\\CurrentVersion\\Run"
 #endif
 
 using namespace workrave;
@@ -93,7 +92,7 @@ GeneralPreferencePanel::create_panel()
   // Options
   HigCategoryPanel *panel = Gtk::manage(new HigCategoryPanel(_("Options")));
 
-  panel->add_label(_("Block mode:"), *block_button);
+  panel->add_label(std::string(_("Block mode")) + ":", *block_button);
 
 #if defined(HAVE_LANGUAGE_SELECTION)
   std::string current_locale = GUIConfig::locale()();
@@ -173,7 +172,7 @@ GeneralPreferencePanel::create_panel()
 
   languages_combo.set_active(selected);
 
-  panel->add_label(_("Language:"), languages_combo);
+  panel->add_label(std::string(_("Language")) + ":", languages_combo);
 #endif
 
   bool show_autostart = false;
@@ -190,15 +189,15 @@ GeneralPreferencePanel::create_panel()
       Gtk::Label *autostart_lab = Gtk::manage(GtkUtil::create_label(_("Start Workrave on logon"), false));
       autostart_cb = Gtk::manage(new Gtk::CheckButton());
       autostart_cb->add(*autostart_lab);
-      autostart_cb->signal_toggled().connect(sigc::mem_fun(*this, &GeneralPreferencePanel::on_autostart_toggled));
       panel->add_widget(*autostart_cb);
 
       connector->connect(GUIConfig::autostart_enabled(), dc::wrap(autostart_cb));
 
 #if defined(PLATFORM_OS_WINDOWS)
-      auto value = Platform::registry_get_value(RUNKEY, "Workrave");
-      autostart_cb->set_active(value.has_value());
+      autostart_cb->set_active(Platform::autostart_enabled());
 #endif
+      // Initial values must not be treated as user changes.
+      autostart_cb->signal_toggled().connect(sigc::mem_fun(*this, &GeneralPreferencePanel::on_autostart_toggled));
     }
 
   Gtk::Widget *trayicon_lab = Gtk::manage(
@@ -240,7 +239,7 @@ GeneralPreferencePanel::create_panel()
   update_icon_theme_combo();
   if (icon_theme_button != nullptr)
     {
-      panel->add_label(_("Icon Theme:"), *icon_theme_button);
+      panel->add_label(std::string(_("Icon Theme")) + ":", *icon_theme_button);
     }
 
 #if defined(PLATFORM_OS_WINDOWS)
@@ -248,7 +247,7 @@ GeneralPreferencePanel::create_panel()
   dark_combo->append(_("Light"));
   dark_combo->append(_("Dark"));
   dark_combo->append(_("Auto"));
-  panel->add_label(_("Dark mode:"), *dark_combo);
+  panel->add_label(std::string(_("Dark mode")) + ":", *dark_combo);
 
   // Block types
 
@@ -376,16 +375,7 @@ GeneralPreferencePanel::on_autostart_toggled()
 #if defined(PLATFORM_OS_WINDOWS)
   bool on = autostart_cb->get_active();
 
-  if (on)
-    {
-      auto exe = Paths::get_application_directory() / "bin" / "workrave.exe";
-
-      Platform::registry_set_value(RUNKEY, "Workrave", exe.string().c_str());
-    }
-  else
-    {
-      Platform::registry_set_value(RUNKEY, "Workrave", nullptr);
-    }
+  Platform::set_autostart_enabled(on);
 #endif
 }
 

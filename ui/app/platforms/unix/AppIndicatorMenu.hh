@@ -19,27 +19,23 @@
 #ifndef APPINDICATORMENU_HH
 #define APPINDICATORMENU_HH
 
-#include <sigc++/trackable.h>
-#include <gtkmm.h>
+#include <memory>
+#include <string>
 
 #include "utils/Signals.hh"
 
 #include "ui/Plugin.hh"
 #include "ui/IPluginContext.hh"
-#include "ToolkitMenu.hh"
 #include "ui/AppHold.hh"
+#include "GioMenu.hh"
 
-#if defined(HAVE_APPINDICATOR_AYATANA)
-#  include <libayatana-appindicator/app-indicator.h>
+#if defined(HAVE_APPINDICATOR_GLIB)
+#  include <ayatana-appindicator.h>
 #else
-#  include <libappindicator/app-indicator.h>
-#  endif
+#  include <libayatana-appindicator/app-indicator.h>
+#endif
 
-#include <gtk/gtk.h>
-
-class AppIndicatorMenu
-  : public sigc::trackable
-  , public Plugin<AppIndicatorMenu>
+class AppIndicatorMenu : public Plugin<AppIndicatorMenu>
 {
 public:
   explicit AppIndicatorMenu(std::shared_ptr<IPluginContext> context);
@@ -60,12 +56,10 @@ private:
   AppHold apphold;
   bool connected{false};
   guint apphold_release_timer_id{0};
-  std::shared_ptr<ToolkitMenu> menu;
+  std::unique_ptr<GioMenu> menu;
   AppIndicator *indicator{};
 
   workrave::utils::Trackable tracker;
-
-private:
 };
 
 #endif // APPINDICATORMENU_HH

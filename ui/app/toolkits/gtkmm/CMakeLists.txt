@@ -15,7 +15,6 @@ target_sources(workrave-toolkit-gtkmm PRIVATE
   MainWindow.cc
   MicroBreakWindow.cc
   PreferencesDialog.cc
-  Prelude.cc
   PreludeWindow.cc
   RestBreakWindow.cc
   StatisticsDialog.cc
@@ -54,34 +53,10 @@ if (PLATFORM_OS_UNIX)
   )
 
     if (HAVE_WAYLAND)
-      add_custom_command(
-        OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1.c  ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1-client.h
-        COMMAND ${WAYLAND_SCANNER} private-code ${CMAKE_CURRENT_SOURCE_DIR}/platforms/unix/protocols/wlr-layer-shell-unstable-v1.xml ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1.c
-        COMMAND ${WAYLAND_SCANNER} client-header ${CMAKE_CURRENT_SOURCE_DIR}/platforms/unix/protocols/wlr-layer-shell-unstable-v1.xml ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1-client.h
-        DEPENDS platforms/unix/protocols/wlr-layer-shell-unstable-v1.xml
-        VERBATIM
-      )
-
-      add_custom_command(
-        OUTPUT  ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell.c  ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client.h
-        COMMAND ${WAYLAND_SCANNER} private-code ${CMAKE_CURRENT_SOURCE_DIR}/platforms/unix/protocols/xdg-shell.xml ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell.c
-        COMMAND ${WAYLAND_SCANNER} client-header ${CMAKE_CURRENT_SOURCE_DIR}/platforms/unix/protocols/xdg-shell.xml ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-client.h
-        DEPENDS platforms/unix/protocols/xdg-shell.xml
-        VERBATIM
-      )
-
+      # The layer shell protocol bindings and the toolkit neutral core live in
+      # workrave-app; only the GDK adapter is built here.
       target_sources(workrave-toolkit-gtkmm PRIVATE
-        platforms/unix/WaylandWindowManager.cc
-        ${CMAKE_CURRENT_BINARY_DIR}/wlr-layer-shell-unstable-v1.c
-        ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell.c)
-    endif()
-
-    if (HAVE_DBUSMENU)
-      target_sources(workrave-toolkit-gtkmm PRIVATE platforms/unix/DbusMenu.cc)
-    endif()
-
-    if (HAVE_APPINDICATOR)
-      target_sources(workrave-toolkit-gtkmm PRIVATE platforms/unix/AppIndicatorMenu.cc)
+        platforms/unix/WaylandWindowManager.cc)
     endif()
 
     target_include_directories(workrave-toolkit-gtkmm
@@ -125,17 +100,13 @@ target_include_directories(
   ${CMAKE_CURRENT_SOURCE_DIR}/preferences
   ${CMAKE_SOURCE_DIR}/ui/applets/indicator/include
   ${GTK_INCLUDE_DIRS}
-  ${DBUSMENU_INCLUDE_DIRS}
   ${INDICATOR_INCLUDE_DIRS}
-  ${APPINDICATOR_INCLUDE_DIRS}
   )
 
 target_compile_definitions(workrave-toolkit-gtkmm PRIVATE GDK_DISABLE_DEPRECATED GTK_DISABLE_DEPRECATED)
 
 target_link_directories(workrave-toolkit-gtkmm PRIVATE ${GTK_LIBRARY_DIRS})
 target_link_directories(workrave-toolkit-gtkmm PRIVATE ${INDICATOR_LIBPATH})
-target_link_directories(workrave-toolkit-gtkmm PRIVATE ${fAPPINDICATOR_LIBPATH})
-target_link_directories(workrave-toolkit-gtkmm PRIVATE ${DBUSMENU_LIBPATH})
 
 If (PLATFORM_OS_WINDOWS)
   if (CMAKE_CROSSCOMPILING)
@@ -217,8 +188,6 @@ target_link_directories(workrave-toolkit-gtkmm PUBLIC ${GTK_LIBRARY_DIRS})
 if (PLATFORM_OS_UNIX)
   target_link_libraries(workrave-toolkit-gtkmm PRIVATE ${X11_X11_LIB} ${X11_XTest_LIB} ${X11_Xscreensaver_LIB})
   target_link_libraries(workrave-toolkit-gtkmm PRIVATE ${INDICATOR_LIBRARIES})
-  target_link_libraries(workrave-toolkit-gtkmm PRIVATE ${APPINDICATOR_LIBRARIES})
-  target_link_libraries(workrave-toolkit-gtkmm PRIVATE ${DBUSMENU_LIBRARIES})
   target_compile_definitions(workrave-toolkit-gtkmm PRIVATE -DGNOMELOCALEDIR="${CMAKE_INSTALL_PREFIX}/${DATADIR}/locale")
 endif()
 
