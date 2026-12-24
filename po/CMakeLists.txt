@@ -6,6 +6,29 @@ set(POTFILE ${CMAKE_CURRENT_BINARY_DIR}/workrave.pot)
 file(GLOB POFILES ${CMAKE_CURRENT_SOURCE_DIR}/*.po)
 
 if (GETTEXT_FOUND)
+  set(XGETTEXT_ARGS -cTRANSLATORS --qt --keyword=_ --keyword=N_ --keyword=Q_:1g --keyword=C_:1c,2 --keyword=NC_:1c,2 --keyword=translate:2 --keyword=translate:2,3c --keyword=g_dngettext:2,3 --from-code=UTF-8 --add-comments --msgid-bugs-address=https://github.com/rcaelers/workrave/issues)
+
+  # Regenerate the .pot from source — used both by the normal build and update-po.
+  add_custom_command(
+    OUTPUT ${POTFILE}
+    COMMAND ${CMAKE_COMMAND} -E env GETTEXTDATADIRS=${CMAKE_SOURCE_DIR}/po
+            ${GETTEXT_XGETTEXT_EXECUTABLE} ${XGETTEXT_ARGS}
+            --files-from ${CMAKE_SOURCE_DIR}/po/POTFILES.in -o ${POTFILE}
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+
+  # update-pot: explicitly regenerate the .pot (always re-runs as a custom target),
+  # then keep the committed po/workrave.pot in sync with the regenerated one.
+  add_custom_target(update-pot
+    COMMAND ${CMAKE_COMMAND} -E env GETTEXTDATADIRS=${CMAKE_SOURCE_DIR}/po
+            ${GETTEXT_XGETTEXT_EXECUTABLE} ${XGETTEXT_ARGS}
+            --files-from ${CMAKE_SOURCE_DIR}/po/POTFILES.in -o ${POTFILE}
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${POTFILE} ${CMAKE_CURRENT_SOURCE_DIR}/workrave.pot
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    COMMENT "Regenerating ${POTFILE} and copying it to ${CMAKE_CURRENT_SOURCE_DIR}/workrave.pot"
+  )
+
+  # update-po: merge the committed po/workrave.pot into every .po file.
+  # Does not regenerate the .pot — run update-pot first if you want fresh strings.
   add_custom_target(update-po)
 endif()
 
@@ -48,7 +71,7 @@ foreach (po_file ${POFILES})
     add_custom_command(
         TARGET update-po
         POST_BUILD
-        COMMAND ${GETTEXT_MSGMERGE_EXECUTABLE} --quiet --update --no-wrap --backup=none -s ${po_file} ${POTFILE}
+        COMMAND ${GETTEXT_MSGMERGE_EXECUTABLE} --quiet --update --no-wrap --backup=none ${po_file} ${CMAKE_CURRENT_SOURCE_DIR}/workrave.pot
         VERBATIM
     )
 
@@ -58,7 +81,12 @@ foreach (po_file ${POFILES})
       DEPENDS ${POTFILE} ${po_file}
       )
 
-    install(FILES ${gmo_file} DESTINATION ${LOCALEDIR}/${language}/LC_MESSAGES RENAME workrave.mo)
+    # gettext .mo files are only consumed by the gtkmm/GTK toolkit; the Qt
+    # toolkit loads its translations from share/translations (the .qm files
+    # generated above from the same .po sources) instead.
+    if (WITH_UI_GTK)
+      install(FILES ${gmo_file} DESTINATION ${LOCALEDIR}/${language}/LC_MESSAGES RENAME workrave.mo)
+    endif()
     set(gmo_files ${gmo_files} ${gmo_file})
   endif()
 endforeach()
@@ -66,13 +94,6 @@ add_custom_target(translations ALL DEPENDS ${qm_files})
 
 if (GETTEXT_FOUND)
   add_custom_target(nls ALL DEPENDS ${gmo_files})
-
-  set(XGETTEXT_ARGS -cTRANSLATORS --qt --keyword=_ --keyword=N_ --keyword=Q_:1g --keyword=C_:1c,2 --keyword=NC_:1c,2 --keyword=translate:2 --keyword=translate:2,3c --keyword=g_dngettext:2,3 --from-code=UTF-8 --add-comments --msgid-bugs-address=https://github.com/rcaelers/workrave/issues)
-
-  add_custom_command(
-    OUTPUT ${POTFILE}
-    COMMAND ${CMAKE_COMMAND} -E env GETTEXTDATADIRS=${CMAKE_SOURCE_DIR}/po ${GETTEXT_XGETTEXT_EXECUTABLE} ${XGETTEXT_ARGS} --files-from ${CMAKE_SOURCE_DIR}/po/POTFILES.in -o ${POTFILE}
-    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 
   macro(intltool_merge_xml IN OUT)
     add_custom_command(
