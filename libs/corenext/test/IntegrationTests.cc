@@ -23,6 +23,7 @@
 
 #include <boost/signals2.hpp>
 #include <boost/format.hpp>
+#include <boost/lexical_cast.hpp>
 #include <boost/tokenizer.hpp>
 
 #include <spdlog/spdlog.h>
@@ -31,12 +32,14 @@
 #include <spdlog/pattern_formatter.h>
 #include <spdlog/cfg/env.h>
 
+#include <algorithm>
 #include <filesystem>
 #include <vector>
 #include <iostream>
 #include <fstream>
 #include <map>
 #include <chrono>
+#include <unistd.h>
 using namespace std::chrono_literals;
 
 #include "core/CoreTypes.hh"
@@ -48,6 +51,7 @@ using namespace std::chrono_literals;
 #include "config/Config.hh"
 #include "config/SettingCache.hh"
 
+#include "utils/Paths.hh"
 #include "utils/ITimeSource.hh"
 #include "utils/TimeSource.hh"
 #include "utils/Diagnostics.hh"
@@ -122,6 +126,11 @@ class GlobalFixture : public ::testing::Environment
 public:
   void SetUp() override
   {
+    portable_directory = std::filesystem::temp_directory_path()
+                         / ("workrave-core-next-integration-test-" + std::to_string(::getpid()));
+    std::filesystem::remove_all(portable_directory);
+    workrave::utils::Paths::set_portable_directory(portable_directory.string());
+
     const auto *log_file = "workrave-core-next-integration-test.log";
 
     auto file_sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(log_file, false);
@@ -140,7 +149,12 @@ public:
 
   void TearDown() override
   {
+    std::error_code ec;
+    std::filesystem::remove_all(portable_directory, ec);
   }
+
+private:
+  std::filesystem::path portable_directory;
 };
 
 template<typename It>
@@ -232,7 +246,10 @@ public:
     ICoreTestHooks::Ptr test_hooks = std::dynamic_pointer_cast<ICoreTestHooks>(hooks);
 
     test_hooks->hook_create_monitor() = std::bind(&Backend::on_create_monitor, this);
-    test_hooks->hook_load_timer_state() = std::bind(&Backend::on_load_timer_state, this, std::placeholders::_1);
+    if (install_load_timer_state_hook)
+      {
+        test_hooks->hook_load_timer_state() = std::bind(&Backend::on_load_timer_state, this, std::placeholders::_1);
+      }
 
     core->init(this, "");
 
@@ -262,6 +279,43 @@ public:
     start_time = sim->get_real_time_usec();
     test_time_formatter_flag::timer = timer;
     init_log_file();
+    init_core();
+  }
+
+  void init_with_timer_state(const std::string &state, bool install_load_hook = false)
+  {
+    sim = SimulatedTime::create();
+    sim->reset();
+
+    workrave::utils::TimeSource::sync();
+    start_time = sim->get_real_time_usec();
+    test_time_formatter_flag::timer = timer;
+    init_log_file();
+
+    auto state_path = workrave::utils::Paths::get_state_directory() / "state";
+    std::ofstream state_file(state_path);
+    state_file << state;
+    state_file.close();
+
+    install_load_timer_state_hook = install_load_hook;
+    load_timer_state_result = false;
+    init_core();
+  }
+
+  void init_without_timer_state()
+  {
+    sim = SimulatedTime::create();
+    sim->reset();
+
+    workrave::utils::TimeSource::sync();
+    start_time = sim->get_real_time_usec();
+    test_time_formatter_flag::timer = timer;
+    init_log_file();
+
+    auto state_path = workrave::utils::Paths::get_state_directory() / "state";
+    std::filesystem::remove(state_path);
+
+    install_load_timer_state_hook = false;
     init_core();
   }
 
@@ -361,7 +415,7 @@ public:
 
   void log_actual(const std::string &event, const std::string &param = "")
   {
-    int64_t time = (sim->get_monotonic_time_usec() - start_time) / 1000000;
+    uint64_t time = (sim->get_monotonic_time_usec() - start_time) / 1000000;
 
     out << time << ",Y,";
     out << event << ",";
@@ -374,7 +428,7 @@ public:
 
   void log(const std::string &event, const std::string &param = "")
   {
-    int64_t time = (sim->get_monotonic_time_usec() - start_time) / 1000000;
+    uint64_t time = (sim->get_monotonic_time_usec() - start_time) / 1000000;
 
     out << time << ",N,";
     out << event << ",";
@@ -683,9 +737,9 @@ public:
     return config;
   }
 
-  bool on_load_timer_state(Timer::Ptr breaks[workrave::BREAK_ID_SIZEOF])
+  bool on_load_timer_state(Timer::Ptr breaks[workrave::BREAK_ID_SIZEOF]) const
   {
-    return true;
+    return load_timer_state_result;
   }
 
   std::ofstream out;
@@ -712,6 +766,8 @@ public:
   bool break_progress_set{};
   int last_value{};
   int last_max_value{};
+  bool install_load_timer_state_hook{true};
+  bool load_timer_state_result{true};
 
   std::multimap<uint64_t, Observation> expected_results;
   std::multimap<uint64_t, Observation> actual_results;
@@ -721,6 +777,20 @@ public:
 
 class IntegrationTest : public ::testing::Test, public Backend
 {};
+
+TEST_F(IntegrationTest, test_shutdown_releases_activity_monitor)
+{
+  init();
+  std::weak_ptr<IActivityMonitor> monitor_lifetime = monitor;
+  std::weak_ptr<workrave::IBreak> break_lifetime = core->get_break(workrave::BREAK_ID_MICRO_BREAK);
+
+  // No activity has arrived to remove the reading listener installed by init().
+  core.reset();
+  monitor.reset();
+
+  EXPECT_TRUE(monitor_lifetime.expired());
+  EXPECT_TRUE(break_lifetime.expired());
+}
 
 class MonitoringDiagnostics : public DiagnosticsSink
 {
@@ -1216,6 +1286,29 @@ TEST_F(IntegrationTest, test_operation_mode_suspended)
   verify();
 }
 
+TEST_F(IntegrationTest, test_powersave)
+{
+  init();
+
+  core->set_powersave(true);
+  core->set_powersave(true);
+  tick(false, 1);
+
+  EXPECT_EQ(core->get_active_operation_mode(), workrave::OperationMode::Suspended);
+  EXPECT_EQ(core->get_regular_operation_mode(), workrave::OperationMode::Normal);
+  EXPECT_TRUE(core->is_operation_mode_an_override());
+
+  core->set_powersave(false);
+  core->set_powersave(false);
+  tick(false, 1);
+
+  EXPECT_EQ(core->get_active_operation_mode(), workrave::OperationMode::Normal);
+  EXPECT_EQ(core->get_regular_operation_mode(), workrave::OperationMode::Normal);
+  EXPECT_TRUE(!core->is_operation_mode_an_override());
+
+  verify();
+}
+
 TEST_F(IntegrationTest, test_operation_mode_override)
 {
   init();
@@ -1599,7 +1692,7 @@ TEST_F(IntegrationTest, test_reading_mode)
       t += 321;
     }
 
-  t = 1584;
+  t = 1584; // TODO: 1580 in old core
   expect(t, "prelude", "break_id=rest_break");
   expect(t, "show");
   expect(t, "break_event", "break_id=rest_break event=ShowPrelude");
@@ -1641,6 +1734,7 @@ TEST_F(IntegrationTest, test_reading_mode_active_during_prelude)
       expect(t + 35, "break_event", "break_id=micro_pause event=BreakIdle");
       expect(t + 35, "break_event", "break_id=micro_pause event=BreakStop");
 
+      // TODO: 95 ticks after 1st iteration
       tick(false, 300);
       tick(false, 5);
       tick(true, 10);
@@ -1677,6 +1771,7 @@ TEST_F(IntegrationTest, test_reading_mode_active_while_no_break_or_prelude_activ
       expect(t + 20, "break_event", "break_id=micro_pause event=BreakIdle");
       expect(t + 20, "break_event", "break_id=micro_pause event=BreakStop");
 
+      // TODO: 95 ticks after 1ste iteration
       tick(false, 100);
       tick(true, 50);
       tick(false, 50);
@@ -1724,7 +1819,7 @@ TEST_F(IntegrationTest, test_reading_mode_active_during_micro_break)
   tick(true, 20);
   tick(false, 400);
 
-  t = 1584;
+  t = 1584; // TODO: 1580 in old core
   expect(t, "prelude", "break_id=rest_break");
   expect(t, "show");
   expect(t, "break_event", "break_id=rest_break event=ShowPrelude");
@@ -1751,7 +1846,7 @@ TEST_F(IntegrationTest, test_reading_mode_suspend)
   monitor->notify();
   tick(true, 2);
 
-  tick(false, 1580);
+  tick(false, 1580); // TODO: 1576 in old core
 
   uint64_t t = 300;
   for (int i = 0; i < 4; i++)
@@ -1779,6 +1874,7 @@ TEST_F(IntegrationTest, test_reading_mode_suspend)
   // TODO: 1678
   expect(1682, "operationmode", "mode=0");
   core->set_operation_mode(workrave::OperationMode::Normal);
+  // TODO:
   tick(false, 400);
 
   t = 1684;
@@ -1838,7 +1934,7 @@ TEST_F(IntegrationTest, test_user_idle)
 {
   init();
 
-  tick(false, 50, [=, this](int) {
+  tick(false, 50, [this](int) {
     for (int i = 0; i < workrave::BREAK_ID_SIZEOF; i++)
       {
         auto b = core->get_break(workrave::BreakId(i));
@@ -1862,7 +1958,7 @@ TEST_F(IntegrationTest, test_user_active)
 {
   init();
 
-  tick(true, 50, [=, this](int) {
+  tick(true, 50, [this](int) {
     for (int i = 0; i < workrave::BREAK_ID_SIZEOF; i++)
       {
         auto b = core->get_break(workrave::BreakId(i));
@@ -1871,6 +1967,71 @@ TEST_F(IntegrationTest, test_user_active)
   });
 
   verify();
+}
+
+TEST_F(IntegrationTest, test_core_services_and_force_idle)
+{
+  init();
+
+  EXPECT_TRUE(core->get_statistics() != nullptr);
+  EXPECT_TRUE(!core->is_user_active());
+
+  tick(true, 1);
+  EXPECT_TRUE(core->is_user_active());
+
+  core->force_idle();
+  tick(false, 1);
+  EXPECT_TRUE(!core->is_user_active());
+
+  verify();
+}
+
+TEST_F(IntegrationTest, test_load_valid_timer_state)
+{
+  auto simulated_time = SimulatedTime::create();
+  simulated_time->reset();
+  const auto now = simulated_time->get_real_time_usec() / 1000000;
+
+  std::ostringstream state;
+  state << "WorkRaveState 3\n"
+        << now << "\n"
+        << "unknown " << now << " 1 0 0 0 0 0 0\n"
+        << "micro_pause " << now << " 10 0 0 0 0 0 0\n"
+        << "rest_break " << now << " 20 0 0 0 0 0 0\n"
+        << "daily_limit " << now << " 30 0 0 0 0 0 0\n";
+  init_with_timer_state(state.str(), true);
+
+  EXPECT_EQ(core->get_break(workrave::BREAK_ID_MICRO_BREAK)->get_elapsed_time(), 10);
+  EXPECT_EQ(core->get_break(workrave::BREAK_ID_REST_BREAK)->get_elapsed_time(), 20);
+  EXPECT_EQ(core->get_break(workrave::BREAK_ID_DAILY_LIMIT)->get_elapsed_time(), 30);
+}
+
+TEST_F(IntegrationTest, test_load_invalid_timer_state_header)
+{
+  init_with_timer_state("NotWorkRaveState 3\n");
+
+  EXPECT_EQ(core->get_break(workrave::BREAK_ID_MICRO_BREAK)->get_elapsed_time(), 0);
+}
+
+TEST_F(IntegrationTest, test_load_invalid_timer_state_version)
+{
+  init_with_timer_state("WorkRaveState 4\n");
+
+  EXPECT_EQ(core->get_break(workrave::BREAK_ID_MICRO_BREAK)->get_elapsed_time(), 0);
+}
+
+TEST_F(IntegrationTest, test_load_timer_state_version_below_supported_range)
+{
+  init_with_timer_state("WorkRaveState 0\n");
+
+  EXPECT_EQ(core->get_break(workrave::BREAK_ID_MICRO_BREAK)->get_elapsed_time(), 0);
+}
+
+TEST_F(IntegrationTest, test_load_missing_timer_state)
+{
+  init_without_timer_state();
+
+  EXPECT_EQ(core->get_break(workrave::BREAK_ID_MICRO_BREAK)->get_elapsed_time(), 0);
 }
 
 TEST_F(IntegrationTest, test_user_ignores_first_prelude)
@@ -1884,7 +2045,9 @@ TEST_F(IntegrationTest, test_user_ignores_first_prelude)
   expect(335, "break_event", "break_id=micro_pause event=BreakIgnored");
   expect(335, "break_event", "break_id=micro_pause event=BreakIdle");
   expect(335, "hide");
-  tick(true, 336);
+  tick(true, 335);
+  monitor->notify();
+  tick(true, 1);
 
   verify();
 }
@@ -1961,7 +2124,7 @@ TEST_F(IntegrationTest, test_user_takes_break_at_end_of_first_prelude)
   verify();
 }
 
-TEST_F(IntegrationTest, test_user_takes_break_at_end_of_first_prelude__idle_detect_delayed)
+TEST_F(IntegrationTest, test_user_takes_break_at_end_of_first_prelude_idle_detect_delayed)
 {
   init();
 
@@ -1985,7 +2148,7 @@ TEST_F(IntegrationTest, test_user_takes_break_at_end_of_first_prelude__idle_dete
   verify();
 }
 
-TEST_F(IntegrationTest, test_user_ignores_first_prelude__idle_detect_delayed)
+TEST_F(IntegrationTest, test_user_ignores_first_prelude_idle_detect_delayed)
 {
   init();
 
@@ -2084,9 +2247,111 @@ TEST_F(IntegrationTest, test_forced_break)
   expect(631, "break", "break_id=micro_pause break_hint=normal");
   expect(631, "show");
   expect(631, "break_event", "break_id=micro_pause event=ShowBreak");
-  tick(true, 760);
+  tick(true, 335);
+  monitor->notify();
+  tick(true, 151);
+  monitor->notify();
+  tick(true, 300);
 
   verify();
+}
+
+TEST_F(IntegrationTest, test_zero_max_preludes_starts_break_immediately)
+{
+  init();
+
+  config->set_value("breaks/rest_break/enabled", false);
+  config->set_value("breaks/daily_limit/enabled", false);
+  config->set_value("timers/micro_pause/limit", 10);
+  config->set_value("breaks/micro_pause/max_preludes", 0);
+
+  auto b = core->get_break(workrave::BREAK_ID_MICRO_BREAK);
+  EXPECT_TRUE(!core->is_taking());
+
+  tick(true, 11);
+
+  EXPECT_EQ(active_prelude, workrave::BREAK_ID_NONE);
+  EXPECT_EQ(active_break, workrave::BREAK_ID_MICRO_BREAK);
+  EXPECT_TRUE(b->is_max_preludes_reached());
+  EXPECT_TRUE(b->is_taking());
+  EXPECT_TRUE(core->is_taking());
+}
+
+TEST_F(IntegrationTest, test_unlimited_preludes_never_reaches_maximum)
+{
+  init();
+
+  config->set_value("breaks/rest_break/enabled", false);
+  config->set_value("breaks/daily_limit/enabled", false);
+  config->set_value("timers/micro_pause/limit", 10);
+  config->set_value("breaks/micro_pause/max_preludes", -1);
+
+  auto b = core->get_break(workrave::BREAK_ID_MICRO_BREAK);
+  tick(true, 41);
+
+  EXPECT_TRUE(!b->is_max_preludes_reached());
+  EXPECT_TRUE(!b->is_taking());
+}
+
+TEST_F(IntegrationTest, test_advance_rest_break_does_not_override_unlimited_micro_break_preludes)
+{
+  init();
+
+  config->set_value("timers/micro_pause/limit", 10);
+  config->set_value("timers/rest_break/limit", 20);
+  config->set_value("breaks/micro_pause/max_preludes", -1);
+
+  tick(true, 11);
+
+  EXPECT_TRUE(core->get_break(workrave::BREAK_ID_REST_BREAK)->is_active());
+}
+
+TEST_F(IntegrationTest, test_advance_rest_break_keeps_lower_rest_break_max_preludes)
+{
+  init();
+
+  config->set_value("timers/micro_pause/limit", 10);
+  config->set_value("timers/rest_break/limit", 20);
+  config->set_value("breaks/micro_pause/max_preludes", 6);
+  config->set_value("breaks/rest_break/max_preludes", 1);
+  max_preludes = 1;
+
+  tick(true, 11);
+
+  EXPECT_TRUE(core->get_break(workrave::BREAK_ID_REST_BREAK)->is_active());
+}
+
+TEST_F(IntegrationTest, test_inactive_break_actions_and_forced_daily_limit)
+{
+  init();
+
+  auto b = core->get_break(workrave::BREAK_ID_DAILY_LIMIT);
+  b->postpone_break();
+  b->skip_break();
+
+  forced_break = true;
+  core->force_break(workrave::BREAK_ID_DAILY_LIMIT, workrave::BreakHint::UserInitiated);
+  EXPECT_TRUE(b->is_taking());
+
+  b->postpone_break();
+  EXPECT_TRUE(!b->is_taking());
+
+  b->skip_break();
+}
+
+TEST_F(IntegrationTest, test_fake_break_postpone)
+{
+  init();
+
+  config->set_value("breaks/rest_break/enabled", false);
+  auto b = core->get_break(workrave::BREAK_ID_REST_BREAK);
+
+  fake_break = true;
+  core->force_break(workrave::BREAK_ID_REST_BREAK, workrave::BreakHint::Normal);
+  EXPECT_TRUE(b->is_taking());
+
+  b->postpone_break();
+  EXPECT_TRUE(!b->is_taking());
 }
 
 TEST_F(IntegrationTest, test_overdue_time)
@@ -2154,7 +2419,7 @@ TEST_F(IntegrationTest, test_insist_policy_halt)
 
   core->set_insist_policy(workrave::InsistPolicy::Halt);
 
-  int elapsed = rb->get_elapsed_idle_time();
+  uint64_t elapsed = rb->get_elapsed_idle_time();
   tick(true, 100, [=](int) { EXPECT_EQ(rb->get_elapsed_idle_time(), elapsed + 1); });
   tick(false, 400);
 
@@ -2230,6 +2495,28 @@ TEST_F(IntegrationTest, test_insist_policy_ignore)
   expect(1800, "break_event", "break_id=rest_break event=BreakStop");
 
   verify();
+}
+
+TEST_F(IntegrationTest, test_insist_policy_invalid)
+{
+  init();
+
+  core->set_insist_policy(workrave::InsistPolicy::Invalid);
+
+  verify();
+}
+
+TEST_F(IntegrationTest, test_insist_policy_ignore_defrost_while_suspended)
+{
+  init();
+
+  forced_break = true;
+  core->set_insist_policy(workrave::InsistPolicy::Ignore);
+  core->force_break(workrave::BREAK_ID_REST_BREAK, workrave::BreakHint::UserInitiated);
+  EXPECT_TRUE(core->is_taking());
+
+  core->set_operation_mode(workrave::OperationMode::Suspended);
+  EXPECT_TRUE(!core->is_taking());
 }
 
 TEST_F(IntegrationTest, test_user_postpones_rest_break)
@@ -2693,6 +2980,30 @@ TEST_F(IntegrationTest, test_daily_limit_postpone)
   expect(7822, "break_event", "break_id=daily_limit event=ShowPrelude");
   expect(7822, "break_event", "break_id=daily_limit event=BreakStart");
   tick(true, 620);
+
+  verify();
+}
+
+TEST_F(IntegrationTest, test_daily_limit_disabled)
+{
+  init();
+
+  config->set_value("breaks/micro_pause/enabled", false);
+  config->set_value("breaks/rest_break/enabled", false);
+  config->set_value("timers/daily_limit/reset_pred", "");
+  config->set_value("timers/daily_limit/limit", 10);
+  config->set_value("breaks/daily_limit/enabled", false);
+
+  auto b = core->get_break(workrave::BREAK_ID_DAILY_LIMIT);
+  EXPECT_TRUE(!b->is_enabled());
+
+  tick(true, 20);
+
+  EXPECT_TRUE(!b->is_active());
+  EXPECT_TRUE(!core->is_taking());
+
+  config->set_value("breaks/daily_limit/enabled", true);
+  EXPECT_TRUE(b->is_enabled());
 
   verify();
 }

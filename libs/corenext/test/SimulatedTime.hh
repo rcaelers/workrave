@@ -71,9 +71,7 @@ public:
   int64_t monotonic_offset{};
 
 private:
-  SimulatedTime()
-  {
-  }
+  SimulatedTime() = default;
 
   void init()
   {
