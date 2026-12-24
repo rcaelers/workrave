@@ -18,25 +18,29 @@ if (PLATFORM_OS_UNIX)
 
   target_include_directories(workrave-libs-input-monitor PRIVATE ${CMAKE_SOURCE_DIR}/libs/input-monitor/src/unix)
 
+  target_link_libraries(workrave-libs-input-monitor ${X11_X11_LIB} ${X11_Xtst_LIB} ${X11_Xss_LIB})
+
   if (HAVE_GTK)
     target_include_directories(workrave-libs-input-monitor PRIVATE ${GTK_INCLUDE_DIRS})
     target_link_libraries(workrave-libs-input-monitor ${GTK_LIBRARIES})
-    target_link_libraries(workrave-libs-input-monitor ${X11_X11_LIB} ${X11_Xtst_LIB} ${X11_Xss_LIB})
   endif()
 
   if (HAVE_WAYLAND)
-    add_custom_command(
-      OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1.c ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1-client.h
-      COMMAND ${WAYLAND_SCANNER} private-code ${CMAKE_CURRENT_SOURCE_DIR}/unix/protocols/ext-idle-notify-v1.xml ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1.c
-      COMMAND ${WAYLAND_SCANNER} client-header ${CMAKE_CURRENT_SOURCE_DIR}/unix/protocols/ext-idle-notify-v1.xml ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1-client.h
-      DEPENDS unix/protocols/ext-idle-notify-v1.xml
-      VERBATIM
-    )
-    target_sources(workrave-libs-input-monitor PRIVATE
-      unix/WaylandInputMonitor.cc
-      ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1.c
+    if (HAVE_APP_GTK)
+      add_custom_command(
+        OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1.c ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1-client.h
+        COMMAND ${WAYLAND_SCANNER} private-code ${CMAKE_CURRENT_SOURCE_DIR}/unix/protocols/ext-idle-notify-v1.xml ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1.c
+        COMMAND ${WAYLAND_SCANNER} client-header ${CMAKE_CURRENT_SOURCE_DIR}/unix/protocols/ext-idle-notify-v1.xml ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1-client.h
+        DEPENDS unix/protocols/ext-idle-notify-v1.xml
+        VERBATIM
       )
-    target_link_libraries(workrave-libs-input-monitor ${WAYLAND_CLIENT_LIBRARIES})
+      target_sources(workrave-libs-input-monitor PRIVATE
+        unix/WaylandInputMonitor.cc
+        ${CMAKE_CURRENT_BINARY_DIR}/ext-idle-notify-v1.c
+        )
+      target_link_libraries(workrave-libs-input-monitor ${WAYLAND_CLIENT_LIBRARIES})
+
+    endif()
   endif()
 
   target_include_directories(workrave-libs-input-monitor PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
