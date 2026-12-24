@@ -378,22 +378,18 @@ msgid "Get updates as soon as they are available"
 msgstr "Hämta uppdateringar så snart de finns tillgängliga"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
 msgstr "Uppdateringskanal"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
-#, fuzzy
 msgid "Proxy Type"
 msgstr "Proxytyp"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:260
-#, fuzzy
 msgid "Proxy"
 msgstr "Proxy"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:274
-#, fuzzy
 msgid "Check for _updates"
 msgstr "Sök efter _uppdateringar"
 
@@ -503,7 +499,6 @@ msgid "<small><i>Shows the crash information and files that will be submitted.</
 msgstr "<small><i>Visar vilka uppgifter om kraschen och vilka filer som kommer att skickas.</i></small>"
 
 #: ui/app/toolkits/gtkmm/CrashDialog.cc:416
-#, fuzzy
 msgid "Additional comments (optional)"
 msgstr "Ytterligare kommentarer (valfritt)"
 
@@ -579,22 +574,22 @@ msgid "Please relax for a few seconds"
 msgstr "Slappna av i några sekunder"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Nästa vilopaus om {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Vilopausen är {} försenad"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Den dagliga gränsen nås om {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Den dagliga gränsen överskreds för {} sedan"
 
@@ -710,7 +705,6 @@ msgid "Options"
 msgstr "Alternativ"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Blockeringsläge"
 
@@ -723,7 +717,6 @@ msgid "(font not available)"
 msgstr "(typsnittet är inte tillgängligt)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Språk"
 
@@ -756,7 +749,6 @@ msgid "Workrave can use its GNOME Shell extension to enhance its integration wit
 msgstr "Med tillägget för GNOME Shell kan Workrave fungera bättre tillsammans med skrivbordsmiljön under Wayland."
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
-#, fuzzy
 msgid "Icon Theme"
 msgstr "Ikontema"
 
@@ -773,7 +765,6 @@ msgid "Auto"
 msgstr "Automatiskt"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:250
-#, fuzzy
 msgid "Dark mode"
 msgstr "Mörkt läge"
 
@@ -794,7 +785,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr "Du måste starta om Workrave manuellt när du har ändrat den här inställningen."
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "Muskänslighet"
 
@@ -820,17 +810,14 @@ msgid "Play sounds using sound card"
 msgstr "Spela upp ljud via ljudkortet"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "Volym"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Ljud"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:92
-#, fuzzy
 msgid "Output device"
 msgstr "Utmatningsenhet"
 
@@ -845,7 +832,6 @@ msgid "Sound Events"
 msgstr "Ljudhändelser"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Ljudtema"
 
@@ -1016,7 +1002,6 @@ msgid "Prompt before breaking"
 msgstr "Påminn innan pausen börjar"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Högsta antal påminnelser"
 
@@ -1035,7 +1020,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "Räkna mikropauser som aktivitet"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Antal övningar"
 
@@ -1056,22 +1040,19 @@ msgid "Time before end:"
 msgstr "Tid tills den dagliga gränsen nås:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Tid mellan pauser"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Pausens längd"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Tid till nästa påminnelse när en paus skjuts upp"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Vilopaus i {}"
 
@@ -1478,8 +1459,556 @@ msgstr "%s%d:%02d minuter"
 msgid "%s%d seconds"
 msgstr "%s%d sekunder"
 
+#~ msgid "Enable the gRPC server"
+#~ msgstr "Aktivera gRPC-servern"
+
+#~ msgid "Allow local applications to control Workrave through gRPC."
+#~ msgstr "Tillåt lokala program att styra Workrave via gRPC."
+
+#~ msgid "gRPC transport"
+#~ msgstr "Transport för gRPC"
+
+#~ msgid "Use a Unix-domain socket or a loopback TCP/IP socket."
+#~ msgstr "Använd en Unix-domänsocket eller en TCP/IP-socket på loopbackgränssnittet."
+
+#~ msgid "gRPC TCP port"
+#~ msgstr "TCP-port för gRPC"
+
+#~ msgid "TCP port used when the gRPC transport is set to TCP/IP."
+#~ msgstr "TCP-port som används när TCP/IP har valts som transport för gRPC."
+
+#~ msgid "Preferred screen lock method"
+#~ msgstr "Föredragen metod för att låsa skärmen"
+
+#~ msgid "Identifier of the screen lock method used by break windows. An empty value selects the first available method."
+#~ msgstr "Identifierare för den metod som pausfönstren använder för att låsa skärmen. Lämna värdet tomt för att välja den första tillgängliga metoden."
+
+#~ msgid "Preferred sleep operation"
+#~ msgstr "Föredraget strömsparläge"
+
+#~ msgid "System sleep operation used by break windows."
+#~ msgstr "Det strömsparläge som pausfönstren använder."
+
+#~ msgid "Custom screen lock command"
+#~ msgstr "Eget kommando för att låsa skärmen"
+
+#~ msgid "Command to execute when the custom screen lock method is selected."
+#~ msgstr "Kommando som körs när en egen metod för skärmlås har valts."
+
+#~ msgid "Interface color scheme"
+#~ msgstr "Gränssnittets färgschema"
+
+#~ msgid "Select a light, dark, or automatically detected interface color scheme."
+#~ msgstr "Välj ett ljust eller mörkt färgschema för gränssnittet, eller låt det väljas automatiskt."
+
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Använd gränssnittet Sanctuary"
+
+#~ msgid "Use the Sanctuary design for break windows and the status window."
+#~ msgstr "Använd utseendet Sanctuary för pausfönstren och statusfönstret."
+
+#~ msgid "Timer display style"
+#~ msgstr "Timrarnas utseende"
+
+#~ msgid "Select the visual style used to display timers."
+#~ msgstr "Välj hur timrarna ska visas."
+
+#~ msgid "Timer grouping"
+#~ msgstr "Gruppering av timrar"
+
+#~ msgid "Show timers separately"
+#~ msgstr "Visa timrarna var för sig"
+
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Gruppera mikropaus och vilopaus"
+
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Gruppera vilopaus och daglig gräns"
+
+#~ msgid "Group all timers"
+#~ msgstr "Gruppera alla timrar"
+
+#~ msgid "Per-timer visibility"
+#~ msgstr "Visa eller dölj enskilda timrar"
+
+#~ msgid "When first due"
+#~ msgstr "När timern löper ut först"
+
+#~ msgid "Taskbar"
+#~ msgstr "Aktivitetsfältet"
+
+#~ msgid "Visibility"
+#~ msgstr "Synlighet"
+
+#~ msgid "Layout"
+#~ msgstr "Layout"
+
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Tid mellan växlingar (sekunder)"
+
+#~ msgid "When timers share a slot, switch between them this often."
+#~ msgstr "Hur länge varje timer visas när flera timrar delar plats."
+
+#~ msgid "Remote control"
+#~ msgstr "Fjärrstyrning"
+
+#, fuzzy, c++-format
+#~ msgid "Total: {}"
+#~ msgstr "Tid kvar totalt"
+
+#~ msgid "Authors"
+#~ msgstr "Upphovspersoner"
+
+#~ msgid "Translators"
+#~ msgstr "Översättare"
+
+#~ msgid "Show status applet"
+#~ msgstr "Visa status i panelen"
+
+#~ msgid "Turn off to hide the panel applet — Workrave still runs from the tray."
+#~ msgstr "Stäng av för att dölja panelprogrammet. Du kan fortfarande nå Workrave från meddelandefältet."
+
+#~ msgid "Display style"
+#~ msgstr "Visningsstil"
+
+#~ msgid "Timer layout"
+#~ msgstr "Timrarnas utseende"
+
+#~ msgid "Three ways to render the three timers. Pick whichever reads best at a glance."
+#~ msgstr "Välj det utseende som gör det lättast för dig att läsa av de tre timrarna."
+
+#~ msgid "A · Rings"
+#~ msgstr "A · Ringar"
+
+#~ msgid "Three circular rings. Closest to the classic look."
+#~ msgstr "Tre ringar. Liknar det klassiska utseendet mest."
+
+#~ msgid "B · Bars"
+#~ msgstr "B · Staplar"
+
+#~ msgid "Icon + tiny progress bar + timecode. Compact and scannable."
+#~ msgstr "En ikon, en liten förloppsindikator och tiden i siffror. Kompakt och lätt att läsa av."
+
+#~ msgid "C · Focus"
+#~ msgstr "C · Fokus"
+
+#~ msgid "Big ring on the active timer; the others are chips alongside."
+#~ msgstr "Den aktiva timern visas som en stor ring, de andra som små etiketter bredvid."
+
+#~ msgid "D · Classic"
+#~ msgstr "D · Klassiskt"
+
+#~ msgid "The original Workrave widget — text timers, no transparency."
+#~ msgstr "Workraves ursprungliga utseende med tider i text och ogenomskinlig bakgrund."
+
+#~ msgid "Are you sure you want to shut down the computer?"
+#~ msgstr "Vill du stänga av datorn?"
+
+#~ msgid "Are you sure you want to put the computer to sleep?"
+#~ msgstr "Vill du försätta datorn i strömsparläge?"
+
+#~ msgid "Lock screen"
+#~ msgstr "Lås skärmen"
+
+#~ msgid "Postpone and skip will unlock after resting"
+#~ msgstr "När du har vilat en stund kan du skjuta upp eller hoppa över pausen"
+
+#~ msgid "When off, no daily limit prompts will be shown."
+#~ msgstr "Om du stänger av detta får du inga påminnelser om den dagliga gränsen."
+
+#~ msgid "Timing"
+#~ msgstr "Tidsinställningar"
+
+#~ msgid "When today's active time crosses this, the daily-limit window appears."
+#~ msgstr "När din aktiva tid i dag passerar den här gränsen visas fönstret för den dagliga gränsen."
+
+#~ msgid "When postponed, Workrave reminds you again after this long."
+#~ msgstr "Om du skjuter upp pausen dröjer det så här länge innan Workrave påminner dig igen."
+
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Påminn innan gränsen träder i kraft"
+
+#~ msgid "Show a gentle reminder a few seconds before the limit is enforced."
+#~ msgstr "Visa en diskret påminnelse några sekunder innan gränsen träder i kraft."
+
+#~ msgid "Limit number of prompts"
+#~ msgstr "Begränsa antalet påminnelser"
+
+#~ msgid "When off, Workrave keeps reminding you until the limit is enforced."
+#~ msgstr "Om du stänger av detta fortsätter Workrave att påminna dig tills gränsen träder i kraft."
+
+#~ msgid "Whether the postpone button appears on the break window."
+#~ msgstr "Visa knappen ”Skjut upp” i pausfönstret."
+
+#~ msgid "Whether the skip button appears on the break window."
+#~ msgstr "Visa knappen ”Hoppa över” i pausfönstret."
+
+#~ msgid "During a microbreak you're usually still seated. Turn on to limit the time spent at the computer; turn off to limit only active use."
+#~ msgstr "Under en mikropaus sitter du oftast kvar. Aktivera detta för att begränsa tiden du tillbringar vid datorn. Stäng av det för att bara begränsa den aktiva tiden."
+
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Tillåt att datorn stängs av från fönstret för den dagliga gränsen"
+
+#~ msgid "Adds power buttons to the daily limit window so you can stop work and shut down or sleep the computer."
+#~ msgstr "Lägger till knappar i fönstret för den dagliga gränsen så att du kan avsluta arbetet och stänga av datorn eller försätta den i strömsparläge."
+
+#~ msgid "During breaks"
+#~ msgstr "Under pauser"
+
+#~ msgid "What Workrave does to the rest of your screen when a break starts."
+#~ msgstr "Välj vad som ska hända med resten av skärmen när en paus börjar."
+
+#~ msgid "Keyboard and mouse are blocked. You can still see your desktop."
+#~ msgstr "Tangentbordet och musen blockeras. Du kan fortfarande se skrivbordet."
+
+#~ msgid "Break window covers everything but your wallpaper."
+#~ msgstr "Pausfönstret täcker allt utom skrivbordsbakgrunden."
+
+#~ msgid "Workrave shows the break window but doesn't interrupt input."
+#~ msgstr "Workrave visar pausfönstret och du kan fortsätta att använda tangentbordet och musen."
+
+#~ msgid "Theme"
+#~ msgstr "Tema"
+
+#~ msgid "Use Sanctuary UI"
+#~ msgstr "Använd gränssnittet Sanctuary"
+
+#~ msgid "When enabled, break windows and the status window use the new QML-based design. Restart Workrave after changing this setting."
+#~ msgstr "Med den här inställningen använder pausfönstren och statusfönstret det nya QML-baserade utseendet. Starta om Workrave när du har ändrat inställningen."
+
+#~ msgid "System"
+#~ msgstr "System"
+
+#~ msgid "Adds a Workrave icon to the system tray for quick access."
+#~ msgstr "Visar en Workrave-ikon i meddelandefältet som ger snabb åtkomst till programmet."
+
+#~ msgid "Launches Workrave automatically when you sign in."
+#~ msgstr "Startar Workrave automatiskt när du loggar in."
+
+#~ msgid "Language used for Workrave's interface."
+#~ msgstr "Språket i Workraves gränssnitt."
+
+#~ msgid "Light or dark colour scheme for the Workrave windows."
+#~ msgstr "Ljust eller mörkt färgschema för Workraves fönster."
+
+#~ msgid "Icon theme"
+#~ msgstr "Ikontema"
+
+#~ msgid "Visual style used for Workrave's icons."
+#~ msgstr "Utseende på Workraves ikoner."
+
+#~ msgid "Lock & power"
+#~ msgstr "Skärmlås och ström"
+
+#~ msgid "Custom lock command"
+#~ msgstr "Eget kommando för skärmlås"
+
+#~ msgid "Shell command for locking the screen. When set, appears as 'Custom command' in the lock method list."
+#~ msgstr "Skalkommando som låser skärmen. När du har angett ett kommando kan du välja ”Eget kommando” bland metoderna för skärmlås."
+
+#~ msgid "e.g. /usr/bin/pmset displaysleepnow"
+#~ msgstr "t.ex. /usr/bin/pmset displaysleepnow"
+
+#~ msgid "Lock method"
+#~ msgstr "Metod för skärmlås"
+
+#~ msgid "Which screen-lock backend to use when the Lock button is pressed."
+#~ msgstr "Metod som används för att låsa skärmen när du trycker på låsknappen."
+
+#~ msgid "Sleep action"
+#~ msgstr "Strömsparåtgärd"
+
+#~ msgid "What the Sleep button does — suspend, hibernate, or hybrid sleep."
+#~ msgstr "Välj om strömsparknappen ska sätta datorn i vänteläge, viloläge eller hybridviloläge."
+
+#~ msgid "Linux display server"
+#~ msgstr "Visningsserver i Linux"
+
+#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
+#~ msgstr "Kör Workrave med XWayland i stället för direkt med Wayland. Du måste starta om Workrave för att ändringen ska träda i kraft."
+
+#~ msgid "Uses the Workrave GNOME Shell extension to show break prompts on Wayland. Experimental."
+#~ msgstr "Använder Workraves GNOME Shell-tillägg för att visa pauspåminnelser under Wayland. Funktionen är experimentell."
+
+#~ msgid "Please stop and relax"
+#~ msgstr "Ta en paus och slappna av"
+
+#~ msgid "When off, no microbreak prompts will be shown."
+#~ msgstr "Om du stänger av detta får du inga påminnelser om mikropauser."
+
+#~ msgid "How long you've been using the keyboard or mouse before being prompted."
+#~ msgstr "Hur länge du använder tangentbordet eller musen innan du får en pauspåminnelse."
+
+#~ msgid "How long each microbreak lasts."
+#~ msgstr "Hur länge varje mikropaus varar."
+
+#~ msgid "Show a gentle reminder a few seconds before the break starts."
+#~ msgstr "Visa en diskret påminnelse några sekunder innan pausen börjar."
+
+#~ msgid "When off, Workrave keeps reminding you until the break starts."
+#~ msgstr "Om du stänger av detta fortsätter Workrave att påminna dig tills pausen börjar."
+
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Om det här är aktiverat fungerar mikropauserna som i tyst läge. Inga pausfönster visas."
+
+#~ msgid "Activity detection"
+#~ msgstr "Aktivitetsregistrering"
+
+#~ msgid "Debug"
+#~ msgstr "Felsökning"
+
+#~ msgid "Open the debug window to inspect raw activity events and monitor state."
+#~ msgstr "Öppna felsökningsfönstret för att se vilka händelser som registreras och aktivitetsövervakarens aktuella status."
+
+#~ msgid "Open debug window"
+#~ msgstr "Öppna felsökningsfönstret"
+
+#~ msgid "A short pause to look away, stretch, and reset. Workrave reminds you several times an hour."
+#~ msgstr "En kort paus för att titta bort från skärmen, sträcka på sig och hämta nya krafter. Workrave påminner dig flera gånger i timmen."
+
+#~ msgid "A longer break with guided exercises. Workrave suggests one every 30–60 minutes of activity."
+#~ msgstr "En längre paus med vägledda övningar. Workrave föreslår en sådan paus efter 30–60 minuters aktivitet."
+
+#~ msgid "A cap on how long you'll work at the computer in a day. Workrave nudges you to stop when you reach it."
+#~ msgstr "En gräns för hur länge du arbetar vid datorn under en dag. Workrave påminner dig om att sluta när du når gränsen."
+
+#~ msgid "How Workrave detects your activity — keyboard, mouse, and system idle state."
+#~ msgstr "Så registrerar Workrave när du använder tangentbordet och musen och när datorn är inaktiv."
+
+#~ msgid "How Workrave behaves on your system, and how forcefully it interrupts."
+#~ msgstr "Välj hur Workrave fungerar på datorn och i vilken utsträckning pauserna ska hindra dig från att fortsätta arbeta."
+
+#~ msgid "Choose which sounds Workrave plays at break events, and adjust the volume."
+#~ msgstr "Välj vilka ljud Workrave ska spela upp när något händer i samband med en paus och ställ in volymen."
+
+#~ msgid "The little always-visible window with your three timers."
+#~ msgstr "Det lilla fönstret som alltid syns och visar dina tre timrar."
+
+#~ msgid "The system-tray or panel applet showing your three timers."
+#~ msgstr "Panelprogrammet som visar de tre timrarna i meddelandefältet eller på panelen."
+
+#~ msgid "Allow local applications to inspect and control Workrave."
+#~ msgstr "Tillåt lokala program att läsa av och styra Workrave."
+
+#~ msgid "Time for a break?"
+#~ msgstr "Dags för en paus?"
+
+#~ msgid "Exercise"
+#~ msgstr "Övning"
+
+#~ msgid "%1 of %2"
+#~ msgstr "%1 av %2"
+
+#~ msgid "Stop exercises"
+#~ msgstr "Avsluta övningarna"
+
+#~ msgid "Exercises complete — please relax"
+#~ msgstr "Övningarna är klara. Slappna av en stund."
+
+#~ msgid "Please stand up and walk away from your computer"
+#~ msgstr "Res dig och gå ifrån datorn en stund"
+
+#~ msgid "Total left"
+#~ msgstr "Tid kvar totalt"
+
+#~ msgid "of %1"
+#~ msgstr "av %1"
+
+#~ msgid "End break early"
+#~ msgstr "Avsluta pausen i förtid"
+
+#~ msgid "When off, no rest break prompts will be shown."
+#~ msgstr "Om du stänger av detta får du inga påminnelser om vilopauser."
+
+#~ msgid "Active time required before a rest break is prompted."
+#~ msgstr "Hur länge du behöver vara aktiv innan du får en påminnelse om en vilopaus."
+
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Hur länge varje vilopaus varar."
+
+#~ msgid "Counts time the screen is locked as part of your break. Prevents being prompted right after you unlock."
+#~ msgstr "Räknar tiden då skärmen är låst som en del av pausen. Då slipper du få en pauspåminnelse direkt när du låser upp skärmen."
+
+#~ msgid "Adds a power button to the rest break window so you can stop work and shut down or sleep the computer."
+#~ msgstr "Lägger till en knapp i vilopausfönstret så att du kan avsluta arbetet och stänga av datorn eller försätta den i strömsparläge."
+
+#~ msgid "Workrave picks this many at random from its library each rest break."
+#~ msgstr "Antal övningar som Workrave väljer slumpmässigt ur sitt bibliotek för varje vilopaus."
+
+#~ msgid "Enable sounds"
+#~ msgstr "Aktivera ljud"
+
+#~ msgid "Play a sound when a break starts or ends."
+#~ msgstr "Spela upp ett ljud när en paus börjar eller slutar."
+
+#~ msgid "Silences system audio when a rest break or daily limit begins."
+#~ msgstr "Stänger av systemljudet när en vilopaus börjar eller när den dagliga gränsen nås."
+
+#~ msgid "Choose…"
+#~ msgstr "Välj …"
+
+#~ msgid "Clear"
+#~ msgstr "Rensa"
+
+#~ msgid "Delete history"
+#~ msgstr "Radera historik"
+
+#, fuzzy
+#~ msgid "Total: %1"
+#~ msgstr "Tid kvar totalt"
+
+#~ msgid "Turn off to hide the main window — Workrave still runs from the tray."
+#~ msgstr "Stäng av för att dölja huvudfönstret. Du kan fortfarande nå Workrave från meddelandefältet."
+
+#~ msgid "Always on top"
+#~ msgstr "Alltid överst"
+
+#~ msgid "Enable gRPC"
+#~ msgstr "Aktivera gRPC"
+
+#~ msgid "Allows local applications to control Workrave through gRPC. Disabling this closes the server immediately."
+#~ msgstr "Tillåt lokala program att styra Workrave via gRPC. Om du stänger av funktionen stoppas servern omedelbart."
+
+#~ msgid "Unix domain socket"
+#~ msgstr "Unix-domänsocket"
+
+#~ msgid "TCP/IP (loopback only)"
+#~ msgstr "TCP/IP (endast loopback)"
+
+#~ msgid "Connection type"
+#~ msgstr "Anslutningstyp"
+
+#~ msgid "Address of the Unix-domain socket used by Workrave."
+#~ msgstr "Adressen till den Unix-domänsocket som Workrave använder."
+
+#~ msgid "Server address"
+#~ msgstr "Serveradress"
+
+#~ msgid "TCP port"
+#~ msgstr "TCP-port"
+
+#~ msgid "Debug Workrave"
+#~ msgstr "Felsök Workrave"
+
+#~ msgid "Micro break:"
+#~ msgstr "Mikropaus:"
+
+#~ msgid "Prelude:"
+#~ msgstr "Förvarning:"
+
+#~ msgid "Stop All"
+#~ msgstr "Stoppa alla"
+
+#~ msgid "Timer and break state"
+#~ msgstr "Status för timrar och pauser"
+
+#~ msgid "Stop"
+#~ msgstr "Stoppa"
+
+#~ msgid "About Workrave"
+#~ msgstr "Om Workrave"
+
+#, qt-format
+#~ msgid "A new version of %1 is available"
+#~ msgstr "En ny version av %1 finns tillgänglig"
+
+#, qt-format
+#~ msgid "%1 %2 is now available — you have %3. Would you like to download it now?"
+#~ msgstr "%1 %2 finns nu tillgänglig. Du har version %3. Vill du hämta uppdateringen nu?"
+
+#~ msgid "Exception:"
+#~ msgstr "Undantag:"
+
+#~ msgid "Address:  "
+#~ msgstr "Adress:  "
+
+#~ msgid "Thread:   "
+#~ msgstr "Tråd:   "
+
+#~ msgid "Stack Trace:"
+#~ msgstr "Stackspårning:"
+
+#~ msgid "Choose sound file"
+#~ msgstr "Välj ljudfil"
+
+#~ msgid "Sound files (*.wav *.mp3 *.ogg);;All files (*)"
+#~ msgstr "Ljudfiler (*.wav *.mp3 *.ogg);;Alla filer (*)"
+
+#~ msgid "Workrave — Preferences"
+#~ msgstr "Inställningar för Workrave"
+
+#, qt-format
+#~ msgid "%1, from %2 to %3"
+#~ msgstr "%1, från %2 till %3"
+
 #~ msgid "?"
 #~ msgstr "?"
+
+#, c-format, qt-format
+#~ msgid "%s%d:%02d:%02d"
+#~ msgstr "%s%d:%02d:%02d"
+
+#, c-format, qt-format
+#~ msgid "%s%d:%02d"
+#~ msgstr "%s%d:%02d"
+
+#, qt-format
+#~ msgid "%1s"
+#~ msgstr "%1 s"
+
+#~ msgid "Confirm"
+#~ msgstr "Bekräfta"
+
+#~ msgid "Cancel"
+#~ msgstr "Avbryt"
+
+#~ msgid "Workrave has crashed."
+#~ msgstr "Workrave har kraschat."
+
+#~ msgid "Shows the crash information and files that will be submitted."
+#~ msgstr "Visar vilka uppgifter om kraschen och vilka filer som kommer att skickas."
+
+#~ msgid "Connection"
+#~ msgstr "Anslutning"
+
+#~ msgid "Use a local Unix-domain socket, or a TCP/IP port bound to this computer only."
+#~ msgstr "Använd en lokal Unix-domänsocket eller en TCP/IP-port som bara kan nås från den här datorn."
+
+#~ msgid "TCP/IP"
+#~ msgstr "TCP/IP"
+
+#~ msgid "Port on the loopback interface (127.0.0.1)."
+#~ msgstr "Port på loopbackgränssnittet (127.0.0.1)."
+
+#~ msgid "Where each timer appears. Pair timers into the same slot to save space — Workrave will alternate between them."
+#~ msgstr "Välj var varje timer ska visas. Låt flera timrar dela plats för att spara utrymme. Workrave växlar då mellan dem."
+
+#~ msgid "Next to each other"
+#~ msgstr "Bredvid varandra"
+
+#~ msgid "Micro + Rest together"
+#~ msgstr "Mikropaus och vilopaus tillsammans"
+
+#~ msgid "Rest + Daily together"
+#~ msgstr "Vilopaus och daglig gräns tillsammans"
+
+#~ msgid "All in one slot"
+#~ msgstr "Alla på samma plats"
+
+#~ msgid "Open Workrave"
+#~ msgstr "Öppna Workrave"
+
+#~ msgid "PreludeManager not initialized"
+#~ msgstr "PreludeManager har inte initierats"
+
+#~ msgid "PreludeManager already started"
+#~ msgstr "PreludeManager har redan startats"
+
+#~ msgid "PreludeManager not started"
+#~ msgstr "PreludeManager har inte startats"
+
+#~ msgid "Time for a microbreak?"
+#~ msgstr "Dags för en mikropaus?"
 
 #, c-format
 #~ msgid "Break in %s"
@@ -1493,32 +2022,6 @@ msgstr "%s%d sekunder"
 #~ msgid "Silent in %s"
 #~ msgstr "Tyst om %s"
 
-#, qt-format
-#~ msgid "%1 %2 is now available — you have %3. Would you like to download it now?"
-#~ msgstr "%1 %2 finns nu tillgänglig. Du har version %3. Vill du hämta uppdateringen nu?"
-
-#~ msgid "%1 of %2"
-#~ msgstr "%1 av %2"
-
-#, qt-format
-#~ msgid "%1, from %2 to %3"
-#~ msgstr "%1, från %2 till %3"
-
-#, qt-format
-#~ msgid "%1s"
-#~ msgstr "%1 s"
-
-#, c-format, qt-format
-#~ msgid "%s%d:%02d"
-#~ msgstr "%s%d:%02d"
-
-#, c-format, qt-format
-#~ msgid "%s%d:%02d:%02d"
-#~ msgstr "%s%d:%02d:%02d"
-
-#~ msgid "A cap on how long you'll work at the computer in a day. Workrave nudges you to stop when you reach it."
-#~ msgstr "En gräns för hur länge du arbetar vid datorn under en dag. Workrave påminner dig om att sluta när du når gränsen."
-
 #~ msgid ""
 #~ "A connection has been established with a remote Workrave.\n"
 #~ "This Workrave uses different break setting. Please resolve.."
@@ -1526,24 +2029,8 @@ msgstr "%s%d sekunder"
 #~ "En anslutning har etablerats med en fjärrinstans av Workrave.\n"
 #~ "Denna Workrave använder andra pausinställningar. Lös problemet.."
 
-#~ msgid "A longer break with guided exercises. Workrave suggests one every 30–60 minutes of activity."
-#~ msgstr "En längre paus med vägledda övningar. Workrave föreslår en sådan paus efter 30–60 minuters aktivitet."
-
-#, qt-format
-#~ msgid "A new version of %1 is available"
-#~ msgstr "En ny version av %1 finns tillgänglig"
-
-#~ msgid "A short pause to look away, stretch, and reset. Workrave reminds you several times an hour."
-#~ msgstr "En kort paus för att titta bort från skärmen, sträcka på sig och hämta nya krafter. Workrave påminner dig flera gånger i timmen."
-
-#~ msgid "A · Rings"
-#~ msgstr "A · Ringar"
-
 #~ msgid "About %s"
 #~ msgstr "Om %s"
-
-#~ msgid "About Workrave"
-#~ msgstr "Om Workrave"
 
 #~ msgid "About..."
 #~ msgstr "Om..."
@@ -1555,89 +2042,17 @@ msgstr "%s%d sekunder"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Bekräftar begäran om master från klient %s: %d."
 
-#~ msgid "Active time required before a rest break is prompted."
-#~ msgstr "Hur länge du behöver vara aktiv innan du får en påminnelse om en vilopaus."
-
-#~ msgid "Activity detection"
-#~ msgstr "Aktivitetsregistrering"
-
-#~ msgid "Address of the Unix-domain socket used by Workrave."
-#~ msgstr "Adressen till den Unix-domänsocket som Workrave använder."
-
-#~ msgid "Address:  "
-#~ msgstr "Adress:  "
-
-#~ msgid "Adds a Workrave icon to the system tray for quick access."
-#~ msgstr "Visar en Workrave-ikon i meddelandefältet som ger snabb åtkomst till programmet."
-
-#~ msgid "Adds a power button to the rest break window so you can stop work and shut down or sleep the computer."
-#~ msgstr "Lägger till en knapp i vilopausfönstret så att du kan avsluta arbetet och stänga av datorn eller försätta den i strömsparläge."
-
-#~ msgid "Adds power buttons to the daily limit window so you can stop work and shut down or sleep the computer."
-#~ msgstr "Lägger till knappar i fönstret för den dagliga gränsen så att du kan avsluta arbetet och stänga av datorn eller försätta den i strömsparläge."
-
 #~ msgid "Advanced"
 #~ msgstr "Avancerat"
-
-#~ msgid "All in one slot"
-#~ msgstr "Alla på samma plats"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Tillåt inkommande anslutningar"
 
-#~ msgid "Allow local applications to control Workrave through gRPC."
-#~ msgstr "Tillåt lokala program att styra Workrave via gRPC."
-
-#~ msgid "Allow local applications to inspect and control Workrave."
-#~ msgstr "Tillåt lokala program att läsa av och styra Workrave."
-
-#~ msgid "Allows local applications to control Workrave through gRPC. Disabling this closes the server immediately."
-#~ msgstr "Tillåt lokala program att styra Workrave via gRPC. Om du stänger av funktionen stoppas servern omedelbart."
-
-#~ msgid "Always on top"
-#~ msgstr "Alltid överst"
-
 #~ msgid "An exception occurred '%s'"
 #~ msgstr "Ett undantag inträffade \"%s\""
 
-#~ msgid "Are you sure you want to put the computer to sleep?"
-#~ msgstr "Vill du försätta datorn i strömsparläge?"
-
-#~ msgid "Are you sure you want to shut down the computer?"
-#~ msgstr "Vill du stänga av datorn?"
-
-#~ msgid "Authors"
-#~ msgstr "Upphovspersoner"
-
-#~ msgid "B · Bars"
-#~ msgstr "B · Staplar"
-
-#~ msgid "Big ring on the active timer; the others are chips alongside."
-#~ msgstr "Den aktiva timern visas som en stor ring, de andra som små etiketter bredvid."
-
-#~ msgid "Break window covers everything but your wallpaper."
-#~ msgstr "Pausfönstret täcker allt utom skrivbordsbakgrunden."
-
-#~ msgid "C · Focus"
-#~ msgstr "C · Fokus"
-
-#~ msgid "Cancel"
-#~ msgstr "Avbryt"
-
 #~ msgid "Cannot resolve my own hostname. Deactivating distribution."
 #~ msgstr "Kan inte slå upp mitt egna värdnamn. Inaktiverar distribution."
-
-#~ msgid "Choose sound file"
-#~ msgstr "Välj ljudfil"
-
-#~ msgid "Choose which sounds Workrave plays at break events, and adjust the volume."
-#~ msgstr "Välj vilka ljud Workrave ska spela upp när något händer i samband med en paus och ställ in volymen."
-
-#~ msgid "Choose…"
-#~ msgstr "Välj …"
-
-#~ msgid "Clear"
-#~ msgstr "Rensa"
 
 #, fuzzy, c-format
 #~ msgid "Client %s access denied."
@@ -1690,14 +2105,8 @@ msgstr "%s%d sekunder"
 #~ msgid "Close your eyes and breathe out as long as you can and try to relax. When breathing in, again do it as slowly as possible. Try to count slowly to 8 for each time you breathe in and out. To extra relax your eyes, try closing them in micro pauses too."
 #~ msgstr "Stäng dina ögon och andas ut så länge du kan och försök att slappna av. När du andas in igen, gör det så sakta som möjligt. Försök att räkna sakta till 8 för varje gång du andas ut och in. För att slappna av extra mycket i ögonen, försök att stänga dem i mikropauser."
 
-#~ msgid "Command to execute when the custom screen lock method is selected."
-#~ msgstr "Kommando som körs när en egen metod för skärmlås har valts."
-
 #~ msgid "Configuration conflict"
 #~ msgstr "Konflikt i konfigurationen"
-
-#~ msgid "Confirm"
-#~ msgstr "Bekräfta"
 
 #, fuzzy
 #~ msgid "Connect"
@@ -1707,12 +2116,6 @@ msgstr "%s%d sekunder"
 #~ msgid "Connecting to %s."
 #~ msgstr "Ansluter till %s."
 
-#~ msgid "Connection"
-#~ msgstr "Anslutning"
-
-#~ msgid "Connection type"
-#~ msgstr "Anslutningstyp"
-
 #, fuzzy, c-format
 #~ msgid "Could not connect to client %s."
 #~ msgstr "Kunde inte ansluta till klient %s: %d."
@@ -1720,35 +2123,11 @@ msgstr "%s%d sekunder"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Kunde inte aktivera nätverksfunktionen."
 
-#~ msgid "Counts time the screen is locked as part of your break. Prevents being prompted right after you unlock."
-#~ msgstr "Räknar tiden då skärmen är låst som en del av pausen. Då slipper du få en pauspåminnelse direkt när du låser upp skärmen."
-
 #~ msgid "Credits"
 #~ msgstr "Tack till"
 
-#~ msgid "Custom lock command"
-#~ msgstr "Eget kommando för skärmlås"
-
-#~ msgid "Custom screen lock command"
-#~ msgstr "Eget kommando för att låsa skärmen"
-
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Tid mellan växlingar (sekunder)"
-
-#~ msgid "D · Classic"
-#~ msgstr "D · Klassiskt"
-
 #~ msgid "Daily usage"
 #~ msgstr "Daglig användning"
-
-#~ msgid "Debug"
-#~ msgstr "Felsökning"
-
-#~ msgid "Debug Workrave"
-#~ msgstr "Felsök Workrave"
-
-#~ msgid "Delete history"
-#~ msgstr "Radera historik"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Inaktiverar nätverksfunktion."
@@ -1761,32 +2140,8 @@ msgstr "%s%d sekunder"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Kopplar ner %s."
 
-#~ msgid "Display style"
-#~ msgstr "Visningsstil"
-
-#~ msgid "During a microbreak you're usually still seated. Turn on to limit the time spent at the computer; turn off to limit only active use."
-#~ msgstr "Under en mikropaus sitter du oftast kvar. Aktivera detta för att begränsa tiden du tillbringar vid datorn. Stäng av det för att bara begränsa den aktiva tiden."
-
-#~ msgid "During breaks"
-#~ msgstr "Under pauser"
-
-#~ msgid "Enable gRPC"
-#~ msgstr "Aktivera gRPC"
-
 #~ msgid "Enable networking"
 #~ msgstr "Aktivera nätverk"
-
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Tillåt att datorn stängs av från fönstret för den dagliga gränsen"
-
-#~ msgid "Enable sounds"
-#~ msgstr "Aktivera ljud"
-
-#~ msgid "Enable the gRPC server"
-#~ msgstr "Aktivera gRPC-servern"
-
-#~ msgid "End break early"
-#~ msgstr "Avsluta pausen i förtid"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1795,29 +2150,11 @@ msgstr "%s%d sekunder"
 #~ "Ange värdnamnet och portnummer till en dator på nätverket\n"
 #~ "som du önskar att ansluta till."
 
-#~ msgid "Exception:"
-#~ msgstr "Undantag:"
-
-#~ msgid "Exercise"
-#~ msgstr "Övning"
-
-#~ msgid "Exercises complete — please relax"
-#~ msgstr "Övningarna är klara. Slappna av en stund."
-
 #~ msgid "Fist roll"
 #~ msgstr "Vrid handen"
 
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Ställ dig med ansiktet mot en vägg (eller liknande). Placera händerna på väggen i skulderhöjd med armbågarna lätt böjda. Tryck kroppen mot väggen utan att ändra vinkel på armbågarna. Tryck dig tillbaka från väggen igen utan att ändra vinkel på armbågarna."
-
-#~ msgid "Group all timers"
-#~ msgstr "Gruppera alla timrar"
-
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Gruppera mikropaus och vilopaus"
-
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Gruppera vilopaus och daglig gräns"
 
 #~ msgid "Host name"
 #~ msgstr "Värdnamn"
@@ -1828,80 +2165,17 @@ msgstr "%s%d sekunder"
 #~ msgid "Hosts"
 #~ msgstr "Värdar"
 
-#~ msgid "How Workrave behaves on your system, and how forcefully it interrupts."
-#~ msgstr "Välj hur Workrave fungerar på datorn och i vilken utsträckning pauserna ska hindra dig från att fortsätta arbeta."
-
-#~ msgid "How Workrave detects your activity — keyboard, mouse, and system idle state."
-#~ msgstr "Så registrerar Workrave när du använder tangentbordet och musen och när datorn är inaktiv."
-
-#~ msgid "How long each microbreak lasts."
-#~ msgstr "Hur länge varje mikropaus varar."
-
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Hur länge varje vilopaus varar."
-
-#~ msgid "How long you've been using the keyboard or mouse before being prompted."
-#~ msgstr "Hur länge du använder tangentbordet eller musen innan du får en pauspåminnelse."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Jag kunde inte initiera Bonobo"
 
 #~ msgid "I'm now master."
 #~ msgstr "Jag är nu master."
 
-#~ msgid "Icon + tiny progress bar + timecode. Compact and scannable."
-#~ msgstr "En ikon, en liten förloppsindikator och tiden i siffror. Kompakt och lätt att läsa av."
-
-#~ msgid "Icon theme"
-#~ msgstr "Ikontema"
-
-#~ msgid "Identifier of the screen lock method used by break windows. An empty value selects the first available method."
-#~ msgstr "Identifierare för den metod som pausfönstren använder för att låsa skärmen. Lämna värdet tomt för att välja den första tillgängliga metoden."
-
 #~ msgid "Inactive"
 #~ msgstr "Inaktiv"
 
-#~ msgid "Interface color scheme"
-#~ msgstr "Gränssnittets färgschema"
-
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Håll huvudet rakt och käken parallellt med golvet. Flytta långsamt huvudet bakåt (så att du skapar en dubbelhaka). Håll kvar denna position i 2 sekunder och slappna av. Flytta huvudet på samma sätt framåt, håll kvar i 2 sekunder och slappna av igen."
-
-#~ msgid "Keyboard and mouse are blocked. You can still see your desktop."
-#~ msgstr "Tangentbordet och musen blockeras. Du kan fortfarande se skrivbordet."
-
-#~ msgid "Language used for Workrave's interface."
-#~ msgstr "Språket i Workraves gränssnitt."
-
-#~ msgid "Launches Workrave automatically when you sign in."
-#~ msgstr "Startar Workrave automatiskt när du loggar in."
-
-#~ msgid "Layout"
-#~ msgstr "Layout"
-
-#~ msgid "Light or dark colour scheme for the Workrave windows."
-#~ msgstr "Ljust eller mörkt färgschema för Workraves fönster."
-
-#~ msgid "Limit number of prompts"
-#~ msgstr "Begränsa antalet påminnelser"
-
-#~ msgid "Linux display server"
-#~ msgstr "Visningsserver i Linux"
-
-#~ msgid "Lock & power"
-#~ msgstr "Skärmlås och ström"
-
-#~ msgid "Lock method"
-#~ msgstr "Metod för skärmlås"
-
-#~ msgid "Lock screen"
-#~ msgstr "Lås skärmen"
-
-#~ msgid "Micro + Rest together"
-#~ msgstr "Mikropaus och vilopaus tillsammans"
-
-#~ msgid "Micro break:"
-#~ msgstr "Mikropaus:"
 
 #, fuzzy
 #~ msgid "Mode"
@@ -1925,9 +2199,6 @@ msgstr "%s%d sekunder"
 #~ msgid "Network operation started."
 #~ msgstr "Nätverksfunktion startad."
 
-#~ msgid "Next to each other"
-#~ msgstr "Bredvid varandra"
-
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "Icke-master-klient %s avvisade begäran om master."
@@ -1936,69 +2207,21 @@ msgstr "%s%d sekunder"
 #~ msgid "Open"
 #~ msgstr "_Öppna"
 
-#~ msgid "Open Workrave"
-#~ msgstr "Öppna Workrave"
-
-#~ msgid "Open debug window"
-#~ msgstr "Öppna felsökningsfönstret"
-
-#~ msgid "Open the debug window to inspect raw activity events and monitor state."
-#~ msgstr "Öppna felsökningsfönstret för att se vilka händelser som registreras och aktivitetsövervakarens aktuella status."
-
 #~ msgid "Password:"
 #~ msgstr "Lösenord:"
-
-#~ msgid "Per-timer visibility"
-#~ msgstr "Visa eller dölj enskilda timrar"
-
-#~ msgid "Play a sound when a break starts or ends."
-#~ msgstr "Spela upp ett ljud när en paus börjar eller slutar."
 
 #~ msgid "Play sounds using built-in speaker"
 #~ msgstr "Spela upp ljud med den inbyggda högtalaren"
 
-#~ msgid "Please stand up and walk away from your computer"
-#~ msgstr "Res dig och gå ifrån datorn en stund"
-
-#~ msgid "Please stop and relax"
-#~ msgstr "Ta en paus och slappna av"
-
 #~ msgid "Port"
 #~ msgstr "Port"
-
-#~ msgid "Port on the loopback interface (127.0.0.1)."
-#~ msgstr "Port på loopbackgränssnittet (127.0.0.1)."
 
 #~ msgid "Port:"
 #~ msgstr "Port:"
 
-#~ msgid "Postpone and skip will unlock after resting"
-#~ msgstr "När du har vilat en stund kan du skjuta upp eller hoppa över pausen"
-
-#~ msgid "Preferred screen lock method"
-#~ msgstr "Föredragen metod för att låsa skärmen"
-
-#~ msgid "Preferred sleep operation"
-#~ msgstr "Föredraget strömsparläge"
-
-#~ msgid "Prelude:"
-#~ msgstr "Förvarning:"
-
-#~ msgid "PreludeManager already started"
-#~ msgstr "PreludeManager har redan startats"
-
-#~ msgid "PreludeManager not initialized"
-#~ msgstr "PreludeManager har inte initierats"
-
-#~ msgid "PreludeManager not started"
-#~ msgstr "PreludeManager har inte startats"
-
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Detta program hjälper till att förebygga och återhämta sig från musarm (RSI)."
-
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Påminn innan gränsen träder i kraft"
 
 #~ msgid "Put your underarm on a table and make a fist. Roll your fist away from your body untill it rests on your nuckles. Keep it for 2 seconds and roll it back. Repeat this 5 times for each hand. If the muscle is stretched to much, let your fingers rest on the table while rolling."
 #~ msgstr "Lägg din underarm på ett bord och knyt handen. Vrid dina hand bort från kroppen tills den vilar på dina knogar. Håll den där i 2 sekunder och vrid den tillbaka. Upprepa denna övning 5 gånger för varje hand. Om muskeln sträcks ut för mycket, låt din fingrar vila på bordet under tiden du vrider."
@@ -2028,9 +2251,6 @@ msgstr "%s%d sekunder"
 #~ msgid "Relax the eyes"
 #~ msgstr "Slappna av med ögonen"
 
-#~ msgid "Remote control"
-#~ msgstr "Fjärrstyrning"
-
 #, fuzzy, c-format
 #~ msgid "Removing client %s."
 #~ msgstr "Tar bort klient %s."
@@ -2042,23 +2262,8 @@ msgstr "%s%d sekunder"
 #~ msgid "Requesting master status from %s."
 #~ msgstr "Begär masterstatus från %s."
 
-#~ msgid "Rest + Daily together"
-#~ msgstr "Vilopaus och daglig gräns tillsammans"
-
 #~ msgid "Restbreak"
 #~ msgstr "Vilopaus"
-
-#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
-#~ msgstr "Kör Workrave med XWayland i stället för direkt med Wayland. Du måste starta om Workrave för att ändringen ska träda i kraft."
-
-#~ msgid "Select a light, dark, or automatically detected interface color scheme."
-#~ msgstr "Välj ett ljust eller mörkt färgschema för gränssnittet, eller låt det väljas automatiskt."
-
-#~ msgid "Select the visual style used to display timers."
-#~ msgstr "Välj hur timrarna ska visas."
-
-#~ msgid "Server address"
-#~ msgstr "Serveradress"
 
 #~ msgid "Server port:"
 #~ msgstr "Serverport:"
@@ -2069,38 +2274,8 @@ msgstr "%s%d sekunder"
 #~ msgid "Shared secret:"
 #~ msgstr "Delad hemlighet:"
 
-#~ msgid "Shell command for locking the screen. When set, appears as 'Custom command' in the lock method list."
-#~ msgstr "Skalkommando som låser skärmen. När du har angett ett kommando kan du välja ”Eget kommando” bland metoderna för skärmlås."
-
 #~ msgid "Show _log"
 #~ msgstr "Visa _logg"
-
-#~ msgid "Show a gentle reminder a few seconds before the break starts."
-#~ msgstr "Visa en diskret påminnelse några sekunder innan pausen börjar."
-
-#~ msgid "Show a gentle reminder a few seconds before the limit is enforced."
-#~ msgstr "Visa en diskret påminnelse några sekunder innan gränsen träder i kraft."
-
-#~ msgid "Show status applet"
-#~ msgstr "Visa status i panelen"
-
-#~ msgid "Show timers separately"
-#~ msgstr "Visa timrarna var för sig"
-
-#~ msgid "Shows the crash information and files that will be submitted."
-#~ msgstr "Visar vilka uppgifter om kraschen och vilka filer som kommer att skickas."
-
-#~ msgid "Silences system audio when a rest break or daily limit begins."
-#~ msgstr "Stänger av systemljudet när en vilopaus börjar eller när den dagliga gränsen nås."
-
-#~ msgid "Sleep action"
-#~ msgstr "Strömsparåtgärd"
-
-#~ msgid "Sound files (*.wav *.mp3 *.ogg);;All files (*)"
-#~ msgstr "Ljudfiler (*.wav *.mp3 *.ogg);;Alla filer (*)"
-
-#~ msgid "Stack Trace:"
-#~ msgstr "Stackspårning:"
 
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Ställ dig vid skrivbordet och placera båda handflatorna på bordet med fingrarna pekandes mot din kropp. Sträck försiktigt handlederna och underarmarna."
@@ -2112,41 +2287,11 @@ msgstr "%s%d sekunder"
 #~ msgid "Starting %s"
 #~ msgstr "Tyst om %s"
 
-#~ msgid "Stop"
-#~ msgstr "Stoppa"
-
-#~ msgid "Stop All"
-#~ msgstr "Stoppa alla"
-
-#~ msgid "Stop exercises"
-#~ msgstr "Avsluta övningarna"
-
 #~ msgid "Stretch your back"
 #~ msgstr "Strekk ryggen"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Suspendera tidtagare vid inaktivitet"
-
-#~ msgid "System"
-#~ msgstr "System"
-
-#~ msgid "System sleep operation used by break windows."
-#~ msgstr "Det strömsparläge som pausfönstren använder."
-
-#~ msgid "TCP port"
-#~ msgstr "TCP-port"
-
-#~ msgid "TCP port used when the gRPC transport is set to TCP/IP."
-#~ msgstr "TCP-port som används när TCP/IP har valts som transport för gRPC."
-
-#~ msgid "TCP/IP"
-#~ msgstr "TCP/IP"
-
-#~ msgid "TCP/IP (loopback only)"
-#~ msgstr "TCP/IP (endast loopback)"
-
-#~ msgid "Taskbar"
-#~ msgstr "Aktivitetsfältet"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -2154,18 +2299,6 @@ msgstr "%s%d sekunder"
 #~ msgstr ""
 #~ "Följande lista anger de värdar som Workrave ansluter till vid uppstart.\n"
 #~ "Klicka på värdnamnet eller portnumret för att redigera."
-
-#~ msgid "The little always-visible window with your three timers."
-#~ msgstr "Det lilla fönstret som alltid syns och visar dina tre timrar."
-
-#~ msgid "The original Workrave widget — text timers, no transparency."
-#~ msgstr "Workraves ursprungliga utseende med tider i text och ogenomskinlig bakgrund."
-
-#~ msgid "The system-tray or panel applet showing your three timers."
-#~ msgstr "Panelprogrammet som visar de tre timrarna i meddelandefältet eller på panelen."
-
-#~ msgid "Theme"
-#~ msgstr "Tema"
 
 #, fuzzy
 #~ msgid ""
@@ -2177,155 +2310,15 @@ msgstr "%s%d sekunder"
 #~ "bort från din dator på en regelbunden basis. Gå bara\n"
 #~ "runt i några minuter, stretcha och slappna av."
 
-#~ msgid "Thread:   "
-#~ msgstr "Tråd:   "
-
-#~ msgid "Three circular rings. Closest to the classic look."
-#~ msgstr "Tre ringar. Liknar det klassiska utseendet mest."
-
-#~ msgid "Three ways to render the three timers. Pick whichever reads best at a glance."
-#~ msgstr "Välj det utseende som gör det lättast för dig att läsa av de tre timrarna."
-
-#~ msgid "Time for a break?"
-#~ msgstr "Dags för en paus?"
-
-#~ msgid "Time for a microbreak?"
-#~ msgstr "Dags för en mikropaus?"
-
-#~ msgid "Timer and break state"
-#~ msgstr "Status för timrar och pauser"
-
-#~ msgid "Timer display style"
-#~ msgstr "Timrarnas utseende"
-
-#~ msgid "Timer grouping"
-#~ msgstr "Gruppering av timrar"
-
-#~ msgid "Timer layout"
-#~ msgstr "Timrarnas utseende"
-
-#~ msgid "Timing"
-#~ msgstr "Tidsinställningar"
-
 #~ msgid "Too many alias levels for a locale, may indicate a loop"
 #~ msgstr "För många aliasnivåer för en lokal, kan indikera en slinga"
-
-#~ msgid "Total left"
-#~ msgstr "Tid kvar totalt"
-
-#, fuzzy
-#~ msgid "Total: %1"
-#~ msgstr "Tid kvar totalt"
-
-#, fuzzy, c++-format
-#~ msgid "Total: {}"
-#~ msgstr "Tid kvar totalt"
-
-#~ msgid "Translators"
-#~ msgstr "Översättare"
-
-#~ msgid "Turn off to hide the main window — Workrave still runs from the tray."
-#~ msgstr "Stäng av för att dölja huvudfönstret. Du kan fortfarande nå Workrave från meddelandefältet."
-
-#~ msgid "Turn off to hide the panel applet — Workrave still runs from the tray."
-#~ msgstr "Stäng av för att dölja panelprogrammet. Du kan fortfarande nå Workrave från meddelandefältet."
-
-#~ msgid "Unix domain socket"
-#~ msgstr "Unix-domänsocket"
-
-#~ msgid "Use Sanctuary UI"
-#~ msgstr "Använd gränssnittet Sanctuary"
-
-#~ msgid "Use a Unix-domain socket or a loopback TCP/IP socket."
-#~ msgstr "Använd en Unix-domänsocket eller en TCP/IP-socket på loopbackgränssnittet."
-
-#~ msgid "Use a local Unix-domain socket, or a TCP/IP port bound to this computer only."
-#~ msgstr "Använd en lokal Unix-domänsocket eller en TCP/IP-port som bara kan nås från den här datorn."
-
-#~ msgid "Use the Sanctuary design for break windows and the status window."
-#~ msgstr "Använd utseendet Sanctuary för pausfönstren och statusfönstret."
-
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Använd gränssnittet Sanctuary"
 
 #~ msgid "Username:"
 #~ msgstr "Användarnamn:"
 
-#~ msgid "Uses the Workrave GNOME Shell extension to show break prompts on Wayland. Experimental."
-#~ msgstr "Använder Workraves GNOME Shell-tillägg för att visa pauspåminnelser under Wayland. Funktionen är experimentell."
-
-#~ msgid "Visibility"
-#~ msgstr "Synlighet"
-
-#~ msgid "Visual style used for Workrave's icons."
-#~ msgstr "Utseende på Workraves ikoner."
-
-#~ msgid "What Workrave does to the rest of your screen when a break starts."
-#~ msgstr "Välj vad som ska hända med resten av skärmen när en paus börjar."
-
-#~ msgid "What the Sleep button does — suspend, hibernate, or hybrid sleep."
-#~ msgstr "Välj om strömsparknappen ska sätta datorn i vänteläge, viloläge eller hybridviloläge."
-
-#~ msgid "When enabled, break windows and the status window use the new QML-based design. Restart Workrave after changing this setting."
-#~ msgstr "Med den här inställningen använder pausfönstren och statusfönstret det nya QML-baserade utseendet. Starta om Workrave när du har ändrat inställningen."
-
-#~ msgid "When first due"
-#~ msgstr "När timern löper ut först"
-
-#~ msgid "When off, Workrave keeps reminding you until the break starts."
-#~ msgstr "Om du stänger av detta fortsätter Workrave att påminna dig tills pausen börjar."
-
-#~ msgid "When off, Workrave keeps reminding you until the limit is enforced."
-#~ msgstr "Om du stänger av detta fortsätter Workrave att påminna dig tills gränsen träder i kraft."
-
-#~ msgid "When off, no daily limit prompts will be shown."
-#~ msgstr "Om du stänger av detta får du inga påminnelser om den dagliga gränsen."
-
-#~ msgid "When off, no microbreak prompts will be shown."
-#~ msgstr "Om du stänger av detta får du inga påminnelser om mikropauser."
-
-#~ msgid "When off, no rest break prompts will be shown."
-#~ msgstr "Om du stänger av detta får du inga påminnelser om vilopauser."
-
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Om det här är aktiverat fungerar mikropauserna som i tyst läge. Inga pausfönster visas."
-
-#~ msgid "When postponed, Workrave reminds you again after this long."
-#~ msgstr "Om du skjuter upp pausen dröjer det så här länge innan Workrave påminner dig igen."
-
-#~ msgid "When timers share a slot, switch between them this often."
-#~ msgstr "Hur länge varje timer visas när flera timrar delar plats."
-
-#~ msgid "When today's active time crosses this, the daily-limit window appears."
-#~ msgstr "När din aktiva tid i dag passerar den här gränsen visas fönstret för den dagliga gränsen."
-
-#~ msgid "Where each timer appears. Pair timers into the same slot to save space — Workrave will alternate between them."
-#~ msgstr "Välj var varje timer ska visas. Låt flera timrar dela plats för att spara utrymme. Workrave växlar då mellan dem."
-
-#~ msgid "Whether the postpone button appears on the break window."
-#~ msgstr "Visa knappen ”Skjut upp” i pausfönstret."
-
-#~ msgid "Whether the skip button appears on the break window."
-#~ msgstr "Visa knappen ”Hoppa över” i pausfönstret."
-
-#~ msgid "Which screen-lock backend to use when the Lock button is pressed."
-#~ msgstr "Metod som används för att låsa skärmen när du trycker på låsknappen."
-
 #, fuzzy
 #~ msgid "Workrave failed to start"
 #~ msgstr "Starta Workrave vid uppstart av Windows"
-
-#~ msgid "Workrave has crashed."
-#~ msgstr "Workrave har kraschat."
-
-#~ msgid "Workrave picks this many at random from its library each rest break."
-#~ msgstr "Antal övningar som Workrave väljer slumpmässigt ur sitt bibliotek för varje vilopaus."
-
-#~ msgid "Workrave shows the break window but doesn't interrupt input."
-#~ msgstr "Workrave visar pausfönstret och du kan fortsätta att använda tangentbordet och musen."
-
-#~ msgid "Workrave — Preferences"
-#~ msgstr "Inställningar för Workrave"
 
 #~ msgid "Wrist and lower arm desk stretch"
 #~ msgstr "Sträck ut handled och underarm"
@@ -2362,15 +2355,3 @@ msgstr "%s%d sekunder"
 
 #~ msgid "_Written by"
 #~ msgstr "_Skrivet av"
-
-#~ msgid "e.g. /usr/bin/pmset displaysleepnow"
-#~ msgstr "t.ex. /usr/bin/pmset displaysleepnow"
-
-#~ msgid "gRPC TCP port"
-#~ msgstr "TCP-port för gRPC"
-
-#~ msgid "gRPC transport"
-#~ msgstr "Transport för gRPC"
-
-#~ msgid "of %1"
-#~ msgstr "av %1"

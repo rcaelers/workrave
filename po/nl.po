@@ -375,22 +375,18 @@ msgid "Get updates as soon as they are available"
 msgstr "Updates ophalen zodra ze beschikbaar zijn"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
 msgstr "Release-kanaal"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
-#, fuzzy
 msgid "Proxy Type"
 msgstr "Proxytype"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:260
-#, fuzzy
 msgid "Proxy"
 msgstr "Proxy"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:274
-#, fuzzy
 msgid "Check for _updates"
 msgstr "Controleren op _updates"
 
@@ -575,22 +571,22 @@ msgid "Please relax for a few seconds"
 msgstr "Ontspan gedurende enkele seconden"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Rustpauze over {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Rustpauze {} te laat"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Dagelijkse limiet over {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Dagelijkse limiet {} te laat"
 
@@ -706,7 +702,6 @@ msgid "Options"
 msgstr "Opties"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Blokkeermodus"
 
@@ -719,7 +714,6 @@ msgid "(font not available)"
 msgstr "(lettertype niet beschikbaar)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Taal"
 
@@ -752,7 +746,6 @@ msgid "Workrave can use its GNOME Shell extension to enhance its integration wit
 msgstr "Workrave kan zijn GNOME Shell-extensie gebruiken om de integratie met de desktopomgeving op Wayland te verbeteren."
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
-#, fuzzy
 msgid "Icon Theme"
 msgstr "Icoonthema"
 
@@ -769,7 +762,6 @@ msgid "Auto"
 msgstr "Automatisch"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:250
-#, fuzzy
 msgid "Dark mode"
 msgstr "Donkere modus"
 
@@ -790,7 +782,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr "Workrave dient handmatig herstart te worden na het wijzigen van deze instelling"
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "Muisgevoeligheid"
 
@@ -816,12 +807,10 @@ msgid "Play sounds using sound card"
 msgstr "Geluiden via de geluidskaart afspelen"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "Volume"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Geluid"
 
@@ -840,7 +829,6 @@ msgid "Sound Events"
 msgstr "Geluiden"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Geluidsthema"
 
@@ -1010,7 +998,6 @@ msgid "Prompt before breaking"
 msgstr "Vragen alvorens te pauzeren"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Maximaal aantal herinneringen"
 
@@ -1029,7 +1016,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "Micropauzes tellen als werktijd"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Aantal oefeningen"
 
@@ -1051,22 +1037,19 @@ msgid "Time before end:"
 msgstr "Werktijd:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Tijd tussen pauzes"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Pauzeduur"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Uitsteltijd"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Rustpauze gedurende {}"
 
@@ -1473,6 +1456,124 @@ msgstr "%s%d:%02d minuten"
 msgid "%s%d seconds"
 msgstr "%s%d seconden"
 
+#~ msgid "gRPC transport"
+#~ msgstr "gRPC-transport"
+
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Sanctuary-interface gebruiken"
+
+#~ msgid "Timer display style"
+#~ msgstr "Weergavestijl van de timer"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Micropauze en rustpauze afwisselend op één plek"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Geluid uitschakelen tijdens rustpauze en dagelijkse limiet"
+
+#~ msgid "Layout"
+#~ msgstr "Indeling"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Afwisseltijd"
+
+#, fuzzy, c++-format
+#~ msgid "Total: {}"
+#~ msgstr "Nog te gaan"
+
+#~ msgid "Translators"
+#~ msgstr "Vertaald door"
+
+#~ msgid "Show status applet"
+#~ msgstr "Paneelapplet weergeven"
+
+#~ msgid "Display style"
+#~ msgstr "Weergavestijl"
+
+#~ msgid "Lock screen"
+#~ msgstr "Scherm vergrendelen"
+
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Vragen alvorens de limiet af te dwingen"
+
+#~ msgid "Limit number of prompts"
+#~ msgstr "Aantal herinneringen beperken"
+
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Het afsluiten van de computer vanuit het dagelijkse-limietscherm inschakelen"
+
+#~ msgid "Theme"
+#~ msgstr "Thema"
+
+#~ msgid "System"
+#~ msgstr "Systeem"
+
+#~ msgid "Icon theme"
+#~ msgstr "Icoonthema"
+
+#~ msgid "Lock method"
+#~ msgstr "Vergrendelmethode"
+
+#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
+#~ msgstr "Voert Workrave uit onder XWayland in plaats van natieve Wayland-ondersteuning. Vereist een herstart van Workrave."
+
+#~ msgid "Uses the Workrave GNOME Shell extension to show break prompts on Wayland. Experimental."
+#~ msgstr "Gebruikt de GNOME Shell-extensie van Workrave om pauzemeldingen te tonen op Wayland. Experimenteel."
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave is in stille modus. Pauzevensters zullen niet getoond worden."
+
+#~ msgid "Activity detection"
+#~ msgstr "Activiteitsdetectie"
+
+#~ msgid "Debug"
+#~ msgstr "Foutopsporing"
+
+#~ msgid "Time for a break?"
+#~ msgstr "Tijd voor een pauze?"
+
+#~ msgid "Exercise"
+#~ msgstr "Oefening"
+
+#~ msgid "Stop exercises"
+#~ msgstr "Oefeningen stoppen"
+
+#~ msgid "Total left"
+#~ msgstr "Nog te gaan"
+
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Hoe lang elke rustpauze duurt."
+
+#~ msgid "Enable sounds"
+#~ msgstr "Geluiden inschakelen"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Alle statistieken verwijderen"
+
+#, fuzzy
+#~ msgid "Total: %1"
+#~ msgstr "Nog te gaan"
+
+#~ msgid "Next to each other"
+#~ msgstr "Naast elkaar"
+
+#~ msgid "All in one slot"
+#~ msgstr "Alles in één slot"
+
+#~ msgid "Skip this version"
+#~ msgstr "Sla deze versie over"
+
+#~ msgid "Remind me later"
+#~ msgstr "Herinner me later"
+
+#~ msgid "Install update"
+#~ msgstr "Installeer update"
+
 #~ msgid "?"
 #~ msgstr "?"
 
@@ -1484,9 +1585,18 @@ msgstr "%s%d seconden"
 #~ msgid "Disappears in %s"
 #~ msgstr "Verdwijnt over %s"
 
+#~ msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
+#~ msgstr "Let op: dit crashrapport bevat ook technische informatie over de staat van Workrave ten tijde van de crash."
+
 #, c-format
 #~ msgid "Silent in %s"
 #~ msgstr "Stil over %s"
+
+#~ msgid "The following logging will be attached to the crash report:"
+#~ msgstr "De volgende logging wordt toegevoegd aan het crashrapport:"
+
+#~ msgid "Workrave has crashed."
+#~ msgstr "Workrave is gecrasht."
 
 #~ msgid "About %s"
 #~ msgstr "Over %s"
@@ -1510,14 +1620,8 @@ msgstr "%s%d seconden"
 #~ "via de monitorinstellingen. U kunt kiezen uit verschillende\n"
 #~ "voorinstellingen of uw eigen aangepaste instellingen definiëren."
 
-#~ msgid "Activity detection"
-#~ msgstr "Activiteitsdetectie"
-
 #~ msgid "Advanced"
 #~ msgstr "Geavanceerd"
-
-#~ msgid "All in one slot"
-#~ msgstr "Alles in één slot"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Inkomende verbindingen toestaan"
@@ -1605,19 +1709,8 @@ msgstr "%s%d seconden"
 #~ msgid "Custom settings"
 #~ msgstr "Aangepaste instellingen"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Afwisseltijd"
-
 #~ msgid "Daily usage"
 #~ msgstr "Dagelijks gebruik"
-
-#~ msgid "Debug"
-#~ msgstr "Foutopsporing"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Alle statistieken verwijderen"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Netwerkfuncties uitgezet."
@@ -1629,17 +1722,8 @@ msgstr "%s%d seconden"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Verbinding verbroken met %s"
 
-#~ msgid "Display style"
-#~ msgstr "Weergavestijl"
-
 #~ msgid "Enable networking"
 #~ msgstr "Netwerkondersteuning inschakelen"
-
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Het afsluiten van de computer vanuit het dagelijkse-limietscherm inschakelen"
-
-#~ msgid "Enable sounds"
-#~ msgstr "Geluiden inschakelen"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1647,9 +1731,6 @@ msgstr "%s%d seconden"
 #~ msgstr ""
 #~ "Geef de computernaam en poortnummer van een\n"
 #~ "computer in het netwerk op."
-
-#~ msgid "Exercise"
-#~ msgstr "Oefening"
 
 #~ msgid "Fist roll"
 #~ msgstr "Vuist rollen"
@@ -1659,14 +1740,6 @@ msgstr "%s%d seconden"
 
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Ga met je gezicht tegen een muur staan en zet je handen er opschouderhoogte tegenaan met je ellebogen licht gebogen. Duw je lichaam tegen de muur, zonder de hoek van je ellebogen te veranderen. Duw vervolgens je lichaam weer van de muur af zonder de hoek van de ellebogen te veranderen."
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Micropauze en rustpauze afwisselend op één plek"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Geluid uitschakelen tijdens rustpauze en dagelijkse limiet"
 
 #~ msgid "Hide main window at start-up"
 #~ msgstr "Verberg het hoofdvenster tijdens het opstarten"
@@ -1684,17 +1757,11 @@ msgstr "%s%d seconden"
 #~ msgid "Hosts"
 #~ msgstr "Computers"
 
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Hoe lang elke rustpauze duurt."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Bonobo kon niet geïnitialiseerd worden"
 
 #~ msgid "I'm now master."
 #~ msgstr "Ik ben nu de master."
-
-#~ msgid "Icon theme"
-#~ msgstr "Icoonthema"
 
 #~ msgid "Identity"
 #~ msgstr "Identiteit"
@@ -1708,26 +1775,11 @@ msgstr "%s%d seconden"
 #~ msgid "Inactive"
 #~ msgstr "Inactief"
 
-#~ msgid "Install update"
-#~ msgstr "Installeer update"
-
 #~ msgid "Is Workrave already running?"
 #~ msgstr "Is Workrave al gestart?"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Houd je hoofd recht en je onderkaak evenwijdig aan de vloer. Beweeg je hoofd naar achteren (maak een dubbele kin). Houd dit 2 seconden vast en ontspan. Beweeg je hoofd op dezelfde manier naar voren en houd dat 2 seconden vast en ontspan opnieuw."
-
-#~ msgid "Layout"
-#~ msgstr "Indeling"
-
-#~ msgid "Limit number of prompts"
-#~ msgstr "Aantal herinneringen beperken"
-
-#~ msgid "Lock method"
-#~ msgstr "Vergrendelmethode"
-
-#~ msgid "Lock screen"
-#~ msgstr "Scherm vergrendelen"
 
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
 #~ msgstr "Zorg ervoor dat de RECORD-extensie op de X-server ingeschakeld is."
@@ -1756,9 +1808,6 @@ msgstr "%s%d seconden"
 #~ msgid "Network operation started."
 #~ msgstr "Netwerkfuncties gestart."
 
-#~ msgid "Next to each other"
-#~ msgstr "Naast elkaar"
-
 #~ msgid "Noise time (ms)"
 #~ msgstr "Ruistijd (ms)"
 
@@ -1768,9 +1817,6 @@ msgstr "%s%d seconden"
 
 #~ msgid "None"
 #~ msgstr "Geen"
-
-#~ msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
-#~ msgstr "Let op: dit crashrapport bevat ook technische informatie over de staat van Workrave ten tijde van de crash."
 
 #~ msgid "Open"
 #~ msgstr "Openen"
@@ -1796,9 +1842,6 @@ msgstr "%s%d seconden"
 
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Dit programma helpt bij het voorkomen en herstellen van RSI"
-
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Vragen alvorens de limiet af te dwingen"
 
 #~ msgid "Put your underarm on a table and make a fist. Roll your fist away from your body untill it rests on your nuckles. Keep it for 2 seconds and roll it back. Repeat this 5 times for each hand. If the muscle is stretched to much, let your fingers rest on the table while rolling."
 #~ msgstr "Leg je onderarm op tafel en maak een vuist. Rol je vuist nu van je af, totdat deze op de knokkels steunt. Houd je arm 2 seconden vast en laat hem terugrollen. Herhaal dit 5 keer voor elke hand. Als de spanning van de spier te groot is, laat je vingers dan op de tafel rusten bij het rollen."
@@ -1829,9 +1872,6 @@ msgstr "%s%d seconden"
 #~ msgid "Relax the eyes"
 #~ msgstr "Ontspan de ogen"
 
-#~ msgid "Remind me later"
-#~ msgstr "Herinner me later"
-
 #, c-format
 #~ msgid "Removing client %s."
 #~ msgstr "Client %s verwijderd."
@@ -1845,9 +1885,6 @@ msgstr "%s%d seconden"
 
 #~ msgid "Restbreak"
 #~ msgstr "Rustpauze"
-
-#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
-#~ msgstr "Voert Workrave uit onder XWayland in plaats van natieve Wayland-ondersteuning. Vereist een herstart van Workrave."
 
 #~ msgid "Server port:"
 #~ msgstr "Serverpoort:"
@@ -1867,12 +1904,6 @@ msgstr "%s%d seconden"
 #~ msgid "Show only when imminent in:"
 #~ msgstr "Alleen weergeven als pauze begint binnen:"
 
-#~ msgid "Show status applet"
-#~ msgstr "Paneelapplet weergeven"
-
-#~ msgid "Skip this version"
-#~ msgstr "Sla deze versie over"
-
 #, fuzzy
 #~ msgid "Skipped"
 #~ msgstr "Overgeslagen"
@@ -1891,17 +1922,11 @@ msgstr "%s%d seconden"
 #~ msgid "Starting %s"
 #~ msgstr "Starten van %s"
 
-#~ msgid "Stop exercises"
-#~ msgstr "Oefeningen stoppen"
-
 #~ msgid "Stretch your back"
 #~ msgstr "Rek je rug"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Timer stoppen bij inactiviteit"
-
-#~ msgid "System"
-#~ msgstr "Systeem"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1910,9 +1935,6 @@ msgstr "%s%d seconden"
 #~ "De volgende lijst is een lijst van computers waarnaar Workrave een\n"
 #~ "verbinding maakt tijdens het opstarten. Klik op de computernaam\n"
 #~ "of poortnummer om deze te bewerken."
-
-#~ msgid "The following logging will be attached to the crash report:"
-#~ msgstr "De volgende logging wordt toegevoegd aan het crashrapport:"
 
 #~ msgid ""
 #~ "The timers are started if, during the 'Activity\n"
@@ -1928,9 +1950,6 @@ msgstr "%s%d seconden"
 #~ "starten de timers als de tijd tussen twee\n"
 #~ "gebeurtenissen groter is dan 'Actieve tijd' maar\n"
 #~ "kleiner dan 'Ruistijd'."
-
-#~ msgid "Theme"
-#~ msgstr "Thema"
 
 #~ msgid ""
 #~ "This dialog allows you to change the settings of the timers.  Each unit\n"
@@ -1951,56 +1970,23 @@ msgstr "%s%d seconden"
 #~ "opstaat en wegloopt van de computer. Wandel enkele\n"
 #~ "minuten rond, strek, en ontspan."
 
-#~ msgid "Time for a break?"
-#~ msgstr "Tijd voor een pauze?"
-
-#~ msgid "Timer display style"
-#~ msgstr "Weergavestijl van de timer"
-
 #~ msgid "Timer ignores activity"
 #~ msgstr "Timer negeert activiteit"
-
-#~ msgid "Total left"
-#~ msgstr "Nog te gaan"
 
 #~ msgid "Total mouse time:"
 #~ msgstr "Totale muistijd:"
 
-#, fuzzy
-#~ msgid "Total: %1"
-#~ msgstr "Nog te gaan"
-
-#, fuzzy, c++-format
-#~ msgid "Total: {}"
-#~ msgstr "Nog te gaan"
-
-#~ msgid "Translators"
-#~ msgstr "Vertaald door"
-
 #~ msgid "Use dark theme"
 #~ msgstr "Gebruik donker thema"
-
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Sanctuary-interface gebruiken"
 
 #~ msgid "Username:"
 #~ msgstr "Gebruikersnaam:"
 
-#~ msgid "Uses the Workrave GNOME Shell extension to show break prompts on Wayland. Experimental."
-#~ msgstr "Gebruikt de GNOME Shell-extensie van Workrave om pauzemeldingen te tonen op Wayland. Experimenteel."
-
 #~ msgid "When multiple breaks are shown on a certain position, this value indicates the time each break is shown."
 #~ msgstr "Als er meerdere pauze-timers op een bepaalde positie worden weergegeven, geeft deze waarde de tijd aan dat elke pauze wordt weergegeven."
 
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave is in stille modus. Pauzevensters zullen niet getoond worden."
-
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workrave kon niet gestart worden"
-
-#~ msgid "Workrave has crashed."
-#~ msgstr "Workrave is gecrasht."
 
 #~ msgid "Wrist and lower arm desk stretch"
 #~ msgstr "Pols en onderarm strekken"
@@ -2059,6 +2045,3 @@ msgstr "%s%d seconden"
 
 #~ msgid "_Written by"
 #~ msgstr "_Geschreven door"
-
-#~ msgid "gRPC transport"
-#~ msgstr "gRPC-transport"

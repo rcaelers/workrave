@@ -377,9 +377,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Canvi d'exercici"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -720,7 +719,6 @@ msgid "(font not available)"
 msgstr "(tipus de lletra no disponible)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Llengua"
 
@@ -753,7 +751,6 @@ msgid "Workrave can use its GNOME Shell extension to enhance its integration wit
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
-#, fuzzy
 msgid "Icon Theme"
 msgstr "Tema d'icones"
 
@@ -822,7 +819,6 @@ msgid "Volume"
 msgstr "Volum"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "So"
 
@@ -841,7 +837,6 @@ msgid "Sound Events"
 msgstr "Esdeveniments de so"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Tema de so"
 
@@ -1479,6 +1474,114 @@ msgstr "%s%d:%02d minuts"
 msgid "%s%d seconds"
 msgstr "%s%d segons"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Interfície d'usuari"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Visualizació"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Posiciona la micropausa i el descans en un lloc"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Silencia els sons durant el descans i el límit diari"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Temps del cicle"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "_Traduït per"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Mostra la icona d'estat"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Visualizació"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Bloca l'entrada i la pantalla"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Pregunta abans de descansar"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Nombre màxim de preguntes"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Habilita l'aturada de l'ordinador des de la pantalla de descans"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Tema d'icones"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Predeterminat del sistema"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Tema d'icones"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Mode de bloqueig"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "El Workrave és en mode silenciós. No es mostraran avisos de pausa."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Activitat"
+
+#, fuzzy
+#~ msgid "Debug"
+#~ msgstr "Registre de depuració"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "És l'hora d'una micropausa?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Exercicis"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Finalitza els exercicis"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Necessiteu un descans…"
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Sense so"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Suprimeix tot l'historial d'estadístiques"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Posiciona els temporitzadors un al costat de l'altre"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Posiciona tots els temporitzadors en un lloc"
+
 #~ msgid "?"
 #~ msgstr "?"
 
@@ -1507,16 +1610,8 @@ msgstr "%s%d segons"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "S'està acceptant la petició de mestre del client %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Activitat"
-
 #~ msgid "Advanced"
 #~ msgstr "Avançat"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Posiciona tots els temporitzadors en un lloc"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Permet connexions entrants"
@@ -1595,20 +1690,8 @@ msgstr "%s%d segons"
 #~ msgid "Credits"
 #~ msgstr "Crèdits"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Temps del cicle"
-
 #~ msgid "Daily usage"
 #~ msgstr "Ús diari"
-
-#, fuzzy
-#~ msgid "Debug"
-#~ msgstr "Registre de depuració"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Suprimeix tot l'historial d'estadístiques"
 
 #~ msgid "Disable connection to session manager"
 #~ msgstr "Inhabilita la connexió al gestor de sessions"
@@ -1623,20 +1706,8 @@ msgstr "%s%d segons"
 #~ msgid "Disconnecting %s"
 #~ msgstr "S'està desconnectant a %s"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Visualizació"
-
 #~ msgid "Enable networking"
 #~ msgstr "Habilita la xarxa"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Habilita l'aturada de l'ordinador des de la pantalla de descans"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Sense so"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1645,23 +1716,11 @@ msgstr "%s%d segons"
 #~ "Introduïu el nom i el número de port de l'ordinador\n"
 #~ "de la vostra xarxa al qual voleu connectar."
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Exercicis"
-
 #~ msgid "FILE"
 #~ msgstr "FITXER"
 
 #~ msgid "File is not a valid .desktop file"
 #~ msgstr "El fitxer no és un fitxer .desktop vàlid"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Posiciona la micropausa i el descans en un lloc"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Silencia els sons durant el descans i el límit diari"
 
 #~ msgid "Host name"
 #~ msgstr "Nom"
@@ -1672,10 +1731,6 @@ msgstr "%s%d segons"
 #~ msgid "Hosts"
 #~ msgstr "Ordinadors"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Necessiteu un descans…"
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "No s'ha pogut iniciar el Bonobo"
 
@@ -1685,27 +1740,11 @@ msgstr "%s%d segons"
 #~ msgid "ID"
 #~ msgstr "ID"
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Tema d'icones"
-
 #~ msgid "Inactive"
 #~ msgstr "Inactiu"
 
 #~ msgid "Is Workrave already running?"
 #~ msgstr "Potser ja està en execució?"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Nombre màxim de preguntes"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Mode de bloqueig"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Bloca l'entrada i la pantalla"
 
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
 #~ msgstr "Assegureu-vos que l'extensió «RECORD» és habilitada al servidor X."
@@ -1724,10 +1763,6 @@ msgstr "%s%d segons"
 
 #~ msgid "Network operation started."
 #~ msgstr "S'ha iniciat el funcionament en xarxa."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Posiciona els temporitzadors un al costat de l'altre"
 
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1754,10 +1789,6 @@ msgstr "%s%d segons"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Aquest programa ajuda a la prevenció i recuperació del mal de pressió repetitiva (RSI)."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Pregunta abans de descansar"
 
 #~ msgid "Quit"
 #~ msgstr "Surt"
@@ -1802,10 +1833,6 @@ msgstr "%s%d segons"
 #~ msgid "Show session management options"
 #~ msgstr "Mostra les opcions de gestió de la sessió"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Mostra la icona d'estat"
-
 #~ msgid "Specify file containing saved configuration"
 #~ msgstr "Especifica el fitxer que conté la configuració desada"
 
@@ -1815,37 +1842,13 @@ msgstr "%s%d segons"
 #~ msgid "Starting %s"
 #~ msgstr "S'està iniciant %s"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Finalitza els exercicis"
-
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Suspén el temporitzador quan s'està inactiu"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Predeterminat del sistema"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
 #~ "start-up. Click the host name or port number to edit."
 #~ msgstr "La llista següent especifica els ordinadors als quals es connecta el Workrave per a iniciar-se. Feu clic en el nom de l'ordinador o el port per a editar-ho."
-
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Tema d'icones"
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "És l'hora d'una micropausa?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Visualizació"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "_Traduït per"
 
 #~ msgid "Unrecognized desktop file Version '%s'"
 #~ msgstr "No es reconeix la versió del fitxer desktop «%s»"
@@ -1853,16 +1856,8 @@ msgstr "%s%d segons"
 #~ msgid "Unrecognized launch option: %d"
 #~ msgstr "No es reconeix l'opció de llançament: %d"
 
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Interfície d'usuari"
-
 #~ msgid "Username:"
 #~ msgstr "Nom d'usuari:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "El Workrave és en mode silenciós. No es mostraran avisos de pausa."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "No s'ha pogut iniciar el Workrave"

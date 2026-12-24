@@ -829,9 +829,8 @@ msgid "Volume"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
-msgstr "Ne sonoj"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:92
 msgid "Output device"
@@ -1521,6 +1520,54 @@ msgstr "%s%d:%02d minutoj"
 msgid "%s%d seconds"
 msgstr "%s%d sekundoj"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Uzula inferfaco"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Vi bezonas ripozon..."
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Validigu retumadon"
+
+#, fuzzy, c++-format
+#~ msgid "Total: {}"
+#~ msgstr "Ripozo"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "_Tradukita de"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Instigu antaŭ ol ripozi"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Maksimuma numero da instigoj"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Ĉu horo por paŭzeto?"
+
+#, fuzzy
+#~ msgid "Total left"
+#~ msgstr "Ripozo"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Vi bezonas ripozon..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Ne sonoj"
+
+#, fuzzy
+#~ msgid "Total: %1"
+#~ msgstr "Ripozo"
+
 #, fuzzy, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Ĉesu en"
@@ -1565,10 +1612,6 @@ msgstr "%s%d sekundoj"
 #~ msgstr "Kreditoj"
 
 #, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Validigu retumadon"
-
-#, fuzzy
 #~ msgid "Disconnect"
 #~ msgstr "_Malkonektu"
 
@@ -1578,10 +1621,6 @@ msgstr "%s%d sekundoj"
 
 #~ msgid "Enable networking"
 #~ msgstr "Validigu retumadon"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Ne sonoj"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1593,10 +1632,6 @@ msgstr "%s%d sekundoj"
 #~ msgid "Force break after maximum exceeded"
 #~ msgstr "Devigu ripzon post maksimumo superita"
 
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Vi bezonas ripozon..."
-
 #~ msgid "Host name"
 #~ msgstr "Nomo de retnodo"
 
@@ -1607,19 +1642,11 @@ msgstr "%s%d sekundoj"
 #~ msgid "Hosts"
 #~ msgstr "Retnodoj"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Vi bezonas ripozon..."
-
 #~ msgid "Identity"
 #~ msgstr "Identeco"
 
 #~ msgid "Inactive"
 #~ msgstr "Neaktiva"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Maksimuma numero da instigoj"
 
 #, fuzzy
 #~ msgid "Micro-pause ended"
@@ -1662,10 +1689,6 @@ msgstr "%s%d sekundoj"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Tiu ĉi programo helpas kun la malebligado kaj resaniĝado de Ripetada Trostreĉa Vundo (RSI)."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Instigu antaŭ ol ripozi"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1741,36 +1764,12 @@ msgstr "%s%d sekundoj"
 #~ "trankviliĝu."
 
 #, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Ĉu horo por paŭzeto?"
-
-#, fuzzy
 #~ msgid "Timer ignores activity"
 #~ msgstr "Rigardu paŭzetoj kiel agado"
 
 #, fuzzy
-#~ msgid "Total left"
-#~ msgstr "Ripozo"
-
-#, fuzzy
 #~ msgid "Total mouse time:"
 #~ msgstr "Prokrasta tempo"
-
-#, fuzzy
-#~ msgid "Total: %1"
-#~ msgstr "Ripozo"
-
-#, fuzzy, c++-format
-#~ msgid "Total: {}"
-#~ msgstr "Ripozo"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "_Tradukita de"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Uzula inferfaco"
 
 #, fuzzy
 #~ msgid "Username:"

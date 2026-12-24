@@ -377,22 +377,18 @@ msgid "Get updates as soon as they are available"
 msgstr "ვერსიების მიღება მაშინვე, როცა ის ხელმისაწვდომია"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
 msgstr "რელიზის არხი"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
-#, fuzzy
 msgid "Proxy Type"
 msgstr "პროქსის ტიპი"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:260
-#, fuzzy
 msgid "Proxy"
 msgstr "პროქსი"
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:274
-#, fuzzy
 msgid "Check for _updates"
 msgstr "განახლების შემ_ოწმება"
 
@@ -724,7 +720,6 @@ msgid "(font not available)"
 msgstr "(ფონტი ხელმისაწვდომი არაა)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "ენა"
 
@@ -757,7 +752,6 @@ msgid "Workrave can use its GNOME Shell extension to enhance its integration wit
 msgstr "Wayland-ზე მუშაობისას თავისი სამუშაო მაგიდასთან ინტეგრაციის გასაუმჯობესებლად Workrave-ს შეუძლია, თავისი GNOME-ის გარსის გაფართოება გამოიყენოს."
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
-#, fuzzy
 msgid "Icon Theme"
 msgstr "ხატულების თემა"
 
@@ -826,7 +820,6 @@ msgid "Volume"
 msgstr "ხმა"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "ხმა"
 
@@ -845,7 +838,6 @@ msgid "Sound Events"
 msgstr "ხმოვანი გაფრთხილებები"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "ხმის თემა"
 
@@ -1477,6 +1469,134 @@ msgstr "%s%d:%02d წთ"
 msgid "%s%d seconds"
 msgstr "%s%d წმ"
 
+#, fuzzy
+#~ msgid "gRPC transport"
+#~ msgstr "ანგარიში ავარიის შესახებ"
+
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "მომხმარებლის ინტერფეისი"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "ჩვენება"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "მიკროშესვენებისა და დასვენების შესვენების ერთ ადგილას მოთავსება"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "ხმების დადუმება დასასვენებელი შესვენებისა და დღიური ლიმიტის დროს"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "ციკლის დრო"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "სტატუსის ხატულას ჩვენება"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "ჩვენება"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "ეკრანისა და შეყვანის დაბლოკვა"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "შეხსენება შესვენებამდე"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "შეხსენებების მაქს. რაოდენობა"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "დაშვენების ეკრანიდან კომპიუტერის გამორთვის დაშვება"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "ხატულების თემა"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "სისტემური პროქსი"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "ხატულების თემა"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "დაბლოკვის რეჟიმი"
+
+#, fuzzy
+#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
+#~ msgstr "X11-ის ძალით გამოყენება Wayland-ზე (ითხოვს Workrave-ის გადატვირთვას)"
+
+#, fuzzy
+#~ msgid "Uses the Workrave GNOME Shell extension to show break prompts on Wayland. Experimental."
+#~ msgstr "GNOME-ის გარსის გაფართოების გამოყენება Wayland-ზე შესვენების მოთხოვნების საჩვენებლად (ექსპერიმენტული)"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave ჩუმ რეჟიმშია. შესვენების ფანჯრები არ გამოჩნდება."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "აქტივობა"
+
+#, fuzzy
+#~ msgid "Debug"
+#~ msgstr "გამართვის ჟურნალი"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "მიკროშესვენების დროა?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "ვარჯიშები"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "ვარჯიშების დასრულება"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "თქვენ დასასვენებლად შესვენება გჭირდებათ..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "გამორთე ხმები"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "სტატისტიკის ისტორიის სრული წაშლა"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "წამმზომების გვერდიგვერდ მოთავსება"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "ყველა წამმზომის ერთ ადგილას მოთავსება"
+
+#, fuzzy
+#~ msgid "Skip this version"
+#~ msgstr "ამ ვერსიი_ს გამოტოვება"
+
+#, fuzzy
+#~ msgid "Remind me later"
+#~ msgstr "მოგვიანებით შემახსე_ნე"
+
+#, fuzzy
+#~ msgid "Install update"
+#~ msgstr "განახლებ_ის დაყენება"
+
 #~ msgid "?"
 #~ msgstr "?"
 
@@ -1488,143 +1608,15 @@ msgstr "%s%d წმ"
 #~ msgid "Disappears in %s"
 #~ msgstr "გაქრობის დროა %s"
 
+#~ msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
+#~ msgstr "დაიმახსოვრეთ, რომ ეს ავარიის ანგარიში ასევე შეიცავს ტექნიკურ ინფორმაციას Workrave-ის მდგომარეობის შესახებ, როცა ის გაითიშა."
+
 #, c-format
 #~ msgid "Silent in %s"
 #~ msgstr "გაჩუმების დროა %s"
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "აქტივობა"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "ყველა წამმზომის ერთ ადგილას მოთავსება"
-
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "ციკლის დრო"
-
-#, fuzzy
-#~ msgid "Debug"
-#~ msgstr "გამართვის ჟურნალი"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "სტატისტიკის ისტორიის სრული წაშლა"
-
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "ჩვენება"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "დაშვენების ეკრანიდან კომპიუტერის გამორთვის დაშვება"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "გამორთე ხმები"
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "ვარჯიშები"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "მიკროშესვენებისა და დასვენების შესვენების ერთ ადგილას მოთავსება"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "ხმების დადუმება დასასვენებელი შესვენებისა და დღიური ლიმიტის დროს"
-
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "თქვენ დასასვენებლად შესვენება გჭირდებათ..."
-
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "ხატულების თემა"
-
-#, fuzzy
-#~ msgid "Install update"
-#~ msgstr "განახლებ_ის დაყენება"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "შეხსენებების მაქს. რაოდენობა"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "დაბლოკვის რეჟიმი"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "ეკრანისა და შეყვანის დაბლოკვა"
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "წამმზომების გვერდიგვერდ მოთავსება"
-
-#~ msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
-#~ msgstr "დაიმახსოვრეთ, რომ ეს ავარიის ანგარიში ასევე შეიცავს ტექნიკურ ინფორმაციას Workrave-ის მდგომარეობის შესახებ, როცა ის გაითიშა."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "შეხსენება შესვენებამდე"
-
-#, fuzzy
-#~ msgid "Remind me later"
-#~ msgstr "მოგვიანებით შემახსე_ნე"
-
-#, fuzzy
-#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
-#~ msgstr "X11-ის ძალით გამოყენება Wayland-ზე (ითხოვს Workrave-ის გადატვირთვას)"
-
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "სტატუსის ხატულას ჩვენება"
-
-#, fuzzy
-#~ msgid "Skip this version"
-#~ msgstr "ამ ვერსიი_ს გამოტოვება"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "ვარჯიშების დასრულება"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "სისტემური პროქსი"
-
 #~ msgid "The following logging will be attached to the crash report:"
 #~ msgstr "ავარიის ანგარიშზე მიმაგრებული იქნება შემდეგი ჟურნალი:"
 
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "ხატულების თემა"
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "მიკროშესვენების დროა?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "ჩვენება"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "მომხმარებლის ინტერფეისი"
-
-#, fuzzy
-#~ msgid "Uses the Workrave GNOME Shell extension to show break prompts on Wayland. Experimental."
-#~ msgstr "GNOME-ის გარსის გაფართოების გამოყენება Wayland-ზე შესვენების მოთხოვნების საჩვენებლად (ექსპერიმენტული)"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave ჩუმ რეჟიმშია. შესვენების ფანჯრები არ გამოჩნდება."
-
 #~ msgid "Workrave has crashed."
 #~ msgstr "Workrave ავარიულად დასრულდა."
-
-#, fuzzy
-#~ msgid "gRPC transport"
-#~ msgstr "ანგარიში ავარიის შესახებ"

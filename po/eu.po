@@ -381,9 +381,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Ariketa amaituta"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -836,7 +835,6 @@ msgid "Volume"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Soinua"
 
@@ -1504,6 +1502,98 @@ msgstr "%s%d:%02d minutu"
 msgid "%s%d seconds"
 msgstr "%s%d segundu"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Erabiltzaile interfaza"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Erakutsi"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Mikro-atsedena eta atsedena toki berean jarri"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Atsedena eta eguneko muga toki berean jarri"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Zikloaren denbora"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "_Itzultzaileak: "
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Egoera lehioa erakutsi"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Erakutsi"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Sarrerak eta pantaia blokeatu"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Eten aurretik jakinarazi"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Jakinarazpen gehienezko kopurua"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Soinua"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Soinua"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Blokeo modua"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Jardunean"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Mikro-atsedentxoa hartuko?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Ariketak"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Ariketak"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Atsedena behar duzu ba..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Soinurik ez"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Historia ikusi"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Kontagailuak bata bestearen atzean jarri"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Kontagailu guztiak toki bakarrean jarri"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Atsedena: %s"
@@ -1529,16 +1619,8 @@ msgstr "%s%d segundu"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "%s bezeroaren maisutasun eskaera onartzen."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Jardunean"
-
 #~ msgid "Advanced"
 #~ msgstr "Aurreratua"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Kontagailu guztiak toki bakarrean jarri"
 
 #~ msgid "Cannot resolve my own hostname. Deactivating distribution."
 #~ msgstr "Neure host izena ezin dut asmatu. Banaketa desgaitzen."
@@ -1612,16 +1694,8 @@ msgstr "%s%d segundu"
 #~ msgid "Credits"
 #~ msgstr "Lan taldea"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Zikloaren denbora"
-
 #~ msgid "Daily usage"
 #~ msgstr "Eguneko erabilpena"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Historia ikusi"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Sare eragiketa desgaitzen"
@@ -1634,16 +1708,8 @@ msgstr "%s%d segundu"
 #~ msgid "Disconnecting %s"
 #~ msgstr "%s deskonektatzen."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Erakutsi"
-
 #~ msgid "Enable networking"
 #~ msgstr "Sare lana gaitu"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Soinurik ez"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1652,20 +1718,8 @@ msgstr "%s%d segundu"
 #~ "Konektatu nahi duzun sareko ordenagailuaren host izena\n"
 #~ "eta ataka zenbakia sartu."
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Ariketak"
-
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Horma baten aurrean jar zaitez eta eskuak sorbalden parean jarri , ukondoak piska bat malguturik. Gorputza hormaren aurka bultzatu ukondoen angelua aldatu gabe. Ukondoak horrela ere hormaren beste aldera eraman gorputza."
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Mikro-atsedena eta atsedena toki berean jarri"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Atsedena eta eguneko muga toki berean jarri"
 
 #~ msgid "Host name"
 #~ msgstr "Host izena"
@@ -1676,37 +1730,17 @@ msgstr "%s%d segundu"
 #~ msgid "Hosts"
 #~ msgstr "Host-ak"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Atsedena behar duzu ba..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Ezin da Bonobo hasi"
 
 #~ msgid "I'm now master."
 #~ msgstr "Orain neu naiz maisua"
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Soinua"
-
 #~ msgid "Inactive"
 #~ msgstr "Geldirik"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Burua tente eta masaila lurrarekin paraleloan mantendu. Burua atzera bota kokospea ateraz. Bi segundutan egon eta lasaitu. Burua era berdinean aurrera bota, beste bi segundutan egon eta berriro lasaitu."
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Jakinarazpen gehienezko kopurua"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Blokeo modua"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Sarrerak eta pantaia blokeatu"
 
 #, fuzzy
 #~ msgid "Mode"
@@ -1729,10 +1763,6 @@ msgstr "%s%d segundu"
 
 #~ msgid "Network operation started."
 #~ msgstr "Sare eragiketa hasita."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Kontagailuak bata bestearen atzean jarri"
 
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1757,10 +1787,6 @@ msgstr "%s%d segundu"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Programa honek Ahalegin Errepikarkorrek eragindako Kalteak (AEK) prebenitzen eta sendatzen laguntzen du."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Eten aurretik jakinarazi"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1804,10 +1830,6 @@ msgstr "%s%d segundu"
 #~ msgid "Show _log"
 #~ msgstr "_Log-a erakutsi"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Egoera lehioa erakutsi"
-
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Mahaiaren ondoan zutitu eta esku-ahurrak bertan jarri hatzak zeure gorputzari apuntatuz. Eskumuturrak eta besaurreak poliki poliki luzatu."
 
@@ -1817,10 +1839,6 @@ msgstr "%s%d segundu"
 #, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "Isilunea: %s"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Ariketak"
 
 #~ msgid "Stretch your back"
 #~ msgstr "Bizkarra luzatu"
@@ -1836,10 +1854,6 @@ msgstr "%s%d segundu"
 #~ "host-ak adierazten du. Editatzeko host izen edo ataka zenbakian egin klik."
 
 #, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Soinua"
-
-#, fuzzy
 #~ msgid ""
 #~ "This is your natural rest break. Make sure you stand up and\n"
 #~ "walk away from your computer on a regular basis. Just\n"
@@ -1848,22 +1862,6 @@ msgstr "%s%d segundu"
 #~ "Zure atseden garaian zaude. Altxa zaitez eta ordenagailuaren\n"
 #~ "inguruan ibiltzea duzu onena. Minutu batzutan ibili, luzaketak egin\n"
 #~ "eta lasaitu."
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Mikro-atsedentxoa hartuko?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Erakutsi"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "_Itzultzaileak: "
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Erabiltzaile interfaza"
 
 #~ msgid "Username:"
 #~ msgstr "Erabiltzaile izena:"

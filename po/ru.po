@@ -379,9 +379,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Смена упражнения"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -723,7 +722,6 @@ msgid "(font not available)"
 msgstr "(шрифт недоступен)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Язык"
 
@@ -825,7 +823,6 @@ msgid "Volume"
 msgstr "Громкость"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Звук"
 
@@ -844,7 +841,6 @@ msgid "Sound Events"
 msgstr "Звуковые события"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Звуки"
 
@@ -1484,6 +1480,106 @@ msgstr "%s%d:%02d минут"
 msgid "%s%d seconds"
 msgstr "%s%d секунд"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Пользовательский интерфейс"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Экран"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Разместить микроотдых и перерыв вместе"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Отключить звук во время перерыва на отдых и дневного предела"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Время цикла"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Показать окно состояния"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Экран"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Блокировать ввод и экран"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Напоминание до перерыва"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Максимальное количество напоминаний"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Добавить выключение компьютера с экрана отдыха"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Звуки"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Настройки по умолчанию"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Звуки"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Режим блокировки"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave в режиме тишины. Уведомления о перерыве не будут появляться."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Активность"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Время для микроперерыва?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Упражнения"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Закончить упражнения"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Вам нужен перерыв на отдых..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Без звуков"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Удалить всю  историю"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Разместить таймеры рядом друг с другом"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Разместить все таймеры вместе"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Перерыв через %s"
@@ -1506,16 +1602,8 @@ msgstr "%s%d секунд"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Подтверждение главного запроса от клиента %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Активность"
-
 #~ msgid "Advanced"
 #~ msgstr "Дополнительно"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Разместить все таймеры вместе"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Разрешить входящие соединения"
@@ -1582,16 +1670,8 @@ msgstr "%s%d секунд"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Сетевые операции недоступны."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Время цикла"
-
 #~ msgid "Daily usage"
 #~ msgstr "Ежедневное использование"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Удалить всю  историю"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Отмена сетевых операций."
@@ -1603,37 +1683,13 @@ msgstr "%s%d секунд"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Отсоединение от %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Экран"
-
 #~ msgid "Enable networking"
 #~ msgstr "Сделать сеть доступной"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Добавить выключение компьютера с экрана отдыха"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Без звуков"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
 #~ "in the network you wish to connect to."
 #~ msgstr "Введите имя и порт компьютера в сети, с которым вы хотите соединиться."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Упражнения"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Разместить микроотдых и перерыв вместе"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Отключить звук во время перерыва на отдых и дневного предела"
 
 #~ msgid "Host name"
 #~ msgstr "Имя компьютера"
@@ -1644,31 +1700,11 @@ msgstr "%s%d секунд"
 #~ msgid "Hosts"
 #~ msgstr "Компьютеры"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Вам нужен перерыв на отдых..."
-
 #~ msgid "I'm now master."
 #~ msgstr "Теперь я главный."
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Звуки"
-
 #~ msgid "Is Workrave already running?"
 #~ msgstr "Workrave все ещё запущен?"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Максимальное количество напоминаний"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Режим блокировки"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Блокировать ввод и экран"
 
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
 #~ msgstr "Убедитесь, что расширение RECORD включено в X-сервере."
@@ -1687,10 +1723,6 @@ msgstr "%s%d секунд"
 
 #~ msgid "Network operation started."
 #~ msgstr "Сетевая операция начата."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Разместить таймеры рядом друг с другом"
 
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1714,10 +1746,6 @@ msgstr "%s%d секунд"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Эта программа помогает в предупреждении и лечении туннельного синдрома запястья и снятии общего мышечного напряжения."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Напоминание до перерыва"
 
 #~ msgid "Quit"
 #~ msgstr "_Выход"
@@ -1756,26 +1784,14 @@ msgstr "%s%d секунд"
 #~ msgid "Show _log"
 #~ msgstr "Показать _журнал"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Показать окно состояния"
-
 #~ msgid "Shut _down"
 #~ msgstr "_Завершить"
 
 #~ msgid "Start Workrave on Windows startup"
 #~ msgstr "Запускать Workrave при запуске Windows"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Закончить упражнения"
-
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Приостановить таймер, когда неактивно"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Настройки по умолчанию"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1785,28 +1801,8 @@ msgstr "%s%d секунд"
 #~ "запуске. Щёлкните мышью на имени компьютера или номере порта, чтобы\n"
 #~ "исправить"
 
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Звуки"
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Время для микроперерыва?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Экран"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Пользовательский интерфейс"
-
 #~ msgid "Username:"
 #~ msgstr "Имя пользователя:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave в режиме тишины. Уведомления о перерыве не будут появляться."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workrave не смог запуститься"

@@ -378,9 +378,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Harjoitteen vaihto"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -727,7 +726,6 @@ msgid "(font not available)"
 msgstr "(fontti ei saatavilla)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Kieli"
 
@@ -830,7 +828,6 @@ msgid "Volume"
 msgstr "Äänenvoimakkuus"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Ääni"
 
@@ -849,7 +846,6 @@ msgid "Sound Events"
 msgstr "Äänitapahtumat"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Ääniteema"
 
@@ -1492,6 +1488,106 @@ msgstr "%s%d:%02d minuuttia"
 msgid "%s%d seconds"
 msgstr "%s%d sekuntia"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Käyttöliittymä"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Näytä"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Sijoita mikrotauko ja lepotauko yhteen paikkaan"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Vaimenna äänet lepotauon ja päivittäisen rajoituksen aikana"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Vaihtoaika"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "翻译(_T)"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Näytä tilaikkuna"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Näytä"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Estä syötteet ja näyttö"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Näytä kehote ennen taukoa"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Kehotteiden enimmäismäärä"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Ääniteema"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Järjestelmän oletus"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Ääniteema"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Estotila"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave 处于离开模式。不会弹出休息窗口。"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Toiminta"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Aika mikrotauolle?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Harjoitteet"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Päätä harjoitteet"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Tarvitset lepotauon..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Ei ääniä"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Poista koko tilastohistoria"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Sijoita ajastimet vierekkäin"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Sijoita kaikki ajastimet yhteen paikkaan"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Taukoon aikaa %s"
@@ -1518,16 +1614,8 @@ msgstr "%s%d sekuntia"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Kuitataan isännyyspyyntö asiakkaalta %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Toiminta"
-
 #~ msgid "Advanced"
 #~ msgstr "Edistyneet"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Sijoita kaikki ajastimet yhteen paikkaan"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Salli tulevat yhteydet"
@@ -1606,16 +1694,8 @@ msgstr "%s%d sekuntia"
 #~ msgid "Credits"
 #~ msgstr "信用"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Vaihtoaika"
-
 #~ msgid "Daily usage"
 #~ msgstr "Päivittäinen käyttö"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Poista koko tilastohistoria"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Poistetaan verkkotoiminta käytöstä."
@@ -1627,16 +1707,8 @@ msgstr "%s%d sekuntia"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Katkaistaan yhteys osoitteeseen %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Näytä"
-
 #~ msgid "Enable networking"
 #~ msgstr "Ota verkkotoiminnot käyttöön"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Ei ääniä"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1645,20 +1717,8 @@ msgstr "%s%d sekuntia"
 #~ "Syötä isäntänimi ja portti verkkotietokoneeseen\n"
 #~ "johon haluat yhdistää."
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Harjoitteet"
-
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "面对一面墙，然后把您的手放于高于肩膀之上，让您的胳膊轻微的弯曲。将您的身体推向墙，而不改变您的胳膊角度。然后将身体推离墙面，一样不改变胳膊的角度。"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Sijoita mikrotauko ja lepotauko yhteen paikkaan"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Vaimenna äänet lepotauon ja päivittäisen rajoituksen aikana"
 
 #~ msgid "Host name"
 #~ msgstr "Isäntänimi"
@@ -1669,19 +1729,11 @@ msgstr "%s%d sekuntia"
 #~ msgid "Hosts"
 #~ msgstr "Isäntiä"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Tarvitset lepotauon..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "无法启动 Bonobo"
 
 #~ msgid "I'm now master."
 #~ msgstr "Olen nyt isäntä."
-
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Ääniteema"
 
 #~ msgid "Inactive"
 #~ msgstr "静止"
@@ -1691,18 +1743,6 @@ msgstr "%s%d sekuntia"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "保持您的头笔直，然后让您的下巴与地板平行。把您的头转回来(做双下巴的动作)。保持两秒鐘并放松。然后用同一个方法做下个动作，再保持两秒并放松。"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Kehotteiden enimmäismäärä"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Estotila"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Estä syötteet ja näyttö"
 
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
 #~ msgstr "请确保 X 服务器启用了 RECORD 扩展。"
@@ -1730,10 +1770,6 @@ msgstr "%s%d sekuntia"
 #~ msgid "Network operation started."
 #~ msgstr "Verkkotoiminnot käynnistetty."
 
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Sijoita ajastimet vierekkäin"
-
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "Ei-isäntäasiakas %s hylkäsi isännyyspyynnön."
@@ -1756,10 +1792,6 @@ msgstr "%s%d sekuntia"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Tämä ohjelma auttaa rasitusvammojen (RSI) ehkäisyssä ja niistä toipumisessa."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Näytä kehote ennen taukoa"
 
 #~ msgid "Quit"
 #~ msgstr "Lopeta"
@@ -1809,10 +1841,6 @@ msgstr "%s%d sekuntia"
 #~ msgid "Show _log"
 #~ msgstr "_Näytä loki"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Näytä tilaikkuna"
-
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "坐在您的桌子前面，并在桌面上张开手掌，让手指头指向自己的身体。轻轻的伸展您的手脕与下臂。"
 
@@ -1823,19 +1851,11 @@ msgstr "%s%d sekuntia"
 #~ msgid "Starting %s"
 #~ msgstr "沉默"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Päätä harjoitteet"
-
 #~ msgid "Stretch your back"
 #~ msgstr "伸展您的背部"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Keskeytä ajastin kun ei aktiivinen"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Järjestelmän oletus"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1843,10 +1863,6 @@ msgstr "%s%d sekuntia"
 #~ msgstr ""
 #~ "Seuraava lista määrittää tietokoneet joihin Workrave yhdistää\n"
 #~ "käynnistyessään. Klikkaa isäntänimeä tai porttinumeroa muokataksesi."
-
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Ääniteema"
 
 #, fuzzy
 #~ msgid ""
@@ -1858,28 +1874,8 @@ msgstr "%s%d sekuntia"
 #~ "kävelet pois koneeltasi säännöllisesti. Kävele vain ympäri\n"
 #~ "muutaman minuutin ajan, venyttele ja rentoudu."
 
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Aika mikrotauolle?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Näytä"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "翻译(_T)"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Käyttöliittymä"
-
 #~ msgid "Username:"
 #~ msgstr "Käyttäjätunnus"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave 处于离开模式。不会弹出休息窗口。"
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workraven käynnistäminen epäonnistui"

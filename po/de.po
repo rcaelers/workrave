@@ -418,11 +418,9 @@ msgstr ""
 msgid "Get updates as soon as they are available"
 msgstr ""
 
-# src/app/shared/sounds/workrave.soundlist.in.h:4
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Übung beendet"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -807,7 +805,6 @@ msgid "(font not available)"
 msgstr "(Schriftzeichen nicht verfügbar)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Sprache"
 
@@ -918,7 +915,6 @@ msgstr "Lautstärke"
 
 # src/app/gtkmm/PreferencesDialog.cc:144
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Klang"
 
@@ -939,7 +935,6 @@ msgstr ""
 
 # src/app/gtkmm/PreferencesDialog.cc:144
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Klang"
 
@@ -1699,6 +1694,131 @@ msgstr "%s%d:%02d Minuten"
 msgid "%s%d seconds"
 msgstr "%s%d Sekunden"
 
+# src/app/gtkmm/PreferencesDialog.cc:72
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Benutzereinstellungen"
+
+# src/app/gtkmm/TimerBoxPreferencePanel.cc:155
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Anzeige"
+
+# src/app/gtkmm/TimerBoxPreferencePanel.cc:94
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Mikropause und Ruhepause an einer Stelle anzeigen"
+
+# src/app/gtkmm/TimerBoxPreferencePanel.cc:96
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Während Ruhepause und tägliches Limit stumm schalten"
+
+# src/app/gtkmm/TimerBoxPreferencePanel.cc:165
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Zeit bis zum Wechsel der Anzeige"
+
+# src/app/gtkmm/gnome-about.c:371
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "_Übersetzer"
+
+# src/app/gtkmm/TimerBoxPreferencePanel.cc:135
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Statusfenster anzeigen"
+
+# src/app/gtkmm/TimerBoxPreferencePanel.cc:155
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Anzeige"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Alles blockieren"
+
+# src/app/gtkmm/TimerPreferencePanel.cc:98
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Vor der Pause Hinweis ausgeben"
+
+# src/app/gtkmm/TimerPreferencePanel.cc:103
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Maximale Anzahl von Hinweisen"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Aktivieren Sie das Herunterfahren des Computers über den Ruhebildschirm"
+
+# src/app/gtkmm/PreferencesDialog.cc:144
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Klang"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Systemeinstellung"
+
+# src/app/gtkmm/PreferencesDialog.cc:144
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Klang"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Blockiermodus"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave befindet sich im leisen Modus. Es werden keine Unterbrechungsfenster angezeigt."
+
+# src/app/gtkmm/StatisticsDialog.cc:276
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Aktivität"
+
+# src/app/gtkmm/PreludeWindow.cc:81
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Zeit für eine Mikropause?"
+
+# src/app/gtkmm/ExercisesDialog.cc:38 src/app/gtkmm/Menus.cc:234
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Übungen"
+
+# src/app/gtkmm/ExercisesDialog.cc:38 src/app/gtkmm/Menus.cc:234
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Beende Übungen"
+
+# src/app/gtkmm/PreludeWindow.cc:85
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Sie brauchen eine Ruhepause..."
+
+#
+# src/app/gtkmm/PreferencesDialog.cc:115
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Keine Klänge"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Löschen Sie den gesamten Statistikverlauf"
+
+# src/app/gtkmm/TimerBoxPreferencePanel.cc:92
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Alle Uhren nebeneinander anzeigen"
+
+# src/app/gtkmm/TimerBoxPreferencePanel.cc:98
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Alle Uhren an einer Stelle anzeigen"
+
 # src/app/gtkmm/PreludeWindow.cc:208
 #, c-format
 #~ msgid "Break in %s"
@@ -1731,19 +1851,9 @@ msgstr "%s%d Sekunden"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Bestätige Master-Anfrage von Client %s."
 
-# src/app/gtkmm/StatisticsDialog.cc:276
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Aktivität"
-
 # src/app/gtkmm/NetworkPreferencePage.cc:131
 #~ msgid "Advanced"
 #~ msgstr "Erweitert"
-
-# src/app/gtkmm/TimerBoxPreferencePanel.cc:98
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Alle Uhren an einer Stelle anzeigen"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Eingehende Verbindungen erlauben"
@@ -1841,18 +1951,9 @@ msgstr "%s%d Sekunden"
 #~ msgid "Credits"
 #~ msgstr "Mitwirkende"
 
-# src/app/gtkmm/TimerBoxPreferencePanel.cc:165
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Zeit bis zum Wechsel der Anzeige"
-
 # src/app/gtkmm/StatisticsDialog.cc:212
 #~ msgid "Daily usage"
 #~ msgstr "Tägliche Nutzung"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Löschen Sie den gesamten Statistikverlauf"
 
 # src/core/DistributionSocketLink.cc:354
 #~ msgid "Disabling network operation."
@@ -1868,24 +1969,9 @@ msgstr "%s%d Sekunden"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Trenne Verbindung mit %s."
 
-# src/app/gtkmm/TimerBoxPreferencePanel.cc:155
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Anzeige"
-
 # src/app/gtkmm/NetworkPreferencePage.cc:79
 #~ msgid "Enable networking"
 #~ msgstr "Netzwerk verwenden"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Aktivieren Sie das Herunterfahren des Computers über den Ruhebildschirm"
-
-#
-# src/app/gtkmm/PreferencesDialog.cc:115
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Keine Klänge"
 
 # src/app/gtkmm/NetworkJoinDialog.cc:60
 #~ msgid ""
@@ -1896,24 +1982,9 @@ msgstr "%s%d Sekunden"
 #~ "eines Rechners im Netzwerk ein, zu dem Sie eine\n"
 #~ "Verbindung aufbauen möchten."
 
-# src/app/gtkmm/ExercisesDialog.cc:38 src/app/gtkmm/Menus.cc:234
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Übungen"
-
 # src/app/shared/exercises/exercises.xml.in.h:5
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Stellen Sie sich mit dem Gesicht zur Wand (oder etwas ähnlichem) und legen Sie die Hände in Schulterhöhe dagegen, wobei Ihre Ellenbogen leicht angewinkelt sind. Stoßen Sie sich in Richtung der Wand ohne den Winkel der Ellenbogen zu verändern. Dann stoßen Sie sich von der Wand zurück, wieder ohne den Winkel der Ellenbogen zu verändern."
-
-# src/app/gtkmm/TimerBoxPreferencePanel.cc:94
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Mikropause und Ruhepause an einer Stelle anzeigen"
-
-# src/app/gtkmm/TimerBoxPreferencePanel.cc:96
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Während Ruhepause und tägliches Limit stumm schalten"
 
 # src/app/gtkmm/NetworkPreferencePage.cc:177
 #~ msgid "Host name"
@@ -1927,11 +1998,6 @@ msgstr "%s%d Sekunden"
 #~ msgid "Hosts"
 #~ msgstr "Rechner im Netzwerk"
 
-# src/app/gtkmm/PreludeWindow.cc:85
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Sie brauchen eine Ruhepause..."
-
 # src/app/gtkmm/GUI.cc:676
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Konnte Bonobo nicht initialisieren"
@@ -1939,11 +2005,6 @@ msgstr "%s%d Sekunden"
 # src/core/DistributionSocketLink.cc:876
 #~ msgid "I'm now master."
 #~ msgstr "Ich bin jetzt Master."
-
-# src/app/gtkmm/PreferencesDialog.cc:144
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Klang"
 
 # src/app/gtkmm/TimerBox.cc:254
 #~ msgid "Inactive"
@@ -1955,19 +2016,6 @@ msgstr "%s%d Sekunden"
 # src/app/shared/exercises/exercises.xml.in.h:8
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Halten Sie den Kopf gerade und den Unterkiefer parallel zum Fußboden. Bewegen Sie den Kopf zurück (Machen Sie ein Doppelkinn). Bleiben Sie so für zwei Sekunden und entspannen Sie sich. Bewegen Sie den Kopf auf dieselbe Art vorwärts, bleiben Sie so für zwei Sekunden und entspannen Sie sich wieder."
-
-# src/app/gtkmm/TimerPreferencePanel.cc:103
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Maximale Anzahl von Hinweisen"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Blockiermodus"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Alles blockieren"
 
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
 #~ msgstr "Stellen Sie sicher, dass die RECORD-Erweiterung auf dem X-Server aktiviert ist."
@@ -2001,11 +2049,6 @@ msgstr "%s%d Sekunden"
 #~ msgid "Network operation started."
 #~ msgstr "Netzwerkbetrieb gestartet."
 
-# src/app/gtkmm/TimerBoxPreferencePanel.cc:92
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Alle Uhren nebeneinander anzeigen"
-
 # src/core/DistributionSocketLink.cc:1699
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -2035,11 +2078,6 @@ msgstr "%s%d Sekunden"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Dieses Programm hilft Ihnen bei der Vorbeugung des RSI-Syndroms (Repetetive Strain Injury) und unterstützt den Genesungsprozess."
-
-# src/app/gtkmm/TimerPreferencePanel.cc:98
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Vor der Pause Hinweis ausgeben"
 
 # src/app/gtkmm/gnome_applet/GNOME_WorkraveApplet.xml.in.h:11
 #~ msgid "Quit"
@@ -2095,11 +2133,6 @@ msgstr "%s%d Sekunden"
 #~ msgid "Show _log"
 #~ msgstr "_Protokoll anzeigen"
 
-# src/app/gtkmm/TimerBoxPreferencePanel.cc:135
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Statusfenster anzeigen"
-
 # src/app/shared/exercises/exercises.xml.in.h:23
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Stellen Sie sich vor Ihren Schreibtisch und legen Sie die Handflächen so auf den Tisch, dass die Finger zu Ihrem Körper zeigen. Dehnen Sie sanft Ihre Handgelenke und Unterarme."
@@ -2113,21 +2146,12 @@ msgstr "%s%d Sekunden"
 #~ msgid "Starting %s"
 #~ msgstr " Still in %s"
 
-# src/app/gtkmm/ExercisesDialog.cc:38 src/app/gtkmm/Menus.cc:234
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Beende Übungen"
-
 # src/app/shared/exercises/exercises.xml.in.h:26
 #~ msgid "Stretch your back"
 #~ msgstr "Den Rücken dehnen"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Zeitzähler bei Untätigkeit stoppen"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Systemeinstellung"
 
 # src/app/gtkmm/NetworkPreferencePage.cc:148
 #~ msgid ""
@@ -2136,11 +2160,6 @@ msgstr "%s%d Sekunden"
 #~ msgstr ""
 #~ "Die folgende Liste legt die Rechner fest, zu denen Workrave beim Programmstart eine \n"
 #~ "Verbindung aufnimmt. Klicken Sie zum Bearbeiten auf den Rechnernamen oder die Portnummer."
-
-# src/app/gtkmm/PreferencesDialog.cc:144
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Klang"
 
 # src/app/gtkmm/RestBreakWindow.cc:285
 #, fuzzy
@@ -2154,33 +2173,9 @@ msgstr "%s%d Sekunden"
 #~ "ein paar Minuten umher, strecken sie sich aus und entspannen Sie\n"
 #~ "sich."
 
-# src/app/gtkmm/PreludeWindow.cc:81
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Zeit für eine Mikropause?"
-
-# src/app/gtkmm/TimerBoxPreferencePanel.cc:155
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Anzeige"
-
-# src/app/gtkmm/gnome-about.c:371
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "_Übersetzer"
-
-# src/app/gtkmm/PreferencesDialog.cc:72
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Benutzereinstellungen"
-
 # src/app/gtkmm/NetworkPreferencePage.cc:86
 #~ msgid "Username:"
 #~ msgstr "Benutzername:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave befindet sich im leisen Modus. Es werden keine Unterbrechungsfenster angezeigt."
 
 # src/app/gtkmm/gnome_applet/Workrave-Applet.server.in.in.h:2
 #~ msgid "Workrave failed to start"

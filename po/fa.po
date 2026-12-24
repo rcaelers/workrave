@@ -378,9 +378,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "تغییر نرمش"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -720,7 +719,6 @@ msgid "(font not available)"
 msgstr "(قلم در دسترس نیست)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "زبان"
 
@@ -753,7 +751,6 @@ msgid "Workrave can use its GNOME Shell extension to enhance its integration wit
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
-#, fuzzy
 msgid "Icon Theme"
 msgstr "پوستهٔ نقشک"
 
@@ -822,7 +819,6 @@ msgid "Volume"
 msgstr "حجم صدا"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "صدا"
 
@@ -841,7 +837,6 @@ msgid "Sound Events"
 msgstr "صدای رویدادها"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "پوستهٔ صدا"
 
@@ -1479,6 +1474,110 @@ msgstr "%s%d:%02d دقیقه"
 msgid "%s%d seconds"
 msgstr "%s%d ثانیه"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "رابط کاربری"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "نمایش"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "قرار دادن تنفّس و استراحت در یک مکان"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "صداها را در طول استراحت و محدودیت روزانه قطع کن"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "زمان چرخه"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "نمایش نقشک وضعیت"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "نمایش"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "مسدودسازی ورودی و صفحه"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "وادارسازی پیش از وقفه"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "بیش‌ترین تعداد وادارسازها"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "امکان خاموش کردن رایانه از صفحهٔ استراحت"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "پوستهٔ نقشک"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "پیش‌گزیدهٔ سامانه"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "پوستهٔ نقشک"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "حالت مسدود"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "وُرک‌رِیو در حالت ساکت قرار دارد. هیچ پنجرهٔ وقفه‌ای پدیدار نخواهد شد."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "فعّالیت"
+
+#, fuzzy
+#~ msgid "Debug"
+#~ msgstr "گزارش اشکال‌زدایی"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "زمان برای تنفّس؟"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "نرمش‌ها"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "پایان نرمش‌ها"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "شما به یک استراحت نیاز دارید..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "بدون صدا"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "حذف تمام تاریخچهٔ آمار"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "قرار دادن زمان‌سنج‌ها یکی پس از دیگری"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "قرار دادن همهٔ زمان‌سنج‌ها را در یک مکان"
+
 #~ msgid "?"
 #~ msgstr "؟"
 
@@ -1501,16 +1600,8 @@ msgstr "%s%d ثانیه"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "در حال تصدیق درخواست ریاست از کارخواه %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "فعّالیت"
-
 #~ msgid "Advanced"
 #~ msgstr "پیشرفته"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "قرار دادن همهٔ زمان‌سنج‌ها را در یک مکان"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "مجاز کردن اتّصال‌های ورودی"
@@ -1574,18 +1665,6 @@ msgstr "%s%d ثانیه"
 #~ msgid "Could not enable network operation."
 #~ msgstr "نمی‌توان بهره‌برداری از شبکه را فعّال کرد."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "زمان چرخه"
-
-#, fuzzy
-#~ msgid "Debug"
-#~ msgstr "گزارش اشکال‌زدایی"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "حذف تمام تاریخچهٔ آمار"
-
 #~ msgid "Disabling network operation."
 #~ msgstr "در حال قطع کردن گردش شبکه."
 
@@ -1593,20 +1672,8 @@ msgstr "%s%d ثانیه"
 #~ msgid "Disconnecting %s"
 #~ msgstr "در حال قطع کردن %s"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "نمایش"
-
 #~ msgid "Enable networking"
 #~ msgstr "فعال کردن شبکه"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "امکان خاموش کردن رایانه از صفحهٔ استراحت"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "بدون صدا"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1614,18 +1681,6 @@ msgstr "%s%d ثانیه"
 #~ msgstr ""
 #~ "نام میزبان و شمارهٔ درگاه یک رایانه در شبکه‌ای\n"
 #~ "که می‌خواهید به آن متّصل شوید را وارد کنید."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "نرمش‌ها"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "قرار دادن تنفّس و استراحت در یک مکان"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "صداها را در طول استراحت و محدودیت روزانه قطع کن"
 
 #~ msgid "Host name"
 #~ msgstr "نام میزبان"
@@ -1636,31 +1691,11 @@ msgstr "%s%d ثانیه"
 #~ msgid "Hosts"
 #~ msgstr "میزبان‌ها"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "شما به یک استراحت نیاز دارید..."
-
 #~ msgid "I'm now master."
 #~ msgstr "من اکنون رئیس هستم."
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "پوستهٔ نقشک"
-
 #~ msgid "Is Workrave already running?"
 #~ msgstr "آیا وُرک‌رِیو هنوز در حال اجراست؟"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "بیش‌ترین تعداد وادارسازها"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "حالت مسدود"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "مسدودسازی ورودی و صفحه"
 
 #~ msgid "Network"
 #~ msgstr "شبکه"
@@ -1673,10 +1708,6 @@ msgstr "%s%d ثانیه"
 
 #~ msgid "Network operation started."
 #~ msgstr "گردش شبکه آغاز شد."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "قرار دادن زمان‌سنج‌ها یکی پس از دیگری"
 
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1693,10 +1724,6 @@ msgstr "%s%d ثانیه"
 
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "این برنامه به پیشگیری و بهبود آسیب‌های فیزیکی مکرّر کمک می‌کند"
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "وادارسازی پیش از وقفه"
 
 #~ msgid "Reconnect attempts:"
 #~ msgstr "تلاش برای اتّصال مجدّد:"
@@ -1727,18 +1754,6 @@ msgstr "%s%d ثانیه"
 #~ msgid "Server settings"
 #~ msgstr "تنظیمات کارساز"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "نمایش نقشک وضعیت"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "پایان نرمش‌ها"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "پیش‌گزیدهٔ سامانه"
-
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
 #~ "start-up. Click the host name or port number to edit."
@@ -1746,28 +1761,8 @@ msgstr "%s%d ثانیه"
 #~ "سیاههٔ زیر میزبان‌هایی که وُرک‌رِیو هنگم شروع به آن متّصل می‌شود را\n"
 #~ "تعیین می‌کند. برای ویرایش روی نام میزبان یا شمارهٔ درگاه کلیک کنید."
 
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "پوستهٔ نقشک"
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "زمان برای تنفّس؟"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "نمایش"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "رابط کاربری"
-
 #~ msgid "Username:"
 #~ msgstr "نام کاربری:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "وُرک‌رِیو در حالت ساکت قرار دارد. هیچ پنجرهٔ وقفه‌ای پدیدار نخواهد شد."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "وُرک‌رِیو موفق به شروع نشد"

@@ -379,9 +379,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Mudar exercício"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -723,7 +722,6 @@ msgid "(font not available)"
 msgstr "(letra não disponível)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Idioma"
 
@@ -825,7 +823,6 @@ msgid "Volume"
 msgstr "Volume"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Som"
 
@@ -844,7 +841,6 @@ msgid "Sound Events"
 msgstr "Eventos sonoros"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Tema sonoro"
 
@@ -1484,6 +1480,106 @@ msgstr "%s%d:%02d minutos"
 msgid "%s%d seconds"
 msgstr "%s%d segundos"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Ambiente do utilizador"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Mostrar"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Pôr a micro-pausa e o descanso no mesmo sítio"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Silenciar sons durante o descanso e limite diário"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Tempo do ciclo"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Mostrar janela de estado"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Mostrar"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Bloquear entrada e ecrã"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Alertar antes de pausar"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Número máximo de alertas"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Permitir encerramento do computador a partir do descanso"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Tema sonoro"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Predefinição do sistema"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Tema sonoro"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Modo de bloqueio"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "O Workrave está em modo de silêncio. Não verá janelas de pausa."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Actividade"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Hora da micro-pausa?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Exercícios"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Terminar exercícios"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Precisa de um descanso..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Sem sons"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Eliminar as estatísticas"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Pôr temporizadores juntos"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Pôr todos os temporizadores no mesmo sítio"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Pausa em %s"
@@ -1506,16 +1602,8 @@ msgstr "%s%d segundos"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "A reconhecer pedido-mestre do cliente %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Actividade"
-
 #~ msgid "Advanced"
 #~ msgstr "Avançado"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Pôr todos os temporizadores no mesmo sítio"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Permitir ligações a chegar"
@@ -1582,14 +1670,6 @@ msgstr "%s%d segundos"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Impossível activar a operação em rede."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Tempo do ciclo"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Eliminar as estatísticas"
-
 #~ msgid "Disabling network operation."
 #~ msgstr "A desactivar operação em rede."
 
@@ -1600,20 +1680,8 @@ msgstr "%s%d segundos"
 #~ msgid "Disconnecting %s"
 #~ msgstr "A desligar %s"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Mostrar"
-
 #~ msgid "Enable networking"
 #~ msgstr "Activar rede"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Permitir encerramento do computador a partir do descanso"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Sem sons"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1621,18 +1689,6 @@ msgstr "%s%d segundos"
 #~ msgstr ""
 #~ "Insira o nome de anfitrião e o número de porta do\n"
 #~ "computador a que se deseja ligar."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Exercícios"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Pôr a micro-pausa e o descanso no mesmo sítio"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Silenciar sons durante o descanso e limite diário"
 
 #~ msgid "Host name"
 #~ msgstr "Anfitrião"
@@ -1643,31 +1699,11 @@ msgstr "%s%d segundos"
 #~ msgid "Hosts"
 #~ msgstr "Anfitriões"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Precisa de um descanso..."
-
 #~ msgid "I'm now master."
 #~ msgstr "Agora sou mestre."
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Tema sonoro"
-
 #~ msgid "Is Workrave already running?"
 #~ msgstr "Já está a executar o Workrave?"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Número máximo de alertas"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Modo de bloqueio"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Bloquear entrada e ecrã"
 
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
 #~ msgstr "Certifique-se de que a extensão GRAVAR está activa no servidor X."
@@ -1686,10 +1722,6 @@ msgstr "%s%d segundos"
 
 #~ msgid "Network operation started."
 #~ msgstr "Operação em rede iniciada."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Pôr temporizadores juntos"
 
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1713,10 +1745,6 @@ msgstr "%s%d segundos"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Este programa ajuda a prevenir e recuperar lesões por esforço repetitivo (LER)."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Alertar antes de pausar"
 
 #~ msgid "Quit"
 #~ msgstr "Sair"
@@ -1755,20 +1783,8 @@ msgstr "%s%d segundos"
 #~ msgid "Show _log"
 #~ msgstr "Mostrar _diário"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Mostrar janela de estado"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Terminar exercícios"
-
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Suspender temporizador quando inactivo"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Predefinição do sistema"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1777,28 +1793,8 @@ msgstr "%s%d segundos"
 #~ "A lista seguinte especifica os anfitriões a que o Workrave se liga\n"
 #~ "no arranque. Clique no nome ou número de porta para editar."
 
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Tema sonoro"
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Hora da micro-pausa?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Mostrar"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Ambiente do utilizador"
-
 #~ msgid "Username:"
 #~ msgstr "Utilizador:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "O Workrave está em modo de silêncio. Não verá janelas de pausa."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Falha ao iniciar o Workrave"

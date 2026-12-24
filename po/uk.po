@@ -378,9 +378,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Вправу завершено"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -725,7 +724,6 @@ msgid "(font not available)"
 msgstr "(шрифт недоступний)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Мова"
 
@@ -828,7 +826,6 @@ msgid "Volume"
 msgstr "Гучність"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Звуки"
 
@@ -847,7 +844,6 @@ msgid "Sound Events"
 msgstr "Звуки подій"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Звуки"
 
@@ -1490,6 +1486,102 @@ msgstr "%s%d:%02d хвилин"
 msgid "%s%d seconds"
 msgstr "%s%d секунд"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Інтерфейс користувача"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Екран"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Розмістити мінівідпочинок та перерву поруч"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Вимкнути звуки протягом перерви та денного ліміту"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Тривалість циклу"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "_Перевод"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Показати вікно статусу"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Екран"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Блокувати введення та екран"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Запитувати перед перервою"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Максимальна кількість нагадувань"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Звуки"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "За замовчуванням"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Звуки"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Режим блокування"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Активність"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Час для мінівідпочинку?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Вправи"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Завершити вправи"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Вам потрібна перерва..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Без звуку"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Перегляд історії"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Розмістити таймери поруч"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Розмістити всі таймери поруч"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Перерва через %s"
@@ -1515,16 +1607,8 @@ msgstr "%s%d секунд"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Підтвердження запиту на роль ведучого від клієнта %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Активність"
-
 #~ msgid "Advanced"
 #~ msgstr "Додатково"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Розмістити всі таймери поруч"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Дозволити вхідні з'єднання"
@@ -1601,16 +1685,8 @@ msgstr "%s%d секунд"
 #~ msgid "Credits"
 #~ msgstr "Список участников"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Тривалість циклу"
-
 #~ msgid "Daily usage"
 #~ msgstr "Використання за день"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Перегляд історії"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Скасування мережевих операцій."
@@ -1623,36 +1699,16 @@ msgstr "%s%d секунд"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Роз'єднання %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Екран"
-
 #~ msgid "Enable networking"
 #~ msgstr "Активувати мережеві з'єднання"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Без звуку"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
 #~ "in the network you wish to connect to."
 #~ msgstr "Введіть ім'я та порт комп'ютера в мережі, з яким ви хочете з'єднатися."
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Вправи"
-
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Встаньте лицом к стене (или чему-нибудь) и вытяните руки на ширине плеч немного согнув в локтях. Толкните тело на стену не сгибая локти. Затем, вернитесь в исходное положение, также не разгибая локти."
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Розмістити мінівідпочинок та перерву поруч"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Вимкнути звуки протягом перерви та денного ліміту"
 
 #~ msgid "Host name"
 #~ msgstr "Ім'я комп'ютера"
@@ -1663,19 +1719,11 @@ msgstr "%s%d секунд"
 #~ msgid "Hosts"
 #~ msgstr "Комп'ютери"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Вам потрібна перерва..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Не могу инициализировать Bonobo"
 
 #~ msgid "I'm now master."
 #~ msgstr "Тепер ви ведучий."
-
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Звуки"
 
 #~ msgid "Inactive"
 #~ msgstr "Неактивно"
@@ -1685,18 +1733,6 @@ msgstr "%s%d секунд"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Держите голову прямо и нижнюю челюсть параллельно полу. Наклоните голову вперёд (чтобы получился двойной подбородок). Подержите 2 секунды и расслабьтесь. Откиньте голову назад, подержите 2 секунды и опять расслабьтесь."
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Максимальна кількість нагадувань"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Режим блокування"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Блокувати введення та екран"
 
 #, fuzzy
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
@@ -1724,10 +1760,6 @@ msgstr "%s%d секунд"
 #~ msgid "Network operation started."
 #~ msgstr "Розпочато мережеву операцію."
 
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Розмістити таймери поруч"
-
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "Клієнт %s, який не є ведучим, відхилив запит на роль ведучого."
@@ -1750,10 +1782,6 @@ msgstr "%s%d секунд"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Ця програма допомагає у попередженні та лікуванні тунельного синдрому зап'ястя та знятті загального напруження м'язів."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Запитувати перед перервою"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1801,10 +1829,6 @@ msgstr "%s%d секунд"
 #~ msgid "Show _log"
 #~ msgstr "Показати _журнал"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Показати вікно статусу"
-
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Встаньте возле стола и положите на него обе ладони, чтобы пальцы указывали на вас. Осторожно потяните ваши запястья и руки."
 
@@ -1815,19 +1839,11 @@ msgstr "%s%d секунд"
 #~ msgid "Starting %s"
 #~ msgstr "Тишина через %s"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Завершити вправи"
-
 #~ msgid "Stretch your back"
 #~ msgstr "Потяните спину"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Призупинити таймер, коли немає активності"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "За замовчуванням"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1837,31 +1853,11 @@ msgstr "%s%d секунд"
 #~ "завантаженні. Для редагування клацніть мишею на імені комп'ютера або номері порта."
 
 #, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Звуки"
-
-#, fuzzy
 #~ msgid ""
 #~ "This is your natural rest break. Make sure you stand up and\n"
 #~ "walk away from your computer on a regular basis. Just\n"
 #~ "walk around for a few minutes, stretch, and relax."
 #~ msgstr "Это Ваш перерыв. Встаньте и отойдите ненадолго от компьютера. Просто прогуляйтесь несколько минут, потянитесь и расслабьтесь."
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Час для мінівідпочинку?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Екран"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "_Перевод"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Інтерфейс користувача"
 
 #~ msgid "Username:"
 #~ msgstr "Ім'я користувача:"

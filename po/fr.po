@@ -377,7 +377,6 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
 msgstr "Canal de diffusion"
 
@@ -390,7 +389,6 @@ msgid "Proxy"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:274
-#, fuzzy
 msgid "Check for _updates"
 msgstr "Recherche des _Mises à jour"
 
@@ -734,7 +732,6 @@ msgid "(font not available)"
 msgstr "(police non disponible)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Langue"
 
@@ -842,7 +839,6 @@ msgstr "Volume"
 #  panel->add(*start_in_tray_cb);
 #  panel->add(*start_in_tray_cb);
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Son"
 
@@ -863,7 +859,6 @@ msgstr "Évènements sonores"
 #  panel->add(*start_in_tray_cb);
 #  panel->add(*start_in_tray_cb);
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Thème sonore"
 
@@ -1509,6 +1504,130 @@ msgstr "%s%d:%02d minutes"
 msgid "%s%d seconds"
 msgstr "%s%d secondes"
 
+#, fuzzy
+#~ msgid "gRPC transport"
+#~ msgstr "Rapport de crash"
+
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Interface utilisateur"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Affichage"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Regrouper la micro-pause et la pause prolongée"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Couper les sons pendant la pause prolongée et la limite journalière"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Intervalle de rotation"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "_Traduit par"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Afficher la fenêtre d'état"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Affichage"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Verrouiller les périphériques de saisie et l'écran"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Faire une recommandation avant la pause"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Nombre maximum de recommandations"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Permettre d'éteindre l'ordinateur depuis l'écran de pause"
+
+#  panel->add(*start_in_tray_cb);
+#  panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Thème sonore"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Système par défaut"
+
+#  panel->add(*start_in_tray_cb);
+#  panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Thème sonore"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Verrouillage"
+
+#, fuzzy
+#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
+#~ msgstr "Forcer l'utilisation de X11 sur Wayland (nécessite le redémarrage de Workrave)"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave est en mode silencieux. Aucune fenêtre de pause n'apparaitra."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Activité"
+
+#, fuzzy
+#~ msgid "Debug"
+#~ msgstr "Journal de débogage"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Une petite micro-pause ?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Exercices"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Terminer les exercices"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Vous devriez prendre une pause prolongée..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Pas de son"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Effacer tout l'historique des statistiques"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Placer les minuteries les unes à côté des autres"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Regrouper toutes les minuteries"
+
+#, fuzzy
+#~ msgid "Install update"
+#~ msgstr "Mise à jour automatique"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Pause dans %s"
@@ -1516,6 +1635,9 @@ msgstr "%s%d secondes"
 #, c-format
 #~ msgid "Disappears in %s"
 #~ msgstr "Disparition dans %s"
+
+#~ msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
+#~ msgstr "Notez que ce rapport de crash contient également des informations techniques sur l'état de Workrave au moment du crash."
 
 #, c-format
 #~ msgid "Silent in %s"
@@ -1534,16 +1656,8 @@ msgstr "%s%d secondes"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Requ�te ma�tre du client %s accept�e."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Activité"
-
 #~ msgid "Advanced"
 #~ msgstr "Avanc�"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Regrouper toutes les minuteries"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Autoriser les connexions entrantes"
@@ -1627,20 +1741,8 @@ msgstr "%s%d secondes"
 #~ msgid "Credits"
 #~ msgstr "Cr�dits"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Intervalle de rotation"
-
 #~ msgid "Daily usage"
 #~ msgstr "Utilisation journali�re"
-
-#, fuzzy
-#~ msgid "Debug"
-#~ msgstr "Journal de débogage"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Effacer tout l'historique des statistiques"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Annulation du fonctionnement en r�seau."
@@ -1654,20 +1756,8 @@ msgstr "%s%d secondes"
 #~ msgid "Disconnecting %s"
 #~ msgstr "D�connexion de %s"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Affichage"
-
 #~ msgid "Enable networking"
 #~ msgstr "Activer le support r�seau"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Permettre d'éteindre l'ordinateur depuis l'écran de pause"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Pas de son"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1676,20 +1766,8 @@ msgstr "%s%d secondes"
 #~ "Indiquez le nom de l'h�te et le num�ro de port de l'ordinateur du r�seau\n"
 #~ "auquel vous souhaitez vous connecter."
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Exercices"
-
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Tenez-vous face � un mur (ou autre endroit appropri�) et posez les mains � hauteur d'�paules sur le mur, en pliant l�g�rement les coudes. Poussez avec votre corps vers le mur, sans changer l'angle de vos coudes. Poussez ensuite votre corps loin du mur, toujours sans changer l'angle de vos coudes."
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Regrouper la micro-pause et la pause prolongée"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Couper les sons pendant la pause prolongée et la limite journalière"
 
 #~ msgid "Host name"
 #~ msgstr "Nom de l'h�te"
@@ -1700,10 +1778,6 @@ msgstr "%s%d secondes"
 #~ msgid "Hosts"
 #~ msgstr "H�tes"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Vous devriez prendre une pause prolongée..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Impossible d'initialiser Bonobo"
 
@@ -1711,36 +1785,14 @@ msgstr "%s%d secondes"
 #~ msgid "I'm now master."
 #~ msgstr "Je suis maintenant le ma�tre."
 
-#  panel->add(*start_in_tray_cb);
-#  panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Thème sonore"
-
 #~ msgid "Inactive"
 #~ msgstr "Inactif"
-
-#, fuzzy
-#~ msgid "Install update"
-#~ msgstr "Mise à jour automatique"
 
 #~ msgid "Is Workrave already running?"
 #~ msgstr "Est-ce que Workrave fonctionne toujours ?"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Tenez-vous la t�te droite avec la m�choire inf�rieure horizontale. Reculez la t�te (de fa�on � faire un \"double menton\"). Maintenez cette position 2 secondes, puis rel�chez. De la m�me fa�on, avancez la t�te, maintenez la position 2 secondes, puis rel�chez � nouveau."
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Nombre maximum de recommandations"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Verrouillage"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Verrouiller les périphériques de saisie et l'écran"
 
 #, fuzzy
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
@@ -1767,16 +1819,9 @@ msgstr "%s%d secondes"
 #~ msgid "Network operation started."
 #~ msgstr "Fonctionnement en r�seau activ�."
 
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Placer les minuteries les unes à côté des autres"
-
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "Le client non ma�tre %s a refus� la requ�te ma�tre."
-
-#~ msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
-#~ msgstr "Notez que ce rapport de crash contient également des informations techniques sur l'état de Workrave au moment du crash."
 
 #~ msgid "Open"
 #~ msgstr "Ouvrir"
@@ -1792,10 +1837,6 @@ msgstr "%s%d secondes"
 
 #~ msgid "Port:"
 #~ msgstr "Port :"
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Faire une recommandation avant la pause"
 
 #~ msgid "Quit"
 #~ msgstr "Quitter"
@@ -1828,10 +1869,6 @@ msgstr "%s%d secondes"
 #~ msgid "Requesting master status from %s."
 #~ msgstr "Requ�te ma�tre aupr�s de %s."
 
-#, fuzzy
-#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
-#~ msgstr "Forcer l'utilisation de X11 sur Wayland (nécessite le redémarrage de Workrave)"
-
 #~ msgid "Server port:"
 #~ msgstr "Port du serveur:"
 
@@ -1840,10 +1877,6 @@ msgstr "%s%d secondes"
 
 #~ msgid "Show _log"
 #~ msgstr "Afficher le journal"
-
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Afficher la fenêtre d'état"
 
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Tenez-vous debout devant votre bureau, et posez vos deux mains � plat sur le bureau, les doigts vers vous. �tirez l�g�rement vos poignets et avants-bras."
@@ -1855,19 +1888,11 @@ msgstr "%s%d secondes"
 #~ msgid "Starting %s"
 #~ msgstr "Silencieux dans %s"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Terminer les exercices"
-
 #~ msgid "Stretch your back"
 #~ msgstr "�tirement du dos"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Interrompre la minuterie quand il n'y a pas d'activit�"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Système par défaut"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1876,12 +1901,6 @@ msgstr "%s%d secondes"
 #~ "La liste ci-dessous contient les h�tes auxquels Workrave se connecte\n"
 #~ "au d�marrage. Cliquez sur le nom de l'h�te ou sur le num�ro de port\n"
 #~ "pour l'�diter."
-
-#  panel->add(*start_in_tray_cb);
-#  panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Thème sonore"
 
 #, fuzzy
 #~ msgid ""
@@ -1894,28 +1913,8 @@ msgstr "%s%d secondes"
 #~ "r�guli�rement. Marchez quelques minutes, �tirez-vous et\n"
 #~ "d�tendez-vous."
 
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Une petite micro-pause ?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Affichage"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "_Traduit par"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Interface utilisateur"
-
 #~ msgid "Username:"
 #~ msgstr "Nom d'utilisateur :"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave est en mode silencieux. Aucune fenêtre de pause n'apparaitra."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workrave n'a pas r�ussi � d�marrer"
@@ -1959,7 +1958,3 @@ msgstr "%s%d secondes"
 
 #~ msgid "_Written by"
 #~ msgstr "_�crit par"
-
-#, fuzzy
-#~ msgid "gRPC transport"
-#~ msgstr "Rapport de crash"

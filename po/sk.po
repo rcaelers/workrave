@@ -379,9 +379,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Zmena cviku"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -724,7 +723,6 @@ msgid "(font not available)"
 msgstr "(font nie je dostupný)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Jazyk"
 
@@ -826,7 +824,6 @@ msgid "Volume"
 msgstr "Hlasitosť: "
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Zvuk"
 
@@ -845,7 +842,6 @@ msgid "Sound Events"
 msgstr "Zvukové udalosti"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Téma zvuku"
 
@@ -1488,6 +1484,110 @@ msgstr "%s%d:%02d minút"
 msgid "%s%d seconds"
 msgstr "%s%d sekúnd"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Používateľské rozhranie"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Zobraziť"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Umiestniť mikro-pauzu a prestávku dohromady"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Vypnúť zvuky počas prestávky a denného limitu"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Trvanie cyklu"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "Preložili"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Zobraziť stavové okno"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Zobraziť"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Blokovať vstupné zariadenia a obrazovku"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Pripomenúť pred pauzou"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Maximálny počet pripomenutí"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Povoliť vypnutie počítača z obrazovky prestávky"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Téma zvuku"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Východzie nastavenia"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Téma zvuku"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Blokovací režim"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave je v tichom režime. Nebudú sa objavovať žiadne okná s výzvou na prestávku."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Aktivita"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Čas na mikro-pauzu?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Cvičenia"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Ukončiť cvičenia"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Potrebujete prestávku..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Bez zvukov"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Vymazať celú históriu štatistík"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Umiestniť časovače vedľa seba"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Umiestniť všetky časovače dohromady"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Pauza o %s"
@@ -1513,16 +1613,8 @@ msgstr "%s%d sekúnd"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Potvrdzujem požiadavku vedúceho stavu od klienta %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Aktivita"
-
 #~ msgid "Advanced"
 #~ msgstr "Pokročilé"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Umiestniť všetky časovače dohromady"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Povoliť prichádzajúce spojenia"
@@ -1598,16 +1690,8 @@ msgstr "%s%d sekúnd"
 #~ msgid "Credits"
 #~ msgstr "Kredity"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Trvanie cyklu"
-
 #~ msgid "Daily usage"
 #~ msgstr "Denné použitie"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Vymazať celú históriu štatistík"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Vypínam sieťové operácie."
@@ -1619,20 +1703,8 @@ msgstr "%s%d sekúnd"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Odpájam %s"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Zobraziť"
-
 #~ msgid "Enable networking"
 #~ msgstr "Povoliť sieťové pripojenie"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Povoliť vypnutie počítača z obrazovky prestávky"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Bez zvukov"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1641,20 +1713,8 @@ msgstr "%s%d sekúnd"
 #~ "Zadajte názov počítača v sieti, ku ktorému sa chcete pripojiť, \n"
 #~ "a jeho číslo portu."
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Cvičenia"
-
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Postavte sa tvárou ku stene (alebo niečomu) a položte ruky do výšky pliec proti stene, lakte sú mierne ohnuté. Zatlačte telom proti stene, bez zmeny uhla lakťov. Potom odstrčte telo naspäť od steny, bez zmeny uhla lakťov."
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Umiestniť mikro-pauzu a prestávku dohromady"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Vypnúť zvuky počas prestávky a denného limitu"
 
 #~ msgid "Host name"
 #~ msgstr "Názov počítača"
@@ -1665,19 +1725,11 @@ msgstr "%s%d sekúnd"
 #~ msgid "Hosts"
 #~ msgstr "Počítače"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Potrebujete prestávku..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Nepodarilo sa inicializovať Bonobo"
 
 #~ msgid "I'm now master."
 #~ msgstr "Teraz som vedúci."
-
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Téma zvuku"
 
 #~ msgid "Inactive"
 #~ msgstr "Nečinný"
@@ -1687,18 +1739,6 @@ msgstr "%s%d sekúnd"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Držte hlavu rovno, spodnú čeľusť rovnobežne s podlahou. Zakloňte hlavu dozadu, vydržte 2 sekundy a uvolnite sa. Predkloňte hlavu dopredu, opäť vydržte 2 sekundy a uvolnite sa."
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Maximálny počet pripomenutí"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Blokovací režim"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Blokovať vstupné zariadenia a obrazovku"
 
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
 #~ msgstr "Skontrolujte, či máte povolené rozšírenie RECORD vo vašom X serveri."
@@ -1724,10 +1764,6 @@ msgstr "%s%d sekúnd"
 #~ msgid "Network operation started."
 #~ msgstr "Začali sieťové operácie."
 
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Umiestniť časovače vedľa seba"
-
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "Klient %s nie je vedúci a odmietol požiadavku na vedúci stav."
@@ -1750,10 +1786,6 @@ msgstr "%s%d sekúnd"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Tento program pomáha pri prevencii a regenerácii opakovaných bolestivých napätí (RSI)."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Pripomenúť pred pauzou"
 
 #~ msgid "Quit"
 #~ msgstr "Koniec"
@@ -1798,10 +1830,6 @@ msgstr "%s%d sekúnd"
 #~ msgid "Show _log"
 #~ msgstr "Zobraziť _záznam"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Zobraziť stavové okno"
-
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Postavte sa ku stolu a položte naň svoje dlane tak, aby prsty smerovalik telu. Jemne napínajte zápästia a dolnú časť rúk."
 
@@ -1812,19 +1840,11 @@ msgstr "%s%d sekúnd"
 #~ msgid "Starting %s"
 #~ msgstr "Tichý v"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Ukončiť cvičenia"
-
 #~ msgid "Stretch your back"
 #~ msgstr "Ponaťahovanie chrbta"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Zastaviť časovač pri nečinnosti"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Východzie nastavenia"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1832,10 +1852,6 @@ msgstr "%s%d sekúnd"
 #~ msgstr ""
 #~ "Nasledujúci zoznam určuje počítače, ku ktorým sa Workrave pripojí\n"
 #~ "počas štartu. Ak chcete niektorý upraviť, kliknite na názov alebo port."
-
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Téma zvuku"
 
 #, fuzzy
 #~ msgid ""
@@ -1847,28 +1863,8 @@ msgstr "%s%d sekúnd"
 #~ "sedieť -vstaňte, rozhýbte sa, choďte na chvíľu preč\n"
 #~ "od počítača. Venujte niekoľko minút oddychu."
 
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Čas na mikro-pauzu?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Zobraziť"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "Preložili"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Používateľské rozhranie"
-
 #~ msgid "Username:"
 #~ msgstr "Meno:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave je v tichom režime. Nebudú sa objavovať žiadne okná s výzvou na prestávku."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workrave sa nepodarilo spustiť"

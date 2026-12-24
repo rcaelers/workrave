@@ -379,9 +379,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Új gyakorlat"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -727,7 +726,6 @@ msgid "(font not available)"
 msgstr "(nem érhető el a betűtípus)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Nyelv"
 
@@ -831,7 +829,6 @@ msgid "Volume"
 msgstr "Hangerő"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Hang"
 
@@ -850,7 +847,6 @@ msgid "Sound Events"
 msgstr "Hangesemények"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Hangtéma"
 
@@ -1492,6 +1488,102 @@ msgstr "%s%d perc és %02d másodperc"
 msgid "%s%d seconds"
 msgstr "%s%d másodperc"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Felhasználói felület"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Kijelzés"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "A rövid pihenő és a pihenőidő kijelzőinek összevonása"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Hangok némítása a pihenőidő és a napi korlátozás során"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Ciklusidő: (másodpercben)"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Állapotjelző ablak megjelenítése"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Kijelzés"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "A bemenetek és a képernyő tiltása"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Felszólítás a szünet előtt"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Felszólítások maximális száma"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Hangtéma"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Rendszer alapértelmezése"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Hangtéma"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Korlátozás"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "A Workrave csendes módban van. Nem jelennek meg a szünet ablakok."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Aktivitás"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Van ideje egy rövid pihenőre?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Gyakorlatok"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Gyakorlatok befejezése"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Tartson pihenőt…"
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Hangok nélkül"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Történet böngészése"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Időzítők egymás után helyezése"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Az összes időzítő kijelzőjének összevonása"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Szünet ennyi idő múlva: %s"
@@ -1514,16 +1606,8 @@ msgstr "%s%d másodperc"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "%s kliens elsődlegességi kérelme elfogadva."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Aktivitás"
-
 #~ msgid "Advanced"
 #~ msgstr "Haladó"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Az összes időzítő kijelzőjének összevonása"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Bejövő kapcsolatok engedélyezése"
@@ -1599,16 +1683,8 @@ msgstr "%s%d másodperc"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Nem engedélyezhetőek a hálózati műveletek."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Ciklusidő: (másodpercben)"
-
 #~ msgid "Daily usage"
 #~ msgstr "Napi használat"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Történet böngészése"
 
 #~ msgid "Disable connection to session manager"
 #~ msgstr "A munkamenet-kezelőhöz való csatlakozás tiltása"
@@ -1623,16 +1699,8 @@ msgstr "%s%d másodperc"
 #~ msgid "Disconnecting %s"
 #~ msgstr "%s kapcsolatának bontása"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Kijelzés"
-
 #~ msgid "Enable networking"
 #~ msgstr "Hálózatkezelés engedélyezése"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Hangok nélkül"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1641,23 +1709,11 @@ msgstr "%s%d másodperc"
 #~ "Adja meg annak a számítógépnek az adatait,\n"
 #~ "amelyhez csatlakozni szeretne."
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Gyakorlatok"
-
 #~ msgid "FILE"
 #~ msgstr "FÁJL"
 
 #~ msgid "File is not a valid .desktop file"
 #~ msgstr "A fájl nem egy érvényes .desktop fájl"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "A rövid pihenő és a pihenőidő kijelzőinek összevonása"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Hangok némítása a pihenőidő és a napi korlátozás során"
 
 #~ msgid "Host name"
 #~ msgstr "Gépnév"
@@ -1668,34 +1724,14 @@ msgstr "%s%d másodperc"
 #~ msgid "Hosts"
 #~ msgstr "Gépek"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Tartson pihenőt…"
-
 #~ msgid "I'm now master."
 #~ msgstr "Én vagyok az elsődleges."
 
 #~ msgid "ID"
 #~ msgstr "Azonosító"
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Hangtéma"
-
 #~ msgid "Is Workrave already running?"
 #~ msgstr "A Workrave már fut?"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Felszólítások maximális száma"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Korlátozás"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "A bemenetek és a képernyő tiltása"
 
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
 #~ msgstr "Győződjön meg róla, hogy a RECORD kiterjesztés engedélyezett az X kiszolgálón."
@@ -1714,10 +1750,6 @@ msgstr "%s%d másodperc"
 
 #~ msgid "Network operation started."
 #~ msgstr "Hálózati műveletek elkezdve."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Időzítők egymás után helyezése"
 
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1744,10 +1776,6 @@ msgstr "%s%d másodperc"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Ez a program segít az ismétlődő mozgásból eredő izomhúzódás (RSI – repetitive strain injury) megelőzésében és az abból való felépülésben."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Felszólítás a szünet előtt"
 
 #~ msgid "Quit"
 #~ msgstr "Kilépés"
@@ -1796,10 +1824,6 @@ msgstr "%s%d másodperc"
 #~ msgid "Show session management options"
 #~ msgstr "Munkamenet-kezelési kapcsolók megjelenítése"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Állapotjelző ablak megjelenítése"
-
 #~ msgid "Specify file containing saved configuration"
 #~ msgstr "A mentett beállításokat tartalmazó fájl megadása"
 
@@ -1809,16 +1833,8 @@ msgstr "%s%d másodperc"
 #~ msgid "Starting %s"
 #~ msgstr "%s indítása"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Gyakorlatok befejezése"
-
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Időzítés felfüggesztése, ha a felhasználó inaktív"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Rendszer alapértelmezése"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1826,10 +1842,6 @@ msgstr "%s%d másodperc"
 #~ msgstr ""
 #~ "A következő felsorolás azokat a gépeket tartalmazza, amelyekhez a Workrave\n"
 #~ "csatlakozik induláskor. Kattintson a gépnévre vagy a portra a módosításhoz."
-
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Hangtéma"
 
 #, fuzzy
 #~ msgid ""
@@ -1840,30 +1852,14 @@ msgstr "%s%d másodperc"
 #~ "Ez az Ön pihenőideje. Álljon föl, sétáljon el a számítógéptől.\n"
 #~ "Lazítson, nyújtózzon, sétáljon pár percig."
 
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Van ideje egy rövid pihenőre?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Kijelzés"
-
 #~ msgid "Unrecognized desktop file Version '%s'"
 #~ msgstr "Ismeretlen .desktop fájl verzió: „%s”"
 
 #~ msgid "Unrecognized launch option: %d"
 #~ msgstr "Ismeretlen indítási kapcsoló: %d"
 
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Felhasználói felület"
-
 #~ msgid "Username:"
 #~ msgstr "Felhasználónév:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "A Workrave csendes módban van. Nem jelennek meg a szünet ablakok."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "A Workrave indítása sikertelen"

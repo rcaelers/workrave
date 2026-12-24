@@ -378,9 +378,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Τέλος άσκησης"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -841,7 +840,6 @@ msgstr ""
 #  panel->add(*start_in_tray_cb);
 #  panel->add(*start_in_tray_cb);
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Ήχος"
 
@@ -1514,6 +1512,102 @@ msgstr "%s%d:%02d λεπτά"
 msgid "%s%d seconds"
 msgstr "%s%d δευτερόλεπτα"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Διεπαφή χρήστη"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Εμφάνιση"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Τοποθέτηση μικρο-παύσεων και διαλειμμάτων στο ίδιο σημείο"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Τοποθέτηση διαλειμμάτων και ημερήσιου ορίου στο ίδιο σημείο"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Περίοδος εναλλαγής"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "_Μετάφραση: "
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Εμφάνιση παράθυρου κατάστασης"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Εμφάνιση"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Κλείδωμα πληκτρολογίου, ποντικιού και οθόνης"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Προτροπή πριν το διάλειμμα"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Μέγιστος αριθμός προτροπών"
+
+#  panel->add(*start_in_tray_cb);
+#  panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Ήχος"
+
+#  panel->add(*start_in_tray_cb);
+#  panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Ήχος"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Λειτουργία κλειδώματος"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Δραστηριότητα"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Ώρα για μια μικρο-παύση;"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Ασκήσεις"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Ασκήσεις"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Χρειάζεστε διάλειμμα..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Χωρίς ήχο"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Ιστορικό περιήγησης"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Παράθεση του ενός χρονομέτρου δίπλα στο άλλο"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Τοποθέτηση όλων των χρονομέτρων μαζί"
+
 #, fuzzy, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Διάλειμμα σε"
@@ -1539,16 +1633,8 @@ msgstr "%s%d δευτερόλεπτα"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Άναγνώριση αίτησης κύριου υπολογιστή από τον πελάτη %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Δραστηριότητα"
-
 #~ msgid "Advanced"
 #~ msgstr "Για προχωρημένους"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Τοποθέτηση όλων των χρονομέτρων μαζί"
 
 #~ msgid "Cannot resolve my own hostname. Deactivating distribution."
 #~ msgstr "Δεν μπορώ να διαγνώσω το όνομα του συστήματός μου. Απενεργοποίηση δικτυακής λειτουργίας."
@@ -1630,16 +1716,8 @@ msgstr "%s%d δευτερόλεπτα"
 #~ msgid "Credits"
 #~ msgstr "Μνεία"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Περίοδος εναλλαγής"
-
 #~ msgid "Daily usage"
 #~ msgstr "Ημερήσια χρήση"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Ιστορικό περιήγησης"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Απενεργοποίηση του δικτύου."
@@ -1654,16 +1732,8 @@ msgstr "%s%d δευτερόλεπτα"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Αποσύνδεση του %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Εμφάνιση"
-
 #~ msgid "Enable networking"
 #~ msgstr "Ενεργοποίηση δικτύου"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Χωρίς ήχο"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1672,20 +1742,8 @@ msgstr "%s%d δευτερόλεπτα"
 #~ "Δώστε το όνομα και μια θύρα ενός συστήματος\n"
 #~ " στο δίκτυο στο οποίο επιθυμείτε να συνδεθείτε"
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Ασκήσεις"
-
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Σταθείτε μπροστά σε έναν τοίχο και ακουμπήστε πάνω του έχοντας τα χέρια στο ύψος των ώμων και τους αγκώνες ελαφρά λυγισμένους. Σπρώξτε το σώμα σας προς τον τοίχο χωρίς να αλλάξετε τη γωνία των αγκώνων. Ύστερα σπρώξτε ξανά το σώμα σας, αλλά αυτή τη φορά προς τα πίσω, χωρίς να αλλάξετε τη γωνία των αγκώνων."
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Τοποθέτηση μικρο-παύσεων και διαλειμμάτων στο ίδιο σημείο"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Τοποθέτηση διαλειμμάτων και ημερήσιου ορίου στο ίδιο σημείο"
 
 #~ msgid "Host name"
 #~ msgstr "Όνομα συστήματος"
@@ -1696,10 +1754,6 @@ msgstr "%s%d δευτερόλεπτα"
 #~ msgid "Hosts"
 #~ msgstr "Συστήματα"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Χρειάζεστε διάλειμμα..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Ανεπιτυχής προσπάθεια αρχικοποίησης του Μπονόμπο"
 
@@ -1707,29 +1761,11 @@ msgstr "%s%d δευτερόλεπτα"
 #~ msgid "I'm now master."
 #~ msgstr "Εγώ είμαι τώρα ο κύριος υπολογιστής."
 
-#  panel->add(*start_in_tray_cb);
-#  panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Ήχος"
-
 #~ msgid "Inactive"
 #~ msgstr "Ανενεργό"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Κρατήστε το κεφάλι σας όρθιο με το σαγώνι σας παράλληλο προς το έδαφος. Μετακινήστε το κεφάλι σας προς τα πίσω (για να κάνετε \"διπλό σαγώνι\"). Κρατήστε αυτή τη στάση για 2 δευτερόλεπτα και χαλαρώστε. Μετακινήστε το κεφάλι σας προς τα μπροστά με τον ίδιο τρόπο, κρατήστε αυτή τη στάση για 2 δευτερόλεπτα και χαλαρώστε πάλι."
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Μέγιστος αριθμός προτροπών"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Λειτουργία κλειδώματος"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Κλείδωμα πληκτρολογίου, ποντικιού και οθόνης"
 
 #, fuzzy
 #~ msgid "Mode"
@@ -1752,10 +1788,6 @@ msgstr "%s%d δευτερόλεπτα"
 
 #~ msgid "Network operation started."
 #~ msgstr "Ενεργοποίηση λειτουργίας δικτύου."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Παράθεση του ενός χρονομέτρου δίπλα στο άλλο"
 
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1780,10 +1812,6 @@ msgstr "%s%d δευτερόλεπτα"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Αυτό το πρόγραμμα βοηθά στην πρόληψη και την θεραπεία των Κακώσεων λόγω Επαναλαμβανόμενης Καταπόνησης (Repetitive Strain Injury, RSI)"
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Προτροπή πριν το διάλειμμα"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1827,10 +1855,6 @@ msgstr "%s%d δευτερόλεπτα"
 #~ msgid "Show _log"
 #~ msgstr "Εμφάνιση _ημερολογίου"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Εμφάνιση παράθυρου κατάστασης"
-
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Σηκωθείτε και τοποθετήστε και τις δύο παλάμες πάνω στο γραφείο με τα δάχτυλα να δείχνουν προς το σώμα σας. Τεντώστε απαλά τους καρπούς και τα κάτω μπράτσα σας."
 
@@ -1840,10 +1864,6 @@ msgstr "%s%d δευτερόλεπτα"
 #, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "Σίγηση σε"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Ασκήσεις"
 
 #~ msgid "Stretch your back"
 #~ msgstr "Τεντώστε την πλάτη σας"
@@ -1859,12 +1879,6 @@ msgstr "%s%d δευτερόλεπτα"
 #~ "το Workrave κατά την εκκίνηση. Πατήστε στο σύστημα ή στον αριθμό\n"
 #~ "θύρας για να τα αλλάξετε."
 
-#  panel->add(*start_in_tray_cb);
-#  panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Ήχος"
-
 #, fuzzy
 #~ msgid ""
 #~ "This is your natural rest break. Make sure you stand up and\n"
@@ -1874,22 +1888,6 @@ msgstr "%s%d δευτερόλεπτα"
 #~ "Είναι ώρα για το διάλειμμά σας. Σηκωθείτε από το\n"
 #~ "κάθισμα και απομακρυνθείτε από τον υπολογιστή.\n"
 #~ "Περπατήστε μερικά λεπτά, τεντωθείτε και χαλαρώστε."
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Ώρα για μια μικρο-παύση;"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Εμφάνιση"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "_Μετάφραση: "
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Διεπαφή χρήστη"
 
 #~ msgid "Username:"
 #~ msgstr "Όνομα χρήστη:"

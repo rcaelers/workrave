@@ -379,9 +379,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "體操變更"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -722,7 +721,6 @@ msgid "(font not available)"
 msgstr "(找不到字型檔)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "語言"
 
@@ -824,7 +822,6 @@ msgid "Volume"
 msgstr "音量"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "音效"
 
@@ -843,7 +840,6 @@ msgid "Sound Events"
 msgstr "音效事件"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "音效主題"
 
@@ -1481,6 +1477,110 @@ msgstr "%s%d分%02d秒"
 msgid "%s%d seconds"
 msgstr "%s%d秒"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "使用者介面"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "顯示"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "將短暫休息與休息放在一起"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "當休息時關掉音效"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "週期"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "翻譯(_T)"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "顯示狀態視窗"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "顯示"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "封鎖輸入與螢幕"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "休息前顯示提示"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "最多提示次數"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "啟動關機和休眠選項"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "音效主題"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "系統內定值"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "音效主題"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "封鎖模式"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave 處於勿擾模式中，將不會提醒您休息。"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "活動"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "該要短暫休息一下？"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "體操"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "結束體操"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "您需要休息一下..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "無音效"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "刪除所有統計資料"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "並排計時器"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "將所有的計時器放在一起"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "休息 %s"
@@ -1506,16 +1606,8 @@ msgstr "%s%d秒"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "確認來自客戶端 %s 的主控要求。"
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "活動"
-
 #~ msgid "Advanced"
 #~ msgstr "進階"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "將所有的計時器放在一起"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "允許連線進來"
@@ -1594,16 +1686,8 @@ msgstr "%s%d秒"
 #~ msgid "Credits"
 #~ msgstr "功勳"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "週期"
-
 #~ msgid "Daily usage"
 #~ msgstr "日使用量"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "刪除所有統計資料"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "停用網路功能。"
@@ -1615,40 +1699,16 @@ msgstr "%s%d秒"
 #~ msgid "Disconnecting %s"
 #~ msgstr "%s 斷線中"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "顯示"
-
 #~ msgid "Enable networking"
 #~ msgstr "啟動網路連結"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "啟動關機和休眠選項"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "無音效"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
 #~ "in the network you wish to connect to."
 #~ msgstr "請輸入您想連線的電腦主機名稱與連接埠號。"
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "體操"
-
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "面對一面牆，然後把您的手放於高於肩膀之上，讓您的胳膊輕微的彎曲。將您的身體推向牆，而不改變您的胳膊角度。然後將身體推離牆面，一樣不改變胳膊的角度。"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "將短暫休息與休息放在一起"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "當休息時關掉音效"
 
 #~ msgid "Host name"
 #~ msgstr "主機名稱"
@@ -1659,19 +1719,11 @@ msgstr "%s%d秒"
 #~ msgid "Hosts"
 #~ msgstr "主機"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "您需要休息一下..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "無法啟動 Bonobo"
 
 #~ msgid "I'm now master."
 #~ msgstr "我現在是主控端。"
-
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "音效主題"
 
 #~ msgid "Inactive"
 #~ msgstr "靜止"
@@ -1681,18 +1733,6 @@ msgstr "%s%d秒"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "保持您的頭筆直，然後讓您的下巴與地板平行。把您的頭轉回來(做雙下巴的動作)。保持兩秒鐘並放鬆。然後用同一個方法做下個動作，再保持兩秒並放鬆。"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "最多提示次數"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "封鎖模式"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "封鎖輸入與螢幕"
 
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
 #~ msgstr "請確認 X server 中 RECORD 附加元件已被啟用。"
@@ -1718,10 +1758,6 @@ msgstr "%s%d秒"
 #~ msgid "Network operation started."
 #~ msgstr "網路功能啟動。"
 
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "並排計時器"
-
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "非主控客戶端 %s 拒絕主控要求。"
@@ -1744,10 +1780,6 @@ msgstr "%s%d秒"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "這個軟體幫助預防和復原重複性勞損傷害 (Repetitive Strain Injury)。"
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "休息前顯示提示"
 
 #~ msgid "Quit"
 #~ msgstr "離開"
@@ -1795,10 +1827,6 @@ msgstr "%s%d秒"
 #~ msgid "Show _log"
 #~ msgstr "顯示紀錄(_L)"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "顯示狀態視窗"
-
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "坐在您的桌子前面，並在桌面上張開手掌，讓手指頭指向自己的身體。輕輕的伸展您的手脕與下臂。"
 
@@ -1809,19 +1837,11 @@ msgstr "%s%d秒"
 #~ msgid "Starting %s"
 #~ msgstr "沉默 %s"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "結束體操"
-
 #~ msgid "Stretch your back"
 #~ msgstr "伸展您的背部"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "未活動時暫停計時器"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "系統內定值"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1829,10 +1849,6 @@ msgstr "%s%d秒"
 #~ msgstr ""
 #~ "以下列表指定 Workrave 在啟動時會自動連線的主機。\n"
 #~ "點選主機名稱或連接埠號進行編輯。"
-
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "音效主題"
 
 #, fuzzy
 #~ msgid ""
@@ -1843,28 +1859,8 @@ msgstr "%s%d秒"
 #~ "這是您的休息時間。確認您至少站起來，並走離您的電腦。\n"
 #~ "只要稍微走一走，伸展筋骨並放鬆幾分鐘。"
 
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "該要短暫休息一下？"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "顯示"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "翻譯(_T)"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "使用者介面"
-
 #~ msgid "Username:"
 #~ msgstr "使用者名稱："
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave 處於勿擾模式中，將不會提醒您休息。"
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workrave 啟動失敗"

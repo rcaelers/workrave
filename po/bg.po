@@ -385,9 +385,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Упражнението приключи"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -847,7 +846,6 @@ msgstr ""
 
 # panel->add(*start_in_tray_cb);
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Звук"
 
@@ -1520,6 +1518,100 @@ msgstr "%s%d:%02d минути"
 msgid "%s%d seconds"
 msgstr "%s%d секунди"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Потребителски интерфейс"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Показване"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Микро-почивката и почивката на едно място"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Почивката и дневния лимит на едно място"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Време за цикъл"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "_Преведен от"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Показване прозореца за състоянието"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Показване"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Блокиране на вход и екран"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Напомняне преди почивка"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Максимален брой напомняния"
+
+# panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Звук"
+
+# panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Звук"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Режим на блокиране"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Дейност"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Време за микро-почивка?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Упражнения"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Упражнения"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Вие имате нужда от почивка..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Без звук"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Преглед на историята"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Таймерите един до друг"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Всички таймери на едно място"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Почивка след %s"
@@ -1545,16 +1637,8 @@ msgstr "%s%d секунди"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Потвърждаване на заявка за главен от клиент %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Дейност"
-
 #~ msgid "Advanced"
 #~ msgstr "Допълнителни"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Всички таймери на едно място"
 
 #~ msgid "Cannot resolve my own hostname. Deactivating distribution."
 #~ msgstr "Не може да се определи името на Вашия компютър. Деактивиране на разпръскването."
@@ -1628,16 +1712,8 @@ msgstr "%s%d секунди"
 #~ msgid "Credits"
 #~ msgstr "Заслуги"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Време за цикъл"
-
 #~ msgid "Daily usage"
 #~ msgstr "Дневна употреба"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Преглед на историята"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Спиране на работа в мрежа."
@@ -1651,16 +1727,8 @@ msgstr "%s%d секунди"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Изключване %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Показване"
-
 #~ msgid "Enable networking"
 #~ msgstr "Разрешаване на работа в мрежа"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Без звук"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1668,18 +1736,6 @@ msgstr "%s%d секунди"
 #~ msgstr ""
 #~ "Въведете името и номера на порта на мрежовия компютър\n"
 #~ "с който искате да се свържете."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Упражнения"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Микро-почивката и почивката на едно място"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Почивката и дневния лимит на едно място"
 
 #~ msgid "Host name"
 #~ msgstr "Компютър"
@@ -1690,10 +1746,6 @@ msgstr "%s%d секунди"
 #~ msgid "Hosts"
 #~ msgstr "Компютри"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Вие имате нужда от почивка..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Невъзможно инициализирането на Bonobo"
 
@@ -1701,25 +1753,8 @@ msgstr "%s%d секунди"
 #~ msgid "I'm now master."
 #~ msgstr "Аз съм главен сега."
 
-# panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Звук"
-
 #~ msgid "Inactive"
 #~ msgstr "Неактивен"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Максимален брой напомняния"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Режим на блокиране"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Блокиране на вход и екран"
 
 # Меню Режим
 #, fuzzy
@@ -1737,10 +1772,6 @@ msgstr "%s%d секунди"
 
 #~ msgid "Network operation started."
 #~ msgstr "Започна работа в мрежа."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Таймерите един до друг"
 
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1765,10 +1796,6 @@ msgstr "%s%d секунди"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Тази програма подпомага при предотвратяване и възстановяване от ПИЕД - заболяване свързано с Продължителното Извършване на Еднотипни Движения (Repetitive Strain Injury - RSI)."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Напомняне преди почивка"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1810,16 +1837,8 @@ msgstr "%s%d секунди"
 #~ msgstr "Показване на _дневника"
 
 #, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Показване прозореца за състоянието"
-
-#, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "Замлъква след %s"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Упражнения"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Спиране на таймера при неактивност"
@@ -1832,11 +1851,6 @@ msgstr "%s%d секунди"
 #~ "Workrave се свързва при стартиране.\n"
 #~ "За да ги редактирате щракнете в/у името или порта"
 
-# panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Звук"
-
 #, fuzzy
 #~ msgid ""
 #~ "This is your natural rest break. Make sure you stand up and\n"
@@ -1847,22 +1861,6 @@ msgstr "%s%d секунди"
 #~ "се изправяте и се разхождате встрани от компютъра.\n"
 #~ "Просто се поразходете наоколо за няколко минути,\n"
 #~ "протегнете се, отпуснете се и си починете."
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Време за микро-почивка?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Показване"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "_Преведен от"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Потребителски интерфейс"
 
 #~ msgid "Username:"
 #~ msgstr "Потребителско име:"

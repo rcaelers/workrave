@@ -722,7 +722,6 @@ msgid "(font not available)"
 msgstr "(ఖతి అందుబాటులో లేదు)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "భాష"
 
@@ -756,9 +755,8 @@ msgid "Workrave can use its GNOME Shell extension to enhance its integration wit
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
-#, fuzzy
 msgid "Icon Theme"
-msgstr "ధ్వని ఘటనలు"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:247
 msgid "Light"
@@ -824,9 +822,8 @@ msgid "Volume"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
-msgstr "ధ్వనులు"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:92
 msgid "Output device"
@@ -1050,9 +1047,8 @@ msgid "Time before end:"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
-msgstr "ఒక సూక్ష్మ-విరామానికి సమయమా?"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
 #, fuzzy
@@ -1476,20 +1472,52 @@ msgstr "%s%d:%02d నిమిషాలు"
 msgid "%s%d seconds"
 msgstr "%s%d క్షణాలు"
 
-#, c-format
-#~ msgid "Break in %s"
-#~ msgstr "%s లో విరామం"
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "వాడుకరి ముఖాంతరం"
 
-#, fuzzy, c-format
-#~ msgid "Silent in %s"
-#~ msgstr "%s లో విరామం"
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "మీకు విశ్రాంతి విరామం కావాలి..."
 
-#~ msgid "About..."
-#~ msgstr "గురించి..."
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "స్థితి కిటికీని చూపించు"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "వ్యవస్థ అప్రమేయం"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "నిరోధపు రీతి"
 
 #, fuzzy
 #~ msgid "Activity detection"
 #~ msgstr "కార్యకలాపం"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "ఒక సూక్ష్మ-విరామానికి సమయమా?"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "మీకు విశ్రాంతి విరామం కావాలి..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "ధ్వనులు లేవు"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "చరిత్రని చూడండి"
+
+#, c-format
+#~ msgid "Break in %s"
+#~ msgstr "%s లో విరామం"
+
+#~ msgid "About..."
+#~ msgstr "గురించి..."
 
 #~ msgid "Advanced"
 #~ msgstr "ఉన్నత"
@@ -1509,28 +1537,8 @@ msgstr "%s%d క్షణాలు"
 #~ msgstr "రోజువారీ వాడకం"
 
 #, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "చరిత్రని చూడండి"
-
-#, fuzzy
 #~ msgid "Disconnect"
 #~ msgstr "అనుసంధానించు (_C)"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "ధ్వనులు లేవు"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "మీకు విశ్రాంతి విరామం కావాలి..."
-
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "మీకు విశ్రాంతి విరామం కావాలి..."
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "నిరోధపు రీతి"
 
 #~ msgid "Password:"
 #~ msgstr "సంకేతపదం:"
@@ -1545,18 +1553,6 @@ msgstr "%s%d క్షణాలు"
 
 #~ msgid "Server settings"
 #~ msgstr "సేవకి అమరికలు"
-
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "స్థితి కిటికీని చూపించు"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "వ్యవస్థ అప్రమేయం"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "వాడుకరి ముఖాంతరం"
 
 #~ msgid "Username:"
 #~ msgstr "వాడుకరిపేరు:"

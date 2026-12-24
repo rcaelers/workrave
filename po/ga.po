@@ -380,9 +380,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Athrú ar chleachtaí"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -724,7 +723,6 @@ msgid "(font not available)"
 msgstr "(níl an chlófhoireann ar fáil)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Teanga"
 
@@ -826,7 +824,6 @@ msgid "Volume"
 msgstr "Airde"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Fuaim"
 
@@ -845,7 +842,6 @@ msgid "Sound Events"
 msgstr "Teagmhais Fuaime"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "An Téama Fuaime"
 
@@ -1484,6 +1480,105 @@ msgstr "%s%d:%02d nóiméid"
 msgid "%s%d seconds"
 msgstr "%s%d soicind"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "An comhéadan úsáideora"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Taispeáint"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Cuir an sos beag agus an sos scíthe in aon bhall amháin"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Balbhaigh fuaimeanna le linn an tsosa agus le linn na teorann laethúla"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Aga an timthrialla"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Taispeáin an threofhuinneog"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Taispeáint"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Coisc ionchur agus an scáileán"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Nod roimh shos"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Líon uasta noda"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Cumasaigh gur féidir an ríomhaire a mhúchadh ón scáileán scíthe"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "An Téama Fuaime"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Réamhshocrú an chórais"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "An Téama Fuaime"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Mód coiscthe"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Tá Workrave sa mhód ciúin. Ní thaispeánfar aon fhuinneog i dtaobh sosa."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Gníomhaíocht"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "An tráth é i gcomhair sos beag?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Cleachtaí"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Cuir críoch leis na cleachtaí"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Tá sos de dhíth ort..."
+
+#~ msgid "Enable sounds"
+#~ msgstr "Cumasaigh fuaimeanna"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Scrios oireas an staidrimh go léir"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Cuir na huaineadóirí le hais a chéile"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Cuir gach uaineadóir in aon bhall amháin"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Sos i gceann %s"
@@ -1512,16 +1607,8 @@ msgstr "%s%d soicind"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Ag admháil an t-iarratas bheith i gceanna ón gcliant %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Gníomhaíocht"
-
 #~ msgid "Advanced"
 #~ msgstr "Ardroghanna"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Cuir gach uaineadóir in aon bhall amháin"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Ceadaigh naisc isteach"
@@ -1588,16 +1675,8 @@ msgstr "%s%d soicind"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Níorbh fhéidir oibríocht líonra a chumasú."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Aga an timthrialla"
-
 #~ msgid "Daily usage"
 #~ msgstr "Gnáthaíocht laethúil"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Scrios oireas an staidrimh go léir"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Ag díchumasú oibríocht líonra."
@@ -1609,19 +1688,8 @@ msgstr "%s%d soicind"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Ag dínascadh %s"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Taispeáint"
-
 #~ msgid "Enable networking"
 #~ msgstr "Cumasaigh líonrú"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Cumasaigh gur féidir an ríomhaire a mhúchadh ón scáileán scíthe"
-
-#~ msgid "Enable sounds"
-#~ msgstr "Cumasaigh fuaimeanna"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1629,18 +1697,6 @@ msgstr "%s%d soicind"
 #~ msgstr ""
 #~ "Cuir isteach ainm an óstaigh agus uimhir phoirt ríomhaire\n"
 #~ "sa líonra ar mian leat ceangailt le."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Cleachtaí"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Cuir an sos beag agus an sos scíthe in aon bhall amháin"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Balbhaigh fuaimeanna le linn an tsosa agus le linn na teorann laethúla"
 
 #~ msgid "Host name"
 #~ msgstr "Ainm an óstaigh"
@@ -1651,31 +1707,11 @@ msgstr "%s%d soicind"
 #~ msgid "Hosts"
 #~ msgstr "Óstaigh"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Tá sos de dhíth ort..."
-
 #~ msgid "I'm now master."
 #~ msgstr "Táim i gceannas anois."
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "An Téama Fuaime"
-
 #~ msgid "Is Workrave already running?"
 #~ msgstr "An bhfuil Workrave ag rith cheana?"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Líon uasta noda"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Mód coiscthe"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Coisc ionchur agus an scáileán"
 
 #~ msgid "Mode"
 #~ msgstr "Mód"
@@ -1691,10 +1727,6 @@ msgstr "%s%d soicind"
 
 #~ msgid "Network operation started."
 #~ msgstr "Tosaíodh oibríocht líonra."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Cuir na huaineadóirí le hais a chéile"
 
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1721,10 +1753,6 @@ msgstr "%s%d soicind"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Cuidíonn an ríomhchlár seo le gortú athstraidhneála a sheachaint agus chun biseach a fháil uaidh."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Nod roimh shos"
 
 #~ msgid "Quit"
 #~ msgstr "Scoir"
@@ -1769,10 +1797,6 @@ msgstr "%s%d soicind"
 #~ msgid "Show _log"
 #~ msgstr "Taispeáin an t-oireas"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Taispeáin an threofhuinneog"
-
 #~ msgid "Shut down"
 #~ msgstr "Múch é"
 
@@ -1782,16 +1806,8 @@ msgstr "%s%d soicind"
 #~ msgid "Start Workrave on Windows startup"
 #~ msgstr "Tosaigh Workrave tráth a thosaítear Windows"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Cuir críoch leis na cleachtaí"
-
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Cuir an t-uaineadóir ar fionraí nuair atá sé neamhghníomhach"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Réamhshocrú an chórais"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1800,28 +1816,8 @@ msgstr "%s%d soicind"
 #~ "Sonraítear thíos na freastalaithe a cheanglaíonn Workrave chuig nuair\n"
 #~ "a thosaíonn sé. Brú ainm an óstaigh nó uimhir an phoirt chun eagarthóireacht a dhéanamh orthu."
 
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "An Téama Fuaime"
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "An tráth é i gcomhair sos beag?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Taispeáint"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "An comhéadan úsáideora"
-
 #~ msgid "Username:"
 #~ msgstr "Ainm úsáideora:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Tá Workrave sa mhód ciúin. Ní thaispeánfar aon fhuinneog i dtaobh sosa."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Theip ar Workrave tosú"

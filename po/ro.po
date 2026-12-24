@@ -380,9 +380,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Schimbare de exercițiu"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -729,7 +728,6 @@ msgid "(font not available)"
 msgstr "(font indisponibil)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Limbă"
 
@@ -832,7 +830,6 @@ msgid "Volume"
 msgstr "Volum"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Sunet"
 
@@ -852,7 +849,6 @@ msgid "Sound Events"
 msgstr "Evenimente sonore"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Tema sunetelor"
 
@@ -1499,6 +1495,98 @@ msgstr "%s%d:%02d minute"
 msgid "%s%d seconds"
 msgstr "%s%d secunde"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Interfața cu utilizatorul"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Afișare"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Plasează micropauza și pauza de odihnă în același loc"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Plasează pauza de odihnă și limita zilnică în același loc"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Timp ciclic"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Arată fereastra de stare"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Afișare"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Blochează dispozitivele de intrare și ecranul"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Sugerează înainte de pauză"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Numărul maxim de sugerări"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Tema sunetelor"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Definit de sistem"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Tema sunetelor"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Mod de blocare"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Activitate"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "E timpul pentru o micropauză?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Exerciții"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Încheie exercițiile"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Aveți nevoie de o pauză de odihnă..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Fără sunete"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Răsfoiește istoricul"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Plasează cronometrele unul lângă altul"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Plasează toate cronometrele în același loc"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Pauză în %s"
@@ -1521,16 +1609,8 @@ msgstr "%s%d secunde"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Se acceptă cererea de a deveni client principal clientului %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Activitate"
-
 #~ msgid "Advanced"
 #~ msgstr "Avansat"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Plasează toate cronometrele în același loc"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Permite conexiunile din exterior"
@@ -1601,16 +1681,8 @@ msgstr "%s%d secunde"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Nu se poate activa lucrul în rețea."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Timp ciclic"
-
 #~ msgid "Daily usage"
 #~ msgstr "Uz zilnic"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Răsfoiește istoricul"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Se dezactivează lucrul în rețea."
@@ -1623,16 +1695,8 @@ msgstr "%s%d secunde"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Se deconectează %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Afișare"
-
 #~ msgid "Enable networking"
 #~ msgstr "Activează lucrul cu rețeaua"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Fără sunete"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1640,18 +1704,6 @@ msgstr "%s%d secunde"
 #~ msgstr ""
 #~ "Introduceți numele gazdei și numărul portului calculatorului\n"
 #~ "din rețea la care doriți să vă conectați."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Exerciții"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Plasează micropauza și pauza de odihnă în același loc"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Plasează pauza de odihnă și limita zilnică în același loc"
 
 #~ msgid "Host name"
 #~ msgstr "Numele gazdei"
@@ -1662,28 +1714,8 @@ msgstr "%s%d secunde"
 #~ msgid "Hosts"
 #~ msgstr "Gazde"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Aveți nevoie de o pauză de odihnă..."
-
 #~ msgid "I'm now master."
 #~ msgstr "Acum sunt clientul principal."
-
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Tema sunetelor"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Numărul maxim de sugerări"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Mod de blocare"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Blochează dispozitivele de intrare și ecranul"
 
 #, fuzzy
 #~ msgid "Mode"
@@ -1700,10 +1732,6 @@ msgstr "%s%d secunde"
 
 #~ msgid "Network operation started."
 #~ msgstr "S-a pornit lucrul în rețea."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Plasează cronometrele unul lângă altul"
 
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1728,10 +1756,6 @@ msgstr "%s%d secunde"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Acest program vă asistă la prevenirea Repetitive Strain Injury (RSI)."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Sugerează înainte de pauză"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1773,23 +1797,11 @@ msgstr "%s%d secunde"
 #~ msgstr "Arată jurna_lul"
 
 #, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Arată fereastra de stare"
-
-#, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "Silețions în %s"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Încheie exercițiile"
-
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Suspendă cronometrul când e inactiv"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Definit de sistem"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1797,10 +1809,6 @@ msgstr "%s%d secunde"
 #~ msgstr ""
 #~ "Lista următoare specifică gazdele la care Workrave se conectează la pornire.\n"
 #~ "Clic pe numele gazdei sau numărul portului pentru a le schimba."
-
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Tema sunetelor"
 
 #, fuzzy
 #~ msgid ""
@@ -1811,18 +1819,6 @@ msgstr "%s%d secunde"
 #~ "Aceasta e pauza dumneavoastră de odihnă.\n"
 #~ "Ridicați-vă în picioare și îndepărtați-vă de calculator.\n"
 #~ "Pur și simplu plimbați-vă câteva minute, întindeți-vă mâinile, picioarele și gâtul; relaxați-vă."
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "E timpul pentru o micropauză?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Afișare"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Interfața cu utilizatorul"
 
 #~ msgid "Username:"
 #~ msgstr "Nume de utilizator:"

@@ -382,9 +382,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Alıştırma bitti"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -837,7 +836,6 @@ msgid "Volume"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Ses"
 
@@ -1505,6 +1503,98 @@ msgstr "%s%d:%02d dakika"
 msgid "%s%d seconds"
 msgstr "%s%d saniye"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Kullanıcı arayüzü"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Görüntüle"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Kısa-mola ve dinlenme molası zamanlayıcılarını tek kutuda sırayla göster"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Dinlenme molası ve günlük sınır zamanlayıcılarını tek kutuda sırayla göster"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Döngü süresi"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "_Yerelleştirenler"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Durum penceresini göster"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Görüntüle"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Giriş aygıtlarını ve ekranı engelle"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Mola vermeden önce hatırlatarak onay al"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "En fazla onay isteği"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Ses"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Ses"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Engelleme kipi"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Etkinlik"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Kısa bir mola verelim mi?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Alıştırmalar"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Alıştırmalar"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Bir dinlenme molasına ihtiyacınız var..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Ses çıkarma"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Gözatma geçmişi"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Zamanlayıcıları yanyana yerleştir"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Tüm zamanlayıcıları tek kutuda sırayla göster"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "%s sonra ara."
@@ -1530,16 +1620,8 @@ msgstr "%s%d saniye"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "%s istemcisinin asıl sunucu isteği yanıtlanıyor."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Etkinlik"
-
 #~ msgid "Advanced"
 #~ msgstr "Gelişmiş"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Tüm zamanlayıcıları tek kutuda sırayla göster"
 
 #~ msgid "Cannot resolve my own hostname. Deactivating distribution."
 #~ msgstr "Bu istemci kendi kendisinin adını çözemedi, dağıtım işlevi kapatılıyor."
@@ -1610,16 +1692,8 @@ msgstr "%s%d saniye"
 #~ msgid "Credits"
 #~ msgstr "Katkıda bulunanlar"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Döngü süresi"
-
 #~ msgid "Daily usage"
 #~ msgstr "Günlük kullanım"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Gözatma geçmişi"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Ağ işlevi hizmet dışı bırakılıyor."
@@ -1632,16 +1706,8 @@ msgstr "%s%d saniye"
 #~ msgid "Disconnecting %s"
 #~ msgstr "%s bağlantısı kesiliyor."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Görüntüle"
-
 #~ msgid "Enable networking"
 #~ msgstr "Ağ bağlantısı desteğini etkinleştir"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Ses çıkarma"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1649,18 +1715,6 @@ msgstr "%s%d saniye"
 #~ msgstr ""
 #~ "Ağ üzerinde bağlanmak istediğiniz bilgisayarın adını\n"
 #~ "ve bağlantı noktası numarasını belirtin."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Alıştırmalar"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Kısa-mola ve dinlenme molası zamanlayıcılarını tek kutuda sırayla göster"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Dinlenme molası ve günlük sınır zamanlayıcılarını tek kutuda sırayla göster"
 
 #~ msgid "Host name"
 #~ msgstr "Sunucu adı"
@@ -1671,34 +1725,14 @@ msgstr "%s%d saniye"
 #~ msgid "Hosts"
 #~ msgstr "Sunucular"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Bir dinlenme molasına ihtiyacınız var..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Bonobo başlatılamadı"
 
 #~ msgid "I'm now master."
 #~ msgstr "Bu istemci şimdi asıl sunucu oldu."
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Ses"
-
 #~ msgid "Inactive"
 #~ msgstr "Hareketsiz"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "En fazla onay isteği"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Engelleme kipi"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Giriş aygıtlarını ve ekranı engelle"
 
 #, fuzzy
 #~ msgid "Mode"
@@ -1715,10 +1749,6 @@ msgstr "%s%d saniye"
 
 #~ msgid "Network operation started."
 #~ msgstr "Ağ işlemi başlatıldı."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Zamanlayıcıları yanyana yerleştir"
 
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1743,10 +1773,6 @@ msgstr "%s%d saniye"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Bu uygulama tekrar eden eklem incinmesinin (RSI) engellenmesi ve tedavisine yardımcı olur."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Mola vermeden önce hatırlatarak onay al"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1788,16 +1814,8 @@ msgstr "%s%d saniye"
 #~ msgstr "_Günlüğü göster"
 
 #, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Durum penceresini göster"
-
-#, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "%s sonra sessiz olacak."
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Alıştırmalar"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Hareketsiz olduğunda zamanlayıcıyı duraklat"
@@ -1811,10 +1829,6 @@ msgstr "%s%d saniye"
 #~ "bağlantı noktasını tıklayın."
 
 #, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Ses"
-
-#, fuzzy
 #~ msgid ""
 #~ "This is your natural rest break. Make sure you stand up and\n"
 #~ "walk away from your computer on a regular basis. Just\n"
@@ -1823,22 +1837,6 @@ msgstr "%s%d saniye"
 #~ "Bu sizin dinlenme molanız. Düzenli olarak ayağa kalkmalı\n"
 #~ "ve bilgisayarınızdan uzaklaşmalısınız. Sadece birkaç\n"
 #~ "dakika etrafta dolaşın, gerinin ve rahatlayın."
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Kısa bir mola verelim mi?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Görüntüle"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "_Yerelleştirenler"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Kullanıcı arayüzü"
 
 #~ msgid "Username:"
 #~ msgstr "Kullanıcı adı:"

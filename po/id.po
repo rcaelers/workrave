@@ -380,9 +380,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Latihan berubah"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -722,7 +721,6 @@ msgid "(font not available)"
 msgstr "(fonta tidak tersedia)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Bahasa"
 
@@ -755,7 +753,6 @@ msgid "Workrave can use its GNOME Shell extension to enhance its integration wit
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
-#, fuzzy
 msgid "Icon Theme"
 msgstr "Tema Ikon"
 
@@ -824,7 +821,6 @@ msgid "Volume"
 msgstr "Volume"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Suara"
 
@@ -843,7 +839,6 @@ msgid "Sound Events"
 msgstr "Peristiwa Suara"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Tema Suara"
 
@@ -1481,6 +1476,110 @@ msgstr "%s%d:%02d menit"
 msgid "%s%d seconds"
 msgstr "%s%d detik"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Antarmuka pengguna"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Tampilan"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Tempatkan istirahat mikro dan istirahat di satu tempat"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Bisukan suara selama istirahat dan batas harian"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Waktu siklus"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Tampilkan ikon status"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Tampilan"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Blokir masukan dan layar"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Bertanya sebelum istirahat"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Cacah pertanyaan maksimum"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "Memfungsikan mematikan komputer dari layar istirahat"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Tema Ikon"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Baku sistem"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Tema Ikon"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Mode blokir"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave dalam mode senyap. Tidak ada jendela istirahat akan muncul."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Aktivitas"
+
+#, fuzzy
+#~ msgid "Debug"
+#~ msgstr "Log debug"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Waktunya istirahat mikro?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Latihan"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Akhiri latihan"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Anda butuh istirahat..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Tidak ada suara"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Hapus semua riwayat statistik"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Tempatkan pengatur waktu di samping satu sama lain"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Tempatkan semua penghitung waktu di satu tempat"
+
 #~ msgid "?"
 #~ msgstr "?"
 
@@ -1503,16 +1602,8 @@ msgstr "%s%d detik"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Mengonfirmasi adanya permintaan induk dari klien %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Aktivitas"
-
 #~ msgid "Advanced"
 #~ msgstr "Tingkat Lanjut"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Tempatkan semua penghitung waktu di satu tempat"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Izinkan koneksi masuk"
@@ -1576,18 +1667,6 @@ msgstr "%s%d detik"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Tidak bisa memfungsikan operasi jaringan."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Waktu siklus"
-
-#, fuzzy
-#~ msgid "Debug"
-#~ msgstr "Log debug"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Hapus semua riwayat statistik"
-
 #~ msgid "Disabling network operation."
 #~ msgstr "Menonaktifkan operasi jaringan."
 
@@ -1595,20 +1674,8 @@ msgstr "%s%d detik"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Memutus sambungan %s"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Tampilan"
-
 #~ msgid "Enable networking"
 #~ msgstr "Fungsikan jaringan"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "Memfungsikan mematikan komputer dari layar istirahat"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Tidak ada suara"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1616,18 +1683,6 @@ msgstr "%s%d detik"
 #~ msgstr ""
 #~ "Masukkan nama host dan nomor port dari suatu komputer\n"
 #~ "dalam jaringan yang Anda hendak menyambung ke sana."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Latihan"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Tempatkan istirahat mikro dan istirahat di satu tempat"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Bisukan suara selama istirahat dan batas harian"
 
 #~ msgid "Host name"
 #~ msgstr "Nama host"
@@ -1638,31 +1693,11 @@ msgstr "%s%d detik"
 #~ msgid "Hosts"
 #~ msgstr "Host"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Anda butuh istirahat..."
-
 #~ msgid "I'm now master."
 #~ msgstr "Saya sekarang induk."
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Tema Ikon"
-
 #~ msgid "Is Workrave already running?"
 #~ msgstr "Apakah Workrave sudah berjalan?"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Cacah pertanyaan maksimum"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Mode blokir"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Blokir masukan dan layar"
 
 #~ msgid "Network"
 #~ msgstr "Jaringan"
@@ -1675,10 +1710,6 @@ msgstr "%s%d detik"
 
 #~ msgid "Network operation started."
 #~ msgstr "Operasi jaringan dimulai."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Tempatkan pengatur waktu di samping satu sama lain"
 
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1695,10 +1726,6 @@ msgstr "%s%d detik"
 
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Program ini membantu dalam pemulihan dan pencegahan RSI"
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Bertanya sebelum istirahat"
 
 #~ msgid "Reconnect attempts:"
 #~ msgstr "Upaya menyambung ulang:"
@@ -1728,18 +1755,6 @@ msgstr "%s%d detik"
 #~ msgid "Server settings"
 #~ msgstr "Pengaturan server"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Tampilkan ikon status"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Akhiri latihan"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Baku sistem"
-
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
 #~ "start-up. Click the host name or port number to edit."
@@ -1747,28 +1762,8 @@ msgstr "%s%d detik"
 #~ "Daftar berikut menentukan host tujuan Workrave menyambung saat awal\n"
 #~ "mula. Klik pada nama host atau nomor port untuk menyunting."
 
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Tema Ikon"
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Waktunya istirahat mikro?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Tampilan"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Antarmuka pengguna"
-
 #~ msgid "Username:"
 #~ msgstr "Nama pengguna:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave dalam mode senyap. Tidak ada jendela istirahat akan muncul."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workrave gagal mulai"

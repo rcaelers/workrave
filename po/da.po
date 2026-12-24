@@ -381,9 +381,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Øvelse afsluttet"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -734,7 +733,6 @@ msgid "(font not available)"
 msgstr "(Skrifttype ikke tilgængelig)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Sprog"
 
@@ -840,7 +838,6 @@ msgstr "Lydstyrke"
 
 #  panel->add(*start_in_tray_cb);
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Lyd"
 
@@ -860,7 +857,6 @@ msgstr "Lydhændelser"
 
 #  panel->add(*start_in_tray_cb);
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Lyd-tema"
 
@@ -1502,6 +1498,104 @@ msgstr "%s%d:%02d minutter"
 msgid "%s%d seconds"
 msgstr "%s%d sekunder"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Brugergrænseflade"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Vis"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Placér mikropauser og hvilepauser ét sted"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Lydløs under pause og daglig grænse"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Tidscyklus"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Vis statusvindue"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Vis"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Bloker input og skærm"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Anmod før afholdelse af pauser"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Maksimalt antal anmodninger"
+
+#  panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Lyd-tema"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Systemstandard"
+
+#  panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Lyd-tema"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Blokeringsindstilling"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Workrave er i tilstanden lydløs. Der vil ikke vises et pausevindue."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Aktivitet"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Tid til en mikropause?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Øvelser"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Afslut øvelser"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Du har brug for en hvilepause..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Ingen lyde"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Slet al statistikhistorik"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Placér tiderne ved siden af hinanden"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Placer alle pauser ét sted"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Pause om %s"
@@ -1527,16 +1621,8 @@ msgstr "%s%d sekunder"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Bekræfter master anmodning fra klient %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Aktivitet"
-
 #~ msgid "Advanced"
 #~ msgstr "Avanceret"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Placer alle pauser ét sted"
 
 #~ msgid "Cannot resolve my own hostname. Deactivating distribution."
 #~ msgstr "Kan ikke finde maskinens netværksnavn. Deaktiverer distribution."
@@ -1610,16 +1696,8 @@ msgstr "%s%d sekunder"
 #~ msgid "Credits"
 #~ msgstr "Udviklere"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Tidscyklus"
-
 #~ msgid "Daily usage"
 #~ msgstr "Daglig brug"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Slet al statistikhistorik"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Afbryder netværksfunktionen."
@@ -1632,16 +1710,8 @@ msgstr "%s%d sekunder"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Afbryder %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Vis"
-
 #~ msgid "Enable networking"
 #~ msgstr "Aktiver netværk"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Ingen lyde"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1650,20 +1720,8 @@ msgstr "%s%d sekunder"
 #~ "Angiv venligst navn og portnummer for den computer på netværket\n"
 #~ "du ønsker at tilslutte til."
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Øvelser"
-
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Stil dig med ansigtet mod en væg. Placer hænderne på væggen i skulderhøjde med albuerne let bøjede. Skub kroppen mod væggen uden at ændre vinklen på albuerne. Skub dig tilbage fra væggen igen uden at ændre vinklen på albuerne"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Placér mikropauser og hvilepauser ét sted"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Lydløs under pause og daglig grænse"
 
 #~ msgid "Host name"
 #~ msgstr "Værtsnavn"
@@ -1674,20 +1732,11 @@ msgstr "%s%d sekunder"
 #~ msgid "Hosts"
 #~ msgstr "Værter"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Du har brug for en hvilepause..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Teknisk besked: Kunne ikke initialisere Bonobo"
 
 #~ msgid "I'm now master."
 #~ msgstr "Jeg er nu 'master'"
-
-#  panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Lyd-tema"
 
 #~ msgid "Inactive"
 #~ msgstr "Inaktiv"
@@ -1697,18 +1746,6 @@ msgstr "%s%d sekunder"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Hold hovedet fremad med kæben parallel med gulvet. Flyt langsome hovedet tilbage (så du laver dobbelt-hage). Hold positionen i to sekunder. Flyt hovedet forsigtigt fremad og slap af."
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Maksimalt antal anmodninger"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Blokeringsindstilling"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Bloker input og skærm"
 
 #  Mode menu item
 #~ msgid "Mode"
@@ -1732,10 +1769,6 @@ msgstr "%s%d sekunder"
 #~ msgid "Network operation started."
 #~ msgstr "Netværkfunktion startet"
 
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Placér tiderne ved siden af hinanden"
-
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "Ikke-master klient %s afviste master anmodning."
@@ -1758,10 +1791,6 @@ msgstr "%s%d sekunder"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Dette program hjælper med at forebygge RSI syndrom (Repetetive Strain Injury)."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Anmod før afholdelse af pauser"
 
 #~ msgid "Quit"
 #~ msgstr "Luk"
@@ -1808,10 +1837,6 @@ msgstr "%s%d sekunder"
 #~ msgid "Show _log"
 #~ msgstr "_Vis logfil"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Vis statusvindue"
-
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Stå ved dit bord og placer begge håndflader på bordfladen, med fingrene pegende mod din krop. Stræk forsigtigt håndled og underarm."
 
@@ -1822,19 +1847,11 @@ msgstr "%s%d sekunder"
 #~ msgid "Starting %s"
 #~ msgstr "Tavs om %s"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Afslut øvelser"
-
 #~ msgid "Stretch your back"
 #~ msgstr "Stræk ryggen"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Suspender tidstællere ved inaktivitet"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Systemstandard"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1842,11 +1859,6 @@ msgstr "%s%d sekunder"
 #~ msgstr ""
 #~ "Den følgende liste angiver de værtsnavne Workrave forbinder til\n"
 #~ "ved opstart. Klik på navn eller portnummer for at redigere. "
-
-#  panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Lyd-tema"
 
 #, fuzzy
 #~ msgid ""
@@ -1858,24 +1870,8 @@ msgstr "%s%d sekunder"
 #~ "væk fra computeren. Slap blot lidt af i et par minutter:\n"
 #~ "stræk ud, slap af, tag lidt kaffe eller lignende. "
 
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Tid til en mikropause?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Vis"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Brugergrænseflade"
-
 #~ msgid "Username:"
 #~ msgstr "Brugernavn:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Workrave er i tilstanden lydløs. Der vil ikke vises et pausevindue."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workrave kunne ikke starte"

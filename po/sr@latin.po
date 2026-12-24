@@ -380,9 +380,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Promena vežbe"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -727,7 +726,6 @@ msgid "(font not available)"
 msgstr "(font nije dostupan)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Jezik"
 
@@ -831,7 +829,6 @@ msgid "Volume"
 msgstr "Jačina zvuka"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Zvuk"
 
@@ -850,7 +847,6 @@ msgid "Sound Events"
 msgstr "Zvučni događaji"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Zvučna tema: "
 
@@ -1496,6 +1492,102 @@ msgstr "%s%d:%02d minuta"
 msgid "%s%d seconds"
 msgstr "%s%d sekundi"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Korisničko sučelje"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Prikaz"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Postavi mikro pauzu i pauzu za odmor na jedno mesto"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Ugasi zvuke za vreme pauze i dnevnog limita"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Vreme ciklusa"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Pokaži prozor statusa"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Prikaz"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Blokiraj unos i ekran"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Prikaži upozorenje pre odmora"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Maksimalan broj upozorenja"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Zvučna tema: "
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Fabrička podešavanja"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Zvučna tema: "
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Način blokiranja"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "Program je u tihom režimu. Nikakvi prozori upozorenja neće biti prikazivani."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Aktivnost"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Vreme za mikro pauzu?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Vežbe"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Završi vežbe"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Trebalo bi da napravite pauzu za odmor ..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Bez zvuka"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Pregledaj istoriju"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Postavi merače jedan do drugoga"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Stavi sve merače na jedno mjesto"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Odmor za %s"
@@ -1522,16 +1614,8 @@ msgstr "%s%d sekundi"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Prihvatanje zahteva klijenta %s da bude glavni."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Aktivnost"
-
 #~ msgid "Advanced"
 #~ msgstr "Napredno"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Stavi sve merače na jedno mjesto"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Dozvoli dolazne veze"
@@ -1606,16 +1690,8 @@ msgstr "%s%d sekundi"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Mrežna operacija se ne može omogućiti."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Vreme ciklusa"
-
 #~ msgid "Daily usage"
 #~ msgstr "Dnevno korišćenje"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Pregledaj istoriju"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Onemogućavam mrežne usluge."
@@ -1628,16 +1704,8 @@ msgstr "%s%d sekundi"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Prekidam vezu %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Prikaz"
-
 #~ msgid "Enable networking"
 #~ msgstr "Omogući mrežu"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Bez zvuka"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1645,18 +1713,6 @@ msgstr "%s%d sekundi"
 #~ msgstr ""
 #~ "Upišite ime računara i broj porta računara \n"
 #~ "u mreži na koji želite da se povežete."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Vežbe"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Postavi mikro pauzu i pauzu za odmor na jedno mesto"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Ugasi zvuke za vreme pauze i dnevnog limita"
 
 #~ msgid "Host name"
 #~ msgstr "Ime računara"
@@ -1667,37 +1723,17 @@ msgstr "%s%d sekundi"
 #~ msgid "Hosts"
 #~ msgstr "Računari (hostovi)"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Trebalo bi da napravite pauzu za odmor ..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Ni mogoče inicializirati Bonoba"
 
 #~ msgid "I'm now master."
 #~ msgstr "Sada sam ja glavni."
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Zvučna tema: "
-
 #~ msgid "Inactive"
 #~ msgstr "Nedejaven"
 
 #~ msgid "Is Workrave already running?"
 #~ msgstr "Da li je Workrave već pokrenut?"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Maksimalan broj upozorenja"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Način blokiranja"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Blokiraj unos i ekran"
 
 #, fuzzy
 #~ msgid "Make sure that the RECORD extension is enabled in the X server."
@@ -1717,10 +1753,6 @@ msgstr "%s%d sekundi"
 
 #~ msgid "Network operation started."
 #~ msgstr "Započet rad na mreži."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Postavi merače jedan do drugoga"
 
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1744,10 +1776,6 @@ msgstr "%s%d sekundi"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Ovaj program služi da pomogne pri prevenciji i oporavku od povreda koje nastaju pri učestalom ponavljanju istih radnji. (RSI)"
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Prikaži upozorenje pre odmora"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1788,23 +1816,11 @@ msgstr "%s%d sekundi"
 #~ msgstr "Pokaži _dnevnik"
 
 #, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Pokaži prozor statusa"
-
-#, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "Tiho čez %s"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Završi vežbe"
-
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Zaustavi merač za vrijeme neaktivnosti"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Fabrička podešavanja"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1812,10 +1828,6 @@ msgstr "%s%d sekundi"
 #~ msgstr ""
 #~ "Ova lista sadrži popis servera na koje se workrave povezuje prilikom pokretanja.\n"
 #~ "Kliknite na ime servera ili broj porta da izmenite podatke. "
-
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Zvučna tema: "
 
 #, fuzzy
 #~ msgid ""
@@ -1827,27 +1839,11 @@ msgstr "%s%d sekundi"
 #~ "od računalnika. Nekaj minut hodite naokrog, \n"
 #~ "razgibajte se in se sprostite."
 
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Vreme za mikro pauzu?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Prikaz"
-
 #~ msgid "Too many alias levels for a locale, may indicate a loop"
 #~ msgstr "Preveč stopenj vzdevkov za locale, lahko kaže na zanko"
 
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Korisničko sučelje"
-
 #~ msgid "Username:"
 #~ msgstr "Korisničko ime:"
-
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "Program je u tihom režimu. Nikakvi prozori upozorenja neće biti prikazivani."
 
 #~ msgid "Workrave failed to start"
 #~ msgstr "Workrave se nije pokrenuo"

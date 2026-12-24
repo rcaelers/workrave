@@ -381,9 +381,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Konec vaje"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -837,7 +836,6 @@ msgid "Volume"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Zvok"
 
@@ -1505,6 +1503,94 @@ msgstr "%s%d:%02d minut"
 msgid "%s%d seconds"
 msgstr "%s%d sekund"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Uporabniški vmesnik"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Pokaži"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Postavi odmor in počitek na isto mesto"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Postavi počitek in dnevno omejitev na isto mesto"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Takt"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Pokaži statusno okno"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Pokaži"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Onemogoči vnos in zaslon"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Opozori preden prekineš"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Največ pozivov"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Zvok"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Zvok"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Način zaklepanja"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Dejavnost"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Čas za odmor?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Vaje"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Vaje"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Rabite počitek ..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Brez zvoka"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Prebrskaj zgodovino"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Postavi ure eno k drugi"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Postavi vse ure na isto mesto"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Odmor čez %s"
@@ -1531,16 +1617,8 @@ msgstr "%s%d sekund"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Za odjemalca %s je zahteva po statusu gospodarja potrjena"
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Dejavnost"
-
 #~ msgid "Advanced"
 #~ msgstr "Napredno"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Postavi vse ure na isto mesto"
 
 #, fuzzy
 #~ msgid "An exception occurred '%s'"
@@ -1612,16 +1690,8 @@ msgstr "%s%d sekund"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Ni mogoče omogočiti omrežnih dejavnosti."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Takt"
-
 #~ msgid "Daily usage"
 #~ msgstr "Dnevna uporaba"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Prebrskaj zgodovino"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Omrežne operacije so nemogočene."
@@ -1634,16 +1704,8 @@ msgstr "%s%d sekund"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Prekinjam povezavo %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Pokaži"
-
 #~ msgid "Enable networking"
 #~ msgstr "Omogoči omrežje"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Brez zvoka"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1651,18 +1713,6 @@ msgstr "%s%d sekund"
 #~ msgstr ""
 #~ "Vpišite ime in številko vrat gostitelja na omrežju\n"
 #~ "s katerim se želite povezati."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Vaje"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Postavi odmor in počitek na isto mesto"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Postavi počitek in dnevno omejitev na isto mesto"
 
 #~ msgid "Host name"
 #~ msgstr "Ime gostitelja"
@@ -1673,34 +1723,14 @@ msgstr "%s%d sekund"
 #~ msgid "Hosts"
 #~ msgstr "Gostitelji"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Rabite počitek ..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Ni mogoče inicializirati Bonoba"
 
 #~ msgid "I'm now master."
 #~ msgstr "Jaz sem zdaj gospodar."
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Zvok"
-
 #~ msgid "Inactive"
 #~ msgstr "Nedejaven"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Največ pozivov"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Način zaklepanja"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Onemogoči vnos in zaslon"
 
 #, fuzzy
 #~ msgid "Mode"
@@ -1717,10 +1747,6 @@ msgstr "%s%d sekund"
 
 #~ msgid "Network operation started."
 #~ msgstr "Omrežne operacije so začele."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Postavi ure eno k drugi"
 
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1745,10 +1771,6 @@ msgstr "%s%d sekund"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Ta program pomaga pri preprečevanju in zdravljenju sindroma RSI"
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Opozori preden prekineš"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1790,16 +1812,8 @@ msgstr "%s%d sekund"
 #~ msgstr "Pokaži _dnevnik"
 
 #, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Pokaži statusno okno"
-
-#, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "Tiho čez %s"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Vaje"
 
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Ustavi uro ko ni dejavnosti"
@@ -1812,10 +1826,6 @@ msgstr "%s%d sekund"
 #~ "Če jih želite spremeniti kliknite na ime gostitelja ali na njegova vrata."
 
 #, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Zvok"
-
-#, fuzzy
 #~ msgid ""
 #~ "This is your natural rest break. Make sure you stand up and\n"
 #~ "walk away from your computer on a regular basis. Just\n"
@@ -1825,20 +1835,8 @@ msgstr "%s%d sekund"
 #~ "od računalnika. Nekaj minut hodite naokrog, \n"
 #~ "razgibajte se in se sprostite."
 
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Čas za odmor?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Pokaži"
-
 #~ msgid "Too many alias levels for a locale, may indicate a loop"
 #~ msgstr "Preveč stopenj vzdevkov za locale, lahko kaže na zanko"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Uporabniški vmesnik"
 
 #~ msgid "Username:"
 #~ msgstr "Uporabnik:"

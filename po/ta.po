@@ -383,7 +383,6 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
 msgstr "சேனலை வெளியிடு"
 
@@ -396,7 +395,6 @@ msgid "Proxy"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:274
-#, fuzzy
 msgid "Check for _updates"
 msgstr "புதுப்பிப்புகளை சரிபார்க்கவும்"
 
@@ -730,7 +728,6 @@ msgid "(font not available)"
 msgstr "(எழுத்துரு கிடைக்கவில்லை)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "மொழி"
 
@@ -763,7 +760,6 @@ msgid "Workrave can use its GNOME Shell extension to enhance its integration wit
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:242
-#, fuzzy
 msgid "Icon Theme"
 msgstr "சின்னம் கருப்பொருள்"
 
@@ -832,7 +828,6 @@ msgid "Volume"
 msgstr "ஒலிஅளவு"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "ஒலி"
 
@@ -851,7 +846,6 @@ msgid "Sound Events"
 msgstr "ஒலி நிகழ்வுகள்"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "ஒலி கருப்பொருள்"
 
@@ -1544,6 +1538,130 @@ msgstr "%s%d:%02d நிமிடங்கள்"
 msgid "%s%d seconds"
 msgstr "%s%d வினாடிகள்"
 
+#, fuzzy
+#~ msgid "gRPC transport"
+#~ msgstr "விபத்து அறிக்கை"
+
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "பயனர் இடைமுகம்"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "காட்சி"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "நுண்-இடைவேளை மற்றும் ஓய்வு இடைவெளியை ஒரே இடத்தில் வைக்கவும்"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "ஓய்வு இடைவேளை மற்றும் அன்றாட வரம்பின் போது ஒலிகளை முடக்கு"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "சுழற்சி நேரம்"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "நிலை சின்னத்தைக் காட்டு"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "காட்சி"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "உள்ளீடு மற்றும் திரையைத் தடு"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "இடைவேளைக்கு முன் கேட்கவும்"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "அதிகபட்ச எண்ணிக்கையிலான தூண்டுதல்கள்"
+
+#, fuzzy
+#~ msgid "Enable shutting down the computer from the daily limit screen"
+#~ msgstr "ஓய்வு திரையில் இருந்து கணினியை மூடுவதை இயக்கு"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "சின்னம் கருப்பொருள்"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "கணினி இயல்புநிலை"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "சின்னம் கருப்பொருள்"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "தடுப்பு முறை"
+
+#, fuzzy
+#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
+#~ msgstr "வழிநிலத்தில் X11 ஐ கட்டாயப்படுத்தவும் (பணிவெறியின் மறுதொடக்கம் தேவை)"
+
+#, fuzzy
+#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
+#~ msgstr "பணிவெறி அமைதியான பயன்முறையில் உள்ளது. இடைவேளை சாளரங்கள் தோன்றாது."
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "செயல்பாடு"
+
+#, fuzzy
+#~ msgid "Debug"
+#~ msgstr "பிழைத்திருத்த பதிவு"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "நுண்-இடைவேளைக்கான நேரமா?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "பயிற்சிகள்"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "பயிற்சிகளை முடிக்கவும்"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "உங்களுக்கு ஓய்வு இடைவேளை தேவை..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "ஒலிகள் இல்லை"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "அனைத்து புள்ளிவிவர வரலாற்றையும் நீக்கு"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "காலங்காட்டிகளை ஒன்றன்பின் ஒன்றாக வைக்கவும்"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "அனைத்து காலங்காட்டிகளையும் ஒரே இடத்தில் வைக்கவும்"
+
+#, fuzzy
+#~ msgid "Skip this version"
+#~ msgstr "இந்த பதிப்பை தவிர் (_S)"
+
+#, fuzzy
+#~ msgid "Remind me later"
+#~ msgstr "பின்னர் எனக்கு நினைவூட்டு"
+
+#, fuzzy
+#~ msgid "Install update"
+#~ msgstr "புதுப்பிப்பை நிறுவவும்"
+
 #~ msgid "?"
 #~ msgstr "?"
 
@@ -1555,9 +1673,24 @@ msgstr "%s%d வினாடிகள்"
 #~ msgid "Disappears in %s"
 #~ msgstr "%s இல் மறைந்துவிடும்"
 
+#~ msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
+#~ msgstr "இந்த செயலிழப்பு அறிக்கை செயலிழந்த போது, பணிவெறி நிலை பற்றிய தொழில்நுட்ப தகவல்களையும் கொண்டுள்ளது என்பதை நினைவில் கொள்ளவும்."
+
 #, c-format
 #~ msgid "Silent in %s"
 #~ msgstr "%s இல் அமைதி"
+
+# msgid ""
+# "The files containing your statistics history could not be deleted. Try "
+# "again?"
+# msgstr ""
+# "உங்கள் புள்ளிவிவர வரலாற்றைக் கொண்ட கோப்புகளை நீக்க முடியவில்லை. மீண்டும் "
+# "முயற்சிக்கிறீர்களா?"
+#~ msgid "The following logging will be attached to the crash report:"
+#~ msgstr "பின்வரும் பதிவு செயலிழப்பு அறிக்கையுடன் இணைக்கப்படும்:"
+
+#~ msgid "Workrave has crashed."
+#~ msgstr "பணிவெறி செயலிழந்தது."
 
 #, c-format
 #~ msgid "%s, from %s to %s"
@@ -1573,16 +1706,8 @@ msgstr "%s%d வினாடிகள்"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "கிளையன்ட் %s இலிருந்து முதன்மை கோரிக்கையை ஒப்புக்கொள்கிறது."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "செயல்பாடு"
-
 #~ msgid "Advanced"
 #~ msgstr "மேம்பட்ட"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "அனைத்து காலங்காட்டிகளையும் ஒரே இடத்தில் வைக்கவும்"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "உள்வரும் இணைப்புகளை அனுமதி"
@@ -1649,20 +1774,8 @@ msgstr "%s%d வினாடிகள்"
 #~ msgid "Could not enable network operation."
 #~ msgstr "இணைய செயல்பாட்டை இயக்க முடியவில்லை."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "சுழற்சி நேரம்"
-
 #~ msgid "Daily usage"
 #~ msgstr "அன்றாட பயன்பாடு"
-
-#, fuzzy
-#~ msgid "Debug"
-#~ msgstr "பிழைத்திருத்த பதிவு"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "அனைத்து புள்ளிவிவர வரலாற்றையும் நீக்கு"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "இணைய செயல்பாட்டை முடக்குகிறது."
@@ -1674,20 +1787,8 @@ msgstr "%s%d வினாடிகள்"
 #~ msgid "Disconnecting %s"
 #~ msgstr "%sஐ துண்டிக்கிறது"
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "காட்சி"
-
 #~ msgid "Enable networking"
 #~ msgstr "நெட்வொர்க்கிங் இயக்கு"
-
-#, fuzzy
-#~ msgid "Enable shutting down the computer from the daily limit screen"
-#~ msgstr "ஓய்வு திரையில் இருந்து கணினியை மூடுவதை இயக்கு"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "ஒலிகள் இல்லை"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1695,18 +1796,6 @@ msgstr "%s%d வினாடிகள்"
 #~ msgstr ""
 #~ "கணினியின் புரவலன் பெயர் மற்றும் துறைமுகம் எண்ணை உள்ளிடவும்\n"
 #~ " நெட்வொர்க்கில் நீங்கள் இணைக்க விரும்புகிறீர்கள்."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "பயிற்சிகள்"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "நுண்-இடைவேளை மற்றும் ஓய்வு இடைவெளியை ஒரே இடத்தில் வைக்கவும்"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "ஓய்வு இடைவேளை மற்றும் அன்றாட வரம்பின் போது ஒலிகளை முடக்கு"
 
 #~ msgid "Host name"
 #~ msgstr "புரவலன் பெயர்"
@@ -1717,35 +1806,11 @@ msgstr "%s%d வினாடிகள்"
 #~ msgid "Hosts"
 #~ msgstr "ஓச்ட்கள்"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "உங்களுக்கு ஓய்வு இடைவேளை தேவை..."
-
 #~ msgid "I'm now master."
 #~ msgstr "நான் இப்போது மாஸ்டர்."
 
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "சின்னம் கருப்பொருள்"
-
-#, fuzzy
-#~ msgid "Install update"
-#~ msgstr "புதுப்பிப்பை நிறுவவும்"
-
 #~ msgid "Is Workrave already running?"
 #~ msgstr "பணிவெறி இயங்குகிறதா?"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "அதிகபட்ச எண்ணிக்கையிலான தூண்டுதல்கள்"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "தடுப்பு முறை"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "உள்ளீடு மற்றும் திரையைத் தடு"
 
 #~ msgid "Look at the upper left corner of the outside border of your monitor. Follow the border slowly to the upper right corner. Continue to the next corneruntil you got around it two times. Then, reverse the exercise."
 #~ msgstr "உங்கள் கண்காணியின் வெளிப்புற எல்லையின் மேல் இடது மூலையைப் பார்க்கவும். எல்லையை மெதுவாக மேல் வலது மூலையில் பின்தொடரவும். அடுத்த மூலைக்குச் செல்லவும், நீங்கள் அதை இரண்டு முறை சுற்றி வரும் வரை. பிறகு, உடற்பயிற்சியைத் திருப்பவும்."
@@ -1762,16 +1827,9 @@ msgstr "%s%d வினாடிகள்"
 #~ msgid "Network operation started."
 #~ msgstr "நெட்வொர்க் செயல்பாடு தொடங்கியது."
 
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "காலங்காட்டிகளை ஒன்றன்பின் ஒன்றாக வைக்கவும்"
-
 #, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "முதன்மை அல்லாத கிளையன்ட் %s நிராகரிக்கப்பட்ட முதன்மை கோரிக்கை."
-
-#~ msgid "Note that this crash report also contains technical information about the state of Workrave when it crashed."
-#~ msgstr "இந்த செயலிழப்பு அறிக்கை செயலிழந்த போது, பணிவெறி நிலை பற்றிய தொழில்நுட்ப தகவல்களையும் கொண்டுள்ளது என்பதை நினைவில் கொள்ளவும்."
 
 #~ msgid "Password:"
 #~ msgstr "கடவுச்சொல்:"
@@ -1784,10 +1842,6 @@ msgstr "%s%d வினாடிகள்"
 
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "மீமீதிகாயத்தின் மீட்பு மற்றும் தடுப்புக்கு உதவும் திட்டம்"
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "இடைவேளைக்கு முன் கேட்கவும்"
 
 #~ msgid "Quit"
 #~ msgstr "வெளியேறு"
@@ -1809,10 +1863,6 @@ msgstr "%s%d வினாடிகள்"
 #~ msgid "Rejecting master request from client %s."
 #~ msgstr "கிளையன்ட் %s இலிருந்து முதன்மை கோரிக்கையை நிராகரிக்கிறது."
 
-#, fuzzy
-#~ msgid "Remind me later"
-#~ msgstr "பின்னர் எனக்கு நினைவூட்டு"
-
 #, c-format
 #~ msgid "Removing client %s."
 #~ msgstr "கிளையன்ட் %s ஐ நீக்குகிறது."
@@ -1821,28 +1871,8 @@ msgstr "%s%d வினாடிகள்"
 #~ msgid "Requesting master status from %s."
 #~ msgstr "%s இலிருந்து முதன்மை நிலையைக் கோருகிறது."
 
-#, fuzzy
-#~ msgid "Runs Workrave under XWayland instead of native Wayland. Requires a restart of Workrave."
-#~ msgstr "வழிநிலத்தில் X11 ஐ கட்டாயப்படுத்தவும் (பணிவெறியின் மறுதொடக்கம் தேவை)"
-
 #~ msgid "Server settings"
 #~ msgstr "சேவையக அமைப்புகள்"
-
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "நிலை சின்னத்தைக் காட்டு"
-
-#, fuzzy
-#~ msgid "Skip this version"
-#~ msgstr "இந்த பதிப்பை தவிர் (_S)"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "பயிற்சிகளை முடிக்கவும்"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "கணினி இயல்புநிலை"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1851,46 +1881,14 @@ msgstr "%s%d வினாடிகள்"
 #~ "பின்வரும் பட்டியல், வொர்க்ரேவ் இணைக்கும் புரவலர்களைக் குறிப்பிடுகிறது\n"
 #~ " தொடக்க. திருத்த புரவலன் பெயர் அல்லது துறைமுகம் எண்ணைக் சொடுக்கு செய்க."
 
-# msgid ""
-# "The files containing your statistics history could not be deleted. Try "
-# "again?"
-# msgstr ""
-# "உங்கள் புள்ளிவிவர வரலாற்றைக் கொண்ட கோப்புகளை நீக்க முடியவில்லை. மீண்டும் "
-# "முயற்சிக்கிறீர்களா?"
-#~ msgid "The following logging will be attached to the crash report:"
-#~ msgstr "பின்வரும் பதிவு செயலிழப்பு அறிக்கையுடன் இணைக்கப்படும்:"
-
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "சின்னம் கருப்பொருள்"
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "நுண்-இடைவேளைக்கான நேரமா?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "காட்சி"
-
 #~ msgid "Use dark theme"
 #~ msgstr "இருண்ட கருப்பொருள் பயன்படுத்து"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "பயனர் இடைமுகம்"
 
 #~ msgid "Username:"
 #~ msgstr "பயனர்பெயர்:"
 
-#, fuzzy
-#~ msgid "When on, micro-breaks behave as if Workrave were in quiet mode: no break windows will appear."
-#~ msgstr "பணிவெறி அமைதியான பயன்முறையில் உள்ளது. இடைவேளை சாளரங்கள் தோன்றாது."
-
 #~ msgid "Workrave failed to start"
 #~ msgstr "பணிவெறி தொடங்குவதில் தோல்வியடைந்தது"
-
-#~ msgid "Workrave has crashed."
-#~ msgstr "பணிவெறி செயலிழந்தது."
 
 #~ msgid "_About..."
 #~ msgstr "பற்றி..."
@@ -1909,7 +1907,3 @@ msgstr "%s%d வினாடிகள்"
 
 #~ msgid "_Reconnect"
 #~ msgstr "மீண்டும் இணைக்கவும்"
-
-#, fuzzy
-#~ msgid "gRPC transport"
-#~ msgstr "விபத்து அறிக்கை"

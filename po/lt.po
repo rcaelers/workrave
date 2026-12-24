@@ -382,9 +382,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Pratimas baigtas"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -844,7 +843,6 @@ msgstr ""
 
 #  panel->add(*start_in_tray_cb);
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Garsas"
 
@@ -1518,6 +1516,100 @@ msgstr "%s%d:%02d minutės"
 msgid "%s%d seconds"
 msgstr "%s%d sekundės"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Vartotojo sąsaja"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Rodyti"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Patalpinti mikro-pertraukėlę ir poilsio pertrauką į vieną vietą"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Patalpinti poilsio pertrauka ir dienos limitą į vieną vietą"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Ciklo laikas"
+
+#, fuzzy
+#~ msgid "Translators"
+#~ msgstr "Išver_tė"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Rodyti būsenos langą"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Rodyti"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Užblokutoi įvestį ir ekraną"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Paklausti prieš pertraukiant"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Didžiausias užklausų skaičius"
+
+#  panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Garsas"
+
+#  panel->add(*start_in_tray_cb);
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Garsas"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Blokavimo režimas"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Aktyvumas"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Laikas mikro-pertraukėlei?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Pratimai"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Pratimai"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Tau reikia poilsio pertraukos..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Be garsų"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Naršyti istoriją"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Patalpinti laikmačius šalia"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Patalpinti visus laikmačius į vieną vietą"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Pertauka po %s"
@@ -1543,16 +1635,8 @@ msgstr "%s%d sekundės"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Patvirtiname šeiminko prašyma iš kliento %s."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Aktyvumas"
-
 #~ msgid "Advanced"
 #~ msgstr "Išsamiau"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Patalpinti visus laikmačius į vieną vietą"
 
 #~ msgid "Cannot resolve my own hostname. Deactivating distribution."
 #~ msgstr "Negaliu išspręsti savo kompiuterio vardo. Išjungiu platinimą."
@@ -1631,16 +1715,8 @@ msgstr "%s%d sekundės"
 #~ msgid "Credits"
 #~ msgstr "Padėkos"
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Ciklo laikas"
-
 #~ msgid "Daily usage"
 #~ msgstr "Kasdieninis vartojimas"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Naršyti istoriją"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Išjungiamas tinklo veiksnumas."
@@ -1654,16 +1730,8 @@ msgstr "%s%d sekundės"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Atjungiame %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Rodyti"
-
 #~ msgid "Enable networking"
 #~ msgstr "Įjungti tinklo palaikymą"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Be garsų"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1672,20 +1740,8 @@ msgstr "%s%d sekundės"
 #~ "Įveskite vardą ir prievado numerį to kompiuterio, \n"
 #~ "prie kurio tu nori jungtis."
 
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Pratimai"
-
 #~ msgid "Go stand face to a wall (or something) and put your hands at shoulder height against it with your elbows slightly bended. Push your body to the wall, without changing the angle of your elbows. Then push your body back from the wall again without changing the angle of the elbows."
 #~ msgstr "Atistok veidu į sieną (ar kažką panašaus) ir padėk savo delnus ant sienos pečių lygyje taip, jog tavo alkūnės būtų truputį sulenktos. Pristumk savo kūną prie sienos nekeisdamas alkūnių kampo. Tada atsistumk nuo sienos taipogi nekeisdamas alkūnių kampo."
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Patalpinti mikro-pertraukėlę ir poilsio pertrauką į vieną vietą"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Patalpinti poilsio pertrauka ir dienos limitą į vieną vietą"
 
 #~ msgid "Host name"
 #~ msgstr "Kompiuterio vardas"
@@ -1696,10 +1752,6 @@ msgstr "%s%d sekundės"
 #~ msgid "Hosts"
 #~ msgstr "Kompiuteriai"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Tau reikia poilsio pertraukos..."
-
 #~ msgid "I could not initialize Bonobo"
 #~ msgstr "Nepavyko inicializuoti Bonobo"
 
@@ -1707,28 +1759,11 @@ msgstr "%s%d sekundės"
 #~ msgid "I'm now master."
 #~ msgstr "Aš dabar esu šeiminkas."
 
-#  panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Garsas"
-
 #~ msgid "Inactive"
 #~ msgstr "Neaktyvus"
 
 #~ msgid "Keep your head straight and your lower jaw parallel to the floor. Move your head back (making a double chin). Keep this 2 seconds and relax. Move your head the same way forward, keep this 2 seconds and relax again."
 #~ msgstr "Laikyk savo galvą tiesiai ir apatinį  žandikaulį parareliai su grindimis. Atlošk galvą atgal (padarydamas dvigubą smakrą). Pabūk šioje pozoje 2 sekundes ir atsipalaiduok. Taip pat nulenk galvą į priekį, pabūk taip 2 sekundes ir vėl atsipalaiduok."
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Didžiausias užklausų skaičius"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Blokavimo režimas"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Užblokutoi įvestį ir ekraną"
 
 #  Mode menu item
 #, fuzzy
@@ -1753,10 +1788,6 @@ msgstr "%s%d sekundės"
 #~ msgid "Network operation started."
 #~ msgstr "Tinklo veiksnumas įjungtas."
 
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Patalpinti laikmačius šalia"
-
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
 #~ msgstr "Klientas %s, kuris nėra šeiminkas, atmetė šeiminko prašymą."
@@ -1780,10 +1811,6 @@ msgstr "%s%d sekundės"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "Ši programa padeda išvengti ir atsistatyti po Pakartotinės Jėgos Žalos (RSI)."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Paklausti prieš pertraukiant"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1832,10 +1859,6 @@ msgstr "%s%d sekundės"
 #~ msgid "Show _log"
 #~ msgstr "Parodyti žurna_lą"
 
-#, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Rodyti būsenos langą"
-
 #~ msgid "Stand by your desk and place both your palms on the desk with the fingers pointing toward your body. Gently stretch your wrists and lower arms."
 #~ msgstr "Atsistok šalia stalo ir padėk abu delnus ant jo paviršiaus taip, jog pirštai rodytų į tave. Švelniai įtempk savo riešus ir apatines rankų dalis."
 
@@ -1846,10 +1869,6 @@ msgstr "%s%d sekundės"
 #, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "Tylus po %s"
-
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Pratimai"
 
 #~ msgid "Stretch your back"
 #~ msgstr "Įtempk savo nugarą"
@@ -1865,11 +1884,6 @@ msgstr "%s%d sekundės"
 #~ "starto. Spragtelkite pele ant kompiuterio vardo arba prievado numerio,\n"
 #~ "jog redaguotumėte įrašą."
 
-#  panel->add(*start_in_tray_cb);
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Garsas"
-
 #, fuzzy
 #~ msgid ""
 #~ "This is your natural rest break. Make sure you stand up and\n"
@@ -1879,22 +1893,6 @@ msgstr "%s%d sekundės"
 #~ "Tai tavo poilsio pertrauka. Atsistok ir nueik nuo kompiuterio\n"
 #~ "kuriam laiko tarpui. Tiesiog pasivaikščiok kelias minutes, \n"
 #~ "pasiražyk ir atsipalaiduok."
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Laikas mikro-pertraukėlei?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Rodyti"
-
-#, fuzzy
-#~ msgid "Translators"
-#~ msgstr "Išver_tė"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Vartotojo sąsaja"
 
 #~ msgid "Username:"
 #~ msgstr "Vartotojo vardas:"

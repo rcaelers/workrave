@@ -380,9 +380,8 @@ msgid "Get updates as soon as they are available"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:246
-#, fuzzy
 msgid "Release channel"
-msgstr "Harjutuse muutus"
+msgstr ""
 
 #: ui/app/toolkits/gtkmm/AutoUpdater.cc:254
 msgid "Proxy Type"
@@ -729,7 +728,6 @@ msgid "(font not available)"
 msgstr "(kirjastiil pole saadaval)"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:175
-#, fuzzy
 msgid "Language"
 msgstr "Keel"
 
@@ -832,7 +830,6 @@ msgid "Volume"
 msgstr "Helitugevus"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
-#, fuzzy
 msgid "Sound"
 msgstr "Heli"
 
@@ -852,7 +849,6 @@ msgid "Sound Events"
 msgstr "Heli Toimingud"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:115
-#, fuzzy
 msgid "Sound theme"
 msgstr "Helitaust"
 
@@ -1499,6 +1495,98 @@ msgstr "%s%d:%02d"
 msgid "%s%d seconds"
 msgstr "%s%d"
 
+#, fuzzy
+#~ msgid "Use the Sanctuary interface"
+#~ msgstr "Kasutajaliides"
+
+#, fuzzy
+#~ msgid "Timer display style"
+#~ msgstr "Ekraan"
+
+#, fuzzy
+#~ msgid "Group micro-break and rest break"
+#~ msgstr "Paiguta lühipaus ja puhkepaus ühte kohta"
+
+#, fuzzy
+#~ msgid "Group rest break and daily limit"
+#~ msgstr "Paiguta puhkepaus ja päevalimiit ühte kohta"
+
+#, fuzzy
+#~ msgid "Cycle time (seconds)"
+#~ msgstr "Tsükli aeg"
+
+#, fuzzy
+#~ msgid "Show status applet"
+#~ msgstr "Näita oleku akent"
+
+#, fuzzy
+#~ msgid "Display style"
+#~ msgstr "Ekraan"
+
+#, fuzzy
+#~ msgid "Lock screen"
+#~ msgstr "Blokeeri sisendid ja ekraan"
+
+#, fuzzy
+#~ msgid "Prompt before enforcing limit"
+#~ msgstr "Küsi luba enne pausi"
+
+#, fuzzy
+#~ msgid "Limit number of prompts"
+#~ msgstr "Küsimise maksimaalne arv"
+
+#, fuzzy
+#~ msgid "Theme"
+#~ msgstr "Helitaust"
+
+#, fuzzy
+#~ msgid "System"
+#~ msgstr "Süsteemi algseadistus"
+
+#, fuzzy
+#~ msgid "Icon theme"
+#~ msgstr "Helitaust"
+
+#, fuzzy
+#~ msgid "Lock method"
+#~ msgstr "Blokeerimise moodus"
+
+#, fuzzy
+#~ msgid "Activity detection"
+#~ msgstr "Tegevus"
+
+#, fuzzy
+#~ msgid "Time for a break?"
+#~ msgstr "Aeg teha lühipaus?"
+
+#, fuzzy
+#~ msgid "Exercise"
+#~ msgstr "Harjutused"
+
+#, fuzzy
+#~ msgid "Stop exercises"
+#~ msgstr "Lõpeta harjutused"
+
+#, fuzzy
+#~ msgid "How long each rest break lasts."
+#~ msgstr "Sa vajad puhkepausi..."
+
+#, fuzzy
+#~ msgid "Enable sounds"
+#~ msgstr "Helide väljalülitamine"
+
+#, fuzzy
+#~ msgid "Delete history"
+#~ msgstr "Sirvimise ajalugu"
+
+#, fuzzy
+#~ msgid "Next to each other"
+#~ msgstr "Paiguta taimerid üksteise lähedale"
+
+#, fuzzy
+#~ msgid "All in one slot"
+#~ msgstr "Paiguta kõik taimerid ühte kohta"
+
 #, c-format
 #~ msgid "Break in %s"
 #~ msgstr "Paus %s jooksul"
@@ -1521,16 +1609,8 @@ msgstr "%s%d"
 #~ msgid "Acknowledging master request from client %s."
 #~ msgstr "Kliendi %s juhi staatuse küsimise teadvustamine."
 
-#, fuzzy
-#~ msgid "Activity detection"
-#~ msgstr "Tegevus"
-
 #~ msgid "Advanced"
 #~ msgstr "Muud"
-
-#, fuzzy
-#~ msgid "All in one slot"
-#~ msgstr "Paiguta kõik taimerid ühte kohta"
 
 #~ msgid "Allow incoming connections"
 #~ msgstr "Luba sissetulevad ühendused"
@@ -1601,16 +1681,8 @@ msgstr "%s%d"
 #~ msgid "Could not enable network operation."
 #~ msgstr "Võrguoperatsiooni polnud võimalik käivitada."
 
-#, fuzzy
-#~ msgid "Cycle time (seconds)"
-#~ msgstr "Tsükli aeg"
-
 #~ msgid "Daily usage"
 #~ msgstr "Päevane kasutus"
-
-#, fuzzy
-#~ msgid "Delete history"
-#~ msgstr "Sirvimise ajalugu"
 
 #~ msgid "Disabling network operation."
 #~ msgstr "Võrguoperatsiooni väljalülitamine."
@@ -1623,16 +1695,8 @@ msgstr "%s%d"
 #~ msgid "Disconnecting %s"
 #~ msgstr "Ühenduse katkestamine %s."
 
-#, fuzzy
-#~ msgid "Display style"
-#~ msgstr "Ekraan"
-
 #~ msgid "Enable networking"
 #~ msgstr "Luba võrguliiklus"
-
-#, fuzzy
-#~ msgid "Enable sounds"
-#~ msgstr "Helide väljalülitamine"
 
 #~ msgid ""
 #~ "Enter the host name and port number of a computer\n"
@@ -1640,18 +1704,6 @@ msgstr "%s%d"
 #~ msgstr ""
 #~ "Sisesta masina nimi ja pordi number\n"
 #~ "kuhu sa soovid ühenduda."
-
-#, fuzzy
-#~ msgid "Exercise"
-#~ msgstr "Harjutused"
-
-#, fuzzy
-#~ msgid "Group micro-break and rest break"
-#~ msgstr "Paiguta lühipaus ja puhkepaus ühte kohta"
-
-#, fuzzy
-#~ msgid "Group rest break and daily limit"
-#~ msgstr "Paiguta puhkepaus ja päevalimiit ühte kohta"
 
 #~ msgid "Host name"
 #~ msgstr "Masina nimi"
@@ -1662,28 +1714,8 @@ msgstr "%s%d"
 #~ msgid "Hosts"
 #~ msgstr "Masinad"
 
-#, fuzzy
-#~ msgid "How long each rest break lasts."
-#~ msgstr "Sa vajad puhkepausi..."
-
 #~ msgid "I'm now master."
 #~ msgstr "Ma olen nüüd juht."
-
-#, fuzzy
-#~ msgid "Icon theme"
-#~ msgstr "Helitaust"
-
-#, fuzzy
-#~ msgid "Limit number of prompts"
-#~ msgstr "Küsimise maksimaalne arv"
-
-#, fuzzy
-#~ msgid "Lock method"
-#~ msgstr "Blokeerimise moodus"
-
-#, fuzzy
-#~ msgid "Lock screen"
-#~ msgstr "Blokeeri sisendid ja ekraan"
 
 #, fuzzy
 #~ msgid "Mode"
@@ -1700,10 +1732,6 @@ msgstr "%s%d"
 
 #~ msgid "Network operation started."
 #~ msgstr "Võrguoperatsioon on alustatud."
-
-#, fuzzy
-#~ msgid "Next to each other"
-#~ msgstr "Paiguta taimerid üksteise lähedale"
 
 #, fuzzy, c-format
 #~ msgid "Non-master client %s rejected master request."
@@ -1728,10 +1756,6 @@ msgstr "%s%d"
 #, fuzzy
 #~ msgid "Program that assists in the recovery and prevention of RSI"
 #~ msgstr "See programm aitab hoiduda ja taastuda ülekoormusvigastustest (RSI)."
-
-#, fuzzy
-#~ msgid "Prompt before enforcing limit"
-#~ msgstr "Küsi luba enne pausi"
 
 #, fuzzy
 #~ msgid "Quit"
@@ -1773,23 +1797,11 @@ msgstr "%s%d"
 #~ msgstr "Näita logi"
 
 #, fuzzy
-#~ msgid "Show status applet"
-#~ msgstr "Näita oleku akent"
-
-#, fuzzy
 #~ msgid "Starting %s"
 #~ msgstr "Vaikne %s pärast"
 
-#, fuzzy
-#~ msgid "Stop exercises"
-#~ msgstr "Lõpeta harjutused"
-
 #~ msgid "Suspend timer when inactive"
 #~ msgstr "Peata taimer kui arvuti pole kasutuses"
-
-#, fuzzy
-#~ msgid "System"
-#~ msgstr "Süsteemi algseadistus"
 
 #~ msgid ""
 #~ "The following list specifies the hosts that Workrave connects to on\n"
@@ -1797,10 +1809,6 @@ msgstr "%s%d"
 #~ msgstr ""
 #~ "Järgmine nimekiri määrab masinad kuhu Workrave ühendub\n"
 #~ "üles startides. Muutmiseks klõpsa masina nimel või pordil."
-
-#, fuzzy
-#~ msgid "Theme"
-#~ msgstr "Helitaust"
 
 #, fuzzy
 #~ msgid ""
@@ -1811,18 +1819,6 @@ msgstr "%s%d"
 #~ "Su puhkepaus on käes. Tõuse üles ja \n"
 #~ "jaluta oma arvutist eemale. Lihtsalt \n"
 #~ "liigu ringi mõned minutid, tee venitusi ja lõdvestu."
-
-#, fuzzy
-#~ msgid "Time for a break?"
-#~ msgstr "Aeg teha lühipaus?"
-
-#, fuzzy
-#~ msgid "Timer display style"
-#~ msgstr "Ekraan"
-
-#, fuzzy
-#~ msgid "Use the Sanctuary interface"
-#~ msgstr "Kasutajaliides"
 
 #~ msgid "Username:"
 #~ msgstr "Kasutajanimi:"
