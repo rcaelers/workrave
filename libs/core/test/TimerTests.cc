@@ -90,9 +90,9 @@ public:
     return timer;
   }
 
-  void tick(bool active)
+  void tick(bool active) const
   {
-    TimerInfo info;
+    TimerInfo info{};
     info.event = TIMER_EVENT_NONE;
     info.idle_time = 0;
     info.elapsed_time = 0;
@@ -102,13 +102,13 @@ public:
     sim->current_time += 1000000;
   }
 
-  void tick(bool active, int seconds, const std::function<void(int count)> &check_func)
+  void tick(bool active, int seconds, const std::function<void(int count)> &check_func) const
   {
     for (int i = 0; i < seconds; i++)
       {
         try
           {
-            TimerInfo info;
+            TimerInfo info{};
             info.event = TIMER_EVENT_NONE;
             info.idle_time = 0;
             info.elapsed_time = 0;
@@ -139,7 +139,7 @@ public:
       {
         try
           {
-            TimerInfo info;
+            TimerInfo info{};
             info.event = TIMER_EVENT_NONE;
             info.idle_time = 0;
             info.elapsed_time = 0;
@@ -1250,7 +1250,6 @@ TEST_F(TimerTest, test_timer_limit_reached_inhibit_snooze_event)
 
   timer->inhibit_snooze();
 
-  // Next: tick(true, 200, [=,this](int count, TimerEvent event) { ASSERT_EQ(event, TIMER_EVENT_NONE); });
   tick(true, 200, [](int count, TimerEvent event) {
     ASSERT_EQ(event, count == 48 ? TIMER_EVENT_LIMIT_REACHED : TIMER_EVENT_NONE);
   });

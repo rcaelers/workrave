@@ -23,7 +23,6 @@
 
 #include <boost/signals2.hpp>
 
-#include "utils/ITimeSource.hh"
 #include "utils/TimeSource.hh"
 
 #include "Timer.hh"
@@ -43,7 +42,7 @@ public:
     next = t;
   }
 
-  time_t get_next(time_t last_time)
+  time_t get_next(time_t last_time) override
   {
     if (next <= last_time)
       {
@@ -90,14 +89,14 @@ public:
     return timer;
   }
 
-  void tick(bool active)
+  void tick(bool active) const
   {
     TimeSource::sync();
     timer->process(active);
     sim->current_time += 1000000;
   }
 
-  void tick(bool active, int seconds, const std::function<void(int count)> &check_func)
+  void tick(bool active, int seconds, const std::function<void(int count)> &check_func) const
   {
     for (int i = 0; i < seconds; i++)
       {
@@ -123,7 +122,7 @@ public:
       }
   }
 
-  void tick(bool active, int seconds, const std::function<void(int count, TimerEvent event)> &check_func)
+  void tick(bool active, int seconds, const std::function<void(int count, TimerEvent event)> &check_func) const
   {
     for (int i = 0; i < seconds; i++)
       {
@@ -155,8 +154,11 @@ public:
   Timer::Ptr timer;
 };
 
-class TimerTest : public ::testing::Test, public Fixture
-{};
+class TimerTest
+  : public ::testing::Test
+  , public Fixture
+{
+};
 
 TEST_F(TimerTest, test_diagnostics_snapshot_and_stable_ticks)
 {
@@ -1036,8 +1038,7 @@ TEST_F(TimerTest, test_timer_lower_auto_reset_to_in_the_past_while_idle)
 
   tick(false, 10, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(timer->get_elapsed_time(), 0);
-    // FIXME: why 6?
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 6 + count);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 10 + count);
     ASSERT_EQ(timer->get_total_overdue_time(), 0);
     ASSERT_EQ(event, count == 0 ? TIMER_EVENT_NATURAL_RESET : TIMER_EVENT_NONE);
   });
@@ -1328,14 +1329,14 @@ TEST_F(TimerTest, test_timer_disable_when_not_over_limit_and_idle_then_enable_an
 
   tick(false, 5, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(timer->get_elapsed_time(), 50);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0); // FIXME: 5
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 4);
     ASSERT_EQ(timer->get_total_overdue_time(), 0);
     ASSERT_EQ(event, TIMER_EVENT_NONE);
   });
 
   tick(true, 100, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(timer->get_elapsed_time(), 50);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 4);
     ASSERT_EQ(timer->get_total_overdue_time(), 0);
     ASSERT_EQ(event, TIMER_EVENT_NONE);
   });
@@ -1373,23 +1374,23 @@ TEST_F(TimerTest, test_timer_disable_when_not_over_limit_and_idle_then_enable_an
   tick(false, 5, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 50);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0); // FIXME: 5
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 4);
     ASSERT_EQ(timer->get_total_overdue_time(), 0);
   });
 
   tick(true, 100, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 50);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 4);
     ASSERT_EQ(timer->get_total_overdue_time(), 0);
   });
 
   timer->enable();
 
   tick(false, 50, [=, this](int count, TimerEvent event) {
-    ASSERT_EQ(event, count == 19 ? TIMER_EVENT_NATURAL_RESET : TIMER_EVENT_NONE);
-    ASSERT_EQ(timer->get_elapsed_time(), count < 19 ? 50 : 0);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 1 + count);
+    ASSERT_EQ(event, count == 15 ? TIMER_EVENT_NATURAL_RESET : TIMER_EVENT_NONE);
+    ASSERT_EQ(timer->get_elapsed_time(), count < 15 ? 50 : 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 5 + count);
     ASSERT_EQ(timer->get_total_overdue_time(), 0);
   });
 }
@@ -1512,21 +1513,21 @@ TEST_F(TimerTest, test_timer_disable_when_over_limit_and_idle_then_enable_and_ac
   tick(false, 5, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 150);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 9);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 
   tick(true, 100, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 150);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 9);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 
   tick(false, 100, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 150);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 9);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 
@@ -1570,30 +1571,30 @@ TEST_F(TimerTest, test_timer_disable_when_over_limit_and_idle_then_enable_and_id
   tick(false, 5, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 150);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0); // FIXME: why reset?
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 9); // FIXME: why reset?
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 
   tick(true, 100, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 150);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 9);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 
   tick(false, 100, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 150);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 9);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 
   timer->enable();
 
-  tick(false, 100, [=, this](int count, TimerEvent event) {
-    ASSERT_EQ(event, count == 19 ? TIMER_EVENT_RESET : TIMER_EVENT_NONE);
-    ASSERT_EQ(timer->get_elapsed_time(), count < 19 ? 150 : 0);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 1 + count);
+  tick(false, 100, [this](int count, TimerEvent event) {
+    ASSERT_EQ(event, count == 10 ? TIMER_EVENT_RESET : TIMER_EVENT_NONE);
+    ASSERT_EQ(timer->get_elapsed_time(), count < 10 ? 150 : 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 10 + count);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 }
@@ -1847,8 +1848,6 @@ TEST_F(TimerTest, test_timer_disable_limit_while_active_and_overdue)
     ASSERT_EQ(timer->get_total_overdue_time(), 101 + count);
   });
 
-  // FIXME: first loop of 201 step incresaes overdue time by 100.
-  // FIXME: second loop incresaes overdue time by 101. Why?
   ASSERT_EQ(timer->get_total_overdue_time(), 201);
 
   timer->set_limit_enabled(false);
@@ -1926,7 +1925,7 @@ TEST_F(TimerTest, test_timer_disable_limit_when_timer_is_disabled)
   tick(true, 50, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 0);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 20);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 49);
     ASSERT_EQ(timer->get_total_overdue_time(), 0);
   });
 
@@ -1988,8 +1987,7 @@ TEST_F(TimerTest, test_timer_toggle_auto_reset__enable_after_reset)
   tick(false, 5, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, count == 0 ? TIMER_EVENT_RESET : TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 0);
-    // FIXME: why is this set to 20 instead of 60?
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 20 + count);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 60 + count);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 }
@@ -2075,7 +2073,7 @@ TEST_F(TimerTest, test_timer_toggle_auto_reset_when_timer_is_disabled)
   tick(false, 5, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 150);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 0);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 9);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 
@@ -2085,7 +2083,7 @@ TEST_F(TimerTest, test_timer_toggle_auto_reset_when_timer_is_disabled)
   tick(false, 5, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 150);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 1 + count); // FIXME: should 10+count
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 10 + count);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 
@@ -2094,7 +2092,7 @@ TEST_F(TimerTest, test_timer_toggle_auto_reset_when_timer_is_disabled)
   tick(false, 14, [=, this](int count, TimerEvent event) {
     ASSERT_EQ(event, TIMER_EVENT_NONE);
     ASSERT_EQ(timer->get_elapsed_time(), 150);
-    ASSERT_EQ(timer->get_elapsed_idle_time(), 6 + count);
+    ASSERT_EQ(timer->get_elapsed_idle_time(), 15 + count);
     ASSERT_EQ(timer->get_total_overdue_time(), 50);
   });
 
