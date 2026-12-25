@@ -22,7 +22,6 @@
 #include "ui/windows/WindowsStatusIcon.hh"
 
 #include <algorithm>
-#include <string>
 #include <cstring>
 #include <string>
 
@@ -273,21 +272,17 @@ WindowsStatusIcon::show_menu(int x, int y, const std::string &submenu)
     {
       root = menu_model->get_root();
     }
-  HMENU menu = CreatePopupMenu();
-  std::vector<HBITMAP> bitmaps;
-  init_menu(menu, 0, root, bitmaps);
-
-  MENUINFO menu_info{};
-  menu_info.cbSize = sizeof(menu_info);
-  menu_info.fMask = MIM_STYLE;
-  menu_info.dwStyle = MNS_CHECKORBMP;
-  SetMenuInfo(menu, &menu_info);
-
-  SetForegroundWindow(nid.hWnd);
-  UINT command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, x, y, 0, nid.hWnd, nullptr);
-  DestroyMenu(menu);
-  // DestroyMenu does not release the bitmaps, which must stay alive until it closes.
-  for (auto bitmap: bitmaps)
+  UINT command;
+  {
+    workrave::windows::PopupMenu menu(nid.hWnd);
+    if (menu.get() == nullptr)
+      {
+        return;
+      }
+    init_menu(menu.get(), 0, root, menu);
+    command = menu.show({x, y});
+  }
+  if (command != 0)
     {
       auto node = menu_helper.find_node(command - 1);
       if (node)
