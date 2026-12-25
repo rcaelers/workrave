@@ -1,19 +1,39 @@
 ---
 releases:
   - version: 1.11.7
-    date: 2026-11-29T12:29:42+01:00
+    date: 2026-12-25T13:56:02+01:00
     short: |-
-      Workrave 1.11.7 ....
+      Workrave 1.11.7 fixes a crash in the Windows taskbar applet and lets you
+      choose where the timers appear on the taskbar.
     changes:
+      # Commit a4dd96e33 cites #393 in error. The D-Bus request is #363.
       - |-
         New features and improvements:
+        - Choose where the Windows taskbar applet appears or right-click it and
+          select "Move" to position it manually (#775)
         - Drag the status window by its timers and optionally hide its title bar (#784)
-        - Added a Restore defaults button to each timer's settings page (#786)
+        - Added a "Restore defaults" button to each timer's settings page (#786)
+        - D-Bus clients can now set quiet or suspended mode for a fixed duration
+          or until the daily limit resets (#363)
       - |-
         Bug fixes:
-        - Fix link to Workrave's website in about window (#778)
-        - Restored the timer tooltip when hovering over the Workrave icon in the Windows system tray (#787)
-        - Restored sound playback in the Linux AppImage and preserved the selected sound theme across restarts (#790)
+        - Fixed a crash when the Windows taskbar applet looked for available space
+        - The Windows taskbar applet now avoids covering other taskbar buttons (#782)
+        - Fixed missing icons and incorrect colors when first opening the Windows
+          taskbar applet's menu in dark mode (#779)
+        - Restored the timer tooltip when hovering over the Workrave icon in the
+          Windows system tray (#787)
+        - Fixed the link to Workrave's website in the About window on Windows (#778)
+        - Fixed overlapping break windows on multi-monitor Wayland desktops (#432)
+        - Restored sound playback in the Linux AppImage and preserved the selected
+          sound theme across restarts (#790)
+        - The Activity tab in Statistics now appears only when the selected day has
+          recorded activity (#771)
+      - |-
+        Translations:
+        - Updated the Japanese translation (#763, Lesstep)
+        - Updated the Simplified Chinese translation (#704, 大眼仔旭)
+        - Updated the Swedish translation (#772, Jonatan Nyberg)
 
   - version: 1.11.6
     date: 2026-11-29T12:29:42+01:00
