@@ -835,7 +835,7 @@ void
 BreakWindow::arm_unfullscreen()
 {
   TRACE_ENTRY();
-  if (!fullscreen_grab || window_manager || !Platform::running_on_wayland())
+  if (block_mode == BlockMode::Off || !fullscreen_grab || window_manager || !Platform::running_on_wayland())
     {
       return;
     }
