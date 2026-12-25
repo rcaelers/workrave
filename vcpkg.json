@@ -98,11 +98,6 @@
       "platform": "x64"
     },
     {
-      "name": "boost-test",
-      "version>=": "1.86.0",
-      "platform": "x64"
-    },
-    {
       "name": "pkgconf",
       "version>=": "2.3.0",
       "platform": "x86 | x64"
