@@ -169,12 +169,7 @@ UnixInputMonitorFactory::create_monitor(MonitorCapability capability)
         }
       else
         {
-          if (configure_monitor_method != "default")
-            {
-              config->set_value("advanced/monitor", actual_monitor_method);
-              config->save();
-            }
-
+          // A fallback for this session should not replace the configured monitor.
           TRACE_MSG("using {}", monitor_method);
         }
       actual_monitor_method = monitor_method;
