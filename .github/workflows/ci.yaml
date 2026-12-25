@@ -260,7 +260,6 @@ jobs:
             ui: Gtk+3
             enable: INDICATOR,GNOME45,GNOME_CLASSIC_PANEL,GSTREAMER,PULSE,TESTS
             disable: COVERAGE,TRACING
-            appimage: true
 
           - image: ubuntu-noble
             os: ubuntu-24.04
