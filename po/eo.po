@@ -584,7 +584,7 @@ msgid "Please relax for a few seconds"
 msgstr "Bonvolu trankviliĝi por kelkaj sekundoj"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Sekvanta ripozo en {}"
 
@@ -678,8 +678,8 @@ msgstr "Uzula inferfaco"
 msgid "General"
 msgstr "Ĝenerala"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -961,12 +961,12 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-msgid "Placement:"
+msgid "Placement"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
 #, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Validigu retumadon"
 
 #. Layout
@@ -1020,7 +1020,6 @@ msgid "Prompt before breaking"
 msgstr "Instigu antaŭ ol ripozi"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Maksimuma numero da instigoj"
 
@@ -1079,7 +1078,7 @@ msgid "Postpone time"
 msgstr "Prokrasta tempo"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Ripozo por {}"
 

@@ -100,17 +100,17 @@ msgid "You should stop for today..."
 msgstr "Sinun pitäisi lopettaa tältä päivältä..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "Taukoon aikaa {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
 msgstr "Häviämiseen aikaa {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "Hiljaisuuteen aikaa {}"
 
@@ -580,22 +580,22 @@ msgid "Please relax for a few seconds"
 msgstr "Rentoudu muutaman sekunnin ajaksi"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Seuraavaan lepotaukoon aikaa {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Lepotauko myöhässä {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Päivärajoitukseen aikaa {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Päivärajoitus ylittynyt {}"
 
@@ -675,9 +675,8 @@ msgstr "Käyttöliittymä"
 msgid "General"
 msgstr "Yleiset"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Tilaikkuna"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -713,7 +712,6 @@ msgid "Options"
 msgstr "Asetukset"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Estotila"
 
@@ -823,7 +821,6 @@ msgid "Play sounds using sound card"
 msgstr "Soita äänet äänikortilla"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "Äänenvoimakkuus"
 
@@ -957,13 +954,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Sijainti"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Vaihtoaika"
 
 #. Layout
@@ -1016,7 +1011,6 @@ msgid "Prompt before breaking"
 msgstr "Näytä kehote ennen taukoa"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Kehotteiden enimmäismäärä"
 
@@ -1037,7 +1031,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "Laske mikrotauot toiminnaksi"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Harjoitteiden määrä"
 
@@ -1059,22 +1052,19 @@ msgid "Time before end:"
 msgstr "Aika ennen loppumista"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Aika taukojen välissä"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Tauon kesto"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Lykkäysaika"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Lepotauon pituus {}"
 
@@ -1210,7 +1200,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "Toiminta"
 

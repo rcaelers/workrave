@@ -269,9 +269,8 @@ msgid "Set operation mode based on Windows Focus Assist"
 msgstr "Stel bedieningsmodus in op basis van Windows Focus Assist"
 
 #: ui/app/platforms/windows/WindowsFocusAssist.cc:84
-#, fuzzy
 msgid "Operation mode during Focus Assist:"
-msgstr "Bedieningsmodus tijdens Focus Assist"
+msgstr "Bedieningsmodus tijdens Focus Assist:"
 
 #: ui/app/platforms/windows/WindowsTaskbarApplet.cc:731
 msgid "Move"
@@ -664,9 +663,8 @@ msgstr "Gebruikersinterface"
 msgid "General"
 msgstr "Algemeen"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Statusvenster"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -941,13 +939,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Plaatsing"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Afwisseltijd"
 
 #. Layout
@@ -1183,9 +1179,8 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "Het totale computergebruik voor de hele maand van de geselecteerde dag"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
-msgstr "Activiteitsmonitor"
+msgstr "Activiteit"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:273
 msgid "Mouse usage:"

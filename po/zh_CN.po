@@ -266,9 +266,8 @@ msgid "Set operation mode based on Windows Focus Assist"
 msgstr "根据 Windows 专注助手自动切换运行模式"
 
 #: ui/app/platforms/windows/WindowsFocusAssist.cc:84
-#, fuzzy
 msgid "Operation mode during Focus Assist:"
-msgstr "专注助手启用时的运行模式"
+msgstr "专注助手启用时的运行模式："
 
 #: ui/app/platforms/windows/WindowsTaskbarApplet.cc:731
 msgid "Move"
@@ -457,7 +456,6 @@ msgid "Crash report details"
 msgstr "崩溃报告详情"
 
 #: ui/app/toolkits/gtkmm/CrashDialog.cc:110
-#, fuzzy
 msgid "Crash details"
 msgstr "崩溃详细信息"
 
@@ -570,22 +568,22 @@ msgid "Please relax for a few seconds"
 msgstr "请放松休息几秒"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "距离下次长时间休息还有 {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "长时间休息已超时 {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "距离达到每日时长上限还有 {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "每日时长上限已超时 {}"
 
@@ -663,9 +661,8 @@ msgstr "用户界面"
 msgid "General"
 msgstr "常规"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "状态窗口"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -701,7 +698,6 @@ msgid "Options"
 msgstr "选项"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "锁定模式"
 
@@ -762,7 +758,6 @@ msgid "Auto"
 msgstr "自动"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:250
-#, fuzzy
 msgid "Dark mode"
 msgstr "深色模式"
 
@@ -783,7 +778,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr "修改该设置后需要手动重启 Workrave"
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "鼠标灵敏度"
 
@@ -809,7 +803,6 @@ msgid "Play sounds using sound card"
 msgstr "通过声卡播放提示音"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "音量"
 
@@ -943,13 +936,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "摆放位置"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "轮换时长"
 
 #. Layout
@@ -1000,7 +991,6 @@ msgid "Prompt before breaking"
 msgstr "休息前弹出预告"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "最多提醒次数"
 
@@ -1019,7 +1009,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "将微型休息视作有效活动时长"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "练习动作数量"
 
@@ -1041,22 +1030,19 @@ msgid "Time before end:"
 msgstr "结束前预告时长："
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "休息间隔"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "休息时长"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "延后时长"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "长时间休息，剩余 {}"
 
@@ -1189,7 +1175,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "所选日期所在月份电脑总使用时长"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "操作活动"
 

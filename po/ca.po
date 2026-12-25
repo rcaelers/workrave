@@ -99,17 +99,17 @@ msgid "You should stop for today..."
 msgstr "Hauríeu d'acabar per avui…"
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "Descans en {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
 msgstr "Desapareixerà en {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "Silenciós en {}"
 
@@ -422,9 +422,8 @@ msgid "Lock..."
 msgstr "Bloca…"
 
 #: ui/app/toolkits/gtkmm/BreakWindow.cc:282
-#, fuzzy
 msgid "Lock"
-msgstr "Bloca…"
+msgstr "Bloca"
 
 #: ui/app/toolkits/gtkmm/BreakWindow.cc:286
 msgid "Shutdown"
@@ -574,22 +573,22 @@ msgid "Please relax for a few seconds"
 msgstr "Relaxeu-vos durant uns pocs segons"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "El següent descans és en {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Fa {} que hauríeu d'haver descansat"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "El límit diari és en {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Fa {} que heu arribat al vostre límit diari"
 
@@ -667,9 +666,8 @@ msgstr "Interfície d'usuari"
 msgid "General"
 msgstr "General"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Finestra d'estat"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -706,7 +704,6 @@ msgid "Options"
 msgstr "Opcions"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Mode de bloqueig"
 
@@ -788,7 +785,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr "S'ha de reiniciar el Workrave manualment després de canviar aquest paràmetre"
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "Sensitivitat del ratolí"
 
@@ -814,7 +810,6 @@ msgid "Play sounds using sound card"
 msgstr "Reprodueix sons utilitzant la targeta de so"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "Volum"
 
@@ -948,13 +943,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Ubicació"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Temps del cicle"
 
 #. Layout
@@ -1005,7 +998,6 @@ msgid "Prompt before breaking"
 msgstr "Pregunta abans de descansar"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Nombre màxim de preguntes"
 
@@ -1024,7 +1016,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "Compta les micropauses com a activitat"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Nombre d'exercicis"
 
@@ -1046,22 +1037,19 @@ msgid "Time before end:"
 msgstr "Temps abans del final:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Temps entre descansos"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Duració del descans"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Temps d'ajornament"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Descans de {}"
 
@@ -1195,7 +1183,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "L'ús total de l'ordinador per al més sencer del dia seleccionat"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "Activitat"
 

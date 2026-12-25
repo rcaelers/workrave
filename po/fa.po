@@ -101,17 +101,17 @@ msgid "You should stop for today..."
 msgstr "برای امروز کافی است..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "وقفه در {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
 msgstr "ناپدید شدن در {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "سکوت در {}"
 
@@ -574,22 +574,22 @@ msgid "Please relax for a few seconds"
 msgstr "لطفاً برای چند ثانیه آرام باشید"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "استراحت پسین در {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "استراحت {} به‌سر رسید"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "محدودیت روزانه در {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "محدودیت روزانهٔ {} به‌سر رسید"
 
@@ -667,9 +667,8 @@ msgstr "رابط کاربری"
 msgid "General"
 msgstr "عمومی"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "پنجرهٔ وضعیت"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -706,7 +705,6 @@ msgid "Options"
 msgstr "گزینه‌ها"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "حالت مسدود"
 
@@ -788,7 +786,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr "پس از تغییر این تنظیم،‌ وُرک‌وِیو نیاز به راه‌اندازی مجدّد دارد"
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "حسّاسیت موشی"
 
@@ -814,7 +811,6 @@ msgid "Play sounds using sound card"
 msgstr "پخش شدن صداها با استفاده از کارت صدا"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "حجم صدا"
 
@@ -948,13 +944,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "قرارگیری"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "زمان چرخه"
 
 #. Layout
@@ -1005,7 +999,6 @@ msgid "Prompt before breaking"
 msgstr "وادارسازی پیش از وقفه"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "بیش‌ترین تعداد وادارسازها"
 
@@ -1024,7 +1017,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "در نظر گرفتن تنفّس به عنوان یک فعّالیت"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "تعداد نرمش‌ها"
 
@@ -1046,22 +1038,19 @@ msgid "Time before end:"
 msgstr "زمان پیش از پایان:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "زمان بین وقفه‌ها"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "مدّت وقفه"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "زمان موکول کردن"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "استراحت برای {}"
 
@@ -1195,7 +1184,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "کلّ استفاده از رایانه برای کلّ ماه روز انتخابی"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "فعّالیت"
 

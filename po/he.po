@@ -104,17 +104,17 @@ msgid "You should stop for today..."
 msgstr "הגיע הזמן להפסיק להיום..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "הפסקה בעוד {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
-msgstr "יעלם בעוד {}"
+msgstr "ייעלם בעוד {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "שקט בעוד {}"
 
@@ -577,22 +577,22 @@ msgid "Please relax for a few seconds"
 msgstr "נא להירגע לכמה שניות"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "הפסקת המנוחה הבאה בעוד {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "הפסקת המנוחה באיחור של {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "המגבלה היומית בעוד {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "המגבלה היומית באיחור של {}"
 
@@ -670,9 +670,8 @@ msgstr "ממשק משתמש"
 msgid "General"
 msgstr "כללי"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "חלון המצב"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -709,7 +708,6 @@ msgid "Options"
 msgstr "אפשרויות"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "מצב חסימה"
 
@@ -791,7 +789,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr "יש להפעיל את Workrave מחדש באופן ידני לאחר שינוי הגדרה זו"
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "רגישות העכבר"
 
@@ -817,7 +814,6 @@ msgid "Play sounds using sound card"
 msgstr "נגן צלילים בעזרת כרטיס קול"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "עוצמת שמע"
 
@@ -951,13 +947,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "מיקום"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "זמן מחזור"
 
 #. Layout
@@ -1008,7 +1002,6 @@ msgid "Prompt before breaking"
 msgstr "להציע לקחת הפסקה"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "מספר הצעות מרבי"
 
@@ -1027,7 +1020,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "התיחס להפסקות זעירות כאל פעילות"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "מספר התרגילים"
 
@@ -1049,22 +1041,19 @@ msgid "Time before end:"
 msgstr "זמן לפני הסוף:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "זמן בין הפסקות"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "משך ההפסקה"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "זמן הדחיה"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "הפסקת מנוחה ל־{}"
 
@@ -1198,7 +1187,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "השימוש הכולל במחשב בכל החודש של היום הנבחר"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "פעילות"
 

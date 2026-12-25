@@ -667,9 +667,8 @@ msgstr "Användargränssnitt"
 msgid "General"
 msgstr "Allmänt"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Statusfönster"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -945,13 +944,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Placering"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Tid mellan växlingar"
 
 #. Layout
@@ -1186,9 +1183,8 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "Sammanlagd tid vid datorn den månad som den valda dagen ingår i"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
-msgstr "Aktivitetsövervakare"
+msgstr "Aktivitet"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:273
 msgid "Mouse usage:"

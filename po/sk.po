@@ -101,19 +101,19 @@ msgid "You should stop for today..."
 msgstr "Na dnes už stačilo..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
-msgstr "Pauza o"
+msgstr "Pauza o {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
-msgstr "Zmizne o"
+msgstr "Zmizne o {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
-msgstr "Tichý v"
+msgstr "Tichý o {}"
 
 #: ui/app/Menus.cc:64 ui/applets/mate/src/main.c:360
 msgid "_Open"
@@ -576,22 +576,22 @@ msgid "Please relax for a few seconds"
 msgstr "Prosím oddýchnite si niekoľko sekúnd"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Ďalšia prestávka bude o {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Prestávka o {} sa oneskoruje"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Denný limit o {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Prekračujete denný limit o {}"
 
@@ -672,9 +672,8 @@ msgstr "Používateľské rozhranie"
 msgid "General"
 msgstr "Všeobecné"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Stavové okno"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -710,7 +709,6 @@ msgid "Options"
 msgstr "Možnosti"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Blokovací režim"
 
@@ -793,7 +791,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "Citlivosť myši"
 
@@ -819,9 +816,8 @@ msgid "Play sounds using sound card"
 msgstr "Prehrávať zvuky pomocou zvukovej karty"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
-msgstr "Hlasitosť: "
+msgstr "Hlasitosť"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
 msgid "Sound"
@@ -953,13 +949,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Umiestnenie"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Trvanie cyklu"
 
 #. Layout
@@ -1012,7 +1006,6 @@ msgid "Prompt before breaking"
 msgstr "Pripomenúť pred pauzou"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Maximálny počet pripomenutí"
 
@@ -1031,7 +1024,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "Považovať mikro-pauzy za aktivitu"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Počet cvičení"
 
@@ -1053,22 +1045,19 @@ msgid "Time before end:"
 msgstr "Čas pred koncom:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Čas mezi pauzami"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Dĺžka pauzy"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Čas odloženia"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Prestávka po {}"
 
@@ -1204,7 +1193,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "Celkový čas používania počítača pre tento mesiac"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "Aktivita"
 

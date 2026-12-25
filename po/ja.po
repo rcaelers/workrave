@@ -668,9 +668,8 @@ msgstr "ユーザーインターフェース"
 msgid "General"
 msgstr "一般"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "ステータスウィンドウ"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -944,13 +943,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "配置"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "交互に表示する周期"
 
 #. Layout
@@ -1186,9 +1183,8 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "選択した日を含む月全体のコンピューター使用時間の合計"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
-msgstr "操作モニター"
+msgstr "操作"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:273
 msgid "Mouse usage:"

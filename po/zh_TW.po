@@ -101,17 +101,17 @@ msgid "You should stop for today..."
 msgstr "今天應該到此為止了..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "休息 {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
 msgstr "自動消失 {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "沉默 {}"
 
@@ -575,22 +575,22 @@ msgid "Please relax for a few seconds"
 msgstr "請放鬆幾秒"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "距離下次休息 {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "休息逾時 {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "距離每日限制 {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "每日限制逾時 {}"
 
@@ -670,9 +670,8 @@ msgstr "使用者介面"
 msgid "General"
 msgstr "一般"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "狀態視窗"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -708,7 +707,6 @@ msgid "Options"
 msgstr "選項"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "封鎖模式"
 
@@ -791,7 +789,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "滑鼠靈敏度"
 
@@ -817,7 +814,6 @@ msgid "Play sounds using sound card"
 msgstr "使用音效卡播放"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "音量"
 
@@ -951,13 +947,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "配置"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "週期"
 
 #. Layout
@@ -1010,7 +1004,6 @@ msgid "Prompt before breaking"
 msgstr "休息前顯示提示"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "最多提示次數"
 
@@ -1029,7 +1022,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "視短暫休息為使用電腦"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "體操次數"
 
@@ -1051,22 +1043,19 @@ msgid "Time before end:"
 msgstr "工作時間限制："
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "休息間隔時間"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "休息持續時間"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "延後休息時間"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "休息 {}"
 
@@ -1199,7 +1188,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "所選日期整月的電腦總使用量"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "活動"
 

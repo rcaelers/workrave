@@ -96,17 +96,17 @@ msgid "You should stop for today..."
 msgstr "Vous devriez vous arrêter pour aujourd'hui..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "Pause dans {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
 msgstr "Disparition dans {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "Silencieux dans {}"
 
@@ -268,9 +268,8 @@ msgid "Set operation mode based on Windows Focus Assist"
 msgstr ""
 
 #: ui/app/platforms/windows/WindowsFocusAssist.cc:84
-#, fuzzy
 msgid "Operation mode during Focus Assist:"
-msgstr "Mode de fonctionnement pendant l'assistance à la mise au point"
+msgstr "Mode de fonctionnement pendant l'assistance à la mise au point :"
 
 #: ui/app/platforms/windows/WindowsTaskbarApplet.cc:731
 msgid "Move"
@@ -581,22 +580,22 @@ msgid "Please relax for a few seconds"
 msgstr "Détendez-vous quelques instants"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Prochaine pause prolongée dans {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Pause prolongée en retard de {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Limite journalière dans {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Limite journalière en retard de {}"
 
@@ -678,9 +677,8 @@ msgstr "Interface utilisateur"
 msgid "General"
 msgstr "Général"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Fenêtre d'état"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -718,7 +716,6 @@ msgid "Options"
 msgstr "Options"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Verrouillage"
 
@@ -832,7 +829,6 @@ msgid "Play sounds using sound card"
 msgstr "Utiliser la carte son"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "Volume"
 
@@ -970,13 +966,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Disposition"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Intervalle de rotation"
 
 #  Layout
@@ -1032,7 +1026,6 @@ msgid "Prompt before breaking"
 msgstr "Faire une recommandation avant la pause"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Nombre maximum de recommandations"
 
@@ -1051,7 +1044,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "Compter les micro-pauses comme de l'activité"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Nombre d'exercices"
 
@@ -1074,22 +1066,19 @@ msgid "Time before end:"
 msgstr "Temps restant :"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Intervalle entre deux pauses"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Durée de la pause"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Temps de report de pause"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "En pause prolongée pour encore {}"
 
@@ -1226,7 +1215,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "Activité"
 

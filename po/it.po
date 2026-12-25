@@ -101,19 +101,19 @@ msgid "You should stop for today..."
 msgstr "Dovresti fermarti per oggi..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
-msgstr "In pausa"
+msgstr "In pausa {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
-msgstr "Scompare tra"
+msgstr "Scompare in {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
-msgstr "Silenzioso"
+msgstr "Silenzioso in {}"
 
 #: ui/app/Menus.cc:64 ui/applets/mate/src/main.c:360
 msgid "_Open"
@@ -272,9 +272,8 @@ msgid "Set operation mode based on Windows Focus Assist"
 msgstr "Imposta la modalità di funzionamento basata su Windows Focus Assist"
 
 #: ui/app/platforms/windows/WindowsFocusAssist.cc:84
-#, fuzzy
 msgid "Operation mode during Focus Assist:"
-msgstr "Modalità di funzionamento durante la messa a fuoco assistita"
+msgstr "Modalità di funzionamento durante la messa a fuoco assistita:"
 
 #: ui/app/platforms/windows/WindowsTaskbarApplet.cc:731
 msgid "Move"
@@ -466,7 +465,6 @@ msgid "Crash report details"
 msgstr "Dettagli del rapporto sugli arresti anomali"
 
 #: ui/app/toolkits/gtkmm/CrashDialog.cc:110
-#, fuzzy
 msgid "Crash details"
 msgstr "dettagli dell'arresto anomalo"
 
@@ -580,22 +578,22 @@ msgid "Please relax for a few seconds"
 msgstr "Rilassati per alcuni secondi"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Prossimo riposo tra {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Riposo posticipato di {} minuti"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Limite giornaliero tra {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Limite giornaliero {} superato"
 
@@ -673,9 +671,8 @@ msgstr "Interfaccia"
 msgid "General"
 msgstr "Generale"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Finestra di Stato"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -711,7 +708,6 @@ msgid "Options"
 msgstr "Opzioni"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Modalità Blocco"
 
@@ -793,7 +789,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr "Workrave deve essere riavviato manualmente dopo aver modificato questa impostazione"
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "Sensibilità del mouse"
 
@@ -819,7 +814,6 @@ msgid "Play sounds using sound card"
 msgstr "Riproduci suoni con la scheda audio"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "Volume"
 
@@ -953,13 +947,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Posizione"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Tempo ciclico per la visualizzazione"
 
 #. Layout
@@ -1010,7 +1002,6 @@ msgid "Prompt before breaking"
 msgstr "Avvisa prima della pausa"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Massimo numero di avvisi"
 
@@ -1029,7 +1020,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "Considera la micropausa come attività"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Numero di esercizi"
 
@@ -1051,22 +1041,19 @@ msgid "Time before end:"
 msgstr "Tempo prima dell'interruzione:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Tempo tra le interruzioni"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Durata pausa"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Posponi di"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Riposo per {}"
 
@@ -1200,7 +1187,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "L'utilizzo totale del computer per l'intero mese del giorno selezionato"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "Attività"
 

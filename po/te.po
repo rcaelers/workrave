@@ -101,7 +101,7 @@ msgid "You should stop for today..."
 msgstr "మీరు ఈ రోజుకి ఇక ఆపివేయాలి..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "{} లో విరామం"
 
@@ -578,7 +578,7 @@ msgid "Please relax for a few seconds"
 msgstr "దయచేసి కొన్ని క్షణాలు విరమించండి"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "తర్వాతి విశ్రాంతి విరామం {} లో"
 
@@ -588,7 +588,7 @@ msgid "Rest break {} overdue"
 msgstr "విశ్రాంతి విరామం ముగిసింది"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "{} లో రోజువారీ పరిమితి"
 
@@ -671,9 +671,8 @@ msgstr "వాడుకరి ముఖాంతరం"
 msgid "General"
 msgstr "సాధారణ"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "స్థితి కిటికీ"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -709,7 +708,6 @@ msgid "Options"
 msgstr "ఎంపికలు"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "నిరోధపు రీతి"
 
@@ -952,11 +950,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-msgid "Placement:"
+msgid "Placement"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr ""
 
 #. Layout
@@ -1051,12 +1049,10 @@ msgid "Time between breaks"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "విరామపు నిడివి"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "వాయిదా సమయం"
 
@@ -1193,7 +1189,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "కార్యకలాపం"
 

@@ -116,21 +116,21 @@ msgstr "Sie sollten für heute aufhören..."
 
 # src/app/gtkmm/PreludeWindow.cc:208
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
-msgstr "Pause in"
+msgstr "Pause in {}"
 
 # src/app/gtkmm/PreludeWindow.cc:212
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
-msgstr "Verschwindet in"
+msgstr "Verschwindet in {}"
 
 # src/app/gtkmm/PreludeWindow.cc:216
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
-msgstr " Still in"
+msgstr " Still in {}"
 
 # src/app/gtkmm/gnome_applet/GNOME_WorkraveApplet.xml.in.h:8
 #: ui/app/Menus.cc:64 ui/applets/mate/src/main.c:360
@@ -639,27 +639,27 @@ msgstr "Bitte entspannen Sie sich für ein paar Sekunden"
 
 # src/app/gtkmm/MicroPauseWindow.cc:190
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Nächste Ruhepause in {}"
 
 # src/app/gtkmm/MicroPauseWindow.cc:196
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Ruhepause {} überfällig"
 
 # src/app/gtkmm/DailyLimitWindow.cc:47 src/app/gtkmm/GtkUtil.cc:88
 # src/app/shared/sounds/workrave.soundlist.in.h:3
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Tageslimit in {}"
 
 # src/app/gtkmm/DailyLimitWindow.cc:47 src/app/gtkmm/GtkUtil.cc:88
 # src/app/shared/sounds/workrave.soundlist.in.h:3
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Tageslimit um {} überschritten"
 
@@ -749,9 +749,8 @@ msgid "General"
 msgstr "Allgemein"
 
 # src/app/gtkmm/PreferencesDialog.cc:64
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Statusfenster"
 
 # src/app/gtkmm/PreferencesDialog.cc:61
@@ -792,7 +791,6 @@ msgid "Options"
 msgstr "Optionen"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Blockiermodus"
 
@@ -909,7 +907,6 @@ msgid "Play sounds using sound card"
 msgstr "Klänge mittels der Soundkarte abspielen"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "Lautstärke"
 
@@ -1059,14 +1056,12 @@ msgstr ""
 
 # src/app/gtkmm/TimerBoxPreferencePanel.cc:164
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Positionierung"
 
 # src/app/gtkmm/TimerBoxPreferencePanel.cc:165
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Zeit bis zum Wechsel der Anzeige"
 
 # src/app/gtkmm/TimerBoxPreferencePanel.cc:170
@@ -1128,7 +1123,6 @@ msgstr "Vor der Pause Hinweis ausgeben"
 
 # src/app/gtkmm/TimerPreferencePanel.cc:103
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Maximale Anzahl von Hinweisen"
 
@@ -1151,7 +1145,6 @@ msgstr "Mikropausen als Aktivität betrachten"
 
 # src/app/gtkmm/TimerPreferencePanel.cc:181
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Anzahl der Übungen"
 
@@ -1176,25 +1169,22 @@ msgstr "Zeit bis zur Pause:"
 
 # src/app/gtkmm/TimerPreferencePanel.cc:202
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Zeit bis zur Pause"
 
 # src/app/gtkmm/TimerPreferencePanel.cc:219
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Dauer der Pause"
 
 # src/app/gtkmm/TimerPreferencePanel.cc:236
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Dauer des Aufschubs"
 
 # src/app/gtkmm/RestBreakWindow.cc:266
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Ruhepause für {}"
 
@@ -1357,7 +1347,6 @@ msgstr "Die gesamte Computernutzung für den gesamten Monat des ausgewählten Ta
 
 # src/app/gtkmm/StatisticsDialog.cc:276
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "Aktivität"
 

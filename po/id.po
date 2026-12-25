@@ -103,17 +103,17 @@ msgid "You should stop for today..."
 msgstr "Anda harus berhenti untuk hari ini..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "Istirahat dalam {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
 msgstr "Hilang dalam {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "Diam dalam {}"
 
@@ -576,22 +576,22 @@ msgid "Please relax for a few seconds"
 msgstr "Harap rileks selama beberapa detik"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Istirahat berikutnya dalam {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Istirahat tertunda {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Batas harian dalam {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Batas harian tertunda {}"
 
@@ -669,9 +669,8 @@ msgstr "Antarmuka pengguna"
 msgid "General"
 msgstr "Umum"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Jendela Status"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -708,7 +707,6 @@ msgid "Options"
 msgstr "Opsi"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Mode blokir"
 
@@ -790,7 +788,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr "Workrave perlu dimulai ulang secara manual setelah mengubah pengaturan ini"
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "Sensitivitas tetikus"
 
@@ -816,7 +813,6 @@ msgid "Play sounds using sound card"
 msgstr "Mainkan suara menggunakan kartu suara"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "Volume"
 
@@ -950,13 +946,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Penempatan"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Waktu siklus"
 
 #. Layout
@@ -1007,7 +1001,6 @@ msgid "Prompt before breaking"
 msgstr "Bertanya sebelum istirahat"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Cacah pertanyaan maksimum"
 
@@ -1026,7 +1019,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "Anggap istirahat mikro sebagai aktivitas"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Cacah latihan"
 
@@ -1048,22 +1040,19 @@ msgid "Time before end:"
 msgstr "Waktu sebelum akhir:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Waktu antar istirahat"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Durasi istirahat"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Waktu menunda"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Istirahat selama {}"
 
@@ -1197,7 +1186,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "Total penggunaan komputer untuk seluruh bulan dari hari yang dipilih"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "Aktivitas"
 

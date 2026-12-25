@@ -586,22 +586,22 @@ msgid "Please relax for a few seconds"
 msgstr "Χαλαρώστε για μερικά δευτερόλεπτα"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Το επόμενο διάλειμμα είναι σε {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Το διάλειμμα έχει καθυστερήσει κατά {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Ημερήσιο όριο σε {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Υπέρβαση του ημερήσιου ορίου κατά {}"
 
@@ -681,9 +681,8 @@ msgstr "Διεπαφή χρήστη"
 msgid "General"
 msgstr "Γενικά"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "Παράθυρο Κατάστασης"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -722,7 +721,6 @@ msgid "Options"
 msgstr "Επιλογές"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "Λειτουργία κλειδώματος"
 
@@ -973,13 +971,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "Τοποθέτηση"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "Περίοδος εναλλαγής"
 
 #  Layout
@@ -1034,7 +1030,6 @@ msgid "Prompt before breaking"
 msgstr "Προτροπή πριν το διάλειμμα"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Μέγιστος αριθμός προτροπών"
 
@@ -1055,7 +1050,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "Οι μικροπαύσεις να θεωρούνται δραστηριότητα"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Αριθμός ασκήσεων"
 
@@ -1077,22 +1071,19 @@ msgid "Time before end:"
 msgstr "Συνολικός χρόνος εργασίας:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Χρόνος ανάμεσα σε δύο διαλείμματα"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "Διάρκεια διαλειμμάτων"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "Διάρκεια αναβολών"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Διάλειμμα σε {}"
 
@@ -1230,7 +1221,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "Δραστηριότητα"
 

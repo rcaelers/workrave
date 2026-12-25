@@ -103,17 +103,17 @@ msgid "You should stop for today..."
 msgstr "இன்றைக்கு நீங்கள் நிறுத்த வேண்டும்..."
 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "{} இல் இடைநிறுத்தம்"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
 msgstr "{} இல் மறைந்துவிடும்"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "{} இல் அமைதி"
 
@@ -274,9 +274,8 @@ msgid "Set operation mode based on Windows Focus Assist"
 msgstr "சாளரங்கள் கவன உதவியாளரின் அடிப்படையில் செயல்பாட்டு முறையை அமைக்கவும்"
 
 #: ui/app/platforms/windows/WindowsFocusAssist.cc:84
-#, fuzzy
 msgid "Operation mode during Focus Assist:"
-msgstr "கவன உதவியின் போது இயக்க முறை"
+msgstr "கவன உதவியின் போது இயக்க முறை:"
 
 #: ui/app/platforms/windows/WindowsTaskbarApplet.cc:731
 msgid "Move"
@@ -468,7 +467,6 @@ msgid "Crash report details"
 msgstr "விபத்து அறிக்கை விவரங்கள்"
 
 #: ui/app/toolkits/gtkmm/CrashDialog.cc:110
-#, fuzzy
 msgid "Crash details"
 msgstr "செயலிழப்பு விவரங்கள்"
 
@@ -584,22 +582,22 @@ msgid "Please relax for a few seconds"
 msgstr "தயவுசெய்து சில கணங்கள் ஓய்வெடுங்கள்"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "{} இல் அடுத்த ஓய்வு இடைவேளை"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "ஓய்வு இடைவேளை {} தாமதமானது"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "{} இல் அன்றாட வரம்பு"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "அன்றாட வரம்பு {} தாமதமானது"
 
@@ -677,9 +675,8 @@ msgstr "பயனர் இடைமுகம்"
 msgid "General"
 msgstr "பொது"
 
-#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:124
-#, fuzzy
-msgid "Status Window"
+#: ui/app/toolkits/gtkmm/PreferencesDialog.cc:125
+msgid "Status window"
 msgstr "நிலை சாளரம்"
 
 #: ui/app/toolkits/gtkmm/PreferencesDialog.cc:128
@@ -715,7 +712,6 @@ msgid "Options"
 msgstr "விருப்பங்கள்"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
-#, fuzzy
 msgid "Block mode"
 msgstr "தடுப்பு முறை"
 
@@ -797,7 +793,6 @@ msgid "Workrave needs to be restarted manually after changing this setting"
 msgstr "இந்த அமைப்பை மாற்றிய பின் பணிவெறி கைமுறையாக மறுதொடக்கம் செய்யப்பட வேண்டும்"
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "சுட்டி உணர்திறன்"
 
@@ -823,7 +818,6 @@ msgid "Play sounds using sound card"
 msgstr "ஒலி அட்டையைப் பயன்படுத்தி ஒலிகளை இயக்கவும்"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
-#, fuzzy
 msgid "Volume"
 msgstr "ஒலிஅளவு"
 
@@ -957,13 +951,11 @@ msgid "Offset from left (%):"
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:194
-#, fuzzy
-msgid "Placement:"
+msgid "Placement"
 msgstr "இடம்"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:195
-#, fuzzy
-msgid "Cycle time:"
+msgid "Cycle time"
 msgstr "சுழற்சி நேரம்"
 
 #. Layout
@@ -1014,7 +1006,6 @@ msgid "Prompt before breaking"
 msgstr "இடைவேளைக்கு முன் கேட்கவும்"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:147
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "அதிகபட்ச எண்ணிக்கையிலான தூண்டுதல்கள்"
 
@@ -1033,7 +1024,6 @@ msgid "Regard micro-breaks as activity"
 msgstr "நுண்-இடைவேளைகளை செயல்பாடாக கருதவும்"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
-#, fuzzy
 msgid "Number of exercises"
 msgstr "பயிற்சிகளின் எண்ணிக்கை"
 
@@ -1055,22 +1045,19 @@ msgid "Time before end:"
 msgstr "முடிவதற்கு முன் நேரம்:"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
-#, fuzzy
 msgid "Time between breaks"
 msgstr "இடைவெளிகளுக்கு இடையேயான நேரம்"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
-#, fuzzy
 msgid "Break duration"
 msgstr "இடைவேளை காலம்"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:265
-#, fuzzy
 msgid "Postpone time"
 msgstr "நேரத்தை ஒத்திவைக்கவும்"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "{}க்கு ஓய்வு இடைவேளை"
 
@@ -1204,7 +1191,6 @@ msgid "The total computer usage for the whole month of the selected day"
 msgstr "தேர்ந்தெடுக்கப்பட்ட நாளின் முழு மாதத்திற்கான மொத்த கணினி பயன்பாடு"
 
 #: ui/app/toolkits/gtkmm/StatisticsDialog.cc:265
-#, fuzzy
 msgid "Activity"
 msgstr "செயல்பாடு"
 
