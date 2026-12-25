@@ -73,7 +73,7 @@ Source: "@INSTALL_WIN_PATH@\README.txt"; DestDir: "{app}"; DestName: "README.txt
 #include "libraries.iss"
 
 [Registry]
-Root: HKCU; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Workrave"; ValueData: "{app}\bin\Workrave.exe"; Flags: uninsdeletevalue; Tasks: startupmenu
+Root: HKCU; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Workrave"; ValueData: """{app}\bin\Workrave.exe"""; Flags: uninsdeletevalue; Tasks: startupmenu
 
 [Icons]
 Name: "{group}\Workrave"; Filename: "{app}\bin\Workrave.exe"

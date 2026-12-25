@@ -126,6 +126,11 @@ Platform::autostart_enabled()
 {
   auto command = autostart_command();
   auto value = registry_get_value(run_key, "Workrave");
+  // Older GTK versions and installers wrote the executable path without quotes.
+  if (value && value->find('"') == std::string::npos)
+    {
+      *value = '"' + *value + '"';
+    }
   return !command.empty() && value && _stricmp(value->c_str(), command.c_str()) == 0;
 }
 
