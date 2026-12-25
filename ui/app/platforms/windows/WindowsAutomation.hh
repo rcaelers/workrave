@@ -83,6 +83,11 @@ namespace workrave::windows
   public:
     int size() const
     {
+      // FindAllBuildCache returns a null array when there are no matches.
+      if (!elements)
+        {
+          return 0;
+        }
       int result = 0;
       check_hresult(elements->get_Length(&result), "Read cached automation element count");
       return result;
