@@ -1193,7 +1193,7 @@ if (UNIX AND NOT APPLE)
   set (PLATFORM_OS_UNIX ON)
   set (PLATFORM_OS_NAME "Unix")
 
-  option(WITH_X11_MONITOR "Enable the legacy X11 event-based input monitor" OFF)
+  option(WITH_X11_MONITOR "Enable the legacy X11 event-based input monitor" ON)
 
   set (HAVE_MONITORS "mutter,wayland,screensaver,record")
   if (WITH_X11_MONITOR)
