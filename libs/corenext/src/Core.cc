@@ -25,7 +25,10 @@
 
 #include "debug.hh"
 
+#include <cstdlib>
 #include <filesystem>
+
+#include <spdlog/spdlog.h>
 
 #include "Core.hh"
 
