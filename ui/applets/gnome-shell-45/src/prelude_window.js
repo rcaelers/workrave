@@ -16,7 +16,7 @@ var TimeBarConstraint = GObject.registerClass(
       let [width, height] = actorBox.get_size();
       actor.set_size(Math.max(100, width), Math.max(40, height));
     }
-  }
+  },
 );
 
 class TimeBar extends St.Widget {
@@ -200,7 +200,7 @@ export class PreludeWindow extends St.Widget {
 
   _init_ui() {
     let text = `<span weight="bold" size="larger">${_(
-      "Time for a microbreak?"
+      "Time for a microbreak?",
     )}</span>`;
     let label = new St.Label({ text: text });
     label.get_clutter_text().set_use_markup(true);
@@ -254,7 +254,6 @@ export class PreludeWindow extends St.Widget {
     this._frame = inner_frame;
     this._timebar = timebar;
     this._label = label;
-    this._countdown_label = countdown_label;
   }
 
   avoid(window_height) {
