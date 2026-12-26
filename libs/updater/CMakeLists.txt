@@ -1,10 +1,8 @@
 if (HAVE_UNFOLD_AUTO_UPDATE)
 
   if (PLATFORM_OS_WINDOWS)
-    # EXCLUDE_FROM_ALL keeps unfold's own install() rules (and those of its
-    # sub-dependency sigstore, e.g. lib/cmake/{Unfold,SigstoreVerifier},
-    # include/{unfold,sigstore}) from leaking into our install tree; only the
-    # runtime DLLs are installed explicitly below.
+    # Skip Unfold's development files. The Windows dependency scanner picks
+    # up the runtime dependencies of the installed DLL.
     FetchContent_Declare_Logged(
       unfold
       "Auto-update framework"
