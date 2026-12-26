@@ -31,13 +31,13 @@
 using namespace std;
 using namespace workrave::utils;
 
-std::optional<std::string>
-Platform::registry_get_value(const char *path, const char *name)
+static std::optional<std::string>
+read_registry_string(HKEY root, const char *path, const char *name)
 {
   HKEY handle = nullptr;
   LONG err = 0;
 
-  err = RegOpenKeyExA(HKEY_CURRENT_USER, path, 0, KEY_QUERY_VALUE, &handle);
+  err = RegOpenKeyExA(root, path, 0, KEY_QUERY_VALUE, &handle);
   if (err != ERROR_SUCCESS)
     {
       return {};
@@ -69,6 +69,12 @@ Platform::registry_get_value(const char *path, const char *name)
       result.pop_back();
     }
   return result;
+}
+
+std::optional<std::string>
+Platform::registry_get_value(const char *path, const char *name)
+{
+  return read_registry_string(HKEY_CURRENT_USER, path, name);
 }
 
 bool
@@ -125,19 +131,56 @@ namespace
       }
     return "\"" + std::string(executable.data(), length) + "\"";
   }
+
+  bool matches_autostart_command(const std::string &value)
+  {
+    auto matches = [&value](const std::string &command) {
+      return !command.empty() && value.size() == command.size() && _stricmp(value.c_str(), command.c_str()) == 0;
+    };
+    if (matches(autostart_command()))
+      {
+        return true;
+      }
+
+#if defined(HAVE_GTK)
+    // A standalone copy can manage the installed Classic entry without redirecting it to itself.
+    constexpr const char *install_key = R"(Software\Microsoft\Windows\CurrentVersion\Uninstall\Workrave_is1)";
+    for (auto *root: {HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE})
+      {
+        auto version = read_registry_string(root, install_key, "DisplayVersion");
+        if (!version || !version->starts_with("1.11."))
+          {
+            continue;
+          }
+        auto location = read_registry_string(root, install_key, "InstallLocation");
+        if (!location || location->empty())
+          {
+            continue;
+          }
+        if (!location->ends_with('\\'))
+          {
+            *location += '\\';
+          }
+        if (matches('"' + *location + "bin\\workrave.exe\""))
+          {
+            return true;
+          }
+      }
+#endif
+    return false;
+  }
 } // namespace
 
 bool
 Platform::autostart_enabled()
 {
-  auto command = autostart_command();
   auto value = registry_get_value(run_key, "Workrave");
   // Older GTK versions and installers wrote the executable path without quotes.
   if (value && value->find('"') == std::string::npos)
     {
       *value = '"' + *value + '"';
     }
-  return !command.empty() && value && value->size() == command.size() && _stricmp(value->c_str(), command.c_str()) == 0;
+  return value && matches_autostart_command(*value);
 }
 
 bool

@@ -191,13 +191,13 @@ GeneralPreferencePanel::create_panel()
       autostart_cb->add(*autostart_lab);
       panel->add_widget(*autostart_cb);
 
-      connector->connect(GUIConfig::autostart_enabled(), dc::wrap(autostart_cb));
-
 #if defined(PLATFORM_OS_WINDOWS)
+      // On Windows the Run entry is the source of truth for both startup and Preferences.
       autostart_cb->set_active(Platform::autostart_enabled());
-#endif
-      // Initial values must not be treated as user changes.
       autostart_cb->signal_toggled().connect(sigc::mem_fun(*this, &GeneralPreferencePanel::on_autostart_toggled));
+#else
+      connector->connect(GUIConfig::autostart_enabled(), dc::wrap(autostart_cb));
+#endif
     }
 
   Gtk::Widget *trayicon_lab = Gtk::manage(
