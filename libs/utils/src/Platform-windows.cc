@@ -37,7 +37,7 @@ Platform::registry_get_value(const char *path, const char *name)
   HKEY handle = nullptr;
   LONG err = 0;
 
-  err = RegOpenKeyExA(HKEY_CURRENT_USER, path, 0, KEY_ALL_ACCESS, &handle);
+  err = RegOpenKeyExA(HKEY_CURRENT_USER, path, 0, KEY_QUERY_VALUE, &handle);
   if (err != ERROR_SUCCESS)
     {
       return {};
@@ -53,15 +53,21 @@ Platform::registry_get_value(const char *path, const char *name)
       return {};
     }
 
-  std::string result(size - 1, '\0'); // -1 to account for null terminator
+  std::string result(size, '\0');
   err = RegQueryValueExA(handle, name, 0, &type, reinterpret_cast<LPBYTE>(result.data()), &size);
   RegCloseKey(handle);
 
-  if (err != ERROR_SUCCESS)
+  if (err != ERROR_SUCCESS || type != REG_SZ)
     {
       return {};
     }
 
+  // REG_SZ may be stored without a terminator or with extra trailing nulls.
+  result.resize(size);
+  while (!result.empty() && result.back() == '\0')
+    {
+      result.pop_back();
+    }
   return result;
 }
 
@@ -73,7 +79,7 @@ Platform::registry_set_value(const char *path, const char *name, const char *val
   DWORD disp = 0;
   LONG err = 0;
 
-  err = RegCreateKeyExA(HKEY_CURRENT_USER, path, 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_ALL_ACCESS, nullptr, &handle, &disp);
+  err = RegCreateKeyExA(HKEY_CURRENT_USER, path, 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_SET_VALUE, nullptr, &handle, &disp);
   if (err == ERROR_SUCCESS)
     {
       if (value != nullptr)
@@ -119,7 +125,7 @@ namespace
       }
     return "\"" + std::string(executable.data(), length) + "\"";
   }
-}
+} // namespace
 
 bool
 Platform::autostart_enabled()
@@ -131,7 +137,7 @@ Platform::autostart_enabled()
     {
       *value = '"' + *value + '"';
     }
-  return !command.empty() && value && _stricmp(value->c_str(), command.c_str()) == 0;
+  return !command.empty() && value && value->size() == command.size() && _stricmp(value->c_str(), command.c_str()) == 0;
 }
 
 bool
