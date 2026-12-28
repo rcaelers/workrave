@@ -31,6 +31,32 @@ if (WITH_TESTS)
     file(COPY ../data/sounds/subtle ../data/sounds/classic DESTINATION "${test_appdir}/usr/share/sounds/workrave")
     add_test(NAME sound-theme COMMAND sound-theme-test
       "${test_appdir}" "${CMAKE_CURRENT_SOURCE_DIR}/../data/sounds/subtle/break-prelude.wav")
+
+    if (HAVE_APP_GTK)
+      add_executable(login-session-test tests/LoginSessionTest.cc toolkits/gtkmm/LoginSession.cc)
+      target_code_coverage(login-session-test)
+      target_include_directories(login-session-test
+                                 PRIVATE
+                                 ${CMAKE_CURRENT_SOURCE_DIR}/include
+                                 ${CMAKE_CURRENT_SOURCE_DIR}/toolkits/gtkmm
+                                 ${CMAKE_BINARY_DIR}
+                                 ${GTK_INCLUDE_DIRS})
+      target_link_directories(login-session-test PRIVATE ${GTK_LIBRARY_DIRS})
+      if (HAVE_CORE_NEXT)
+        target_link_libraries(login-session-test PRIVATE workrave-libs-core-next)
+      else()
+        target_link_libraries(login-session-test PRIVATE workrave-libs-core)
+      endif()
+      target_link_libraries(login-session-test PRIVATE
+        workrave-libs-audio
+        workrave-libs-commonui
+        workrave-libs-config
+        workrave-libs-ui-prefwidgets
+        workrave-libs-utils
+        ${GTK_LIBRARIES}
+        GTest::gtest_main)
+      workrave_add_test(login-session-test)
+    endif()
   endif()
 
   add_executable(taskbar-placement-test tests/TaskbarPlacementTest.cc)
