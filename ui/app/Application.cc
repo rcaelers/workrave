@@ -800,6 +800,13 @@ Application::on_idle_changed(bool new_idle)
 {
   TRACE_ENTRY_PAR(new_idle);
 
+  // Multiple session monitors such as GNOME Presence and logind may report the
+  // same state; ignore duplicates so Reading Mode is not forced idle again.
+  if (new_idle == is_idle)
+    {
+      return;
+    }
+
   bool auto_natural = GUIConfig::break_auto_natural(BREAK_ID_REST_BREAK)();
   auto core = get_core();
 
