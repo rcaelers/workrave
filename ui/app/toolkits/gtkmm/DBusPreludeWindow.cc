@@ -21,6 +21,7 @@
 
 #include "DBusPreludeWindow.hh"
 
+#include <mutex>
 #include <spdlog/spdlog.h>
 #include <giomm.h>
 
@@ -148,6 +149,12 @@ DBusPreludeWindow::start()
     {
       std::string title = get_title(break_id);
       impl->callMethod("Start", title);
+
+      static std::once_flag first_prelude;
+      std::call_once(first_prelude, []() {
+        spdlog::info("First break prelude started via the GNOME Shell applet");
+        spdlog::default_logger()->flush();
+      });
     }
   catch (const Glib::Exception &e)
     {

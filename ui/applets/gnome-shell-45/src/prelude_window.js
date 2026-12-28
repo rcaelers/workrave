@@ -116,15 +116,16 @@ export class PreludeWindow extends St.Widget {
     this._init_icons(icon, sad_icon);
     this._init_ui();
 
-    this._timebar.set_progress(1, 30, Workrave.ColorId.active);
-    this._timebar.set_secondary_progress(0, 0, Workrave.ColorId.active);
+    this._timebar.set_progress(1, 30, Workrave.ColorId.OVERDUE);
+    this._timebar.set_secondary_progress(0, 0, Workrave.ColorId.ACTIVE);
     this._timebar.set_text("");
     this._timebar.set_text_alignment(0);
     this.set_stage("initial");
+    this.connect("destroy", () => this._stopBlinking());
   }
 
-  set_progress(value, max_value, color) {
-    this._timebar.set_progress(value, max_value, color);
+  set_progress(value, max_value) {
+    this._timebar.set_progress(value, max_value, Workrave.ColorId.OVERDUE);
   }
 
   set_progress_text(text) {
@@ -146,10 +147,7 @@ export class PreludeWindow extends St.Widget {
     if (stage == "initial") {
       this._normal_icon.show();
       this._sad_icon.hide();
-      if (this._blink_timer != null) {
-        GLib.source_remove(this._blink_timer);
-        this._blink_timer = null;
-      }
+      this._stopBlinking();
     } else if (stage == "warn" || stage == "alert") {
       this._normal_icon.hide();
       this._sad_icon.show();
@@ -161,12 +159,19 @@ export class PreludeWindow extends St.Widget {
           return this._on_blink_timer();
         });
       }
-    } else if (stage == "move-out") {
+    } else if (stage == "move_out") {
       if (this._did_avoid == "") {
-        this._blink_stage = "";
-        this._blink_update();
-        this._did_avoid = "top";
+        // Move to the top unless the pointer already moved the prompt.
+        this._did_avoid = "bottom";
+        this.queue_relayout();
       }
+    }
+  }
+
+  _stopBlinking() {
+    if (this._blink_timer != null) {
+      GLib.source_remove(this._blink_timer);
+      this._blink_timer = null;
     }
   }
 
@@ -209,16 +214,19 @@ export class PreludeWindow extends St.Widget {
 
     let vbox = new St.BoxLayout({
       style_class: "prelude-info",
-      vertical: true,
       reactive: true,
     });
+    // Shell 48 introduced orientation and Shell 51 removed vertical.
+    if (typeof vbox.set_orientation === "function")
+      vbox.set_orientation(Clutter.Orientation.VERTICAL);
+    else
+      vbox.vertical = true;
     vbox.add_child(label);
     vbox.add_child(timebar);
 
     let hbox = new St.BoxLayout({
       style_class: "prelude-content",
       reactive: true,
-      vertical: false,
     });
     hbox.add_child(this._normal_icon);
     hbox.add_child(this._sad_icon);

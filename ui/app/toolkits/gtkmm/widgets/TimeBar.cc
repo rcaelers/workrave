@@ -338,8 +338,6 @@ TimeBar::draw_text(const Cairo::RefPtr<Cairo::Context> &cr, const std::array<Bar
     }
   text_y = (height - text_height) / 2;
 
-  cr->reset_clip();
-
   Glib::RefPtr<Gtk::StyleContext> style_context = get_style_context();
   set_color(cr, style_context->get_color(Gtk::STATE_FLAG_ACTIVE));
   cr->move_to(text_x, text_y);
@@ -349,15 +347,17 @@ TimeBar::draw_text(const Cairo::RefPtr<Cairo::Context> &cr, const std::array<Bar
     {
       if (bar.height > 0 && bar.width > 0)
         {
+          // Intersect each bar with GTK's damage region, even on partial redraws.
+          cr->save();
           Gdk::RGBA color = bar_text_colors[bar.color];
           cr->set_source_rgba(color.get_red(), color.get_green(), color.get_blue(), 1);
 
-          cr->reset_clip();
           cr->rectangle(bar.x, bar.y, bar.width, bar.height);
           cr->clip();
 
           cr->move_to(text_x, text_y);
           pl1->show_in_cairo_context(cr);
+          cr->restore();
         }
     }
 }

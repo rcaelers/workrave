@@ -35,6 +35,7 @@
 #include "ui/GUIConfig.hh"
 #include "config/IConfigurator.hh"
 #include "utils/AssetPath.hh"
+#include "utils/Platform.hh"
 
 using namespace workrave;
 using namespace workrave::config;
@@ -214,6 +215,16 @@ Toolkit::create_break_window(int screen_index, BreakId break_id, BreakFlags brea
   HeadInfo head = *optional_head;
 
   BlockMode block_mode = GUIConfig::block_mode()();
+  if (block_mode == BlockMode::Off && !Platform::can_position_windows())
+    {
+      // The compositor places ordinary dialogs. Avoid stacking several on
+      // one monitor and keep exercises available in the sole break window.
+      if (screen_index != 0)
+        {
+          return {};
+        }
+      head.primary = true;
+    }
 
   if (break_id == BREAK_ID_MICRO_BREAK)
     {

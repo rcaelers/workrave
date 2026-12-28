@@ -108,21 +108,10 @@ BreakWindow::BreakWindow(std::shared_ptr<IApplicationContext> app,
         {
           TRACE_MSG("Fullscreen grab");
           set_app_paintable(true);
-          signal_draw().connect(sigc::mem_fun(*this, &BreakWindow::on_draw), false);
-          signal_screen_changed().connect(sigc::mem_fun(*this, &BreakWindow::on_screen_changed), false);
           on_screen_changed(get_screen());
           set_size_request(head.get_width(), head.get_height());
         }
     }
-#if defined(PLATFORM_OS_UNIX)
-  else
-    {
-      if (Platform::running_on_wayland())
-        {
-          set_modal(true);
-        }
-    }
-#endif
 
   // On W32, must be *before* realize, otherwise a border is drawn.
   set_resizable(false);
@@ -809,6 +798,15 @@ BreakWindow::refresh()
 
   update_break_window();
 
+#if defined(HAVE_WAYLAND)
+  if (block_mode == BlockMode::Input && fullscreen_grab && !window_manager && frame != nullptr)
+    {
+      // Repaint the prompt and its flashing border together on the translucent
+      // overlay, without invalidating the entire monitor on each tick.
+      frame->queue_draw();
+    }
+#endif
+
 #if defined(PLATFORM_OS_WINDOWS)
   refresh_break_window();
 #endif
@@ -866,6 +864,12 @@ BreakWindow::arm_unfullscreen()
 bool
 BreakWindow::on_window_state_event(GdkEventWindowState *event)
 {
+  if ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0 && (event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) == 0)
+    {
+      // Repaint the translucent overlay after the compositor restores its backdrop.
+      queue_draw();
+    }
+
   if (unfullscreen_pending && ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0)
       && ((event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) != 0))
     {

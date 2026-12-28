@@ -261,6 +261,11 @@ PreludeWindow::arm_unfullscreen()
 bool
 PreludeWindow::on_window_state_event(GdkEventWindowState *event)
 {
+  if ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0 && (event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) == 0)
+    {
+      queue_draw();
+    }
+
   if (unfullscreen_pending && ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0)
       && ((event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) != 0))
     {
@@ -296,6 +301,13 @@ PreludeWindow::refresh()
     }
   time_bar->set_text(s);
   time_bar->update();
+
+#if defined(HAVE_WAYLAND)
+  if (align != nullptr && !window_manager)
+    {
+      window_frame->queue_draw();
+    }
+#endif
 
 #if defined(PLATFORM_OS_WINDOWS)
   // Vista GTK phantom toplevel parent kludge:
@@ -470,7 +482,8 @@ PreludeWindow::on_draw_event(const Cairo::RefPtr<Cairo::Context> &cr)
   cr->paint();
   cr->restore();
 
-  return Gtk::Window::on_draw(cr);
+  // This signal handler runs before GTK's normal draw handler.
+  return false;
 }
 
 void
