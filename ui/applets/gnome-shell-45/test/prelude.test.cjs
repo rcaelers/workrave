@@ -25,7 +25,12 @@ class Widget {
   set_text(text) { this.text = text; }
   set_use_markup() {}
   add_style_class_name() {}
-  add_child() {}
+  add_child(child) { if (!this.child) this.child = child; }
+  get_first_child() { return this.child; }
+  get_theme_node() { return { get_content_box: (box) => box }; }
+  set_allocation() {}
+  allocate() {}
+  set_position(x, y) { this.position = [x, y]; }
   set_track_hover() {}
   show() {}
   hide() {}
@@ -36,7 +41,10 @@ class Widget {
 }
 
 for (const version of [51, 48, 45]) {
-  const monitors = [{ x: 0, y: 0 }, { x: 1920, y: -120 }];
+  const monitors = [
+    { x: 1920, y: 0, width: 3840, height: 1620 },
+    { x: 0, y: 0, width: 1920, height: 1080 },
+  ];
   const actors = new Set();
   const timers = new Set();
   const boxes = [];
@@ -94,12 +102,18 @@ for (const version of [51, 48, 45]) {
   manager.Init("normal", "sad", "orange", "red");
   manager.Start("Rest break");
   assert.deepEqual([...actors].map((actor) => actor._monitor), monitors);
+  const positions = () => [...actors].map((actor) => {
+    actor.vfunc_allocate({ x1: 0, y1: 0, x2: 300, y2: 100 });
+    return actor.position;
+  });
+  assert.deepEqual(positions(), [[3690, 760], [810, 490]]);
   assert.equal(boxes.length, monitors.length);
   for (const box of boxes) {
     if (version >= 48) assert.equal(box.orientation, 1);
     else assert.equal(box.vertical, true);
   }
   manager.SetStage("move_out");
+  assert.deepEqual(positions(), [[3690, 20], [810, 20]]);
   manager.SetProgress(16, 30);
   manager.Refresh();
   manager.SetStage("warn");

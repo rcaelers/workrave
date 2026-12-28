@@ -49,7 +49,7 @@ using namespace workrave;
 using namespace workrave::utils;
 
 PreludeWindow::PreludeWindow(std::shared_ptr<IApplicationContext> app, HeadInfo head, BreakId break_id)
-  : Gtk::Window(Gtk::WINDOW_POPUP)
+  : Gtk::Window(Platform::can_position_windows() ? Gtk::WINDOW_POPUP : Gtk::WINDOW_TOPLEVEL)
   , app(std::move(app))
 {
   TRACE_ENTRY();
@@ -63,7 +63,6 @@ PreludeWindow::PreludeWindow(std::shared_ptr<IApplicationContext> app, HeadInfo 
   // On W32, must be *before* realize, otherwise a border is drawn.
   set_resizable(false);
   set_decorated(false);
-  set_position(Gtk::WIN_POS_CENTER_ALWAYS);
 
   Gtk::Window::set_border_width(0);
 
@@ -74,6 +73,10 @@ PreludeWindow::PreludeWindow(std::shared_ptr<IApplicationContext> app, HeadInfo 
       signal_screen_changed().connect(sigc::mem_fun(*this, &PreludeWindow::on_screen_changed_event));
       on_screen_changed_event(get_screen());
       set_size_request(head.get_width(), head.get_height());
+    }
+  else
+    {
+      set_position(Gtk::WIN_POS_CENTER_ALWAYS);
     }
 
   realize();
@@ -147,7 +150,12 @@ PreludeWindow::start()
     {
       layer_surface = window_manager->init_surface(*this, head.get_monitor(), false);
     }
+  else
 #endif
+    if (!Platform::can_position_windows() && app && app->get_toolkit()->get_head_count() > 1)
+    {
+      placement_connection = GtkUtil::place_wayland_overlay(*this, head, "prelude");
+    }
 
   // Set some window hints.
   set_skip_pager_hint(true);
@@ -157,10 +165,10 @@ PreludeWindow::start()
 
   refresh();
 
-  GtkUtil::center_window(*this, head);
-#if defined(HAVE_WAYLAND)
-  arm_unfullscreen();
-#endif
+  if (Platform::can_position_windows())
+    {
+      GtkUtil::center_window(*this, head);
+    }
   show_all();
 
   GtkUtil::set_always_on_top(this, true);
@@ -207,84 +215,11 @@ PreludeWindow::stop()
 
 #if defined(HAVE_WAYLAND)
   layer_surface.reset();
-  unfullscreen_connection.disconnect();
-  unfullscreen_pending = false;
 #endif
+  placement_connection.disconnect();
 
   hide();
 }
-
-#if defined(HAVE_WAYLAND)
-//! Requests a fullscreen window that is taken out of the fullscreen state again.
-/*!
- *  Wayland has no protocol that lets a client pick the output it appears on.
- *  The layer-shell protocol solves this, but it is unavailable on Mutter, so
- *  the window is mapped fullscreen on the desired monitor instead. Staying
- *  fullscreen is not an option: xdg_toplevel.set_fullscreen requires the
- *  compositor to hide everything below a non-opaque surface, which renders the
- *  translucent prelude window on a black backdrop. Leaving the fullscreen
- *  state once the compositor has honoured it keeps the window on the monitor
- *  it was placed on, while restoring normal compositing.
- */
-void
-PreludeWindow::arm_unfullscreen()
-{
-  TRACE_ENTRY();
-  if (window_manager || !Platform::running_on_wayland() || Platform::can_position_windows())
-    {
-      return;
-    }
-
-  if (!app || (app->get_toolkit()->get_head_count() <= 1))
-    {
-      return;
-    }
-
-  const auto screen = get_screen();
-  if (!screen)
-    {
-      return;
-    }
-
-  const int monitor_index = head.get_monitor_index(screen);
-  if (monitor_index < 0)
-    {
-      TRACE_MSG("no monitor index for head");
-      return;
-    }
-
-  unfullscreen_connection.disconnect();
-  unfullscreen_pending = true;
-  fullscreen_on_monitor(screen, monitor_index);
-}
-
-bool
-PreludeWindow::on_window_state_event(GdkEventWindowState *event)
-{
-  if ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0 && (event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) == 0)
-    {
-      queue_draw();
-    }
-
-  if (unfullscreen_pending && ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0)
-      && ((event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) != 0))
-    {
-      unfullscreen_pending = false;
-
-      // Leave the fullscreen state only after the compositor has presented a
-      // frame. Unsetting it right away allows the compositor to coalesce both
-      // requests, in which case the window never moves to the right monitor.
-      unfullscreen_connection = Glib::signal_timeout().connect(
-        [this]() {
-          unfullscreen();
-          return false;
-        },
-        100);
-    }
-
-  return Gtk::Window::on_window_state_event(event);
-}
-#endif
 
 //! Refresh window.
 void
@@ -381,8 +316,15 @@ PreludeWindow::set_stage(IApp::PreludeStage stage)
     case IApp::PreludeStage::MoveOut:
       if (!did_avoid)
         {
-          auto [winx, winy] = GtkUtil::get_centered_position(*this, head);
-          move(winx, head.get_y() + SCREEN_MARGIN);
+          if (align != nullptr)
+            {
+              align->set(0.5F, 0.1F, 0.0F, 0.0F);
+            }
+          else
+            {
+              auto [winx, winy] = GtkUtil::get_centered_position(*this, head);
+              move(winx, head.get_y() + SCREEN_MARGIN);
+            }
         }
       break;
     }
@@ -416,57 +358,24 @@ PreludeWindow::avoid_pointer()
 
   did_avoid = true;
 
+  if (align != nullptr)
+    {
+      // The child's allocation is local to this monitor's overlay.
+      const bool at_bottom = frame->get_allocation().get_y() > get_allocated_height() / 2;
+      align->set(0.5F, at_bottom ? 0.1F : 0.9F, 0.0F, 0.0F);
+      return;
+    }
+
   int winx = 0;
   int winy = 0;
   int width = 0;
   int height = 0;
-  if (!Platform::can_position_windows())
-    {
-      Gtk::Allocation a = frame->get_allocation();
-      winx = a.get_x();
-      winy = a.get_y();
-      width = a.get_width();
-      height = a.get_height();
-    }
-  else
-    {
-      Glib::RefPtr<Gdk::Window> window = get_window();
-      window->get_geometry(winx, winy, width, height);
-    }
+  get_window()->get_geometry(winx, winy, width, height);
 
-  TRACE_MSG("x: {} y: {} w: {} h: {}", winx, winy, width, height);
-
-  int screen_height = head.get_height();
-  int top_y = head.get_y() + SCREEN_MARGIN;
-  int bottom_y = head.get_y() + screen_height - height - SCREEN_MARGIN;
-
-  if (winy > (head.get_y() + screen_height / 2))
-    {
-      winy = top_y;
-    }
-  else
-    {
-      winy = bottom_y;
-    }
-
-  TRACE_MSG("new y: {} ty: {} by:{} h:{}", winy, top_y, bottom_y, screen_height);
-
-  if (!Platform::can_position_windows())
-    {
-      if (winy == bottom_y)
-        {
-          align->set(0.5F, 0.9F, 0.0F, 0.0F);
-        }
-      else
-        {
-          align->set(0.5F, 0.1F, 0.0F, 0.0F);
-        }
-    }
-  else
-    {
-      set_position(Gtk::WIN_POS_NONE);
-      move(winx, winy);
-    }
+  const int top_y = head.get_y() + SCREEN_MARGIN;
+  const int bottom_y = head.get_y() + head.get_height() - height - SCREEN_MARGIN;
+  set_position(Gtk::WIN_POS_NONE);
+  move(winx, winy > head.get_y() + head.get_height() / 2 ? top_y : bottom_y);
 }
 
 bool

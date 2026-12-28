@@ -350,6 +350,80 @@ GtkUtil::center_window(Gtk::Window &window, HeadInfo &head)
   window.move(x, y);
 }
 
+// Without layer-shell, fullscreen is the only way to request a particular
+// output. Leave fullscreen again to restore the desktop behind the overlay.
+sigc::connection
+GtkUtil::place_wayland_overlay(Gtk::Window &window, const HeadInfo &head, const char *role)
+{
+  const auto screen = window.get_screen();
+  const int index = head.get_monitor_index(screen);
+  const auto clock = window.get_frame_clock();
+  if (index < 0 || !clock)
+    {
+      spdlog::warn("Wayland {} placement requires a monitor and a frame clock", role);
+      return {};
+    }
+
+  // GTK synthesizes a fullscreen state event even before the first map.
+  // On Wayland, GDK marks a frame complete on the compositor's frame callback.
+  const auto first_frame = clock->get_frame_counter() + 1;
+  window.fullscreen_on_monitor(screen, index);
+  auto check =
+    [&window, target = head.get_monitor(), role, index, clock, first_frame, attempts = 0, restoring = false]() mutable {
+      const auto surface = window.get_window();
+      if (!surface || !window.get_mapped())
+        {
+          return false;
+        }
+
+      const auto display = surface->get_display();
+      const auto output = display->get_monitor_at_window(surface);
+      const bool fullscreen = (surface->get_state() & Gdk::WINDOW_STATE_FULLSCREEN) != 0;
+      if (restoring)
+        {
+          if (fullscreen && ++attempts < 10)
+            {
+              return true;
+            }
+          window.queue_draw();
+          spdlog::info("Wayland {} after fullscreen: target #{} matched={}, fullscreen={}",
+                       role,
+                       index,
+                       output == target,
+                       fullscreen);
+          return false;
+        }
+
+      bool complete = false;
+      for (auto frame = clock->get_frame_counter(); frame >= first_frame && frame >= clock->get_history_start(); --frame)
+        {
+          const auto timings = clock->get_timings(frame);
+          if (timings && timings->get_complete())
+            {
+              complete = true;
+              break;
+            }
+        }
+
+      // Bound the wait if an output disappears or the compositor ignores the request.
+      if ((!fullscreen || !complete || output != target) && ++attempts < 10)
+        {
+          return true;
+        }
+      spdlog::info("Wayland {} placement: target #{} matched={}, fullscreen={}, frame complete={}",
+                   role,
+                   index,
+                   output == target,
+                   fullscreen,
+                   complete);
+      restoring = true;
+      attempts = 0;
+      window.unfullscreen();
+      return true;
+    };
+  return Glib::signal_timeout().connect(sigc::track_object(check, window), 100);
+}
+
 std::pair<int, int>
 GtkUtil::get_centered_position(Gtk::Window &window, HeadInfo &head)
 {

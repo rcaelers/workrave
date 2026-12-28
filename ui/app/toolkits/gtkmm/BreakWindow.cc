@@ -237,9 +237,7 @@ BreakWindow::~BreakWindow()
       frame->set_frame_flashing(0);
     }
 
-#if defined(HAVE_WAYLAND)
-  unfullscreen_connection.disconnect();
-#endif
+  placement_connection.disconnect();
 
 #if defined(PLATFORM_OS_WINDOWS)
   delete desktop_window;
@@ -705,7 +703,13 @@ BreakWindow::start()
     {
       layer_surface = window_manager->init_surface(*this, head.get_monitor(), true);
     }
+  else
 #endif
+    if (block_mode != BlockMode::Off && fullscreen_grab && !Platform::can_position_windows() && app
+        && app->get_toolkit()->get_head_count() > 1)
+    {
+      placement_connection = GtkUtil::place_wayland_overlay(*this, head, "break");
+    }
 
   // Blocking breaks should stay out of the taskbar and window switcher.
   set_skip_pager_hint(block_mode != BlockMode::Off);
@@ -721,9 +725,6 @@ BreakWindow::start()
     {
       desktop_window->set_visible(true);
     }
-#endif
-#if defined(HAVE_WAYLAND)
-  arm_unfullscreen();
 #endif
   show_all();
 
@@ -776,9 +777,8 @@ BreakWindow::stop()
 
 #if defined(HAVE_WAYLAND)
   layer_surface.reset();
-  unfullscreen_connection.disconnect();
-  unfullscreen_pending = false;
 #endif
+  placement_connection.disconnect();
 
   hide();
 
@@ -816,79 +816,6 @@ void
 BreakWindow::update_break_window()
 {
 }
-
-#if defined(HAVE_WAYLAND)
-//! Requests a fullscreen window that is taken out of the fullscreen state again.
-/*!
- *  Wayland has no protocol that lets a client pick the output it appears on.
- *  The layer-shell protocol solves this, but it is unavailable on Mutter, so
- *  the window is mapped fullscreen on the desired monitor instead. Staying
- *  fullscreen is not an option: xdg_toplevel.set_fullscreen requires the
- *  compositor to hide everything below a non-opaque surface, which renders the
- *  translucent break window on a black backdrop. Leaving the fullscreen state
- *  once the compositor has honoured it keeps the window on the monitor it was
- *  placed on, while restoring normal compositing.
- */
-void
-BreakWindow::arm_unfullscreen()
-{
-  TRACE_ENTRY();
-  if (block_mode == BlockMode::Off || !fullscreen_grab || window_manager || !Platform::running_on_wayland())
-    {
-      return;
-    }
-
-  if (!app || (app->get_toolkit()->get_head_count() <= 1))
-    {
-      return;
-    }
-
-  const auto screen = get_screen();
-  if (!screen)
-    {
-      return;
-    }
-
-  const int monitor_index = head.get_monitor_index(screen);
-  if (monitor_index < 0)
-    {
-      TRACE_MSG("no monitor index for head");
-      return;
-    }
-
-  unfullscreen_connection.disconnect();
-  unfullscreen_pending = true;
-  fullscreen_on_monitor(screen, monitor_index);
-}
-
-bool
-BreakWindow::on_window_state_event(GdkEventWindowState *event)
-{
-  if ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0 && (event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) == 0)
-    {
-      // Repaint the translucent overlay after the compositor restores its backdrop.
-      queue_draw();
-    }
-
-  if (unfullscreen_pending && ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0)
-      && ((event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) != 0))
-    {
-      unfullscreen_pending = false;
-
-      // Leave the fullscreen state only after the compositor has presented a
-      // frame. Unsetting it right away allows the compositor to coalesce both
-      // requests, in which case the window never moves to the right monitor.
-      unfullscreen_connection = Glib::signal_timeout().connect(
-        [this]() {
-          unfullscreen();
-          return false;
-        },
-        100);
-    }
-
-  return Gtk::Window::on_window_state_event(event);
-}
-#endif
 
 bool
 BreakWindow::on_draw(const Cairo::RefPtr<Cairo::Context> &cr)

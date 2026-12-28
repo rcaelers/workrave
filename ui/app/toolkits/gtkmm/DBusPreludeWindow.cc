@@ -68,8 +68,7 @@ public:
       }
     catch (const Glib::Error &e)
       {
-        spdlog::error("Failed to create D-Bus proxy for prelude window: {}", e.what().c_str());
-        throw workrave::utils::Exception("Failed to create D-Bus proxy for prelude window");
+        throw workrave::utils::Exception(e.what().raw());
       }
   }
   Impl(const Impl &) = default;
