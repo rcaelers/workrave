@@ -425,11 +425,11 @@ GtkUtil::place_wayland_overlay(Gtk::Window &window, const HeadInfo &head, const 
             {
               return true;
             }
-          spdlog::info("Wayland {} after fullscreen: target #{} matched={}, fullscreen={}",
-                       role,
-                       index,
-                       output == target,
-                       fullscreen);
+          spdlog::debug("Wayland {} after fullscreen: target #{} matched={}, fullscreen={}",
+                        role,
+                        index,
+                        output == target,
+                        fullscreen);
           if (fullscreen)
             {
               resize(0);
@@ -463,12 +463,12 @@ GtkUtil::place_wayland_overlay(Gtk::Window &window, const HeadInfo &head, const 
         {
           return true;
         }
-      spdlog::info("Wayland {} placement: target #{} matched={}, fullscreen={}, frame complete={}",
-                   role,
-                   index,
-                   output == target,
-                   fullscreen,
-                   complete);
+      spdlog::debug("Wayland {} placement: target #{} matched={}, fullscreen={}, frame complete={}",
+                    role,
+                    index,
+                    output == target,
+                    fullscreen,
+                    complete);
       phase = Phase::WaitForExit;
       attempts = 0;
       window.unfullscreen();

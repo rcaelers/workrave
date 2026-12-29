@@ -144,7 +144,7 @@ ToolkitUnix::create_prelude_window(int screen_index, workrave::BreakId break_id)
               spdlog::warn("GNOME Shell prelude initialization failed: {}", ex.details());
             }
         }
-      spdlog::info("Showing break prompts via GTK on Wayland");
+      spdlog::debug("Showing break prompts via GTK on Wayland");
     }
   else if (screen_index > 0 && !shell_prelude.expired())
     {

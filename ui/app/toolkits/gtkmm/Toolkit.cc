@@ -22,6 +22,8 @@
 #include "Toolkit.hh"
 
 #include <algorithm>
+#include <optional>
+#include <utility>
 
 #include "DailyLimitWindow.hh"
 #include "GtkUtil.hh"
@@ -52,6 +54,10 @@ Toolkit::Toolkit(int &argc, char **argv)
 Toolkit::~Toolkit()
 {
   TRACE_ENTRY();
+  for (auto &connection: event_connections)
+    {
+      connection.disconnect();
+    }
   delete main_window;
 #if defined(HAVE_STATUSICON)
   delete status_icon;
@@ -182,23 +188,13 @@ Toolkit::get_head_info(int screen_index) const
   head.primary = monitor->is_primary();
   head.monitor = monitor;
   monitor->get_geometry(head.geometry);
-  logger->info("Display #{}: primary={} x={} y={} w={} h={}",
-               screen_index,
-               head.primary,
-               head.geometry.get_x(),
-               head.geometry.get_y(),
-               head.geometry.get_width(),
-               head.geometry.get_height());
   return head;
 }
 
 int
 Toolkit::get_head_count() const
 {
-  std::vector<Glib::RefPtr<Gdk::Monitor>> unique_monitors = get_unique_monitors();
-  logger->info("Toolkit reported # displays : {} (after filtering duplicates)", unique_monitors.size());
-
-  return static_cast<int>(unique_monitors.size());
+  return static_cast<int>(get_unique_monitors().size());
 }
 
 IBreakWindow::Ptr
@@ -499,8 +495,42 @@ void
 Toolkit::init_multihead()
 {
   TRACE_ENTRY();
-  Glib::RefPtr<Gdk::Display> display = Gdk::Display::get_default();
-  Glib::RefPtr<Gdk::Screen> screen = display->get_default_screen();
+  // GTK can emit several notifications for the same monitor layout.
+  using Layout = std::vector<std::pair<Gdk::Rectangle, bool>>;
+  auto log_layout = [this, previous = std::optional<Layout>{}]() mutable {
+    Layout layout;
+    for (const auto &monitor: get_unique_monitors())
+      {
+        Gdk::Rectangle geometry;
+        monitor->get_geometry(geometry);
+        layout.emplace_back(geometry, monitor->is_primary());
+      }
+
+    if (previous == layout)
+      {
+        return;
+      }
+
+    logger->info("Detected {} unique display{}", layout.size(), layout.size() == 1 ? "" : "s");
+    for (size_t i = 0; i < layout.size(); ++i)
+      {
+        const auto &[geometry, primary] = layout[i];
+        logger->info("Display #{}: primary={} x={} y={} w={} h={}",
+                     i,
+                     primary,
+                     geometry.get_x(),
+                     geometry.get_y(),
+                     geometry.get_width(),
+                     geometry.get_height());
+      }
+    previous = std::move(layout);
+  };
+
+  log_layout();
+  if (auto screen = Gdk::Screen::get_default())
+    {
+      event_connections.emplace_back(screen->signal_monitors_changed().connect(log_layout));
+    }
 }
 
 void
