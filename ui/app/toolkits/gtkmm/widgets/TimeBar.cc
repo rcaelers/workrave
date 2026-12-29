@@ -24,6 +24,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cstdlib>
+#include <spdlog/spdlog.h>
 
 #include "TimeBar.hh"
 #include "commonui/Text.hh"
@@ -35,6 +36,31 @@ const int MARGINY = 2;
 const int MIN_HORIZONTAL_BAR_HEIGHT = 20; // stolen from gtk's progress bar
 
 using namespace std;
+
+namespace
+{
+  void trace_countdown(TimeBar &bar, const char *stage, const std::string &text)
+  {
+    if (!spdlog::should_log(spdlog::level::debug))
+      {
+        return;
+      }
+
+    auto *top = bar.get_toplevel();
+    if (top == nullptr || !top->get_app_paintable() || !top->get_mapped())
+      {
+        return;
+      }
+
+    const auto clock = top->get_frame_clock();
+    spdlog::debug("GTK countdown {}x{} {} frame={} text='{}'",
+                  top->get_allocated_width(),
+                  top->get_allocated_height(),
+                  stage,
+                  clock ? clock->get_frame_counter() : -1,
+                  text);
+  }
+} // namespace
 
 TimeBar::TimeBar(const std::string &name)
   : bar_colors{
@@ -122,6 +148,7 @@ TimeBar::set_secondary_bar_color(TimerColorId color)
 void
 TimeBar::update()
 {
+  trace_countdown(*this, "queued", bar_text);
   queue_draw();
 }
 
@@ -379,6 +406,7 @@ TimeBar::on_draw(const Cairo::RefPtr<Cairo::Context> &cr)
   draw_frame(cr, win_w, win_h);
   draw_bars(cr, bars);
   draw_text(cr, bars, win_w, win_h);
+  trace_countdown(*this, "drawn", bar_text);
 
   style_context->context_restore();
 
