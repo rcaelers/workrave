@@ -481,7 +481,11 @@ GtkUtil::place_wayland_overlay(Gtk::Window &window, const HeadInfo &head, const 
         }
       return fullscreen;
     };
+#if SIGCXX_MAJOR_VERSION == 2 && SIGCXX_MINOR_VERSION < 12
+  return Glib::signal_timeout().connect(sigc::track_obj(check, window), poll_ms);
+#else
   return Glib::signal_timeout().connect(sigc::track_object(check, window), poll_ms);
+#endif
 }
 
 std::pair<int, int>
