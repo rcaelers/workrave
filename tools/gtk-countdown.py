@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """Compare GTK 3 repaints during and after fullscreen on each monitor.
 
-Run under Wayland with python3-gi, python3-gi-cairo and gir1.2-gtk-3.0.
-The two countdowns restart together after leaving fullscreen. Compare the
-visible numbers with the draw log. Escape exits the test early.
+Run under Wayland with python3-gi and gir1.2-gtk-3.0. Each monitor starts
+the countdown again when leaving fullscreen. Compare the visible numbers
+with the after-paint log. Escape exits the test early.
 """
 import argparse
 import time
+
 import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-gi.require_foreign("cairo")
-import cairo
 from gi.repository import Gdk, GLib, Gtk
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -32,27 +31,18 @@ def key_press(_widget, event):
     return event.keyval == Gdk.KEY_Escape and quit_test()
 
 
-def paint(win, cr, number):
-    cr.save()
-    cr.set_operator(cairo.OPERATOR_SOURCE)
-    cr.set_source_rgba(0.1, 0.1, 0.1, 0.1)
-    cr.paint()
-    cr.restore()
-    width, height = win.get_allocated_width(), win.get_allocated_height()
-    cr.translate(width / 2, height / 2)
-    cr.set_source_rgb(1, 1, 1)
-    cr.rectangle(-165, -70, 330, 140)
-    cr.fill()
-    cr.set_source_rgb(0.1, 0.1, 0.15)
-    cr.set_font_size(20)
-    cr.move_to(-145, -32)
-    cr.show_text(f"Monitor {number}   {phase}")
-    cr.set_font_size(54)
-    cr.move_to(-30, 40)
-    cr.show_text(f"{remaining:02}")
-    print(f"{time.monotonic():.3f} monitor={number} {phase} drawn={remaining} "
-          f"frame={win.get_frame_clock().get_frame_counter()} {width}x{height}", flush=True)
-    return True
+def after_paint(clock, win, number):
+    # This is GTK's paint cycle. Only the observer can confirm what appeared.
+    print(f"{time.monotonic():.3f} monitor={number} {phase} after-paint={remaining} "
+          f"frame={clock.get_frame_counter()} {win.get_allocated_width()}x{win.get_allocated_height()}",
+          flush=True)
+
+
+def update(win, number):
+    win.get_child().set_markup(
+        f'<span size="15000">Monitor {number}   {phase}</span>\n'
+        f'<span size="40000">{remaining:02}</span>')
+    win.queue_draw()
 
 
 def tick():
@@ -68,32 +58,48 @@ def tick():
             for win in windows:
                 win.unfullscreen()
     print(f"{time.monotonic():.3f} {phase} queued={remaining}", flush=True)
-    for win in windows:
-        win.queue_draw()
+    for number, win in enumerate(windows):
+        update(win, number)
     return True
 
 
+# GTK paints both the background and countdown without a Python Cairo binding.
+css = Gtk.CssProvider()
+css.load_from_data(b"""
+    window { background: rgba(26, 26, 26, 0.1); }
+    label { background: white; color: #191926; }
+""")
 screen = Gdk.Screen.get_default()
+display = screen.get_display()
 phase = "fullscreen"
 remaining = args.seconds
 windows = []
-for number in range(2 if args.offscreen else screen.get_n_monitors()):
+for number in range(2 if args.offscreen else display.get_n_monitors()):
     win = Gtk.OffscreenWindow() if args.offscreen else Gtk.Window()
     win.set_decorated(False)
     win.set_resizable(False)
-    win.set_app_paintable(True)
     if screen.get_rgba_visual():
         win.set_visual(screen.get_rgba_visual())
     if args.offscreen:
         win.set_size_request(640 + number * 160, 400)
     else:
-        rect = screen.get_monitor_geometry(number)
+        rect = display.get_monitor(number).get_geometry()
         win.set_size_request(rect.width, rect.height)
         win.fullscreen_on_monitor(screen, number)
-    win.connect("draw", paint, number)
+
+    label = Gtk.Label()
+    label.set_halign(Gtk.Align.CENTER)
+    label.set_valign(Gtk.Align.CENTER)
+    label.set_justify(Gtk.Justification.CENTER)
+    label.set_size_request(330, 140)
+    for widget in (win, label):
+        widget.get_style_context().add_provider(css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+    win.add(label)
+    update(win, number)
     win.connect("key-press-event", key_press)
     win.connect("delete-event", quit_test)
     win.show_all()
+    win.get_frame_clock().connect("after-paint", after_paint, win, number)
     windows.append(win)
 if not windows:
     raise SystemExit("GTK found no monitors")
