@@ -34,7 +34,6 @@ namespace Gtk
 }
 
 class TimeBar;
-class Frame;
 
 class MicroBreakWindow : public BreakWindow
 {
@@ -47,6 +46,12 @@ public:
 
 protected:
   Gtk::Widget *create_gui() override;
+
+  const char *get_activity_flash_style() const override
+  {
+    return "micro-break";
+  }
+
   void on_restbreaknow_button_clicked();
 
 private:
@@ -60,7 +65,6 @@ private:
   Gtk::Label *label{nullptr};
   int progress_value{0};
   int progress_max_value{0};
-  bool is_flashing{false};
   bool fixed_size{false};
 };
 

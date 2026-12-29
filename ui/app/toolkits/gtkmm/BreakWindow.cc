@@ -88,8 +88,17 @@ BreakWindow::BreakWindow(std::shared_ptr<IApplicationContext> app,
 
   fullscreen_grab = !app->get_toolkit()->get_locker()->can_lock();
 
-  // Keep the break window on top of all other Workrave windows
-  set_type_hint(Gdk::WINDOW_TYPE_HINT_DIALOG);
+  translucent_overlay = mode == BlockMode::Input && fullscreen_grab && !Platform::can_position_windows();
+#if defined(HAVE_WAYLAND)
+  translucent_overlay = translucent_overlay && !window_manager;
+#endif
+
+  // GTK on Wayland can reparent parentless dialogs to the focused Workrave
+  // window. Keep each translucent monitor overlay an independent toplevel.
+  if (!translucent_overlay)
+    {
+      set_type_hint(Gdk::WINDOW_TYPE_HINT_DIALOG);
+    }
 
   if (mode != BlockMode::Off)
     {
@@ -177,12 +186,21 @@ BreakWindow::init_gui()
           window_frame->set_border_width(0);
           window_frame->set_frame_style(Frame::STYLE_BREAK_WINDOW);
 
-          frame = Gtk::manage(new Frame());
+          auto *frame = Gtk::manage(new Frame());
           frame->set_frame_style(Frame::STYLE_SOLID);
           frame->set_frame_width(6);
           frame->set_border_width(6);
-          frame->set_frame_flashing(0);
-          frame->set_frame_visible(false);
+          if (const auto *name = get_activity_flash_style())
+            {
+              flash_frame = frame;
+              Gdk::RGBA color{"orange"};
+              GtkUtil::override_color("workrave-flash-warn", name, color);
+              frame->set_frame_color(color);
+              if (translucent_overlay)
+                {
+                  frame->signal_flash().connect([this](bool) { queue_draw(); });
+                }
+            }
 
           window_frame->add(*frame);
           frame->add(*gui);
@@ -218,7 +236,7 @@ BreakWindow::init_gui()
             }
         }
 
-      if (break_id != BREAK_ID_REST_BREAK)
+      if (!needs_focus())
         {
           set_can_focus(false);
         }
@@ -232,9 +250,9 @@ BreakWindow::init_gui()
 BreakWindow::~BreakWindow()
 {
   TRACE_ENTRY();
-  if (frame != nullptr)
+  if (flash_frame != nullptr)
     {
-      frame->set_frame_flashing(0);
+      flash_frame->set_frame_flashing(false);
     }
 
   placement_connection.disconnect();
@@ -694,6 +712,7 @@ void
 BreakWindow::start()
 {
   TRACE_ENTRY();
+  pending_redraws = 0;
   // Need to realize window before it is shown
   // Otherwise, there is not gobj()...
   realize_if_needed();
@@ -770,9 +789,9 @@ void
 BreakWindow::stop()
 {
   TRACE_ENTRY();
-  if (frame != nullptr)
+  if (flash_frame != nullptr)
     {
-      frame->set_frame_flashing(0);
+      flash_frame->set_frame_flashing(false);
     }
 
 #if defined(HAVE_WAYLAND)
@@ -798,14 +817,31 @@ BreakWindow::refresh()
 
   update_break_window();
 
-#if defined(HAVE_WAYLAND)
-  if (block_mode == BlockMode::Input && fullscreen_grab && !window_manager && frame != nullptr)
+  if (flash_frame != nullptr)
     {
-      // Repaint the prompt and its flashing border together on the translucent
-      // overlay, without invalidating the entire monitor on each tick.
-      frame->queue_draw();
+      flash_frame->set_frame_flashing(app->get_core()->is_user_active());
     }
-#endif
+
+  if (translucent_overlay)
+    {
+      // As on a flash transition, invalidate the whole translucent surface.
+      // Updating just the child can leave the old countdown or border visible.
+      queue_draw();
+      if (++pending_redraws == 3)
+        {
+          spdlog::warn("Wayland break at ({}, {}) missed two consecutive redraws", head.get_x(), head.get_y());
+        }
+      if (spdlog::should_log(spdlog::level::debug))
+        {
+          const auto clock = get_frame_clock();
+          spdlog::debug("Wayland break at ({}, {}) active={} frame={} pending={}",
+                        head.get_x(),
+                        head.get_y(),
+                        app->get_core()->is_user_active(),
+                        clock ? clock->get_frame_counter() : -1,
+                        pending_redraws);
+        }
+    }
 
 #if defined(PLATFORM_OS_WINDOWS)
   refresh_break_window();
@@ -820,6 +856,7 @@ BreakWindow::update_break_window()
 bool
 BreakWindow::on_draw(const Cairo::RefPtr<Cairo::Context> &cr)
 {
+  pending_redraws = 0;
   cr->save();
   if (block_mode == BlockMode::All)
     {

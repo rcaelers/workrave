@@ -70,6 +70,18 @@ public:
 
 protected:
   virtual Gtk::Widget *create_gui() = 0;
+
+  // A widget name opts the window into flashing on activity and selects its CSS color.
+  virtual const char *get_activity_flash_style() const
+  {
+    return nullptr;
+  }
+
+  virtual bool needs_focus() const
+  {
+    return false;
+  }
+
   void init_gui();
 
   void center();
@@ -103,9 +115,6 @@ protected:
   //! Ignorable
   BreakFlags break_flags;
 
-  //! Flash frame
-  Frame *frame{nullptr};
-
   //! Use fullscreen window to perform blocking
   bool fullscreen_grab;
 
@@ -132,6 +141,10 @@ private:
 
   //! Break ID
   workrave::BreakId break_id;
+
+  Frame *flash_frame{nullptr};
+  bool translucent_overlay{false};
+  unsigned int pending_redraws{0};
 
   //! Application
   Gtk::Widget *gui{nullptr};

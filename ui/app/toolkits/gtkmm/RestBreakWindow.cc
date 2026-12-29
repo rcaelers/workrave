@@ -40,7 +40,6 @@
 #include "RestBreakWindow.hh"
 #include "TimeBar.hh"
 #include "GtkUtil.hh"
-#include "Frame.hh"
 #include "ExercisesPanel.hh"
 
 using namespace std;
@@ -122,28 +121,6 @@ RestBreakWindow::draw_time_bar()
   time_t time = progress_max_value - progress_value;
   auto s = fmt::format(fmt::runtime(_("Rest break for {}")), Text::time_to_string(time, true));
   timebar->set_text(s);
-
-  auto core = app->get_core();
-  bool user_active = core->is_user_active();
-  if (frame != nullptr)
-    {
-      if (user_active && !is_flashing)
-        {
-          Gdk::RGBA color_warn{"orange"};
-          GtkUtil::override_color("workrave-flash-warn", "rest-break", color_warn);
-
-          frame->set_frame_color(color_warn);
-          frame->set_frame_visible(true);
-          frame->set_frame_flashing(500);
-          is_flashing = true;
-        }
-      else if (!user_active && is_flashing)
-        {
-          frame->set_frame_flashing(0);
-          frame->set_frame_visible(false);
-          is_flashing = false;
-        }
-    }
 
   timebar->update();
 }

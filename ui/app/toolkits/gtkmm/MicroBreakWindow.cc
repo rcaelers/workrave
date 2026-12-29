@@ -33,7 +33,6 @@
 #include "GtkUtil.hh"
 #include "commonui/Text.hh"
 #include "Hig.hh"
-#include "Frame.hh"
 #include "ui/IApplicationContext.hh"
 
 using namespace std;
@@ -149,27 +148,6 @@ MicroBreakWindow::update_time_bar()
   time_bar->set_progress(progress_value, progress_max_value - 1);
   time_bar->set_text(s);
 
-  auto core = app->get_core();
-  bool user_active = core->is_user_active();
-  if (frame != nullptr)
-    {
-      if (user_active && !is_flashing)
-        {
-          Gdk::RGBA color_warn{"orange"};
-          GtkUtil::override_color("workrave-flash-warn", "micro-break", color_warn);
-
-          frame->set_frame_color(color_warn);
-          frame->set_frame_visible(true);
-          frame->set_frame_flashing(500);
-          is_flashing = true;
-        }
-      else if (!user_active && is_flashing)
-        {
-          frame->set_frame_flashing(0);
-          frame->set_frame_visible(false);
-          is_flashing = false;
-        }
-    }
   time_bar->update();
   TRACE_VAR(progress_value, progress_max_value);
 }

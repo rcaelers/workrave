@@ -211,7 +211,7 @@ void
 PreludeWindow::stop()
 {
   TRACE_ENTRY();
-  frame->set_frame_flashing(0);
+  frame->set_frame_flashing(false);
 
 #if defined(HAVE_WAYLAND)
   layer_surface.reset();
@@ -295,20 +295,18 @@ PreludeWindow::set_stage(IApp::PreludeStage stage)
   switch (stage)
     {
     case IApp::PreludeStage::Initial:
-      frame->set_frame_flashing(0);
-      frame->set_frame_visible(false);
+      frame->set_frame_flashing(false);
       icon = "prelude-hint.png";
       break;
 
     case IApp::PreludeStage::Warn:
-      frame->set_frame_visible(true);
-      frame->set_frame_flashing(500);
+      frame->set_frame_flashing(true);
       frame->set_frame_color(color_warn);
       icon = "prelude-hint-sad.png";
       break;
 
     case IApp::PreludeStage::Alert:
-      frame->set_frame_flashing(500);
+      frame->set_frame_flashing(true);
       frame->set_frame_color(color_alert);
       icon = "prelude-hint-sad.png";
       break;
