@@ -841,6 +841,19 @@ TEST_F(IntegrationTest, test_diagnostics_break_decisions)
   EXPECT_TRUE(capture.contains("micro_pause.break.event -> event=ShowPrelude"));
 }
 
+TEST_F(IntegrationTest, test_diagnostics_backward_clock)
+{
+  init();
+  config->set_value("timers/micro_pause/limit", 600);
+  DiagnosticsCapture capture;
+  tick(true, 3);
+  EXPECT_FALSE(capture.contains("core.clock_backwards"));
+  sim->current_time -= 720 * workrave::utils::TimeSource::TIME_USEC_PER_SEC;
+  tick(true, 3);
+  EXPECT_EQ(capture.count("core.clock_backwards"), 1);
+  EXPECT_TRUE(capture.contains("micro_pause elapsed=-717 limit=600 state=running"));
+}
+
 TEST_F(IntegrationTest, test_diagnostics_advance_rest_break)
 {
   init();

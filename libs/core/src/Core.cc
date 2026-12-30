@@ -913,6 +913,27 @@ Core::heartbeat()
     {
       TimeSource::sync();
 
+      // Capture the timer values before timewarp handling can adjust them.
+      const auto synced = TimeSource::get_real_time_sec_sync();
+      if (last_process_time != 0 && synced < last_process_time)
+        {
+          std::ostringstream details;
+          details << "previous=" << last_process_time << " synced=" << synced << " wall=" << TimeSource::get_real_time_sec()
+                  << " mode=" << get_usage_mode();
+          for (const auto &brk: breaks)
+            {
+              if (brk.is_enabled())
+                {
+                  const auto *timer = brk.get_timer();
+                  details << " " << brk.get_name() << " elapsed=" << timer->get_elapsed_time() << " limit=" << timer->get_limit()
+                          << " state=" << timer->get_state();
+                }
+            }
+          const auto snapshot = details.str();
+          spdlog::warn("Clock moved backwards by {} seconds before timer processing: {}", last_process_time - synced, snapshot);
+          Diagnostics::instance().report("core.clock_backwards", snapshot);
+        }
+
       stage = "operation mode";
       check_operation_mode_auto_reset();
 

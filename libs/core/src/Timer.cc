@@ -29,6 +29,7 @@
 #include <cstdio>
 #include <ctime>
 #include <sstream>
+#include <spdlog/spdlog.h>
 
 #include "Timer.hh"
 #include "TimePredFactory.hh"
@@ -948,6 +949,17 @@ Timer::deserialize_state(const std::string &state, int version)
   last_stop_time = 0;
 
   bool tooOld = ((autoreset_enabled && autoreset_interval != 0) && (now - saveTime > autoreset_interval));
+
+  if (saveTime > now || elapsed < 0)
+    {
+      spdlog::debug("Unexpected saved timer state for {}: saved={} now={} elapsed={} limit={} discarded={}",
+                    timer_id,
+                    saveTime,
+                    now,
+                    elapsed,
+                    limit_interval.get(),
+                    tooOld);
+    }
 
   if (!tooOld)
     {
