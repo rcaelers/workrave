@@ -24,6 +24,7 @@
 #include <cassert>
 #include <string>
 #include <sstream>
+#include <spdlog/spdlog.h>
 
 #include "BreakControl.hh"
 
@@ -105,20 +106,21 @@ BreakControl::heartbeat()
 
   prelude_time++;
 
+  const auto previous_stage = break_stage.get();
+  const auto monitor_state = core->get_current_monitor_state();
+  const auto timer_state = break_timer->get_state();
   bool is_idle = false;
 
   if (!break_timer->has_activity_monitor())
     {
       // Prefer the running state of the break timer as input for
       // our current activity.
-      TimerState tstate = break_timer->get_state();
-      is_idle = (tstate == STATE_STOPPED);
+      is_idle = (timer_state == STATE_STOPPED);
     }
   else
     {
       // Unless the timer has its own activity monitor.
-      ActivityState activity_state = core->get_current_monitor_state();
-      is_idle = (activity_state != ACTIVITY_ACTIVE);
+      is_idle = (monitor_state != ACTIVITY_ACTIVE);
     }
 
   TRACE_MSG("stage = {}", break_stage);
@@ -205,6 +207,22 @@ BreakControl::heartbeat()
         application->refresh_break_window();
       }
       break;
+    }
+
+  // In Reading mode the timer can still be running after the monitor goes idle.
+  // Sample either side of the 30-second deadline and record stage changes.
+  if ((previous_stage == BreakStage::Prelude || previous_stage == BreakStage::Delayed)
+      && (break_stage != previous_stage || (prelude_time >= 25 && prelude_time <= 30) || prelude_time == 35)
+      && (TracedFieldBase::debug || spdlog::should_log(spdlog::level::debug)))
+    {
+      std::ostringstream details;
+      details << "seconds=" << prelude_time << " stage=" << previous_stage << " next=" << break_stage
+              << " mode=" << core->get_usage_mode() << " monitor=" << monitor_state << " timer=" << timer_state
+              << " idle=" << std::boolalpha << is_idle << " prompt=" << prelude_count << " final=" << reached_max_prelude
+              << " delayed_abort=" << delayed_abort;
+      const auto snapshot = details.str();
+      spdlog::debug("{} prelude: {}", break_name, snapshot);
+      Diagnostics::instance().report(break_name + ".break.prelude", snapshot);
     }
 }
 

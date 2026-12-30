@@ -854,6 +854,29 @@ TEST_F(IntegrationTest, test_diagnostics_backward_clock)
   EXPECT_TRUE(capture.contains("micro_pause elapsed=-717 limit=600 state=running"));
 }
 
+TEST_F(IntegrationTest, test_diagnostics_reading_idle_before_deadline)
+{
+  init();
+  core->set_usage_mode(workrave::UsageMode::Reading);
+  DiagnosticsCapture capture;
+  tick(true, 328);
+  tick(false, 1);
+  EXPECT_TRUE(capture.contains("seconds=29 stage=prelude next=taking mode=reading monitor=idle timer=stopped idle=true"));
+}
+
+TEST_F(IntegrationTest, test_diagnostics_reading_prelude_deadline)
+{
+  init();
+  core->set_usage_mode(workrave::UsageMode::Reading);
+  DiagnosticsCapture capture;
+  tick(true, 330);
+  EXPECT_TRUE(capture.contains("micro_pause.break.prelude -> seconds=30 stage=prelude next=delayed mode=reading"));
+  EXPECT_TRUE(capture.contains("monitor=active timer=running idle=false prompt=1 final=false"));
+  tick(false, 10);
+  EXPECT_TRUE(capture.contains("seconds=35 stage=delayed next=delayed mode=reading monitor=idle timer=running"));
+  EXPECT_EQ(capture.count("micro_pause.break.prelude ->"), 7);
+}
+
 TEST_F(IntegrationTest, test_diagnostics_advance_rest_break)
 {
   init();
