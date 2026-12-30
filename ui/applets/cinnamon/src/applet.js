@@ -8,6 +8,7 @@ const GLib = imports.gi.GLib;
 const Gio = imports.gi.Gio;
 
 const _ = Gettext.gettext;
+const WORKRAVE_NAME = 'org.workrave.Workrave';
 
 let Workrave = null;
 
@@ -193,36 +194,41 @@ MyApplet.prototype = {
 
         this._timerbox = new Workrave.Timerbox();
         this._force_icon = false;
-        this._height = panel_height;
+        this._width = 24;
+        this._height = this.panel_height;
         this._padding = 0;
-        this._bus_name = 'org.workrave.CinnamonApplet';
-        this._bus_id = 0;
         this._menu_entries = {};
 
+        this._alive = false;
+        this._update_count = 0;
+        this._timeoutId = 0;
+        this._bus_name = 'org.workrave.CinnamonApplet';
+        this._bus_id = 0;
+        this._watch_id = 0;
+        this._ui_proxy = null;
+        this._core_proxy = null;
+        this._timers_updated_id = 0;
+        this._menu_updated_id = 0;
+        this._menu_item_updated_id = 0;
+        this._trayicon_updated_id = 0;
+        this._operation_mode_changed_id = 0;
+
         this._area = new St.DrawingArea();
-        this._area.set_width(this._width=24);
-        this._area.set_height(this._height=this.panel_height);
+        this._area.set_width(this._width);
+        this._area.set_height(this._height);
         this._area.connect('repaint', Lang.bind(this, this._draw));
 
-        this.actor.add_actor(this._area, { y_align: St.Align.MIDDLE, y_fill: false });
+        this.actor.add_actor(this._area);
         this.actor.show();
         this.actor.connect('destroy', Lang.bind(this, this._onDestroy));
 
-        this._ui_proxy = new IndicatorProxy(Gio.DBus.session, 'org.workrave.Workrave', '/org/workrave/Workrave/UI');
-        this._timers_updated_id = this._ui_proxy.connectSignal("TimersUpdated", Lang.bind(this, this._onTimersUpdated));
-        this._menu_updated_id = this._ui_proxy.connectSignal("MenuUpdated", Lang.bind(this, this._onMenuUpdated));
-        this._menu_item_updated_id = this._ui_proxy.connectSignal("MenuItemUpdated", Lang.bind(this, this._onMenuItemUpdated));
-        this._trayicon_updated_id = this._ui_proxy.connectSignal("TrayIconUpdated", Lang.bind(this, this._onTrayIconUpdated));
-
-        this._core_proxy = new CoreProxy(Gio.DBus.session, 'org.workrave.Workrave', '/org/workrave/Workrave/Core');
-        this._operation_mode_changed_id = this._core_proxy.connectSignal("OperationModeChanged", Lang.bind(this, this._onOperationModeChanged));
-
         this._updateMenu(null);
 
-        Gio.DBus.session.watch_name('org.workrave.Workrave',
-                                    Gio.BusNameWatcherFlags.NONE, // no auto launch
-                                    Lang.bind(this, this._onWorkraveAppeared),
-                                    Lang.bind(this, this._onWorkraveVanished));
+        // Ask the bus to activate Workrave asynchronously without blocking the panel.
+        this._watch_id = Gio.DBus.session.watch_name(WORKRAVE_NAME,
+                                                     Gio.BusNameWatcherFlags.AUTO_START,
+                                                     Lang.bind(this, this._onWorkraveAppeared),
+                                                     Lang.bind(this, this._onWorkraveVanished));
     },
 
     on_applet_removed_from_panel: function() {
@@ -235,15 +241,26 @@ MyApplet.prototype = {
 
     _onDestroy: function()
     {
-        if (this._ui_proxy != null)
+        if (!this._watch_id)
         {
-            this._ui_proxy.EmbedRemote(false, 'CinnamonApplet');
+            return;
         }
-        this._stop();
-        this._destroy();
+        Gio.DBus.session.unwatch_name(this._watch_id);
+        this._watch_id = 0;
+        if (this._alive)
+        {
+            this._ui_proxy.EmbedRemote(false, this._bus_name);
+        }
+        this._stop_dbus();
     },
 
-    _destroy: function() {
+    _stop_dbus: function() {
+        if (this._alive)
+        {
+            Mainloop.source_remove(this._timeoutId);
+            Gio.DBus.session.unown_name(this._bus_id);
+            this._alive = false;
+        }
         if (this._ui_proxy != null)
         {
             this._ui_proxy.disconnectSignal(this._timers_updated_id);
@@ -257,43 +274,44 @@ MyApplet.prototype = {
             this._core_proxy.disconnectSignal(this._operation_mode_changed_id);
             this._core_proxy = null;
         }
-        this.actor.destroy();
     },
 
-    _start: function()
-    {
-        if (! this._alive)
-        {
-            this._bus_id = Gio.DBus.session.own_name(this._bus_name, Gio.BusNameOwnerFlags.NONE, null, null);
-            this._ui_proxy.GetMenuRemote(Lang.bind(this, this._onGetMenuReply));
-            this._ui_proxy.GetTrayIconEnabledRemote(Lang.bind(this, this._onGetTrayIconEnabledReply));
-            this._ui_proxy.EmbedRemote(true, this._bus_name);
-            this._core_proxy.GetOperationModeRemote(Lang.bind(this, this._onGetOperationModeReply));
-            this._timeoutId = Mainloop.timeout_add(5000, Lang.bind(this, this._onTimer));
-            this._alive = true;
-            this._update_count = 0;
-        }
+    _onWorkraveAppeared: function(connection, name, owner) {
+        // A unique owner and no properties avoid synchronous name and GetAll
+        // requests, even if Workrave is still initializing its interfaces.
+        const flags = Gio.DBusProxyFlags.DO_NOT_LOAD_PROPERTIES;
+        this._ui_proxy = new IndicatorProxy(connection, owner, '/org/workrave/Workrave/UI', null, null, flags);
+        this._core_proxy = new CoreProxy(connection, owner, '/org/workrave/Workrave/Core', null, null, flags);
+        this._timers_updated_id = this._ui_proxy.connectSignal("TimersUpdated", Lang.bind(this, this._onTimersUpdated));
+        this._menu_updated_id = this._ui_proxy.connectSignal("MenuUpdated", Lang.bind(this, this._onMenuUpdated));
+        this._menu_item_updated_id = this._ui_proxy.connectSignal("MenuItemUpdated", Lang.bind(this, this._onMenuItemUpdated));
+        this._trayicon_updated_id = this._ui_proxy.connectSignal("TrayIconUpdated", Lang.bind(this, this._onTrayIconUpdated));
+        this._operation_mode_changed_id = this._core_proxy.connectSignal("OperationModeChanged", Lang.bind(this, this._onOperationModeChanged));
+
+        this._bus_id = connection.own_name(this._bus_name, Gio.BusNameOwnerFlags.NONE, null, null);
+        this._alive = true;
+        this._update_count = 0;
+        this._timeoutId = Mainloop.timeout_add(5000, Lang.bind(this, this._onTimer));
+        this._requestMenu();
+        const ui = this._ui_proxy;
+        const core = this._core_proxy;
+        ui.GetTrayIconEnabledRemote(([enabled], error) => {
+            if (!error && ui === this._ui_proxy)
+                this._updateTrayIcon(enabled);
+        });
+        ui.EmbedRemote(true, this._bus_name);
+        core.GetOperationModeRemote(([mode], error) => {
+            if (!error && core === this._core_proxy)
+                this._timerbox.set_operation_mode(mode);
+        });
     },
 
-    _stop_dbus: function()
-    {
-        if (this._alive)
-        {
-            Mainloop.source_remove(this._timeoutId);
-            Gio.DBus.session.unown_name(this._bus_id);
-            this._timeoutId = 0;
-            this._bus_id = 0;
-        }
-    },
-
-    _stop: function()
-    {
+    _onWorkraveVanished: function() {
         if (this._alive)
         {
             this._stop_dbus();
             this._timerbox.set_enabled(false);
             this._timerbox.set_force_icon(false);
-            this._alive = false;
             this._updateMenu(null);
             this._area.queue_repaint();
             this._area.set_width(this._width=24);
@@ -330,18 +348,10 @@ MyApplet.prototype = {
         return this._alive;
     },
 
-    _onWorkraveAppeared: function(owner) {
-        this._start();
-    },
-
-    _onWorkraveVanished: function(oldOwner) {
-        this._stop();
-    },
-
     _onTimersUpdated : function(emitter, senderName, [microbreak, restbreak, daily]) {
         if (! this._alive)
         {
-            this._start();
+            return;
         }
 
         this._update_count++;
@@ -382,16 +392,12 @@ MyApplet.prototype = {
         this._area.queue_repaint();
     },
 
-    _onGetMenuReply : function([menuitems], excp) {
-        this._updateMenu(menuitems);
-    },
-
-    _onGetTrayIconEnabledReply : function([enabled], excp) {
-        this._updateTrayIcon(enabled);
-    },
-
-    _onGetOperationModeReply : function([mode], excp) {
-        this._timerbox.set_operation_mode(mode);
+    _requestMenu: function() {
+        const ui = this._ui_proxy;
+        ui.GetMenuRemote(([menuitems], error) => {
+            if (!error && ui === this._ui_proxy)
+                this._updateMenu(menuitems);
+        });
     },
 
     _onMenuUpdated : function(emitter, senderName, [menuitems]) {
@@ -414,11 +420,20 @@ MyApplet.prototype = {
     },
 
     _onMenuCommand : function(item, event, dummy, command) {
-        this._ui_proxy.CommandRemote(command, Lang.bind(this, this._onCommandReply));
+        if (this._ui_proxy)
+            this._ui_proxy.CommandRemote(command, Lang.bind(this, this._onCommandReply));
     },
 
     _onMenuOpenCommand: function(item, event) {
-        this._ui_proxy.GetMenuRemote(); // A dummy method call to re-activate the service
+        if (this._ui_proxy)
+        {
+            this._requestMenu();
+            return;
+        }
+        Gio.DBus.session.call('org.freedesktop.DBus', '/org/freedesktop/DBus',
+                              'org.freedesktop.DBus', 'StartServiceByName',
+                              new GLib.Variant('(su)', [WORKRAVE_NAME, 0]),
+                              null, Gio.DBusCallFlags.NONE, -1, null, null);
     },
 
     _updateTrayIcon : function(enabled) {
@@ -510,13 +525,15 @@ MyApplet.prototype = {
     },
 
     _updateItemMenu : function(menuitem) {
-        let id = menuitem[2];
-        let type = menuitem[3];
-        let flags = menuitem[4];
+        let id = menuitem[3];
+        let type = menuitem[4];
+        let flags = menuitem[5];
 
         let active = ((flags & MENU_ITEM_FLAG_ACTIVE) != 0);
         let visible = ((flags & MENU_ITEM_FLAG_VISIBLE) != 0);
         let popup = this._menu_entries[id];
+        if (!popup) // The initial menu may still be loading.
+            return;
 
         popup.setSensitive(visible);
 

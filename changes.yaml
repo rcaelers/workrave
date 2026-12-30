@@ -29,6 +29,8 @@ releases:
           sound theme across restarts (#790)
         - The Linux AppImage now honors the "Force the use of X11 on Wayland"
           setting (#791)
+        - Fixed the Cinnamon applet failing to load or delaying panel startup
+          while waiting for Workrave (#792, MGS Creativa)
         - The Activity tab in Statistics now appears only when the selected day has
           recorded activity (#771)
       - |-
