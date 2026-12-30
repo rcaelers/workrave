@@ -56,6 +56,7 @@ public:
 private:
   void init();
   void cleanup();
+  void add_icon();
   void show_menu();
   void init_menu(HMENU current_menu, int level, menus::Node::Ptr node, workrave::windows::PopupMenu &menu);
 

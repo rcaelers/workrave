@@ -27,6 +27,7 @@
 
 #include <commctrl.h>
 #include <shellapi.h>
+#include <spdlog/spdlog.h>
 
 #include "WindowsPopupMenu.hh"
 #include "core/CoreTypes.hh"
@@ -133,7 +134,6 @@ WindowsStatusIcon::show_balloon(const std::string &id, const std::string &balloo
   if (!winfo.empty() && !wtitle.empty())
     {
       nid.uFlags |= NIF_INFO;
-      nid.uTimeout = 20000;
       nid.dwInfoFlags = NIIF_INFO;
 
       wcsncpy(nid.szInfo, winfo.data(), NUM_ELEMENTS(nid.szInfo) - 1);
@@ -152,6 +152,25 @@ WindowsStatusIcon::show_balloon(const std::string &id, const std::string &balloo
 }
 
 void
+WindowsStatusIcon::add_icon()
+{
+  if (!Shell_NotifyIconW(NIM_ADD, &nid))
+    {
+      spdlog::warn("Failed to add Windows tray icon (NIM_ADD)");
+      return;
+    }
+
+  // Explorer forgets the callback version whenever the icon is added again.
+  nid.uVersion = NOTIFYICON_VERSION_4;
+  if (!Shell_NotifyIconW(NIM_SETVERSION, &nid))
+    {
+      spdlog::warn("Failed to set Windows tray icon version 4 (NIM_SETVERSION)");
+      return;
+    }
+  spdlog::debug("Registered Windows tray icon with version 4 callbacks");
+}
+
+void
 WindowsStatusIcon::set_visible(bool visible)
 {
   if (this->visible != visible)
@@ -161,10 +180,13 @@ WindowsStatusIcon::set_visible(bool visible)
 
       if (nid.hWnd != nullptr)
         {
-          Shell_NotifyIconW(visible ? NIM_ADD : NIM_DELETE, &nid);
           if (visible)
             {
-              Shell_NotifyIconW(NIM_SETVERSION, &nid);
+              add_icon();
+            }
+          else
+            {
+              Shell_NotifyIconW(NIM_DELETE, &nid);
             }
         }
     }
@@ -233,7 +255,6 @@ WindowsStatusIcon::init()
   memset(&nid, 0, sizeof(nid));
   nid.cbSize = sizeof(nid);
   nid.uID = 1;
-  nid.uVersion = NOTIFYICON_VERSION_4;
   nid.uFlags = NIF_MESSAGE | NIF_SHOWTIP;
   nid.uCallbackMessage = MYWM_TRAY_MESSAGE;
   nid.hWnd = tray_hwnd;
@@ -277,6 +298,7 @@ WindowsStatusIcon::show_menu(int x, int y, const std::string &submenu)
     workrave::windows::PopupMenu menu(nid.hWnd);
     if (menu.get() == nullptr)
       {
+        spdlog::warn("Failed to create Windows tray context menu");
         return;
       }
     init_menu(menu.get(), 0, root, menu);
@@ -372,15 +394,16 @@ WindowsStatusIcon::init_menu(HMENU current_menu, int level, menus::Node::Ptr nod
 LRESULT CALLBACK
 WindowsStatusIcon::window_proc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
-  TRACE_ENTRY_PAR(uMsg, wParam);
+  TRACE_ENTRY_PAR(uMsg, wParam, lParam);
   auto *status_icon = (WindowsStatusIcon *)GetWindowLongPtr(hwnd, GWLP_USERDATA);
   if (status_icon != nullptr)
     {
       if (uMsg == status_icon->wm_taskbarcreated)
         {
+          spdlog::debug("Received TaskbarCreated (tray icon visible={})", status_icon->visible);
           if (status_icon->visible && status_icon->nid.hWnd != nullptr)
             {
-              Shell_NotifyIconW(NIM_ADD, &status_icon->nid);
+              status_icon->add_icon();
             }
         }
       else if (uMsg == MYWM_TRAY_MESSAGE)
@@ -392,10 +415,22 @@ WindowsStatusIcon::window_proc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPara
                 bool taking = status_icon->app->get_core()->is_taking();
                 if (!taking || (GUIConfig::block_mode()() != BlockMode::All && GUIConfig::block_mode()() != BlockMode::Input))
                   {
+                    spdlog::debug("Windows tray context menu requested (WM_CONTEXTMENU)");
                     status_icon->show_menu();
+                  }
+                else
+                  {
+                    spdlog::debug("Suppressed Windows tray context menu during a blocking break");
                   }
                 break;
               }
+            case WM_RBUTTONUP:
+              // Version 4 puts the icon ID in HIWORD(lParam) instead of wParam.
+              if (HIWORD(lParam) == 0 && wParam == status_icon->nid.uID)
+                {
+                  spdlog::debug("Received legacy Windows tray right-click (WM_RBUTTONUP)");
+                }
+              break;
             case NIN_SELECT:
               [[fallthrough]];
             case NIN_KEYSELECT:

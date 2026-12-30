@@ -23,6 +23,8 @@ releases:
           taskbar applet's menu in dark mode (#779)
         - Restored the timer tooltip when hovering over the Workrave icon in the
           Windows system tray (#787)
+        - Fixed the Windows tray icon menu becoming unresponsive after
+          Explorer restarts (#762)
         - Fixed the link to Workrave's website in the About window on Windows (#778)
         - Fixed overlapping break windows on multi-monitor Wayland desktops (#432)
         - Restored sound playback in the Linux AppImage and preserved the selected
