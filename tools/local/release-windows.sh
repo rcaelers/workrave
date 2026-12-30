@@ -349,6 +349,7 @@ export WORKRAVE_ENV=local-windows-msys2
 export WORKSPACE=$(pwd)/_workrave_build_workspace
 
 parse_arguments $*
+source "$(dirname "${BASH_SOURCE[0]}")/signing-service.sh"
 
 export SOURCES_DIR=${WORKSPACE}/source
 mkdir -p ${SOURCES_DIR}
@@ -356,7 +357,6 @@ mkdir -p ${SOURCES_DIR}
 export WORKRAVE_BUILD_ID_SUFFIX=local
 source ${SCRIPTS_DIR}/ci/config.sh
 
-SIGNING_SERVICE_URL="${SIGNING_SERVICE_URL:-https://studio.local:50051}"
 export SNAPSHOTS_SECRET_ACCESS_KEY=$(curl -skf "${SIGNING_SERVICE_URL}/secrets/secrets.tokens.s3_access_key.${DEPLOY_ENVIRONMENT}" | jq -r .value)
 export GH_TOKEN=$(curl -skf "${SIGNING_SERVICE_URL}/secrets/secrets.tokens.github_pat" | jq -r .value)
 

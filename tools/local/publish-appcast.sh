@@ -89,7 +89,7 @@ fi
 mkdir -p "${WORKSPACE}"
 export APPCAST_REPO_DIR=${WORKSPACE}/workrave-appcast
 
-SIGNING_SERVICE_URL="${SIGNING_SERVICE_URL:-https://studio.local:50051}"
+source "$(dirname "${BASH_SOURCE[0]}")/signing-service.sh"
 export SNAPSHOTS_SECRET_ACCESS_KEY=$(curl -skf "${SIGNING_SERVICE_URL}/secrets/secrets.tokens.s3_access_key.${DEPLOY_ENVIRONMENT}" | jq -r .value)
 
 init_tools

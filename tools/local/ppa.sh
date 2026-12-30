@@ -1,6 +1,7 @@
 #!/bin/bash -ex
 
 BASEDIR=$(dirname "$0")
+source "${BASEDIR}/signing-service.sh"
 source ${BASEDIR}/../ci/config.sh
 
 usage() {
@@ -159,7 +160,6 @@ build_all() {
 
 DRYRUN=
 PRERELEASE=
-SIGNING_SERVICE_URL="${SIGNING_SERVICE_URL:-https://studio.local:50051}"
 WORKRAVE_GPG_KEY_ID=${WORKRAVE_GPG_KEY_ID:-009D57DD1AEE3280943BF3E4EC02F3CD5A24B1DE}
 WORKRAVE_DEB_VERSION=$(echo ${WORKRAVE_VERSION} | sed -e 's/-/~/g')
 SOURCE_TARFILE="${SOURCES_DIR}/workrave-${WORKRAVE_DEB_VERSION}.tar.gz"

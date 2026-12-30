@@ -24,6 +24,18 @@ if (-not $FileToSign) {
 
 Write-Host "Inno Setup SignTool: Signing file $FileToSign"
 
+# Match signing-service.sh when run directly or by Inno Setup.
+$signingServiceUrl = $env:SIGNING_SERVICE_URL
+$signingConfig = Join-Path $PSScriptRoot 'signing-service.conf'
+if (!$signingServiceUrl -and (Test-Path -LiteralPath $signingConfig -PathType Leaf)) {
+    $signingServiceUrl = [System.IO.File]::ReadAllText($signingConfig).Trim()
+}
+if ([string]::IsNullOrWhiteSpace($signingServiceUrl)) {
+    Write-Error "Missing signing service URL. Set SIGNING_SERVICE_URL or copy tools/local/signing-service.conf.example to tools/local/signing-service.conf and edit the URL."
+    exit 1
+}
+$signingServiceUrl = $signingServiceUrl.TrimEnd('/')
+
 # Accept self-signed TLS certificate and enforce modern TLS
 [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12 -bor [System.Net.SecurityProtocolType]::Tls13
 if (-not ([System.Management.Automation.PSTypeName]'TrustAllCertsPolicy').Type) {
@@ -43,7 +55,7 @@ public class TrustAllCertsPolicy : ICertificatePolicy {
 
 try {
     Write-Host "Inno Setup SignTool: Checking signing service health..."
-    $healthCheck = Invoke-WebRequest -Uri "https://studio.local:50051/health" -Method GET -TimeoutSec 5 -UseBasicParsing
+    $healthCheck = Invoke-WebRequest -Uri "$signingServiceUrl/health" -Method GET -TimeoutSec 5 -UseBasicParsing
     if ($healthCheck.StatusCode -ne 200) {
         throw "Service not responding properly (Status: $($healthCheck.StatusCode))"
     }
@@ -75,7 +87,7 @@ Write-Host "Inno Setup SignTool: File size: $($fileInfo.Length) bytes, Total req
 try {
     Write-Host "Inno Setup SignTool: Sending request to signing service..."
 
-    $request = [System.Net.HttpWebRequest]::Create("https://studio.local:50051/sign/authenticode")
+    $request = [System.Net.HttpWebRequest]::Create("$signingServiceUrl/sign/authenticode")
     $request.Method = "POST"
     $request.ContentType = "multipart/form-data; boundary=$boundary"
     $request.ContentLength = $totalLength

@@ -2,6 +2,8 @@
 
 set -e
 
+source "$(dirname "${BASH_SOURCE[0]}")/signing-service.sh"
+
 curl_with_dns_retry() {
     local attempt=1
     local max_attempts=4
@@ -32,8 +34,8 @@ if [ $# -eq 0 ]; then
     exit 1
 fi
 
-if ! curl_with_dns_retry -sk --show-error --fail https://studio.local:50051/health > /dev/null; then
-    echo "Error: Cannot reach Workrave signing service at https://studio.local:50051/health" >&2
+if ! curl_with_dns_retry -sk --show-error --fail "${SIGNING_SERVICE_URL}/health" > /dev/null; then
+    echo "Error: Cannot reach Workrave signing service at ${SIGNING_SERVICE_URL}/health" >&2
     exit 1
 fi
 
@@ -48,7 +50,7 @@ for INPUT_FILE in "$@"; do
     OUTPUT_FILE="$INPUT_FILE"
     TEMP_OUTPUT="${OUTPUT_FILE}.tmp"
 
-    if curl_with_dns_retry -k -X POST https://studio.local:50051/sign/authenticode \
+    if curl_with_dns_retry -k -X POST "${SIGNING_SERVICE_URL}/sign/authenticode" \
         -F "file=@${INPUT_FILE}" \
         --output "$TEMP_OUTPUT" \
         --silent \

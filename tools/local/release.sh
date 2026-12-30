@@ -234,7 +234,7 @@ DRYRUN=
 
 parse_arguments $*
 
-SIGNING_SERVICE_URL="${SIGNING_SERVICE_URL:-https://studio.local:50051}"
+source "$(dirname "${BASH_SOURCE[0]}")/signing-service.sh"
 
 if [ -z $WEBSITE_DIR ]; then
     echo No website directory specified.
