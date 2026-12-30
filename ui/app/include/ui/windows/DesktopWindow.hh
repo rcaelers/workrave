@@ -32,7 +32,9 @@ private:
   void init();
 
 private:
-  HWND hwnd;
+  HWND hwnd{nullptr};
+  RECT target{};
+  bool paint_failure_reported{false};
   static LRESULT CALLBACK window_proc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
   static bool initialized;
   static const char *const WINDOW_CLASS;

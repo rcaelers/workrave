@@ -23,6 +23,8 @@
 #include "ui/windows/WindowsCompat.hh"
 #include "debug.hh"
 
+#include <spdlog/spdlog.h>
+
 const char *const DesktopWindow::WINDOW_CLASS = "WorkraveDesktopWindow";
 
 bool DesktopWindow::initialized = false;
@@ -35,40 +37,53 @@ DesktopWindow::DesktopWindow(int x, int y, int width, int height)
 
   POINT pt = {x, y};
   HMONITOR monitor = MonitorFromPoint(pt, MONITOR_DEFAULTTONULL);
-  if (monitor != nullptr)
+  MONITORINFO info{};
+  info.cbSize = sizeof(info);
+  if (monitor != nullptr && GetMonitorInfo(monitor, &info))
     {
-      MONITORINFO info = {
-        0,
-      };
-      info.cbSize = sizeof(info);
-
-      if (GetMonitorInfo(monitor, &info))
-        {
-          x = info.rcMonitor.left;
-          y = info.rcMonitor.top;
-          width = info.rcMonitor.right - x;
-          height = info.rcMonitor.bottom - y;
-        }
+      target = info.rcMonitor;
     }
+  else
+    {
+      target = {x, y, x + width, y + height};
+      spdlog::debug("No Windows monitor bounds for ({}, {}), using toolkit geometry", x, y);
+    }
+  spdlog::debug("Windows screen blocker requested=({}, {}) {}x{} target=({}, {}) {}x{}",
+                x,
+                y,
+                width,
+                height,
+                target.left,
+                target.top,
+                target.right - target.left,
+                target.bottom - target.top);
 
   hwnd = CreateWindowExA(WS_EX_TOOLWINDOW,
                          WINDOW_CLASS,
                          WINDOW_CLASS,
                          WS_POPUP,
-                         x,
-                         y,
-                         width,
-                         height,
+                         target.left,
+                         target.top,
+                         target.right - target.left,
+                         target.bottom - target.top,
                          (HWND) nullptr,
                          (HMENU) nullptr,
                          hinstance,
                          (LPSTR) nullptr);
+  if (hwnd == nullptr)
+    {
+      spdlog::warn("Cannot create Windows screen blocker at ({}, {}): {}", target.left, target.top, GetLastError());
+      return;
+    }
   SetWindowLongPtr(hwnd, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(this));
 }
 
 DesktopWindow::~DesktopWindow()
 {
-  DestroyWindow(hwnd);
+  if (hwnd != nullptr)
+    {
+      DestroyWindow(hwnd);
+    }
 }
 
 LRESULT CALLBACK
@@ -78,11 +93,15 @@ DesktopWindow::window_proc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
   switch (uMsg)
     {
     case WM_WINDOWPOSCHANGED:
-      InvalidateRect(self->hwnd, nullptr, TRUE);
+      InvalidateRect(hwnd, nullptr, TRUE);
       return 0;
 
     case WM_ERASEBKGND:
-      PaintDesktop((HDC)wParam);
+      if (!PaintDesktop((HDC)wParam) && self != nullptr && !self->paint_failure_reported)
+        {
+          self->paint_failure_reported = true;
+          spdlog::warn("Failed to paint Windows screen blocker at ({}, {})", self->target.left, self->target.top);
+        }
       return 1;
 
     default:
@@ -111,9 +130,39 @@ DesktopWindow::init()
 void
 DesktopWindow::set_visible(bool visible)
 {
+  if (hwnd == nullptr)
+    {
+      return;
+    }
   ShowWindow(hwnd, visible ? SW_SHOW : SW_HIDE);
   if (visible)
     {
       WindowsCompat::SetWindowOnTop(hwnd, TRUE);
+      if (spdlog::should_log(spdlog::level::debug))
+        {
+          RECT actual{};
+          if (GetWindowRect(hwnd, &actual))
+            {
+              spdlog::debug(
+                "Windows screen blocker target=({}, {}) actual=({}, {}) {}x{} matched={} visible={} topmost={} dpi={}",
+                target.left,
+                target.top,
+                actual.left,
+                actual.top,
+                actual.right - actual.left,
+                actual.bottom - actual.top,
+                EqualRect(&actual, &target) != FALSE,
+                IsWindowVisible(hwnd) != FALSE,
+                (GetWindowLongPtr(hwnd, GWL_EXSTYLE) & WS_EX_TOPMOST) != 0,
+                GetDpiForWindow(hwnd));
+            }
+          else
+            {
+              spdlog::debug("Cannot query Windows screen blocker bounds at ({}, {}): {}",
+                            target.left,
+                            target.top,
+                            GetLastError());
+            }
+        }
     }
 }
