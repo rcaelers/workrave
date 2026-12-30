@@ -95,6 +95,8 @@ add_custom_command(OUTPUT "${APPIMAGE_OUTPUT_FILE}"
                            "-DLINUXDEPLOY=${LINUXDEPLOY}"
                            "-DLINUXDEPLOY_PLUGIN_GTK=${LINUXDEPLOY_PLUGIN_GTK}"
                            -P "${CMAKE_CURRENT_SOURCE_DIR}/DownloadAppImageTools.cmake"
+                   # Leave backend selection to Workrave's Force X11 preference (#791).
+                   COMMAND sed -i "/^export GDK_BACKEND=x11\\>/d" "${LINUXDEPLOY_PLUGIN_GTK}"
                    ${_gst_stage}
                    COMMAND "${CMAKE_COMMAND}" -E env
                            "PATH=${APPIMAGE_TOOLS_DIR_ABS}:$ENV{PATH}"

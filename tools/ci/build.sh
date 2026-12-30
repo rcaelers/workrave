@@ -206,6 +206,11 @@ if [ -n "${CONF_APPIMAGE}" ]; then
     fi
     ninja "${MAKE_FLAGS[@]}" appimage
 
+    if grep -Eq '^[[:space:]]*(export[[:space:]]+)?GDK_BACKEND=' "${OUTPUT_DIR}/AppData/AppRun" "${OUTPUT_DIR}"/AppData/apprun-hooks/*.sh; then
+        echo "AppImage launcher overrides GDK_BACKEND" >&2
+        exit 1
+    fi
+
     if grep -q '^#define HAVE_GSTREAMER' config.h; then
         (
             export APPDIR="${OUTPUT_DIR}/AppData" XDG_CACHE_HOME="${BUILD_DIR}/gst-test"
