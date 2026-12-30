@@ -27,6 +27,8 @@ releases:
         - Fixed overlapping break windows on multi-monitor Wayland desktops (#432)
         - Restored sound playback in the Linux AppImage and preserved the selected
           sound theme across restarts (#790)
+        - The Linux AppImage now honors the "Force the use of X11 on Wayland"
+          setting (#791)
         - The Activity tab in Statistics now appears only when the selected day has
           recorded activity (#771)
       - |-

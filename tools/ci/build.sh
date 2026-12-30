@@ -191,6 +191,10 @@ if [[ $DOCKER_IMAGE =~ "ubuntu" ]]; then
             chmod +x linuxdeploy-plugin-gtk.sh
         fi
 
+        # The GTK plugin writes an unconditional X11 override into AppRun.
+        # Leave backend selection to Workrave's Force X11 preference (#791).
+        sed -i '/^export GDK_BACKEND=x11\>/d' "${SOURCES_DIR}/_ext/appimage-${PLATFORM}/linuxdeploy-plugin-gtk.sh"
+
         EXTRA=
         CONFIG=release
         if [ "$CONF_CONFIGURATION" == "Debug" ]; then
@@ -235,6 +239,11 @@ if [[ $DOCKER_IMAGE =~ "ubuntu" ]]; then
             --output appimage \
             --icon-file "$appdir/usr/share/icons/hicolor/scalable/apps/workrave.svg" \
             --desktop-file "$appdir/usr/share/applications/org.workrave.Workrave.desktop"
+
+        if grep -Eq '^[[:space:]]*(export[[:space:]]+)?GDK_BACKEND=' "$appdir/AppRun" "$appdir"/apprun-hooks/*.sh; then
+            echo "AppImage launcher overrides GDK_BACKEND" >&2
+            exit 1
+        fi
 
         # Exercise the staged plugins without needing a sound server on the builder.
         (
