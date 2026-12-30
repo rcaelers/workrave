@@ -164,7 +164,7 @@ msgstr "మీరు ఈ రోజుకి ఇక ఆపివేయాలి..
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
 #: ui/app/toolkits/qt/qml/PreludeClassic.qml:102
 #: ui/app/toolkits/qt/qml/PreludeOverlay.qml:16
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "{} లో విరామం"
 
@@ -877,7 +877,7 @@ msgid "Please relax for a few seconds"
 msgstr "దయచేసి కొన్ని క్షణాలు విరమించండి"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "తర్వాతి విశ్రాంతి విరామం {} లో"
 
@@ -887,7 +887,7 @@ msgid "Rest break {} overdue"
 msgstr "విశ్రాంతి విరామం ముగిసింది"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "{} లో రోజువారీ పరిమితి"
 
@@ -1019,7 +1019,6 @@ msgstr "ఎంపికలు"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
 #: ui/app/toolkits/qt/qml/GeneralPrefPage.qml:48
-#, fuzzy
 msgid "Block mode"
 msgstr "నిరోధపు రీతి"
 
@@ -1348,7 +1347,6 @@ msgstr ""
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:54
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:53
-#, fuzzy
 msgid "Break duration"
 msgstr "విరామపు నిడివి"
 
@@ -1356,7 +1354,6 @@ msgstr "విరామపు నిడివి"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:53
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:74
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:72
-#, fuzzy
 msgid "Postpone time"
 msgstr "వాయిదా సమయం"
 

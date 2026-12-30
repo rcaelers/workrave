@@ -124,7 +124,7 @@ private:
   void init_multihead();
   void init_css();
 
-  std::vector<Glib::RefPtr<Gdk::Monitor>> get_unique_monitors() const;
+  std::vector<HeadInfo> get_unique_heads() const;
 
   bool on_timer();
   void on_main_window_closed();

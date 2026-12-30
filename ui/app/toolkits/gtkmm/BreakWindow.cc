@@ -88,8 +88,17 @@ BreakWindow::BreakWindow(std::shared_ptr<IApplicationContext> app,
 
   fullscreen_grab = !app->get_toolkit()->get_locker()->can_lock();
 
-  // Keep the break window on top of all other Workrave windows
-  set_type_hint(Gdk::WINDOW_TYPE_HINT_DIALOG);
+  translucent_overlay = mode == BlockMode::Input && fullscreen_grab && !Platform::can_position_windows();
+#if defined(HAVE_WAYLAND)
+  translucent_overlay = translucent_overlay && !window_manager;
+#endif
+
+  // GTK on Wayland can reparent parentless dialogs to the focused Workrave
+  // window. Keep each translucent monitor overlay an independent toplevel.
+  if (!translucent_overlay)
+    {
+      set_type_hint(Gdk::WINDOW_TYPE_HINT_DIALOG);
+    }
 
   if (mode != BlockMode::Off)
     {
@@ -108,21 +117,10 @@ BreakWindow::BreakWindow(std::shared_ptr<IApplicationContext> app,
         {
           TRACE_MSG("Fullscreen grab");
           set_app_paintable(true);
-          signal_draw().connect(sigc::mem_fun(*this, &BreakWindow::on_draw), false);
-          signal_screen_changed().connect(sigc::mem_fun(*this, &BreakWindow::on_screen_changed), false);
           on_screen_changed(get_screen());
           set_size_request(head.get_width(), head.get_height());
         }
     }
-#if defined(PLATFORM_OS_UNIX)
-  else
-    {
-      if (Platform::running_on_wayland())
-        {
-          set_modal(true);
-        }
-    }
-#endif
 
   // On W32, must be *before* realize, otherwise a border is drawn.
   set_resizable(false);
@@ -188,12 +186,21 @@ BreakWindow::init_gui()
           window_frame->set_border_width(0);
           window_frame->set_frame_style(Frame::STYLE_BREAK_WINDOW);
 
-          frame = Gtk::manage(new Frame());
+          auto *frame = Gtk::manage(new Frame());
           frame->set_frame_style(Frame::STYLE_SOLID);
           frame->set_frame_width(6);
           frame->set_border_width(6);
-          frame->set_frame_flashing(0);
-          frame->set_frame_visible(false);
+          if (const auto *name = get_activity_flash_style())
+            {
+              flash_frame = frame;
+              Gdk::RGBA color{"orange"};
+              GtkUtil::override_color("workrave-flash-warn", name, color);
+              frame->set_frame_color(color);
+              if (translucent_overlay)
+                {
+                  frame->signal_flash().connect([this](bool) { queue_draw(); });
+                }
+            }
 
           window_frame->add(*frame);
           frame->add(*gui);
@@ -229,7 +236,7 @@ BreakWindow::init_gui()
             }
         }
 
-      if (break_id != BREAK_ID_REST_BREAK)
+      if (!needs_focus())
         {
           set_can_focus(false);
         }
@@ -243,14 +250,12 @@ BreakWindow::init_gui()
 BreakWindow::~BreakWindow()
 {
   TRACE_ENTRY();
-  if (frame != nullptr)
+  if (flash_frame != nullptr)
     {
-      frame->set_frame_flashing(0);
+      flash_frame->set_frame_flashing(false);
     }
 
-#if defined(HAVE_WAYLAND)
-  unfullscreen_connection.disconnect();
-#endif
+  placement_connection.disconnect();
 
 #if defined(PLATFORM_OS_WINDOWS)
   delete desktop_window;
@@ -707,6 +712,7 @@ void
 BreakWindow::start()
 {
   TRACE_ENTRY();
+  pending_redraws = 0;
   // Need to realize window before it is shown
   // Otherwise, there is not gobj()...
   realize_if_needed();
@@ -716,7 +722,13 @@ BreakWindow::start()
     {
       layer_surface = window_manager->init_surface(*this, head.get_monitor(), true);
     }
+  else
 #endif
+    if (block_mode != BlockMode::Off && fullscreen_grab && !Platform::can_position_windows() && app
+        && app->get_toolkit()->get_head_count() > 1)
+    {
+      placement_connection = GtkUtil::place_wayland_overlay(*this, head, "break");
+    }
 
   // Blocking breaks should stay out of the taskbar and window switcher.
   set_skip_pager_hint(block_mode != BlockMode::Off);
@@ -732,9 +744,6 @@ BreakWindow::start()
     {
       desktop_window->set_visible(true);
     }
-#endif
-#if defined(HAVE_WAYLAND)
-  arm_unfullscreen();
 #endif
   show_all();
 
@@ -780,16 +789,15 @@ void
 BreakWindow::stop()
 {
   TRACE_ENTRY();
-  if (frame != nullptr)
+  if (flash_frame != nullptr)
     {
-      frame->set_frame_flashing(0);
+      flash_frame->set_frame_flashing(false);
     }
 
 #if defined(HAVE_WAYLAND)
   layer_surface.reset();
-  unfullscreen_connection.disconnect();
-  unfullscreen_pending = false;
 #endif
+  placement_connection.disconnect();
 
   hide();
 
@@ -809,6 +817,32 @@ BreakWindow::refresh()
 
   update_break_window();
 
+  if (flash_frame != nullptr)
+    {
+      flash_frame->set_frame_flashing(app->get_core()->is_user_active());
+    }
+
+  if (translucent_overlay)
+    {
+      // As on a flash transition, invalidate the whole translucent surface.
+      // Updating just the child can leave the old countdown or border visible.
+      queue_draw();
+      if (++pending_redraws == 3)
+        {
+          spdlog::warn("Wayland break at ({}, {}) missed two consecutive redraws", head.get_x(), head.get_y());
+        }
+      if (spdlog::should_log(spdlog::level::debug))
+        {
+          const auto clock = get_frame_clock();
+          spdlog::debug("Wayland break at ({}, {}) active={} frame={} pending={}",
+                        head.get_x(),
+                        head.get_y(),
+                        app->get_core()->is_user_active(),
+                        clock ? clock->get_frame_counter() : -1,
+                        pending_redraws);
+        }
+    }
+
 #if defined(PLATFORM_OS_WINDOWS)
   refresh_break_window();
 #endif
@@ -819,76 +853,10 @@ BreakWindow::update_break_window()
 {
 }
 
-#if defined(HAVE_WAYLAND)
-//! Requests a fullscreen window that is taken out of the fullscreen state again.
-/*!
- *  Wayland has no protocol that lets a client pick the output it appears on.
- *  The layer-shell protocol solves this, but it is unavailable on Mutter, so
- *  the window is mapped fullscreen on the desired monitor instead. Staying
- *  fullscreen is not an option: xdg_toplevel.set_fullscreen requires the
- *  compositor to hide everything below a non-opaque surface, which renders the
- *  translucent break window on a black backdrop. Leaving the fullscreen state
- *  once the compositor has honoured it keeps the window on the monitor it was
- *  placed on, while restoring normal compositing.
- */
-void
-BreakWindow::arm_unfullscreen()
-{
-  TRACE_ENTRY();
-  if (!fullscreen_grab || window_manager || !Platform::running_on_wayland())
-    {
-      return;
-    }
-
-  if (!app || (app->get_toolkit()->get_head_count() <= 1))
-    {
-      return;
-    }
-
-  const auto screen = get_screen();
-  if (!screen)
-    {
-      return;
-    }
-
-  const int monitor_index = head.get_monitor_index(screen);
-  if (monitor_index < 0)
-    {
-      TRACE_MSG("no monitor index for head");
-      return;
-    }
-
-  unfullscreen_connection.disconnect();
-  unfullscreen_pending = true;
-  fullscreen_on_monitor(screen, monitor_index);
-}
-
-bool
-BreakWindow::on_window_state_event(GdkEventWindowState *event)
-{
-  if (unfullscreen_pending && ((event->changed_mask & GDK_WINDOW_STATE_FULLSCREEN) != 0)
-      && ((event->new_window_state & GDK_WINDOW_STATE_FULLSCREEN) != 0))
-    {
-      unfullscreen_pending = false;
-
-      // Leave the fullscreen state only after the compositor has presented a
-      // frame. Unsetting it right away allows the compositor to coalesce both
-      // requests, in which case the window never moves to the right monitor.
-      unfullscreen_connection = Glib::signal_timeout().connect(
-        [this]() {
-          unfullscreen();
-          return false;
-        },
-        100);
-    }
-
-  return Gtk::Window::on_window_state_event(event);
-}
-#endif
-
 bool
 BreakWindow::on_draw(const Cairo::RefPtr<Cairo::Context> &cr)
 {
+  pending_redraws = 0;
   cr->save();
   if (block_mode == BlockMode::All)
     {

@@ -164,19 +164,19 @@ msgstr "Na dnes už stačilo..."
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
 #: ui/app/toolkits/qt/qml/PreludeClassic.qml:102
 #: ui/app/toolkits/qt/qml/PreludeOverlay.qml:16
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
-msgstr "Pauza o"
+msgstr "Pauza o {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
-msgstr "Zmizne o"
+msgstr "Zmizne o {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
-msgstr "Tichý v"
+msgstr "Tichý o {}"
 
 #: ui/app/Menus.cc:68 ui/applets/mate/src/main.c:360
 msgid "_Open"
@@ -518,7 +518,6 @@ msgstr "Trvanie cyklu"
 #: ui/app/platforms/windows/WindowsTaskbarApplet.cc:388
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:145
 #: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:150
-#, fuzzy
 msgid "Cycle time"
 msgstr "Trvanie cyklu"
 
@@ -879,22 +878,22 @@ msgid "Please relax for a few seconds"
 msgstr "Prosím oddýchnite si niekoľko sekúnd"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Ďalšia prestávka bude o {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Prestávka o {} sa oneskoruje"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "Denný limit o {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "Prekračujete denný limit o {}"
 
@@ -1024,7 +1023,6 @@ msgstr "Možnosti"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
 #: ui/app/toolkits/qt/qml/GeneralPrefPage.qml:48
-#, fuzzy
 msgid "Block mode"
 msgstr "Blokovací režim"
 
@@ -1121,7 +1119,6 @@ msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
 #: ui/app/toolkits/qt/qml/MonitoringPrefPage.qml:40
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "Citlivosť myši"
 
@@ -1149,9 +1146,8 @@ msgstr "Prehrávať zvuky pomocou zvukovej karty"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
 #: ui/app/toolkits/qt/qml/SoundsPrefPage.qml:57
-#, fuzzy
 msgid "Volume"
-msgstr "Hlasitosť: "
+msgstr "Hlasitosť"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:86
 msgid "Sound"
@@ -1243,7 +1239,6 @@ msgid "Drag the timers to move the status window. Right-click for the menu."
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:144
-#, fuzzy
 msgid "Placement"
 msgstr "Umiestnenie"
 
@@ -1297,7 +1292,6 @@ msgstr "Pripomenúť pred pauzou"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:95
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:115
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:114
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Maximálny počet pripomenutí"
 
@@ -1324,7 +1318,6 @@ msgstr "Považovať mikro-pauzy za aktivitu"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:165
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Počet cvičení"
 
@@ -1351,14 +1344,12 @@ msgstr "Čas pred koncom:"
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:33
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:33
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Čas mezi pauzami"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:54
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:53
-#, fuzzy
 msgid "Break duration"
 msgstr "Dĺžka pauzy"
 
@@ -1366,13 +1357,12 @@ msgstr "Dĺžka pauzy"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:53
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:74
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:72
-#, fuzzy
 msgid "Postpone time"
 msgstr "Čas odloženia"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
 #: ui/app/toolkits/qt/qml/RestBreakClassic.qml:258
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Prestávka po {}"
 

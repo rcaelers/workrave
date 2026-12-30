@@ -126,26 +126,28 @@ IPreludeWindow::Ptr
 ToolkitUnix::create_prelude_window(int screen_index, workrave::BreakId break_id)
 {
 #if defined(PLATFORM_OS_UNIX)
-  if (workrave::utils::Platform::running_on_wayland() && GUIConfig::use_gnome_shell_preludes()())
+  // The Shell extension creates an actor on every monitor from a single request.
+  // Only skip the remaining GTK windows if that request actually succeeded.
+  if (screen_index == 0 && workrave::utils::Platform::running_on_wayland())
     {
-      if (DBusPreludeWindow::is_gnome_shell_applet_available())
+      if (GUIConfig::use_gnome_shell_preludes()() && DBusPreludeWindow::is_gnome_shell_applet_available())
         {
-          if (screen_index == 0)
+          try
             {
-              try
-                {
-                  return std::make_shared<DBusPreludeWindow>(break_id);
-                }
-              catch (const workrave::utils::Exception &ex)
-                {
-                  spdlog::debug("Workrave GNOME shell extension does not support preludes: {}", ex.details());
-                }
+              auto prelude = std::make_shared<DBusPreludeWindow>(break_id);
+              shell_prelude = prelude;
+              return prelude;
             }
-          else
+          catch (const workrave::utils::Exception &ex)
             {
-              return {};
+              spdlog::warn("GNOME Shell prelude initialization failed: {}", ex.details());
             }
         }
+      spdlog::debug("Showing break prompts via GTK on Wayland");
+    }
+  else if (screen_index > 0 && !shell_prelude.expired())
+    {
+      return {};
     }
 #endif
   return Toolkit::create_prelude_window(screen_index, break_id);

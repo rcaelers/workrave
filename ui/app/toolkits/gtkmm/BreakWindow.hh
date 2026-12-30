@@ -70,6 +70,18 @@ public:
 
 protected:
   virtual Gtk::Widget *create_gui() = 0;
+
+  // A widget name opts the window into flashing on activity and selects its CSS color.
+  virtual const char *get_activity_flash_style() const
+  {
+    return nullptr;
+  }
+
+  virtual bool needs_focus() const
+  {
+    return false;
+  }
+
   void init_gui();
 
   void center();
@@ -103,9 +115,6 @@ protected:
   //! Ignorable
   BreakFlags break_flags;
 
-  //! Flash frame
-  Frame *frame{nullptr};
-
   //! Use fullscreen window to perform blocking
   bool fullscreen_grab;
 
@@ -133,6 +142,10 @@ private:
   //! Break ID
   workrave::BreakId break_id;
 
+  Frame *flash_frame{nullptr};
+  bool translucent_overlay{false};
+  unsigned int pending_redraws{0};
+
   //! Application
   Gtk::Widget *gui{nullptr};
 
@@ -158,14 +171,8 @@ private:
 #if defined(HAVE_WAYLAND)
   std::shared_ptr<WaylandWindowManager> window_manager;
   std::shared_ptr<WaylandLayerSurface> layer_surface;
-
-  //! Waiting for the compositor to confirm fullscreen, so it can be undone again
-  bool unfullscreen_pending{false};
-  sigc::connection unfullscreen_connection;
-
-  void arm_unfullscreen();
-  bool on_window_state_event(GdkEventWindowState *event) override;
 #endif
+  sigc::connection placement_connection;
 
   void get_operation_name_and_icon(System::SystemOperation::SystemOperationType type, const char **name, const char **icon_name);
   void append_row_to_sysoper_model(Glib::RefPtr<Gtk::ListStore> &model, System::SystemOperation::SystemOperationType type);

@@ -61,6 +61,8 @@ public:
 
   static void center_window(Gtk::Window &window, HeadInfo &head);
 
+  static sigc::connection place_wayland_overlay(Gtk::Window &window, const HeadInfo &head, const char *role);
+
   static std::pair<int, int> get_centered_position(Gtk::Window &window, HeadInfo &head);
 
   static bool has_button_images();

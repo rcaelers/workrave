@@ -35,13 +35,11 @@ public:
   void set_frame_width(guint width);
   void set_frame_style(Style style);
   void set_frame_color(const Gdk::RGBA &color);
-  void set_frame_flashing(int delay);
+  void set_frame_flashing(bool flashing);
   void set_flashing_enabled(bool enabled);
-  void set_frame_visible(bool visible);
   flash_signal_t &signal_flash();
 
 protected:
-  bool on_timer();
   void on_size_allocate(Gtk::Allocation &allocation) override;
 
   Gtk::SizeRequestMode get_request_mode_vfunc() const override;
@@ -54,6 +52,9 @@ protected:
   void set_color(const Cairo::RefPtr<Cairo::Context> &cr, const Gdk::RGBA &color);
 
 private:
+  void set_frame_visible(bool visible);
+  void on_flash(bool visible);
+
   //! Frame border width
   guint frame_width{1};
 
@@ -66,14 +67,10 @@ private:
   //! Style of the frame.
   Style frame_style{STYLE_SOLID};
 
-  //! Visible;
-  bool frame_visible{true};
-
-  //! Flash delay;
-  int flash_delay{-1};
+  bool frame_visible{false};
   bool flashing_enabled{true};
 
-  //! Flash timeout signal
+  //! Subscription to the shared flash clock
   sigc::connection flash_signal;
 
   //! Flash signal source

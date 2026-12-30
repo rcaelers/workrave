@@ -22,6 +22,8 @@
 #include "Toolkit.hh"
 
 #include <algorithm>
+#include <optional>
+#include <utility>
 
 #include "DailyLimitWindow.hh"
 #include "GtkUtil.hh"
@@ -35,6 +37,7 @@
 #include "ui/GUIConfig.hh"
 #include "config/IConfigurator.hh"
 #include "utils/AssetPath.hh"
+#include "utils/Platform.hh"
 
 using namespace workrave;
 using namespace workrave::config;
@@ -51,6 +54,10 @@ Toolkit::Toolkit(int &argc, char **argv)
 Toolkit::~Toolkit()
 {
   TRACE_ENTRY();
+  for (auto &connection: event_connections)
+    {
+      connection.disconnect();
+    }
   delete main_window;
 #if defined(HAVE_STATUSICON)
   delete status_icon;
@@ -155,49 +162,20 @@ Toolkit::run()
 std::optional<HeadInfo>
 Toolkit::get_head_info(int screen_index) const
 {
-  Glib::RefPtr<Gdk::Display> display = Gdk::Display::get_default();
-  if (!display)
+  const auto heads = get_unique_heads();
+  if (screen_index < 0 || screen_index >= static_cast<int>(heads.size()))
     {
-      logger->error("Failed to get default display");
+      logger->error("Invalid screen index {} (available: {})", screen_index, heads.size());
       return {};
     }
 
-  std::vector<Glib::RefPtr<Gdk::Monitor>> unique_monitors = get_unique_monitors();
-
-  if (screen_index < 0 || screen_index >= static_cast<int>(unique_monitors.size()))
-    {
-      logger->error("Invalid screen index {} (available: {})", screen_index, unique_monitors.size());
-      return {};
-    }
-
-  Glib::RefPtr<Gdk::Monitor> monitor = unique_monitors[screen_index];
-  if (!monitor)
-    {
-      logger->error("Failed to get monitor for screen index {}", screen_index);
-      return {};
-    }
-
-  HeadInfo head;
-  head.primary = monitor->is_primary();
-  head.monitor = monitor;
-  monitor->get_geometry(head.geometry);
-  logger->info("Display #{}: primary={} x={} y={} w={} h={}",
-               screen_index,
-               head.primary,
-               head.geometry.get_x(),
-               head.geometry.get_y(),
-               head.geometry.get_width(),
-               head.geometry.get_height());
-  return head;
+  return heads[screen_index];
 }
 
 int
 Toolkit::get_head_count() const
 {
-  std::vector<Glib::RefPtr<Gdk::Monitor>> unique_monitors = get_unique_monitors();
-  logger->info("Toolkit reported # displays : {} (after filtering duplicates)", unique_monitors.size());
-
-  return static_cast<int>(unique_monitors.size());
+  return static_cast<int>(get_unique_heads().size());
 }
 
 IBreakWindow::Ptr
@@ -214,6 +192,16 @@ Toolkit::create_break_window(int screen_index, BreakId break_id, BreakFlags brea
   HeadInfo head = *optional_head;
 
   BlockMode block_mode = GUIConfig::block_mode()();
+  if (block_mode == BlockMode::Off && !Platform::can_position_windows())
+    {
+      // The compositor places ordinary dialogs. Avoid stacking several on
+      // one monitor and keep exercises available in the sole break window.
+      if (screen_index != 0)
+        {
+          return {};
+        }
+      head.primary = true;
+    }
 
   if (break_id == BREAK_ID_MICRO_BREAK)
     {
@@ -488,8 +476,42 @@ void
 Toolkit::init_multihead()
 {
   TRACE_ENTRY();
-  Glib::RefPtr<Gdk::Display> display = Gdk::Display::get_default();
-  Glib::RefPtr<Gdk::Screen> screen = display->get_default_screen();
+  // GTK can emit several notifications for the same monitor layout.
+  using Layout = std::vector<std::pair<Gdk::Rectangle, bool>>;
+  auto log_layout = [this, previous = std::optional<Layout>{}]() mutable {
+    const auto heads = get_unique_heads();
+    Layout layout;
+    for (const auto &head: heads)
+      {
+        layout.emplace_back(head.geometry, head.monitor->is_primary());
+      }
+
+    if (previous == layout)
+      {
+        return;
+      }
+
+    logger->info("Detected {} unique display{}", layout.size(), layout.size() == 1 ? "" : "s");
+    for (size_t i = 0; i < layout.size(); ++i)
+      {
+        const auto &[geometry, reported_primary] = layout[i];
+        logger->info("Display #{}: primary={}{} x={} y={} w={} h={}",
+                     i,
+                     heads[i].primary,
+                     heads[i].primary && !reported_primary ? " (fallback)" : "",
+                     geometry.get_x(),
+                     geometry.get_y(),
+                     geometry.get_width(),
+                     geometry.get_height());
+      }
+    previous = std::move(layout);
+  };
+
+  log_layout();
+  if (auto screen = Gdk::Screen::get_default())
+    {
+      event_connections.emplace_back(screen->signal_monitors_changed().connect(log_layout));
+    }
 }
 
 void
@@ -621,8 +643,8 @@ Toolkit::notify_confirm(const std::string &id)
     }
 }
 
-std::vector<Glib::RefPtr<Gdk::Monitor>>
-Toolkit::get_unique_monitors() const
+std::vector<HeadInfo>
+Toolkit::get_unique_heads() const
 {
   Glib::RefPtr<Gdk::Display> display = Gdk::Display::get_default();
   if (!display)
@@ -631,7 +653,8 @@ Toolkit::get_unique_monitors() const
       return {};
     }
 
-  std::vector<Glib::RefPtr<Gdk::Monitor>> monitors;
+  std::vector<HeadInfo> heads;
+  bool have_primary = false;
   int n_monitors = display->get_n_monitors();
 
   for (int i = 0; i < n_monitors; ++i)
@@ -641,20 +664,27 @@ Toolkit::get_unique_monitors() const
           Gdk::Rectangle geometry;
           monitor->get_geometry(geometry);
 
-          auto is_duplicate = std::ranges::any_of(monitors, [&geometry](const auto &existing) {
-            Gdk::Rectangle existing_geometry;
-            existing->get_geometry(existing_geometry);
-            return geometry.get_x() == existing_geometry.get_x() && geometry.get_y() == existing_geometry.get_y()
-                   && geometry.get_width() == existing_geometry.get_width()
-                   && geometry.get_height() == existing_geometry.get_height();
-          });
-
-          if (!is_duplicate)
+          // A mirrored output may be the one GTK identifies as primary.
+          const bool primary = !have_primary && monitor->is_primary();
+          auto existing = std::ranges::find(heads, geometry, &HeadInfo::geometry);
+          if (existing != heads.end() && !primary)
             {
-              monitors.push_back(monitor);
+              continue;
             }
+
+          auto &head = existing == heads.end() ? heads.emplace_back() : *existing;
+          head.geometry = geometry;
+          head.monitor = monitor;
+          head.primary = primary;
+          have_primary = have_primary || primary;
         }
     }
 
-  return monitors;
+  // Wayland compositors may report no primary. Keep exercises on one display.
+  if (!have_primary && !heads.empty())
+    {
+      heads.front().primary = true;
+    }
+
+  return heads;
 }

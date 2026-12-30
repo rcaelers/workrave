@@ -886,7 +886,7 @@ msgid "Please relax for a few seconds"
 msgstr "Bonvolu trankviliĝi por kelkaj sekundoj"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Sekvanta ripozo en {}"
 
@@ -1301,7 +1301,6 @@ msgstr "Instigu antaŭ ol ripozi"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:95
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:115
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:114
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Maksimuma numero da instigoj"
 
@@ -1379,7 +1378,7 @@ msgstr "Prokrasta tempo"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
 #: ui/app/toolkits/qt/qml/RestBreakClassic.qml:258
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Ripozo por {}"
 

@@ -350,6 +350,144 @@ GtkUtil::center_window(Gtk::Window &window, HeadInfo &head)
   window.move(x, y);
 }
 
+// Without layer-shell, fullscreen is the only way to request a particular
+// output. Leave fullscreen again to restore the desktop behind the overlay.
+sigc::connection
+GtkUtil::place_wayland_overlay(Gtk::Window &window, const HeadInfo &head, const char *role)
+{
+  const auto screen = window.get_screen();
+  const int index = head.get_monitor_index(screen);
+  const auto clock = window.get_frame_clock();
+  if (index < 0 || !clock)
+    {
+      spdlog::warn("Wayland {} placement requires a monitor and a frame clock", role);
+      return {};
+    }
+
+  enum class Phase
+  {
+    WaitForFullscreen,
+    WaitForExit,
+    RestoreSize
+  };
+  // Leave fullscreen promptly once the compositor has presented the window.
+  constexpr int poll_ms = 20;
+  constexpr int max_attempts = 1000 / poll_ms;
+
+  // Keep the content centered at the same position while the right edge moves.
+  auto resize = [&window, width = head.get_width(), height = head.get_height()](int inset) {
+    if (auto *child = window.get_child())
+      {
+        if (child->get_direction() == Gtk::TEXT_DIR_RTL)
+          {
+            child->set_margin_end(inset);
+          }
+        else
+          {
+            child->set_margin_start(inset);
+          }
+      }
+    window.set_size_request(width - inset, height);
+    window.resize(width - inset, height);
+  };
+
+  // GTK synthesizes a fullscreen state event even before the first map.
+  // On Wayland, GDK marks a frame complete on the compositor's frame callback.
+  const auto target = head.get_monitor();
+  const auto first_frame = clock->get_frame_counter() + 1;
+  window.fullscreen_on_monitor(screen, index);
+  auto check =
+    [&window, target, role, index, clock, first_frame, resize, attempts = 0, phase = Phase::WaitForFullscreen]() mutable {
+      const auto surface = window.get_window();
+      if (!surface || !window.get_mapped())
+        {
+          return false;
+        }
+
+      if (phase == Phase::RestoreSize)
+        {
+          // Keep the intermediate size for about 100 ms so GTK paints it
+          // before we restore the full width, even on a slow output.
+          if (++attempts * poll_ms < 100)
+            {
+              return true;
+            }
+          resize(0);
+          return false;
+        }
+
+      const auto display = surface->get_display();
+      const auto output = display->get_monitor_at_window(surface);
+      const bool fullscreen = (surface->get_state() & Gdk::WINDOW_STATE_FULLSCREEN) != 0;
+      if (phase == Phase::WaitForExit)
+        {
+          if (fullscreen && ++attempts < max_attempts)
+            {
+              return true;
+            }
+          spdlog::debug("Wayland {} after fullscreen: target #{} matched={}, fullscreen={}",
+                        role,
+                        index,
+                        output == target,
+                        fullscreen);
+          if (fullscreen)
+            {
+              resize(0);
+              window.queue_draw();
+              return false;
+            }
+
+          // GTK may have ignored the resize while still fullscreen.
+          if (window.get_allocated_width() != window.property_width_request())
+            {
+              resize(1);
+            }
+          attempts = 0;
+          phase = Phase::RestoreSize;
+          return true;
+        }
+
+      bool complete = false;
+      for (auto frame = clock->get_frame_counter(); frame >= first_frame && frame >= clock->get_history_start(); --frame)
+        {
+          const auto timings = clock->get_timings(frame);
+          if (timings && timings->get_complete())
+            {
+              complete = true;
+              break;
+            }
+        }
+
+      // Bound the wait if an output disappears or the compositor ignores the request.
+      if ((!fullscreen || !complete || output != target) && ++attempts < max_attempts)
+        {
+          return true;
+        }
+      spdlog::debug("Wayland {} placement: target #{} matched={}, fullscreen={}, frame complete={}",
+                    role,
+                    index,
+                    output == target,
+                    fullscreen,
+                    complete);
+      phase = Phase::WaitForExit;
+      attempts = 0;
+      window.unfullscreen();
+      if (fullscreen)
+        {
+          // On GNOME, leaving fullscreen without changing size can leave
+          // stale frames. Request the narrower width in the same main loop
+          // turn so Shell needn't replay the black fullscreen snapshot later.
+          resize(1);
+        }
+      return fullscreen;
+    };
+#if SIGCXX_MAJOR_VERSION == 2 && SIGCXX_MINOR_VERSION < 12
+  return Glib::signal_timeout().connect(sigc::track_obj(check, window), poll_ms);
+#else
+  return Glib::signal_timeout().connect(sigc::track_object(check, window), poll_ms);
+#endif
+}
+
 std::pair<int, int>
 GtkUtil::get_centered_position(Gtk::Window &window, HeadInfo &head)
 {

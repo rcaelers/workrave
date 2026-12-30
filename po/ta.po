@@ -167,17 +167,17 @@ msgstr "இன்றைக்கு நீங்கள் நிறுத்த 
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
 #: ui/app/toolkits/qt/qml/PreludeClassic.qml:102
 #: ui/app/toolkits/qt/qml/PreludeOverlay.qml:16
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "{} இல் இடைநிறுத்தம்"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
 msgstr "{} இல் மறைந்துவிடும்"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "{} இல் அமைதி"
 
@@ -520,7 +520,6 @@ msgstr "சுழற்சி நேரம்"
 #: ui/app/platforms/windows/WindowsTaskbarApplet.cc:388
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:145
 #: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:150
-#, fuzzy
 msgid "Cycle time"
 msgstr "சுழற்சி நேரம்"
 
@@ -746,7 +745,6 @@ msgid "Crash report details"
 msgstr "விபத்து அறிக்கை விவரங்கள்"
 
 #: ui/app/toolkits/gtkmm/CrashDialog.cc:110
-#, fuzzy
 msgid "Crash details"
 msgstr "செயலிழப்பு விவரங்கள்"
 
@@ -887,22 +885,22 @@ msgid "Please relax for a few seconds"
 msgstr "தயவுசெய்து சில கணங்கள் ஓய்வெடுங்கள்"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "{} இல் அடுத்த ஓய்வு இடைவேளை"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "ஓய்வு இடைவேளை {} தாமதமானது"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "{} இல் அன்றாட வரம்பு"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "அன்றாட வரம்பு {} தாமதமானது"
 
@@ -1029,7 +1027,6 @@ msgstr "விருப்பங்கள்"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
 #: ui/app/toolkits/qt/qml/GeneralPrefPage.qml:48
-#, fuzzy
 msgid "Block mode"
 msgstr "தடுப்பு முறை"
 
@@ -1125,7 +1122,6 @@ msgstr "இந்த அமைப்பை மாற்றிய பின் �
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
 #: ui/app/toolkits/qt/qml/MonitoringPrefPage.qml:40
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "சுட்டி உணர்திறன்"
 
@@ -1153,7 +1149,6 @@ msgstr "ஒலி அட்டையைப் பயன்படுத்தி 
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
 #: ui/app/toolkits/qt/qml/SoundsPrefPage.qml:57
-#, fuzzy
 msgid "Volume"
 msgstr "ஒலிஅளவு"
 
@@ -1247,7 +1242,6 @@ msgid "Drag the timers to move the status window. Right-click for the menu."
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:144
-#, fuzzy
 msgid "Placement"
 msgstr "இடம்"
 
@@ -1299,7 +1293,6 @@ msgstr "இடைவேளைக்கு முன் கேட்கவும�
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:95
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:115
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:114
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "அதிகபட்ச எண்ணிக்கையிலான தூண்டுதல்கள்"
 
@@ -1326,7 +1319,6 @@ msgstr "நுண்-இடைவேளைகளை செயல்பாடா�
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:165
-#, fuzzy
 msgid "Number of exercises"
 msgstr "பயிற்சிகளின் எண்ணிக்கை"
 
@@ -1353,14 +1345,12 @@ msgstr "முடிவதற்கு முன் நேரம்:"
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:33
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:33
-#, fuzzy
 msgid "Time between breaks"
 msgstr "இடைவெளிகளுக்கு இடையேயான நேரம்"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:54
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:53
-#, fuzzy
 msgid "Break duration"
 msgstr "இடைவேளை காலம்"
 
@@ -1368,13 +1358,12 @@ msgstr "இடைவேளை காலம்"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:53
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:74
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:72
-#, fuzzy
 msgid "Postpone time"
 msgstr "நேரத்தை ஒத்திவைக்கவும்"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
 #: ui/app/toolkits/qt/qml/RestBreakClassic.qml:258
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "{}க்கு ஓய்வு இடைவேளை"
 

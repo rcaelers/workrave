@@ -42,6 +42,17 @@ public:
 
 protected:
   Gtk::Widget *create_gui() override;
+
+  const char *get_activity_flash_style() const override
+  {
+    return "rest-break";
+  }
+
+  bool needs_focus() const override
+  {
+    return true;
+  }
+
   void draw_time_bar();
 
 private:
@@ -59,7 +70,6 @@ private:
   int progress_value{0};
   int progress_max_value{0};
   Gtk::HBox *pluggable_panel{nullptr};
-  bool is_flashing{false};
 };
 
 #endif // RESTBREAKWINDOW_HH

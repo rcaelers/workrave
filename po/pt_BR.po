@@ -166,17 +166,17 @@ msgstr "Deveria terminar por hoje..."
 #: ui/app/Prelude.cc:51 ui/app/toolkits/gtkmm/PreludeWindow.cc:331
 #: ui/app/toolkits/qt/qml/PreludeClassic.qml:102
 #: ui/app/toolkits/qt/qml/PreludeOverlay.qml:16
-#, fuzzy, c++-format
+#, c++-format
 msgid "Break in {}"
 msgstr "Descanso em {}"
 
 #: ui/app/Prelude.cc:53 ui/app/toolkits/gtkmm/PreludeWindow.cc:335
-#, fuzzy, c++-format
+#, c++-format
 msgid "Disappears in {}"
 msgstr "Desaparece em {}"
 
 #: ui/app/Prelude.cc:55 ui/app/toolkits/gtkmm/PreludeWindow.cc:339
-#, fuzzy, c++-format
+#, c++-format
 msgid "Silent in {}"
 msgstr "Silencioso em {}"
 
@@ -522,7 +522,6 @@ msgstr "Tempo de ciclo"
 #: ui/app/platforms/windows/WindowsTaskbarApplet.cc:388
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:145
 #: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:150
-#, fuzzy
 msgid "Cycle time"
 msgstr "Tempo de ciclo"
 
@@ -542,7 +541,7 @@ msgstr "Atualização de Software"
 #: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:131
 #, c++-format
 msgid "A new version of {} is available"
-msgstr ""
+msgstr "Uma nova versão de {} está disponível"
 
 #: ui/app/toolkits/gtkmm/AutoUpdateDialog.cc:139
 #, c++-format
@@ -755,7 +754,6 @@ msgid "Crash report details"
 msgstr "Detalhes do relatório de falha"
 
 #: ui/app/toolkits/gtkmm/CrashDialog.cc:110
-#, fuzzy
 msgid "Crash details"
 msgstr "detalhes da falha"
 
@@ -900,12 +898,12 @@ msgid "Please relax for a few seconds"
 msgstr "Por favor, relaxe por alguns segundos"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "Próximo descanso em {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "Descanso atrasado em {} minutos"
 
@@ -1044,7 +1042,6 @@ msgstr "Opções"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
 #: ui/app/toolkits/qt/qml/GeneralPrefPage.qml:48
-#, fuzzy
 msgid "Block mode"
 msgstr "Modo de impedimento"
 
@@ -1171,7 +1168,6 @@ msgstr "Som pela placa de som"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
 #: ui/app/toolkits/qt/qml/SoundsPrefPage.qml:57
-#, fuzzy
 msgid "Volume"
 msgstr "Volume"
 
@@ -1268,7 +1264,6 @@ msgid "Drag the timers to move the status window. Right-click for the menu."
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:144
-#, fuzzy
 msgid "Placement"
 msgstr "Posição"
 
@@ -1322,7 +1317,6 @@ msgstr "Avisar antes da interrupção"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:95
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:115
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:114
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "Número máximo de avisos"
 
@@ -1351,7 +1345,6 @@ msgstr "Considerar as micropausas como atividade"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:165
-#, fuzzy
 msgid "Number of exercises"
 msgstr "Número de exercícios"
 
@@ -1378,14 +1371,12 @@ msgstr "Tempo antes do fim:"
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:33
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:33
-#, fuzzy
 msgid "Time between breaks"
 msgstr "Tempo entre pausas"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:54
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:53
-#, fuzzy
 msgid "Break duration"
 msgstr "Duração da pausa"
 
@@ -1393,13 +1384,12 @@ msgstr "Duração da pausa"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:53
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:74
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:72
-#, fuzzy
 msgid "Postpone time"
 msgstr "Duração do adiamento"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
 #: ui/app/toolkits/qt/qml/RestBreakClassic.qml:258
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "Descanso de {}"
 

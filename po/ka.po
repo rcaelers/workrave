@@ -517,7 +517,6 @@ msgstr "ციკლის დრო"
 #: ui/app/platforms/windows/WindowsTaskbarApplet.cc:388
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:145
 #: ui/app/toolkits/qt/qml/StatusWindowPrefPage.qml:150
-#, fuzzy
 msgid "Cycle time"
 msgstr "ციკლის დრო"
 
@@ -740,7 +739,6 @@ msgid "Crash report details"
 msgstr "ავარიის ანგარიშის დეტალები"
 
 #: ui/app/toolkits/gtkmm/CrashDialog.cc:110
-#, fuzzy
 msgid "Crash details"
 msgstr "ავარიის დეტალები"
 
@@ -879,22 +877,22 @@ msgid "Please relax for a few seconds"
 msgstr "დაისვენეთ რამდენიმე წამით"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:209
-#, fuzzy, c++-format
+#, c++-format
 msgid "Next rest break in {}"
 msgstr "შემდეგი დასვენების შესვენება: {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:213
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break {} overdue"
 msgstr "დასვენების შესვენება გადაცილებულია: {}"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:223
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit in {}"
 msgstr "დღიური ლიმიტი {}-ში"
 
 #: ui/app/toolkits/gtkmm/MicroBreakWindow.cc:227
-#, fuzzy, c++-format
+#, c++-format
 msgid "Daily limit {} overdue"
 msgstr "დღიური ლიმიტი გადაცილებულია: {}"
 
@@ -1021,7 +1019,6 @@ msgstr "მორგება"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:95
 #: ui/app/toolkits/qt/qml/GeneralPrefPage.qml:48
-#, fuzzy
 msgid "Block mode"
 msgstr "დაბლოკვის რეჟიმი"
 
@@ -1091,7 +1088,6 @@ msgstr "ავტო"
 
 #: ui/app/toolkits/gtkmm/preferences/GeneralPreferencePanel.cc:250
 #: ui/app/toolkits/qt/qml/GeneralPrefPage.qml:144
-#, fuzzy
 msgid "Dark mode"
 msgstr "მუქი რეჟიმი"
 
@@ -1117,7 +1113,6 @@ msgstr "ამ პარამეტრის შეცვლის შემდ
 
 #: ui/app/toolkits/gtkmm/preferences/MonitoringPreferencePanel.cc:71
 #: ui/app/toolkits/qt/qml/MonitoringPrefPage.qml:40
-#, fuzzy
 msgid "Mouse sensitivity"
 msgstr "თაგუნას მგრძნობიარობა"
 
@@ -1145,7 +1140,6 @@ msgstr "ხმის დაკვრა ხმის ბარათით"
 
 #: ui/app/toolkits/gtkmm/preferences/SoundPreferencePanel.cc:83
 #: ui/app/toolkits/qt/qml/SoundsPrefPage.qml:57
-#, fuzzy
 msgid "Volume"
 msgstr "ხმა"
 
@@ -1239,7 +1233,6 @@ msgid "Drag the timers to move the status window. Right-click for the menu."
 msgstr ""
 
 #: ui/app/toolkits/gtkmm/preferences/TimerBoxPreferencePanel.cc:144
-#, fuzzy
 msgid "Placement"
 msgstr "განლაგება"
 
@@ -1291,7 +1284,6 @@ msgstr "შეხსენება შესვენებამდე"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:95
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:115
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:114
-#, fuzzy
 msgid "Maximum number of prompts"
 msgstr "შეხსენებების მაქს. რაოდენობა"
 
@@ -1318,7 +1310,6 @@ msgstr "მიკროშესვენებების აქტივო�
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:200
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:165
-#, fuzzy
 msgid "Number of exercises"
 msgstr "სავარჯიშოების რაოდენობა"
 
@@ -1345,14 +1336,12 @@ msgstr "დრო დასრულებამდე:"
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:243
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:33
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:33
-#, fuzzy
 msgid "Time between breaks"
 msgstr "დრო შესვენებებს შორის"
 
 #: ui/app/toolkits/gtkmm/preferences/TimerPreferencePanel.cc:250
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:54
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:53
-#, fuzzy
 msgid "Break duration"
 msgstr "შესვენების ხანგრძლივობა"
 
@@ -1360,13 +1349,12 @@ msgstr "შესვენების ხანგრძლივობა"
 #: ui/app/toolkits/qt/qml/DailyLimitPrefPage.qml:53
 #: ui/app/toolkits/qt/qml/MicrobreakPrefPage.qml:74
 #: ui/app/toolkits/qt/qml/RestBreakPrefPage.qml:72
-#, fuzzy
 msgid "Postpone time"
 msgstr "გადადების დრო"
 
 #: ui/app/toolkits/gtkmm/RestBreakWindow.cc:123
 #: ui/app/toolkits/qt/qml/RestBreakClassic.qml:258
-#, fuzzy, c++-format
+#, c++-format
 msgid "Rest break for {}"
 msgstr "შესვენება {}-ისთვის"
 

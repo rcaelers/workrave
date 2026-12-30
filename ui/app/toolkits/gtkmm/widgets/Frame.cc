@@ -21,6 +21,60 @@
 
 #include "Frame.hh"
 
+namespace
+{
+  // All GTK prompts for a break share one phase, even when mapping a monitor
+  // takes longer. Stop the clock as soon as the last prompt disconnects.
+  class FlashClock
+  {
+  public:
+    sigc::connection connect(const sigc::slot<void(bool)> &slot)
+    {
+      if (tick.empty())
+        {
+          start = g_get_monotonic_time();
+          visible = true;
+          schedule(half_period);
+        }
+      return tick.connect(slot);
+    }
+
+    void disconnect(sigc::connection &connection)
+    {
+      connection.disconnect();
+      if (tick.empty())
+        {
+          timer.disconnect();
+        }
+    }
+
+    bool visible{true};
+
+  private:
+    void schedule(gint64 remaining)
+    {
+      timer = Glib::signal_timeout().connect(sigc::mem_fun(*this, &FlashClock::on_timer), (remaining + 999) / 1000);
+    }
+
+    bool on_timer()
+    {
+      // A late GTK callback must not shift all subsequent transitions.
+      const auto elapsed = g_get_monotonic_time() - start;
+      schedule(half_period - elapsed % half_period);
+      visible = (elapsed / half_period) % 2 == 0;
+      tick(visible);
+      return false;
+    }
+
+    static constexpr gint64 half_period = G_USEC_PER_SEC / 2;
+    gint64 start{0};
+    sigc::connection timer;
+    Frame::flash_signal_t tick;
+  };
+
+  FlashClock flash_clock;
+} // namespace
+
 Frame::Frame()
   : frame_color(Gdk::RGBA("black"))
 {
@@ -28,17 +82,19 @@ Frame::Frame()
 
 Frame::~Frame()
 {
-  if (flash_signal.connected())
-    {
-      flash_signal.disconnect();
-    }
+  flash_clock.disconnect(flash_signal);
 }
 
 void
 Frame::set_frame_visible(bool visible)
 {
-  frame_visible = visible;
-  queue_draw();
+  if (frame_visible != visible)
+    {
+      frame_visible = visible;
+      // The enclosing frame paints the background that erases the border.
+      auto *parent = get_parent();
+      (parent != nullptr ? parent : this)->queue_draw();
+    }
 }
 
 void
@@ -71,40 +127,25 @@ Frame::set_frame_width(guint width)
 }
 
 void
-Frame::set_frame_flashing(int delay)
+Frame::set_frame_flashing(bool flashing)
 {
-  if (!flashing_enabled)
+  if (!flashing || !flashing_enabled)
     {
-      delay = 0;
+      flash_clock.disconnect(flash_signal);
+      set_frame_visible(flashing);
     }
-  if (delay != 0)
+  else if (!flash_signal.connected())
     {
-      if (flash_delay != delay)
-        {
-          if (flash_signal.connected())
-            {
-              flash_signal.disconnect();
-            }
-          flash_signal = Glib::signal_timeout().connect(sigc::mem_fun(*this, &Frame::on_timer), delay);
-        }
+      flash_signal = flash_clock.connect(sigc::mem_fun(*this, &Frame::on_flash));
+      set_frame_visible(flash_clock.visible);
     }
-  else
-    {
-      if (flash_signal.connected())
-        {
-          flash_signal.disconnect();
-          set_frame_visible(true);
-        }
-    }
-  flash_delay = delay;
 }
 
-bool
-Frame::on_timer()
+void
+Frame::on_flash(bool visible)
 {
-  set_frame_visible(!frame_visible);
-  flash_signal_src(frame_visible);
-  return true;
+  set_frame_visible(visible);
+  flash_signal_src(visible);
 }
 
 void
@@ -236,8 +277,8 @@ void
 Frame::set_flashing_enabled(bool enabled)
 {
   flashing_enabled = enabled;
-  if (!enabled)
+  if (!enabled && flash_signal.connected())
     {
-      set_frame_flashing(0);
+      set_frame_flashing(true);
     }
 }

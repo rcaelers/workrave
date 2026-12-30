@@ -51,6 +51,7 @@ public:
 
 private:
   std::shared_ptr<UnixLocker> locker;
+  std::weak_ptr<IPreludeWindow> shell_prelude;
 
 #if defined(HAVE_WAYLAND)
   std::shared_ptr<WaylandWindowManager> wayland_window_manager;
