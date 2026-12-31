@@ -406,17 +406,10 @@ jobs:
           CONF_DISABLE: ${{ matrix.config.disable }}
           CONF_CONFIGURATION: ${{ matrix.config.configuration }}
           CONF_APPIMAGE: ${{ matrix.config.appimage }}
+          CONF_VERIFY_WAYLAND: ${{ startsWith(matrix.config.image, 'ubuntu-') && matrix.config.ui == 'Gtk+3' }}
           DOCKER_IMAGE: ${{ matrix.config.image }}
           WORKRAVE_BUILD_DATETIME: ${{ needs.prep.outputs.WORKRAVE_BUILD_DATETIME }}
           WORKRAVE_BUILD_DATE: ${{ needs.prep.outputs.WORKRAVE_BUILD_DATE }}
-
-      - name: Verify Wayland support
-        if: startsWith(matrix.config.image, 'ubuntu-') && matrix.config.ui == 'Gtk+3'
-        run: |
-          if ! grep -qx '#define HAVE_WAYLAND' _build/config.h; then
-            echo "::error::Wayland support is disabled. Check wayland-client, wayland-scanner and wayland-protocols in the CMake output."
-            exit 1
-          fi
 
       - name: attest
         uses: actions/attest-build-provenance@v1

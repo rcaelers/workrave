@@ -39,6 +39,18 @@ build() {
         else
             cmake ${SOURCES_DIR} -G Ninja -DCMAKE_INSTALL_PREFIX=${OUTPUT_DIR}/${config} "${cmake_args[@]}"
         fi
+
+        # Check the header in the directory CMake just configured.
+        if [[ ${CONF_VERIFY_WAYLAND:-} == true ]]; then
+            if [[ ! -r config.h ]]; then
+                echo "::error::Cannot read $PWD/config.h to verify Wayland support."
+                exit 1
+            fi
+            if ! grep -qx '#define HAVE_WAYLAND' config.h; then
+                echo "::error::Wayland support is disabled. Check wayland-client, wayland-scanner and wayland-protocols in the CMake output."
+                exit 1
+            fi
+        fi
     fi
 
     ninja ${MAKE_FLAGS[@]}
