@@ -2296,3 +2296,59 @@ TEST_F(TimerTest, test_timer_deserialize_overdue_state)
   ASSERT_EQ(timer->get_total_overdue_time(), 50);
 }
 
+TEST_F(TimerTest, test_timer_deserialize_negative_elapsed_clamped_to_zero)
+{
+  init();
+
+  const auto now = sim->get_real_time_usec() / 1000000;
+  std::ostringstream state;
+  state << now << " -55278 " << now << " 0 0 0 0 0";
+
+  ASSERT_TRUE(timer->deserialize_state(state.str(), 3));
+  ASSERT_EQ(timer->get_elapsed_time(), 0);
+}
+
+TEST_F(TimerTest, test_timer_shift_time_backward_preserves_elapsed_and_reset)
+{
+  init();
+
+  tick(true, 10, [](int) {});
+  tick(false, 5, [](int) {});
+  TimeSource::sync();
+  ASSERT_EQ(timer->get_elapsed_time(), 10);
+  ASSERT_EQ(timer->get_elapsed_idle_time(), 5);
+
+  sim->current_time -= 720 * TimeSource::TIME_USEC_PER_SEC;
+  TimeSource::sync();
+  timer->shift_time(-720);
+
+  ASSERT_EQ(timer->get_elapsed_time(), 10);
+  ASSERT_EQ(timer->get_elapsed_idle_time(), 5);
+  ASSERT_GT(timer->get_next_reset_time(), 0);
+
+  tick(false, 16, [](int) {});
+  ASSERT_EQ(timer->get_elapsed_time(), 0);
+}
+
+TEST_F(TimerTest, test_timer_shift_time_backward_keeps_past_predicate_anchor)
+{
+  init();
+
+  timer->set_auto_reset("day/23:00");
+  timer->set_auto_reset_enabled(false);
+  timer->set_limit(7200);
+
+  // Start at 22:00 and cross the 23:00 predicate reset to 23:30.
+  tick(true, 10, [](int) {});
+  tick(false, 3600, [](int) {});
+  tick(true, 1800, [](int) {});
+  ASSERT_EQ(timer->get_elapsed_time(), 1799);
+
+  // Rolling back 10 minutes stays after 23:00 and must not trigger another reset.
+  sim->current_time -= 600 * TimeSource::TIME_USEC_PER_SEC;
+  TimeSource::sync();
+  timer->shift_time(-600);
+
+  tick(true, 1, [](int) {});
+  ASSERT_GE(timer->get_elapsed_time(), 1799);
+}
