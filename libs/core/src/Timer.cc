@@ -25,6 +25,7 @@
 
 #include "debug.hh"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <ctime>
@@ -638,34 +639,34 @@ Timer::get_total_overdue_time() const
   return ret;
 }
 
-//! Ajusts the timer when the system clock time changed.
+//! Adjusts the timer when the system clock time changed.
 void
-Timer::shift_time(int delta)
+Timer::shift_time(int64_t delta)
 {
   TRACE_ENTRY_PAR(delta);
-  if (last_limit_time > 0)
-    {
-      last_limit_time += delta;
-    }
 
-  if (last_start_time > 0)
-    {
-      last_start_time += delta;
-    }
+  auto shift_timestamp = [delta](int64_t &timestamp) {
+    if (timestamp > 0)
+      {
+        timestamp = std::max<int64_t>(1, timestamp + delta);
+      }
+  };
 
-  if (last_reset_time > 0)
-    {
-      last_reset_time += delta;
-    }
+  shift_timestamp(last_limit_time);
+  shift_timestamp(last_start_time);
+  shift_timestamp(last_reset_time);
+  shift_timestamp(last_stop_time);
 
   if (last_pred_reset_time > 0)
     {
-      last_pred_reset_time += delta;
-    }
-
-  if (last_stop_time > 0)
-    {
-      last_stop_time += delta;
+      // Predicate resets follow wall-clock calendar times such as 04:00.
+      // On a backward jump, only adjust when the anchor lies in the future;
+      // otherwise shifting an earlier anchor back would trigger an extra reset.
+      const int64_t current_time = TimeSource::get_real_time_sec_sync();
+      if (delta > 0 || last_pred_reset_time > current_time)
+        {
+          shift_timestamp(last_pred_reset_time);
+        }
     }
 
   compute_next_limit_time();
@@ -967,7 +968,7 @@ Timer::deserialize_state(const std::string &state, int version)
         {
           next_reset_time = now + autoreset_interval;
         }
-      elapsed_time = elapsed;
+      elapsed_time = std::max<int64_t>(0, elapsed);
       snooze_inhibited = si;
     }
 

@@ -152,6 +152,7 @@ private:
   void process_distribution();
   void process_state();
   bool process_timewarp();
+  void shift_wall_clock(int64_t delta);
   void process_timers();
   void start_break(BreakId break_id, BreakId resume_this_break = BREAK_ID_NONE);
   void stop_all_breaks();

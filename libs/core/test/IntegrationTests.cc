@@ -2888,6 +2888,118 @@ TEST_F(IntegrationTest, test_daily_limit_reset)
   verify();
 }
 
+TEST_F(IntegrationTest, test_backward_clock_jump_preserves_active_timer)
+{
+  init();
+
+  config->set_value("breaks/rest_break/enabled", false);
+  config->set_value("breaks/daily_limit/enabled", false);
+  config->set_value("timers/micro_pause/limit", 600);
+  config->set_value("timers/micro_pause/auto_reset", 30);
+
+  auto *micro = core->get_break(workrave::BREAK_ID_MICRO_BREAK);
+
+  tick(true, 10);
+  EXPECT_EQ(micro->get_elapsed_time(), 9);
+
+  sim->current_time -= 720 * workrave::utils::TimeSource::TIME_USEC_PER_SEC;
+
+  tick(true, 1);
+  EXPECT_EQ(micro->get_elapsed_time(), 10);
+
+  tick(true, 591);
+  EXPECT_EQ(active_prelude, workrave::BREAK_ID_MICRO_BREAK);
+}
+
+TEST_F(IntegrationTest, test_backward_clock_jump_after_powersave_preserves_natural_break_reset)
+{
+  init();
+
+  config->set_value("breaks/micro_pause/enabled", false);
+  config->set_value("breaks/daily_limit/enabled", false);
+  config->set_value("timers/rest_break/limit", 3000);
+  config->set_value("timers/rest_break/auto_reset", 600);
+
+  auto *rest = core->get_break(workrave::BREAK_ID_REST_BREAK);
+  auto *rest_timer = Core::get_instance()->get_timer(workrave::BREAK_ID_REST_BREAK);
+
+  tick(true, 20);
+  EXPECT_EQ(rest->get_elapsed_time(), 19);
+
+  // Simulate waking from suspend with an 8-hour forward RTC jump.
+  core->set_powersave(true);
+  tick(false, 1);
+  sim->current_time += 28800 * workrave::utils::TimeSource::TIME_USEC_PER_SEC;
+  core->set_powersave(false);
+  tick(false, 2);
+
+  EXPECT_EQ(rest->get_elapsed_time(), 0);
+
+  // Resume activity briefly, then simulate NTP stepping the clock back 8 hours.
+  tick(true, 10);
+  sim->current_time -= 28800 * workrave::utils::TimeSource::TIME_USEC_PER_SEC;
+  tick(true, 5);
+
+  EXPECT_GE(rest->get_elapsed_time(), 13);
+  EXPECT_LE(rest->get_elapsed_time(), 16);
+
+  // Lock for less than auto-reset, then trigger a natural rest break on unlock.
+  core->set_operation_mode_override(workrave::OperationMode::Suspended, "screensaver");
+  tick(false, 300);
+  core->remove_operation_mode_override("screensaver");
+  forced_break = true;
+  core->force_break(workrave::BREAK_ID_REST_BREAK, workrave::BreakHint::NaturalBreak);
+
+  EXPECT_TRUE(rest->is_taking());
+  EXPECT_GT(rest_timer->get_next_reset_time(), 0);
+
+  tick(false, 310);
+  EXPECT_FALSE(rest->is_taking());
+  EXPECT_EQ(rest->get_elapsed_time(), 0);
+}
+
+TEST_F(IntegrationTest, test_backward_clock_jump_during_active_break_completes_reset)
+{
+  init();
+
+  config->set_value("breaks/micro_pause/enabled", false);
+  config->set_value("breaks/daily_limit/enabled", false);
+  config->set_value("timers/rest_break/limit", 3000);
+  config->set_value("timers/rest_break/auto_reset", 600);
+
+  auto *rest = core->get_break(workrave::BREAK_ID_REST_BREAK);
+
+  tick(true, 20);
+  forced_break = true;
+  core->force_break(workrave::BREAK_ID_REST_BREAK, workrave::BreakHint::NaturalBreak);
+  tick(false, 200);
+  EXPECT_TRUE(rest->is_taking());
+
+  sim->current_time -= 3600 * workrave::utils::TimeSource::TIME_USEC_PER_SEC;
+  tick(false, 1);
+  EXPECT_TRUE(rest->is_taking());
+  EXPECT_GE(rest->get_elapsed_idle_time(), 200);
+
+  tick(false, 405);
+  EXPECT_FALSE(rest->is_taking());
+  EXPECT_EQ(rest->get_elapsed_time(), 0);
+}
+
+TEST_F(IntegrationTest, test_backward_clock_jump_shifts_temporary_operation_mode_deadline)
+{
+  using namespace std::chrono_literals;
+
+  init();
+
+  core->set_operation_mode_for(workrave::OperationMode::Quiet, 2min);
+  tick(false, 30);
+  EXPECT_EQ(core->get_active_operation_mode(), workrave::OperationMode::Quiet);
+
+  sim->current_time -= 3600 * workrave::utils::TimeSource::TIME_USEC_PER_SEC;
+  tick(false, 95);
+  EXPECT_EQ(core->get_active_operation_mode(), workrave::OperationMode::Normal);
+}
+
 // TODO: daily limit + change limit
 // TODO: daily limit + statistics reset
 // TODO: forced restbreak in reading mode (active state)
