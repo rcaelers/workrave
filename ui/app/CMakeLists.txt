@@ -55,7 +55,7 @@ if (WITH_TESTS)
         workrave-libs-utils
         ${GTK_LIBRARIES}
         GTest::gtest_main)
-      workrave_add_test(login-session-test)
+      add_test(NAME login-session-test COMMAND login-session-test)
     endif()
   endif()
 
