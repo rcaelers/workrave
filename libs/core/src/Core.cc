@@ -25,6 +25,7 @@
 
 #include "debug.hh"
 
+#include <algorithm>
 #include <cassert>
 #include <cstdlib>
 #include <fstream>
@@ -1221,6 +1222,33 @@ Core::process_timers()
     }
 }
 
+void
+Core::shift_wall_clock(int64_t delta)
+{
+  for (int i = 0; i < BREAK_ID_SIZEOF; i++)
+    {
+      breaks[i].get_timer()->shift_time(delta);
+    }
+
+  if (powersave_resume_time != 0)
+    {
+      powersave_resume_time = std::max<int64_t>(1, powersave_resume_time + delta);
+    }
+
+  for (auto &entry: external_activity)
+    {
+      entry.second += delta;
+    }
+
+  using namespace std::chrono_literals;
+  const auto reset_duration = CoreConfig::operation_mode_auto_reset_duration()();
+  const auto reset_time = CoreConfig::operation_mode_auto_reset_time()();
+  if (reset_duration > 0min && reset_time.time_since_epoch().count() > 0)
+    {
+      CoreConfig::operation_mode_auto_reset_time().set(reset_time + std::chrono::seconds{delta});
+    }
+}
+
 #if defined(PLATFORM_OS_WINDOWS)
 
 //! Process a possible timewarp on Win32
@@ -1235,7 +1263,12 @@ Core::process_timewarp()
       int64_t current_time = TimeSource::get_real_time_sec();
       int64_t gap = current_time - 1 - last_process_time;
 
-      if (abs((int)gap) > 5)
+      if (gap < -5)
+        {
+          TRACE_MSG("Time warp of {} seconds. Correcting ", gap);
+          shift_wall_clock(gap);
+        }
+      else if (gap > 5)
         {
           TRACE_MSG("gap {} {} {} {} {}", gap, powersave, operation_mode_active, powersave_resume_time, current_time);
           if (!powersave)
@@ -1244,11 +1277,8 @@ Core::process_timewarp()
 
               force_idle();
 
-              local_monitor->shift_time((int)gap);
-              for (int i = 0; i < BREAK_ID_SIZEOF; i++)
-                {
-                  breaks[i].get_timer()->shift_time((int)gap);
-                }
+              local_monitor->shift_time(static_cast<int>(gap));
+              shift_wall_clock(gap);
 
               monitor_state = ACTIVITY_IDLE;
               ret = true;
@@ -1315,6 +1345,13 @@ Core::process_timewarp()
           ret = true;
 
           remove_operation_mode_override("powersave");
+        }
+      else if (current_time < last_process_time)
+        {
+          // LocalActivityMonitor uses monotonic time, so only wall-clock state
+          // in Core and Timer needs shifting when the system clock steps backwards.
+          spdlog::info("Time warp of {} seconds. Correcting", gap);
+          shift_wall_clock(gap);
         }
 
       if (powersave && powersave_resume_time != 0 && current_time > powersave_resume_time + 30)

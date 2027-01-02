@@ -18,6 +18,7 @@
 #ifndef TIMER_HH
 #define TIMER_HH
 
+#include <cstdint>
 #include <ctime>
 #include <string>
 #include <list>
@@ -185,7 +186,7 @@ public:
   int64_t get_total_overdue_time() const;
   void daily_reset_timer();
 
-  void shift_time(int delta);
+  void shift_time(int64_t delta);
 
   void start_timer();
   void stop_timer();
